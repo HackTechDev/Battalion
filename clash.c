@@ -73,6 +73,16 @@ static int turnTo(int wanted, int now)
     return(change);
 }
 
+/* one step towards the direction x, z; returns the angle which was left */
+
+int turnTowards(struct monsterInfo * m, float x, float z)
+{
+    int change = turnTo(atan2(x, z) * RAD_TO_BIG_DEG, m->headHorzRotate), most = 0.75 * m->xspeed;
+
+    m->headHorzRotate += (change > most) ? most : (change < -most) ? -most : change;
+    return(change);
+}
+
 void provoke(struct monsterInfo * m)
 {
     if (!m->human)
@@ -85,7 +95,7 @@ void retaliate(struct targetInfo * t)
 {
     struct monsterInfo * m = &t->monster;
     float d = hypot(t->x, t->z);
-    int change, most = 0.75 * m->xspeed;
+    int change;
 
     if (m->angry <= 0)
 	return;
@@ -94,8 +104,7 @@ void retaliate(struct targetInfo * t)
 	(d > CLASHFAR) || (d < 0.1) || (!hasBeam(m->monster) && (m->monster != TECHS)))
 	return;
 
-    change = turnTo(atan2(-t->x, -t->z) * RAD_TO_BIG_DEG, m->headHorzRotate);
-    m->headHorzRotate += (change > most) ? most : (change < -most) ? -most : change;
+    change = turnTowards(m, -t->x, -t->z);
     m->headVertRotate = asin((d > 0.6) ? 0.55 / d : 0.9) * RAD_TO_BIG_DEG;
     m->monsterGo = (d > 3) && (abs(change) < 200);
     m->monsterBack = 0;

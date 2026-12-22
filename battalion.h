@@ -934,6 +934,7 @@ float clashBalance(void);
 void  clashPush(int who);
 void  provoke(struct monsterInfo * m);
 void  retaliate(struct targetInfo * t);
+int   turnTowards(struct monsterInfo * m, float x, float z);
 float beamOf(struct monsterInfo * m);
 void  drawClash(void);
 void  showClash(void);
@@ -951,7 +952,7 @@ void menuEnter(void);
 int  chosenMonster(void);
 
 /* two players, see duo.c */
-enum duo { ONEPLAYER, COOPERATION, DUEL, NUMDUOS };
+enum duo { ONEPLAYER, COOPERATION, DUEL, ALLY, NUMDUOS };
 extern int players, duoGame, winner;
 void changePlayers(void);
 int  secondChooses(void);
@@ -967,6 +968,9 @@ void updateDuo(void);
 void endOfDuo(void);
 int  secondScore(void);
 int  duoHelp(void);
+int  twoHumans(void);
+float allyWound(struct monsterInfo * m);
+void driveAlly(struct targetInfo * t);
 int  duoKey(int key, int down);
 void duoPad(int bits);
 float duoDistance(void);

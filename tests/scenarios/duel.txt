@@ -31,6 +31,7 @@
 295 picture won
 300 press space
 301 press t
+301 press t
 301 check players = 0
 303 press 7
 305 check duo = 0

@@ -88,6 +88,8 @@
     TEXT(oneplayer, "1 jugador", "1 joueur", "1 player") \
     TEXT(coop, "Equipo", "Equipe", "Team") \
     TEXT(duel, "Duelo", "Duel", "Duel") \
+    TEXT(ally, "Aliado", "Alli\351", "Ally") \
+    TEXT(chooseally, "Elige tu aliado:", "Choisissez un alli\351 :", "Choose your ally:") \
     TEXT(choosesecond, "El jugador 2 elige:", "Au joueur 2 de choisir :", "Player 2 chooses:") \
     TEXT(player2, "Jugador 2", "Joueur 2", "Player 2") \
     TEXT(duelwon, "El jugador %d gana! %d - %d", "Le joueur %d gagne ! %d - %d", "Player %d wins! %d - %d") \

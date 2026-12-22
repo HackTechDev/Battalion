@@ -1006,7 +1006,9 @@ static void stepGame(void)
              
              for(temptarget = targets->next; temptarget != NULL; temptarget = temptarget->next)
                  {
-                 if (temptarget->monster.human)
+                 if (temptarget->monster.human && (duoGame == ALLY))
+                     driveAlly(temptarget);
+                 else if (temptarget->monster.human)
                      driveSecond(&temptarget->monster);
                  else
                      {

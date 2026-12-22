@@ -1,0 +1,37 @@
+# Un allié dirigé par l'ordinateur : Googelon et Arachna
+2 set tutorial 0
+4 press space
+5 press t
+5 press t
+5 press t
+5 check players = 3
+6 press 6
+7 picture choose
+8 press 5
+10 check mode = 1
+10 check duo = 3
+10 check monster = 0
+11 press x
+13 check beam = 1
+14 release x
+# il se bat tout seul, et ses points sont pour le joueur
+400 check score > 10
+400 check distance2 < 8.1
+400 picture fight
+# il suit le joueur
+401 press down
+900 release down
+900 set energy 100
+1100 check distance2 < 7
+# il partage son énergie quand le joueur va mourir, pas l'inverse
+1101 second 80
+1101 set energy 0
+1105 check dead = 0
+1105 check energy > 30
+1106 set energy 100
+1106 second 0
+1112 check energy > 90
+1112 check energy2 < 1
+# il revient tout seul
+1650 check energy2 > 40
+1651 end

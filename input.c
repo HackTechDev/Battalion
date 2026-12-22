@@ -300,7 +300,7 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	{
 	bits = stick | ((buttons & (1 << PADA)) ? KEY_FIRE : 0) |
 	       ((buttons & (1 << PADL)) ? KEY_UP : 0) | ((buttons & (1 << PADR)) ? KEY_DOWN : 0);
-	if (secondPlayer() != NULL)
+	if (twoHumans())
 	    duoPad(bits);
 	else
 	    {
@@ -319,7 +319,7 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 		climbKey();
 	    }
 	if (pressed & (1 << PADB))
-	    startStrike(secondPlayer() != NULL);
+	    startStrike(twoHumans());
 	if (pressed & (1 << PADSTART))
 	    paused = 1;
 	}

@@ -14,6 +14,11 @@ int winner;		    /* of a duel: 1, 2, or 0 as long as nobody has won */
 
 #define LEASH	    8.0	    /* the players must stay on the same screen */
 #define HELPTIME    250	    /* steps */
+#define FOLLOWFAR   5.5	    /* the ally comes back when it is farther */
+#define FOLLOWNEAR  3
+#define ALLYWOUND   0.35    /* part of the wounds which it feels */
+#define ALLYREST    500	    /* steps before it comes back in the same city */
+#define TIRED	    20	    /* energy under which it does not fire */
 #define LENDENERGY  20	    /* energy that a player needs to help the other one */
 
 static struct monsterInfo second;   /* follows from one city to the next */
@@ -21,6 +26,8 @@ static int firstMonster = -1;	    /* chosen by the first player in the menu */
 static int keys;		    /* keys held by the second player, as keycontrol */
 static int pad;			    /* the same for the gamepad */
 static int helpTime;
+static int resting;		    /* steps since the ally fell */
+static int following;		    /* the ally is coming back */
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* the menu                                                         */
@@ -80,11 +87,18 @@ struct targetInfo * secondPlayer(void)
     return(NULL);
 }
 
+/* is somebody else at the keyboard? */
+
+int twoHumans(void)
+{
+    return((duoGame == COOPERATION) || (duoGame == DUEL));
+}
+
 /* the weapons of these monsters do not hurt each other */
 
 int friends(struct monsterInfo * a, struct monsterInfo * b)
 {
-    return((duoGame == COOPERATION) && (a != NULL) && (b != NULL) && a->human && b->human);
+    return(((duoGame == COOPERATION) || (duoGame == ALLY)) && (a != NULL) && (b != NULL) && a->human && b->human);
 }
 
 /* before the first city is loaded */
@@ -94,7 +108,7 @@ void startDuo(void)
     duoGame = ((mode == PLAYMODE) && !challengeGame) ? players : ONEPLAYER;
     winner = 0;
     keys = pad = 0;
-    helpTime = (duoGame == ONEPLAYER) ? 0 : HELPTIME;
+    helpTime = twoHumans() ? HELPTIME : 0;
     if (duoGame == ONEPLAYER)
 	return;
 
@@ -178,6 +192,43 @@ void driveSecond(struct monsterInfo * m)
     m->beamOn = (control & KEY_FIRE) != 0;
 }
 
+/* it cannot flee as a player would do */
+
+float allyWound(struct monsterInfo * m)
+{
+    return(((duoGame == ALLY) && (m->human == 2)) ? ALLYWOUND : 1);
+}
+
+/* the ally fights by itself, but it does not leave the player */
+
+void driveAlly(struct targetInfo * t)
+{
+    struct monsterInfo * m = &t->monster;
+    int heading = m->headHorzRotate, change;
+    float d = hypot(t->x, t->z);
+
+    if (paused || m->monsterIsDead || (mode != PLAYMODE))
+	return;
+
+    *m = autopilot(t->x, t->z, *m);
+    /* it comes back until it is near enough */
+    if (d > FOLLOWFAR)
+	following = 1;
+    else if (d < FOLLOWNEAR)
+	following = 0;
+    if (following)
+	{
+	m->headHorzRotate = heading;
+	change = turnTowards(m, -t->x, -t->z);
+	m->monsterBack = 0;
+	m->monsterGo = (abs(change) < 300);
+	/* what is in its way */
+	m->beamOn = (abs(change) < 100) && (m->energyRemaining > TIRED) && ((mainCounter % 50) < 15);
+	}
+    if (m->energyRemaining < TIRED)
+	m->beamOn = 0;
+}
+
 void duoPad(int bits)
 {
     if (bits & ~pad & KEY_FIRE)
@@ -189,6 +240,9 @@ void duoPad(int bits)
 
 void lendEnergy(struct monsterInfo * poor, struct monsterInfo * rich)
 {
+    /* the ally helps, and asks for nothing */
+    if ((duoGame == ALLY) && (poor != &Googelon))
+	return;
     if (!friends(poor, rich) || (poor->energyRemaining > 0) || poor->monsterIsDead ||
 	rich->monsterIsDead || (rich->energyRemaining < LENDENERGY))
 	return;
@@ -225,6 +279,20 @@ void updateDuo(void)
     if (helpTime > 0)
 	helpTime -= 1;
 
+    if ((t != NULL) && !t->monster.monsterIsDead)
+	resting = 0;
+    else if ((duoGame == ALLY) && (mode == PLAYMODE) && !Googelon.monsterIsDead && (++resting > ALLYREST))
+	{
+	resting = 0;
+	if (t == NULL)
+	    placeSecond();
+	else
+	    {
+	    t->monster = resetMonsterParameters(t->monster);
+	    t->monster.energyRemaining = MAXLIFE / 2;
+	    }
+	}
+
     if (t != NULL)
 	{
 	d = hypot(t->x, t->z);
@@ -235,7 +303,7 @@ void updateDuo(void)
 	    }
 
 	/* only one score when they play together */
-	if (duoGame == COOPERATION)
+	if (duoGame != DUEL)
 	    {
 	    if (mode == PLAYMODE)
 		Googelon.monsterScore += t->monster.monsterScore;
@@ -286,7 +354,7 @@ int duoKey(int key, int down)
 	{'e', KEY_UP}, {'d', KEY_DOWN}, {'x', KEY_FIRE}, {0, 0}};
     int i;
 
-    if ((duoGame == ONEPLAYER) || (mode != PLAYMODE))
+    if (!twoHumans() || (mode != PLAYMODE))
 	return(0);
 
     key = tolower(key);
@@ -327,14 +395,14 @@ float duoDistance(void)
 {
     struct targetInfo * t = secondPlayer();
 
-    return((t == NULL) ? 0 : 0.6 * hypot(t->x, t->z));
+    return(((t == NULL) || !twoHumans()) ? 0 : 0.6 * hypot(t->x, t->z));
 }
 
 void centerDuo(void)
 {
     struct targetInfo * t = secondPlayer();
 
-    if (t != NULL)
+    if ((t != NULL) && twoHumans())
 	glTranslatef(-t->x / 2, 0, -t->z / 2);
 }
 

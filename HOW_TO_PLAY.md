@@ -76,9 +76,15 @@ Six missions courtes, avec chacune sa règle. Dans le menu, `B` choisit le mode 
 | Chasse | Détruisez 25 véhicules en 150 secondes |
 | Siège | Survivez 2 minutes à une alerte de cinq étoiles |
 
+### Avec un allié
+
+Dans le menu, `T` propose aussi **allié** : choisissez votre monstre, puis le sien. L'ordinateur le dirige (marque bleue). Il attaque les véhicules et les bâtiments autour de vous et revient dès qu'il est à plus de 5 pas. Vos armes ne se blessent pas, ses points sont pour vous, et s'il vous voit mourir il partage son énergie, tant qu'il lui en reste 20. Il souffre trois fois moins des tirs qu'un autre monstre ; s'il tombe quand même, il revient à côté de vous une vingtaine de secondes plus tard, avec la moitié de son énergie.
+
+Comme à deux joueurs, ces parties ne donnent ni médaille, ni score enregistré, ni sauvegarde.
+
 ### À deux joueurs
 
-Dans le menu, `T` choisit entre **1 joueur**, **équipe** et **duel**. Le premier joueur prend son monstre, puis le second. La vue recule quand les monstres s'éloignent, jusqu'à 8 pas.
+Dans le menu, `T` choisit entre **1 joueur**, **équipe**, **duel** et **allié**. Le premier joueur prend son monstre, puis le second. La vue recule quand les monstres s'éloignent, jusqu'à 8 pas.
 
 | Action | Joueur 1 (marque jaune) | Joueur 2 (marque bleue) |
 |---|---|---|

@@ -305,7 +305,7 @@ static float energyBar[4][3] = {
 		    if (duoGame == DUEL)
 			snprintf(duoText, sizeof(duoText), "%s: %d", T(player2), temptarget->monster.monsterScore);
 		    else
-			snprintf(duoText, sizeof(duoText), "%s", T(player2));
+			snprintf(duoText, sizeof(duoText), "%s", (duoGame == ALLY) ? T(ally) : T(player2));
 		    DrawStr(strokeBase, duoText);
 		    }
 		else switch(temptarget->monster.monster)
@@ -920,7 +920,7 @@ void showClash(void)
 
     if (!clashing())
 	return;
-    snprintf(line, sizeof(line), T(clash), (duoGame == ONEPLAYER) ? keyName(ACTFIRE) : "...");
+    snprintf(line, sizeof(line), T(clash), !twoHumans() ? keyName(ACTFIRE) : "...");
     glColor3fv(coloryellow);
     drawTextAt(strlen(line) * CHARWIDTH * -0.5, 2.0, line);
     glColor3f(0.2, 0.5, 1);
@@ -1675,7 +1675,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-2.72,  1.75,  0);	
-	DrawStr(strokeBase, secondChooses() ? T(choosesecond) : T(choosemonster));
+	DrawStr(strokeBase, secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
 
     drawName(-4.4,  -0.5,  T(googelon), GOOGELON);
