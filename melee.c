@@ -8,6 +8,7 @@
 #define STRIKETIME  12	    /* steps of a turn */
 #define STRIKEREST  14	    /* then steps before another one */
 #define STRIKEHIT   5	    /* step when it hits */
+#define TOPRANGE    2.2	    /* reach of a monster which is on a tower */
 #define STRIKERANGE 1.2
 
 static int strikeTime[2];   /* steps since the start of the strike of each player, 0 = none */
@@ -49,6 +50,15 @@ static void strike(struct monsterInfo * m, float x, float z)
     struct tank * tank;
     struct targetInfo * target;
     int i, force;
+
+    /* on a tower, only what flies around it */
+    if ((m == &Googelon) && climbing())
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if ((hypot(tank->x, tank->z) < TOPRANGE) && (tank->y > PLANEY + 0.3))
+		hitTank(tank, 3, m);
+	return;
+	}
 
     /* the heavy ones hit harder */
     force = ((m->monster == GOOGELON) || (m->monster == MEKAGON)) ? 2 : 1;
@@ -179,21 +189,21 @@ static void grab(void)
 {
     struct tree * tree, * bestTree = NULL;
     struct tank * tank, * bestTank = NULL;
-    float d, best = GRABRANGE;
+    float d, best = climbing() ? TOPRANGE : GRABRANGE;
 
     /* the pointers are those which precede what is grabbed */
     for (tank = tanklist; tank->next != NULL; tank = tank->next)
 	{
 	d = hypot(tank->next->x, tank->next->z);
-	if ((d < best) && (tank->next->damage > 0) && ((tank->next->type == TANK) ||
-	    (tank->next->type == LAUNCHER) || (tank->next->type == MASERTANK)))
+	if ((d < best) && (tank->next->damage > 0) && (climbing() ? onTop() && (tank->next->type == HELO) :
+	    (tank->next->type == TANK) || (tank->next->type == LAUNCHER) || (tank->next->type == MASERTANK)))
 	    {
 	    best = d;
 	    bestTank = tank;
 	    }
 	}
 
-    for (tree = treelist; tree->next != NULL; tree = tree->next)
+    for (tree = treelist; (tree->next != NULL) && !climbing(); tree = tree->next)
 	{
 	d = hypot(tree->next->x, tree->next->z);
 	if ((d < best) && (tree->next->type == 0) && tree->next->intact)
@@ -254,7 +264,7 @@ void grabOrThrow(void)
     thrown.shape = heldShape;
     held = NOTHING;
     thrown.x = 0.4 * sin(angle) - globalxshift;
-    thrown.y = PLANEY + 1.3;
+    thrown.y = PLANEY + 1.3 + footOf(&Googelon);
     thrown.z = 0.4 * cos(angle) - globalzshift;
     thrown.xv = THROWSPEED * upgradeRange() * sin(angle);
     thrown.zv = THROWSPEED * upgradeRange() * cos(angle);
@@ -371,7 +381,7 @@ void drawThrow(float still)
 	{
 	glPushMatrix();
 	glRotatef(0.1 * Googelon.headHorzRotate, 0, 1, 0);
-	glTranslatef(0, PLANEY + 1.75, (held == HELDTREE) ? -0.5 : 0);
+	glTranslatef(0, PLANEY + 1.75 + climbHeight(still), (held == HELDTREE) ? -0.5 : 0);
 	if (held == HELDTREE)
 	    glRotatef(90, 1, 0, 0);
 	drawThing(held, heldShape);

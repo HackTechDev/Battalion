@@ -1,0 +1,33 @@
+# Escalader une tour, attraper un hélicoptère, puis tomber avec l'immeuble
+2 set tutorial 0
+3 press 6
+64 press e
+65 check rise = 0
+70 build 22 0 -1.1
+72 press e
+95 picture wall
+95 check rise > 0.3
+130 check rise > 1.4
+130 check moved > 1
+131 tank 2 1 1
+132 tank 2 -1 1
+134 press g
+135 check held = 1
+136 picture top
+140 press f
+150 check score > 5
+151 press g
+152 check held = 0
+# redescendre avec une touche de marche
+160 press down
+180 check rise < 1.5
+166 release down
+215 check rise = 0
+215 check moved < 0.01
+# remonter, et attendre que la tour s'effondre
+216 press e
+280 set energy 100
+420 check rise = 0
+420 check energy < 92
+420 picture fallen
+421 end

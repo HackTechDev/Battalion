@@ -570,7 +570,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 		glClipPlane(GL_CLIP_PLANE0, ground);
 		glEnable(GL_CLIP_PLANE0);
 		}
-	    glTranslatef(x, -deep, z);
+	    glTranslatef(x, (isTarget ? 0 : climbHeight(blend)) - deep, z);
 	    grown = hasUpgrades(&monster, isTarget) && (isTarget || (view != MONSTERVIEW));
 	    if (grown)
 		growMonster();
@@ -712,7 +712,10 @@ void doDrawing (int eyeball)
     /**********************************/
 
     if (view == MONSTERVIEW)
+	    {
 	    goToMonsterView(eyeball);
+	    glTranslatef(0, -climbHeight(blend), 0);
+	    }
     else if ((view == ARMYVIEW) && (lastTankY > NOTANKONPLANE))
 	    goToArmyView(eyeball);
     else if (view == MAPVIEW)
@@ -806,8 +809,13 @@ void doDrawing (int eyeball)
     /**********************************/
  
     if ((Googelon.beamOn) && hasBeam(Googelon.monster))
+	{
+	glPushMatrix();
+	glTranslatef(0, climbHeight(blend), 0);
 	drawBeam(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate,
 			Googelon.monster, lod, beamOf(&Googelon));
+	glPopMatrix();
+	}
 
     for (temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
 	if ((temptarget->monster.beamOn) && hasBeam(temptarget->monster.monster))

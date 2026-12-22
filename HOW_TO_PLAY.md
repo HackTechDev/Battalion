@@ -96,6 +96,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `V` | Seconde attaque spéciale, après deux améliorations |
 | `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
 | `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
+| `E` | Escalader la tour la plus proche, ou en descendre |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
 
 ### Vues
@@ -149,6 +150,7 @@ Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu
 | 5, 6 (gâchettes hautes) | Viser plus haut, plus bas | |
 | 7 | Seconde attaque spéciale | |
 | 8 | Pause | Options |
+| 9 (appui sur le manche) | Escalader | |
 
 À deux joueurs, la manette dirige le second monstre.
 
@@ -258,6 +260,14 @@ Quand il ne reste que 15 d'énergie, le monstre enrage pendant 8 secondes : il m
 Un rival que vous touchez se retourne et vous répond. Si son rayon rencontre le vôtre, les deux se bloquent : martelez votre touche d'attaque (`Entrée`, `X`, bouton de la souris ou de la manette) pour repousser le sien. Le perdant recule ; le rival y laisse 25 d'énergie, vous 20. Il pousse plus fort quand la difficulté monte. À deux en duel, chacun martèle sa touche.
 
 Seuls les monstres à rayon sont concernés : Googelon, Flutter, Mekagon et Arachna.
+
+### Escalader les tours
+
+`E` fait grimper le monstre sur une grande tour toute proche. De là-haut, les obus tirés vers le sol passent dessous et les hélicoptères viennent tourner autour de lui : `G` en attrape un, qu'il peut lancer, et `F` balaie ceux qui sont à portée.
+
+Mais la tour se fissure toutes les 3 secondes et finit par s'effondrer : la chute coûte 15 d'énergie. Redescendez à temps avec `E` ou une touche de marche. L'immeuble détruit de cette façon compte pour vous.
+
+Googelon, Techs, Mekagon et Arachna savent grimper ; les tours sont les grands immeubles de bureaux et celles qui ont un toit pointu.
 
 ### Attaques spéciales
 

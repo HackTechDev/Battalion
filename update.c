@@ -269,7 +269,7 @@ void updateGun(float xhead, float zhead, int horz, int vert, int counter, struct
 	    z *= upgradeRange();
 	    }
 
-	addProjectile(xhead, PLANEY+1.2, zhead, PROJTECHS, x, y, z, 1000, m);
+	addProjectile(xhead, PLANEY+1.2+footOf(m), zhead, PROJTECHS, x, y, z, 1000, m);
 	}
     }
 
@@ -292,7 +292,7 @@ void updateMissiles(float x, float z, int horz, int vert, int counter, struct mo
     /* the hands are lower than the eyes: the missiles go down slower than */
     /* the beam, to reach the same place                                   */
 
-    addProjectile(x + xdir * 0.3 + zdir * side,  PLANEY + 0.7,  z + zdir * 0.3 - xdir * side,
+    addProjectile(x + xdir * 0.3 + zdir * side,  PLANEY + 0.7 + footOf(m),  z + zdir * 0.3 - xdir * side,
 		  PROJTECHS, 0.2 * xdir,  -0.12 * sin(vert * BIG_DEG_TO_RAD),  0.2 * zdir, 1000, m);
     }
 
@@ -368,10 +368,11 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 	loc3[1] = PLANEY+1.2 + R * sin(fabs(vert* BIG_DEG_TO_RAD));
     else
 	loc3[1] = PLANEY+1.2 - R * sin(fabs(vert* BIG_DEG_TO_RAD));
+    loc3[1] += footOf(m);
 
 
     loc1[0] = x;
-    loc1[1] = PLANEY + 1.2;
+    loc1[1] = PLANEY + 1.2 + footOf(m);
     loc1[2] = z;
 
 

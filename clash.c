@@ -125,7 +125,7 @@ static void lookForClash(void)
     float d;
     int heading;
 
-    if ((mode != PLAYMODE) || !firing(&Googelon))
+    if ((mode != PLAYMODE) || climbing() || !firing(&Googelon))
 	return;
 
     for (t = targets->next; t != NULL; t = t->next)

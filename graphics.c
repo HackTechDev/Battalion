@@ -3517,6 +3517,8 @@ void drawMaser(float sourceX, float sourceY, float sourceZ,
 
 void drawVehicle(int type)
     {
+    extern int mainCounter;
+
     glPushMatrix();
     glTranslatef(0, PLANEY, 0);
     if (type == LAUNCHER)
@@ -3525,6 +3527,11 @@ void drawVehicle(int type)
 	{
 	glScalef(0.15, 0.15, 0.15);
 	glCallList(masertank);
+	}
+    else if (type == HELO)
+	{
+	glTranslatef(0, 0.2, 0);
+	drawHelo((mainCounter * 9) % 360, 0);
 	}
     else
 	glCallList(plaintank);

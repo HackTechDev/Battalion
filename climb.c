@@ -1,0 +1,274 @@
+/*
+ * climb.c
+ * the player's monster climbs on a tall building, to reach the helicopters
+ * which come around it; but the building cracks, and falls down in the end
+ */
+
+#include "game.h"
+#include "language.h"
+
+#define CLIMBRANGE  1.4
+#define CLIMBTIME   45	    /* steps to go up */
+#define EDGE	    0.5	    /* distance to the middle of the tower while climbing */
+#define WALKPART    0.2	    /* part of the time to reach its foot, and its middle */
+#define CRACKTIME   75	    /* steps between two cracks */
+#define FALLSPEED   0.02    /* more at each step */
+#define FALLENERGY  15
+#define BUZZRANGE   1.2	    /* how near the helicopters come */
+
+enum climbing { ONGROUND, GOINGUP, ONTOP, GOINGDOWN, FALLING };
+
+static int state;
+static float part;	    /* of the way, from 0 to 1 */
+static float rise, oldRise; /* height of its feet */
+static float speed;
+static float baseHeight, baseBottom;
+static float startX, startZ, towerX, towerZ;	/* relative to the ground */
+static float top;
+static int cracks;	    /* steps before the next one */
+static int released;	    /* the key which walks is no longer held */
+
+/* height of what can be climbed, or 0 */
+
+static float towerHeight(struct tree * t)
+{
+    if ((t->type != 1) || !t->intact)
+	return(0);
+    switch (t->treeshape)
+	{
+	case 1:
+	case 14:    return(1.6);
+	case 22:
+	case 23:
+	case 24:
+	case 37:    return(1.5);
+	}
+    return(0);
+}
+
+static struct tree * towerAt(float x, float z, float range)
+{
+    struct tree * t, * found = NULL;
+    float d;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	if ((towerHeight(t) > 0) && ((d = hypot(t->x - x, t->z - z)) < range))
+	    {
+	    range = d;
+	    found = t;
+	    }
+    return(found);
+}
+
+/* the place of the monster changes with its height */
+
+static void setRise(float r)
+{
+    rise = r;
+    Googelon.height = baseHeight + rise;
+    Googelon.bottom = baseBottom + rise;
+}
+
+/* another city or another monster, which may already have its own height */
+
+void resetClimb(void)
+{
+    if ((state != ONGROUND) && (Googelon.height == baseHeight + rise))
+	setRise(0);
+    state = ONGROUND;
+    rise = oldRise = part = 0;
+}
+
+int climbing(void)
+{
+    return(state != ONGROUND);
+}
+
+int onTop(void)
+{
+    return(state == ONTOP);
+}
+
+float climbHeight(float now)
+{
+    return(oldRise + (rise - oldRise) * now);
+}
+
+/* height of what the weapons of a monster start from */
+
+float footOf(struct monsterInfo * m)
+{
+    return((m == &Googelon) ? rise : 0);
+}
+
+int canClimb(int monster)
+{
+    /* the others fly, dig or have no hands */
+    return((monster == GOOGELON) || (monster == TECHS) || (monster == MEKAGON) || (monster == ARACHNA));
+}
+
+/* the same key goes up and down */
+
+void climbKey(void)
+{
+    struct tree * t;
+
+    if ((mode != PLAYMODE) || Googelon.monsterIsDead || clashing())
+	return;
+    if ((state == GOINGUP) || (state == ONTOP))
+	{
+	state = GOINGDOWN;
+	return;
+	}
+    if ((state != ONGROUND) || !canClimb(Googelon.monster))
+	return;
+
+    t = towerAt(0, 0, CLIMBRANGE);
+    if (t == NULL)
+	{
+	announce(T(notower));
+	return;
+	}
+    state = GOINGUP;
+    part = 0;
+    released = 0;
+    cracks = CRACKTIME;
+    baseHeight = Googelon.height;
+    baseBottom = Googelon.bottom;
+    top = towerHeight(t);
+    startX = -globalxshift;
+    startZ = -globalzshift;
+    towerX = t->x - globalxshift;
+    towerZ = t->z - globalzshift;
+}
+
+/* to its foot, along its wall, then to the middle of its roof */
+
+static void place(void)
+{
+    float dx = startX - towerX, dz = startZ - towerZ, d = hypot(dx, dz);
+    float away, height;
+
+    if (d < EDGE)
+	d = EDGE;
+    if (part < WALKPART)
+	{
+	away = d + (EDGE - d) * part / WALKPART;
+	height = 0;
+	}
+    else if (part < 1 - WALKPART)
+	{
+	away = EDGE;
+	height = top * (part - WALKPART) / (1 - 2 * WALKPART);
+	}
+    else
+	{
+	away = EDGE * (1 - part) / WALKPART;
+	height = top;
+	}
+    if (hypot(dx, dz) > 0.01)
+	{
+	dx /= hypot(dx, dz);
+	dz /= hypot(dx, dz);
+	}
+    scrollWorld(towerX + dx * away + globalxshift, towerZ + dz * away + globalzshift);
+    setRise(height);
+}
+
+/* the helicopters want to see it nearer */
+
+static void callHelicopters(void)
+{
+    struct tank * t;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if ((t->type == HELO) && (t->finalR > BUZZRANGE))
+	    t->finalR = BUZZRANGE;
+}
+
+static void land(void)
+{
+    int i;
+
+    setRise(0);
+    state = ONGROUND;
+    Googelon.energyRemaining -= FALLENERGY;
+    addCrater(0, 0, 0.6);
+    for (i = 0; i < 6; i++)
+	addBoom(randy(0.5), PLANEY + 0.2, randy(0.5), NULL);
+#ifdef SOUND
+    doSoundAt(getFreeSource(), CRASH, AL_FALSE, 0, 0, 0);
+#endif
+}
+
+/* one step, before the monster moves */
+
+void updateClimb(void)
+{
+    struct tree * tower;
+    int walks = Googelon.monsterGo || Googelon.monsterBack;
+
+    oldRise = rise;
+    if (state == ONGROUND)
+	return;
+    if (Googelon.monsterIsDead)
+	{
+	/* its body goes down with the tower */
+	setRise((rise > 0.05) ? rise - 0.05 : 0);
+	if (rise == 0)
+	    state = ONGROUND;
+	return;
+	}
+
+    Googelon.monsterGo = Googelon.monsterBack = 0;
+    tower = towerAt(towerX + globalxshift, towerZ + globalzshift, 0.2);
+
+    if (state == FALLING)
+	{
+	speed += FALLSPEED;
+	if (rise <= speed)
+	    land();
+	else
+	    setRise(rise - speed);
+	return;
+	}
+
+    if (tower == NULL)
+	{
+	state = (rise > 0) ? FALLING : ONGROUND;
+	speed = 0;
+	return;
+	}
+
+    if (!walks)
+	released = 1;
+    if (walks && released && (state != GOINGDOWN))
+	state = GOINGDOWN;
+
+    if (state == GOINGUP)
+	part += 1.0 / CLIMBTIME;
+    else if (state == GOINGDOWN)
+	part -= 1.0 / CLIMBTIME;
+    else
+	callHelicopters();
+
+    if (part >= 1)
+	{
+	part = 1;
+	state = ONTOP;
+	}
+    if (part <= 0)
+	{
+	part = 0;
+	state = ONGROUND;
+	}
+    if (state != ONTOP)
+	Googelon.monsterMoving = 1;
+    place();
+
+    if ((rise > 0) && (--cracks <= 0))
+	{
+	cracks = CRACKTIME;
+	hitTree(tower, &Googelon, 1);
+	}
+}

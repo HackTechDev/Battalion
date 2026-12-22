@@ -113,6 +113,7 @@
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
     TEXT(air, "aire", "air", "air") \
+    TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
     TEXT(rage, "Rabia", "Rage !", "Rage!") \
     TEXT(clash, "Pulsa %s r\341pido!", "Martelez la touche %s !", "Hammer the %s key!") \
     TEXT(second_googelon, "aliento de fuego", "souffle de feu", "fire breath") \
@@ -200,6 +201,7 @@
     TEXT(action_sound, "Sonido", "Son", "Sound") \
     TEXT(action_music, "Musica", "Musique", "Music") \
     TEXT(action_minimap, "Minimapa", "Mini-carte", "Mini-map") \
+    TEXT(action_climb, "Trepar", "Escalader", "Climb") \
 
 enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 

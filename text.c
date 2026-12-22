@@ -1202,7 +1202,7 @@ void showControlsScreen(int selected, int waiting, int detail)
 	snprintf(line, sizeof(line), "%s: %s", TACTION(i),
 		 (waiting && (i == selected)) ? "?" : keyName(i));
 	glColor3fv((i == selected) ? coloryellow : colorwhite);
-	drawTextAt((i < rows) ? -4.7 : 0.4, 1.5 - 0.46 * (i % rows), line);
+	drawTextAt((i < rows) ? -4.7 : 0.4, 1.5 - 0.43 * (i % rows), line);
 	}
 
     glColor3fv(colorwhite);

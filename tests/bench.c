@@ -270,6 +270,16 @@ static double maxEnergyNow(void)
     return maxEnergy();
 }
 
+static double riseNow(void)
+{
+    return climbHeight(1);
+}
+
+static double heldNow(void)
+{
+    return holding();
+}
+
 static double rageNow(void)
 {
     return rageTime();

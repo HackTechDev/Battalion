@@ -794,7 +794,7 @@ enum action
 	ACTFIRE, ACTSPECIAL, ACTSECOND, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
-	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB,
 	NUMACTIONS
 	};
 
@@ -877,6 +877,16 @@ char * dailyName(void);
 int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
+
+/* the tall buildings on which the monster climbs, see climb.c */
+void  resetClimb(void);
+void  updateClimb(void);
+void  climbKey(void);
+int   canClimb(int monster);
+int   climbing(void);
+int   onTop(void);
+float climbHeight(float now);
+float footOf(struct monsterInfo * m);
 
 /* the last strength of the player's monster, see rage.c */
 void  resetRage(void);

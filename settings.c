@@ -85,7 +85,8 @@ static struct
 	{"key_detail",	  'd', 'd'},
 	{"key_sound",	  's', 's'},
 	{"key_music",	  'm', 'm'},
-	{"key_minimap",	  'n', 'n'}};
+	{"key_minimap",	  'n', 'n'},
+	{"key_climb",	  'e', 'e'}};
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create the missing directories of a path, one level at a time    */

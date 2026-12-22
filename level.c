@@ -279,6 +279,7 @@ void loadLevel(int level)
     forgetMelee();
     resetClash();
     resetRage();
+    resetClimb();
     resetAlert();
     resetClimate();
     resetSwim();

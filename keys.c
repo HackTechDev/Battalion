@@ -519,6 +519,9 @@ void playNoPauseKeys(int key)
     case 'g':	grabOrThrow();
 			    break;
 
+    case 'e':	climbKey();
+			    break;
+
     case 'c':	startPower();
 			    break;
 
