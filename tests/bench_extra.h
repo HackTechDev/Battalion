@@ -13,3 +13,4 @@
 {"boss", NULL, NULL, bossNow},
 {"minimap", &miniMap},
 {"sky", NULL, NULL, skyNow},
+{"language", &language},

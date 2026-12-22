@@ -168,6 +168,7 @@ extern int biggestTankNumberSent;
 
 /* in settings.c and effects.c */
 extern int miniMap;
+extern int showSettings, settingsLine;
 extern int showControls, controlsLine, controlsWaiting;
 
 /* place of the image between two steps, in view.c */

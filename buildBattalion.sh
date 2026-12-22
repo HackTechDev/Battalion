@@ -10,8 +10,8 @@ usage() {
 Usage : ./buildBattalion.sh [options]
 
   --no-sound   compile sans le son (OpenAL/ALUT inutiles)
-  --spanish    compile la version espagnole
-  --french     compile la version française
+  --spanish    démarre en espagnol, au lieu de la langue du système
+  --french     démarre en français, au lieu de la langue du système
   --run        lance le jeu après la compilation
   --clean      supprime les fichiers compilés, sans compiler
   -h, --help   affiche cette aide

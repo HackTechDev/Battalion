@@ -41,6 +41,10 @@ void demoKeys(int key)
 			    }
 			break;
 
+	case 'o':	if (showOptions)
+			    showSettings = 1;
+			break;
+
 	case 'r':	if (showOptions)
 			    {
 			    showControls = 1;
@@ -204,6 +208,19 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if (showSettings)
+	{
+	if (key == GLUT_KEY_UP)
+	    settingsMove(-1);
+	else if (key == GLUT_KEY_DOWN)
+	    settingsMove(1);
+	else if (key == GLUT_KEY_LEFT)
+	    settingsChange(-1);
+	else if (key == GLUT_KEY_RIGHT)
+	    settingsChange(1);
+	return;
+	}
+
     if ((mode == PLAYMODE) && !paused)
     {
         switch(key)
@@ -245,6 +262,13 @@ void processNormalKey(unsigned char key, int x, int y)
     if (showControls)
 	{
 	controlsKey(key);
+	return;
+	}
+
+    if (showSettings)
+	{
+	if ((key == 27) || (key == 13) || (key == 'o'))
+	    showSettings = 0;
 	return;
 	}
 

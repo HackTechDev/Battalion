@@ -17,6 +17,18 @@
 
 #include "language.h"
 
+#define TEXTROW(name, es, fr, en) {es, fr, en},
+char * texts[NUMTEXTS][NUMLANGUAGES] = { TEXTS(TEXTROW) };
+
+/* the one of the system, unless one was chosen when compiling */
+#if defined(SPANISHLANG)
+int language = LANGSPANISH;
+#elif defined(FRENCHLANG)
+int language = LANGFRENCH;
+#else
+int language = -1;
+#endif
+
 
     /*************/
     /* colours   */
@@ -109,9 +121,9 @@ static char * keyName(int action)
     int key = actionKey(action);
 
     if (key == ' ')
-	return(str_spacekey);
+	return(T(spacekey));
     if (key == 0)
-	return((action <= ACTRIGHT) ? str_arrows : "-");
+	return((action <= ACTRIGHT) ? T(arrows) : "-");
 
     name[0] = key;
     return(name);
@@ -326,7 +338,7 @@ static float energyBar[4][3] = {
  
     glPushMatrix();
 	glTranslatef(-3.8,  4.45,  0);
-	DrawStr(strokeBase, str_energy);
+	DrawStr(strokeBase, T(energy));
     glPopMatrix();
 
     /***********************/
@@ -334,7 +346,7 @@ static float energyBar[4][3] = {
     /***********************/
 
 
-    sprintf(textline, "%s:%1d", str_score, score);
+    sprintf(textline, "%s:%1d", T(score), score);
     
     glPushMatrix();
 	glTranslatef(1.8,  4.35,  0);
@@ -348,7 +360,7 @@ static float energyBar[4][3] = {
 
     if (buildings >= 0)
 	{
-	sprintf(textline, "%s:%1d", str_buildings, buildings);
+	sprintf(textline, "%s:%1d", T(buildings), buildings);
 
 	glPushMatrix();
 	    glTranslatef(1.8,  3.8,  0);
@@ -363,7 +375,7 @@ static float energyBar[4][3] = {
     if ((buildings >= 0) && (comboFactor() > 1))
 	{
 	glColor3fv(coloryellow);
-	sprintf(textline, "%s x%d", str_combo, comboFactor());
+	sprintf(textline, "%s x%d", T(combo), comboFactor());
 	drawTextAt(1.8, 3.25, textline);
 	glColor3fv(colorwhite);
 	}
@@ -385,7 +397,7 @@ static float energyBar[4][3] = {
 	{
 	glPushMatrix();
 	    glTranslatef(-0.7,  4.6,  0);	
-	    DrawStr(strokeBase, str_paused);
+	    DrawStr(strokeBase, T(paused));
 	glPopMatrix();
 
 	}
@@ -394,7 +406,7 @@ static float energyBar[4][3] = {
 	{
 	glPushMatrix();
 	    glTranslatef(-0.85,  4.2,  0);	
-	    DrawStr(strokeBase, str_grabbed);
+	    DrawStr(strokeBase, T(grabbed));
 	glPopMatrix();
 
 	}
@@ -527,7 +539,7 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 
     glPushMatrix();
 	glTranslatef(-2,  1.4,  0);
-	DrawStr(strokeBase, str_highscores);
+	DrawStr(strokeBase, T(highscores));
     glPopMatrix();
 
 
@@ -544,7 +556,7 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
         }
     else
 	{
-	sprintf(textString, " %s", str_none); 	
+	sprintf(textString, " %s", T(none)); 	
  
     glPushMatrix();
 	    glTranslatef(-4,  0.5,  0);
@@ -582,7 +594,7 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	}
     else
 	{
-	sprintf(textString, " %s", str_none);
+	sprintf(textString, " %s", T(none));
 	glPushMatrix();
 	    glTranslatef(-4,  -1.5,  0);
 	    DrawStr(strokeBase, textString);
@@ -619,7 +631,7 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	}
     else
 	{
-	sprintf(textString, " %s", str_none);
+	sprintf(textString, " %s", T(none));
 	glPushMatrix();
 	    glTranslatef(0.6,  0.5,  0);
 	    DrawStr(strokeBase, textString);
@@ -652,7 +664,7 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	    if (mscore[i].number > -1)
 		sprintf(textString, "%5d %s", mscore[i].number, mscore[i].name);
 	    else
-		sprintf(textString, " %s", str_none);
+		sprintf(textString, " %s", T(none));
 
 	    glPushMatrix();
 		glTranslatef(-2,  -3.5 - 0.5 * i,  0);
@@ -672,7 +684,7 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	}
     else
 	{
-	sprintf(textString, " %s", str_none);
+	sprintf(textString, " %s", T(none));
 	glPushMatrix();
 	    glTranslatef(0.6,  -1.5,  0);
 	    DrawStr(strokeBase, textString);
@@ -747,8 +759,8 @@ void showCityDestroyed(char * name, int bonus, int detail)
 {
     char line1[80], line2[40];
 
-    snprintf(line1, sizeof(line1), "%s %s", name, str_citydestroyed);
-    snprintf(line2, sizeof(line2), "%s +%d", str_bonus, bonus);
+    snprintf(line1, sizeof(line1), "%s %s", name, T(citydestroyed));
+    snprintf(line2, sizeof(line2), "%s +%d", T(bonus), bonus);
 
     showMessage(line1, line2, detail);
 }
@@ -759,7 +771,7 @@ void showWave(int wave, int starts, int detail)
 {
     char line[40];
 
-    snprintf(line, sizeof(line), "%s %d", str_wave, wave);
+    snprintf(line, sizeof(line), "%s %d", T(wave), wave);
 
     if (starts)
 	showMessage(line, NULL, detail);
@@ -775,7 +787,7 @@ void showWave(int wave, int starts, int detail)
 
 void showBossMessage(int detail)
 {
-    showMessage(str_boss, NULL, detail);
+    showMessage(T(boss), NULL, detail);
 }
 
 /* the effects of the items, with the seconds left */
@@ -787,7 +799,7 @@ void showEffects(void)
 
     if (seconds > 0)
 	{
-	snprintf(line, sizeof(line), "%s %d", str_speed, seconds);
+	snprintf(line, sizeof(line), "%s %d", T(speed), seconds);
 	glColor3fv(coloryellow);
 	drawTextAt(1.8, 2.15, line);
 	}
@@ -795,7 +807,7 @@ void showEffects(void)
     seconds = (itemEffect(ITEMSHIELD) + 24) / 25;
     if (seconds > 0)
 	{
-	snprintf(line, sizeof(line), "%s %d", str_shield, seconds);
+	snprintf(line, sizeof(line), "%s %d", T(shield), seconds);
 	glColor3f(0.4, 0.8, 1);
 	drawTextAt(1.8, 1.6, line);
 	}
@@ -810,8 +822,53 @@ void showSurvivalTitle(void)
     glPushAttrib(GL_DEPTH_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
     glColor3fv(coloryellow);
-    drawTextAt(strlen(str_survival) * CHARWIDTH * -0.5, -4.9, str_survival);
+    drawTextAt(strlen(T(survival)) * CHARWIDTH * -0.5, -4.9, T(survival));
     glColor3fv(colorwhite);
+    glPopAttrib();
+}
+
+/* the value of an option, as text */
+
+static char * optionText(int option)
+{
+    int value = optionValue(option);
+
+    switch (option)
+	{
+	case OPTDIFFICULTY: return(TDIFFICULTY(value));
+	case OPTDETAIL:	    return((value == -1) ? T(vectors) : (value == 0) ? T(low) :
+				   (value == 1) ? T(medium) : T(high));
+	case OPTLANGUAGE:   return(T(languagename));
+	}
+    return(value ? T(yes) : T(no));
+}
+
+/* the screen where the player changes the options */
+
+void showSettingsScreen(int selected, int detail)
+{
+    char line[80];
+    int i;
+
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+
+    drawBox(-5, 5, -4.6, 3, detail);
+
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(T(settings)) * CHARWIDTH * -0.5, 2.3, T(settings));
+
+    for (i = 0; i < NUMOPTIONS; i++)
+	{
+	glColor3fv((i == selected) ? coloryellow : colorwhite);
+	drawTextAt(-4.5, 1.3 - 0.6 * i, texts[TEXT_option_difficulty + i][language]);
+	snprintf(line, sizeof(line), (i == selected) ? "< %s >" : "  %s", optionText(i));
+	drawTextAt(0.8, 1.3 - 0.6 * i, line);
+	}
+
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(T(settingshelp)) * CHARWIDTH * -0.5, -4.1, T(settingshelp));
+
     glPopAttrib();
 }
 
@@ -828,19 +885,19 @@ void showControlsScreen(int selected, int waiting, int detail)
     drawBox(-5, 5, -4.6, 3, detail);
 
     glColor3fv(colorwhite);
-    drawTextAt(strlen(str_choosekeys) * CHARWIDTH * -0.5, 2.3, str_choosekeys);
+    drawTextAt(strlen(T(choosekeys)) * CHARWIDTH * -0.5, 2.3, T(choosekeys));
 
     for (i = 0; i < NUMACTIONS; i++)
 	{
-	snprintf(line, sizeof(line), "%s: %s", str_actions[i],
+	snprintf(line, sizeof(line), "%s: %s", TACTION(i),
 		 (waiting && (i == selected)) ? "?" : keyName(i));
 	glColor3fv((i == selected) ? coloryellow : colorwhite);
 	drawTextAt((i < rows) ? -4.7 : 0.4, 1.5 - 0.5 * (i % rows), line);
 	}
 
     glColor3fv(colorwhite);
-    drawTextAt(strlen(str_keyshelp1) * CHARWIDTH * -0.5, -3.7, str_keyshelp1);
-    drawTextAt(strlen(str_keyshelp2) * CHARWIDTH * -0.5, -4.25, str_keyshelp2);
+    drawTextAt(strlen(T(keyshelp1)) * CHARWIDTH * -0.5, -3.7, T(keyshelp1));
+    drawTextAt(strlen(T(keyshelp2)) * CHARWIDTH * -0.5, -4.25, T(keyshelp2));
 
     glPopAttrib();
 }
@@ -878,7 +935,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(-5.0,  +0.7,  0);
-	DrawStr(strokeBase, str_views);
+	DrawStr(strokeBase, T(views));
     glPopMatrix();
 
     glPushMatrix();
@@ -886,7 +943,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, "1");
 	
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase, str_views1);
+	DrawStr(strokeBase, T(views1));
     glPopMatrix();
     
     glPushMatrix();
@@ -894,7 +951,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, "2");
 	
 	glTranslatef(0.2,  0,  0);	
-	DrawStr(strokeBase, str_views2);
+	DrawStr(strokeBase, T(views2));
     glPopMatrix();    
     
     glPushMatrix();
@@ -902,7 +959,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, "3");
 	
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase, str_views3);
+	DrawStr(strokeBase, T(views3));
     glPopMatrix();    
 
 
@@ -919,16 +976,16 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(right+0.3,  -2,  0);
-	DrawStr(strokeBase, str_controls);
+	DrawStr(strokeBase, T(controls));
     glPopMatrix();
 
     glPushMatrix();
 	glTranslatef(right + 0.5,  -2.5,  0);
-	DrawStr(strokeBase, str_mouse_keys);
+	DrawStr(strokeBase, T(mouse_keys));
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(right + 4.1,  -2.5,  0);
-	DrawStr(strokeBase, str_move);
+	DrawStr(strokeBase, T(move));
     glPopMatrix();
 	
 
@@ -938,7 +995,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(right + 4.1,  -3,  0);
-	DrawStr(strokeBase, str_attack);
+	DrawStr(strokeBase, T(attack));
     glPopMatrix();
    
 
@@ -950,7 +1007,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(right + 3.25,  -3.5,  0);
-	DrawStr(strokeBase, str_tilthead);
+	DrawStr(strokeBase, T(tilthead));
     glPopMatrix();
 
 
@@ -962,7 +1019,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(right+1.5,  -4,  0);
-	DrawStr(strokeBase,  str_rotate);
+	DrawStr(strokeBase,  T(rotate));
     glPopMatrix();
 
     /***********/
@@ -972,7 +1029,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(-5,  -2,  0);
-	DrawStr(strokeBase, str_options);
+	DrawStr(strokeBase, T(options));
     glPopMatrix();
 
 
@@ -982,22 +1039,22 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, keyName(ACTDETAIL));
 
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase,  str_detail);
+	DrawStr(strokeBase,  T(detail));
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(-2.65,  -2.5,  0);
 	switch (detail) {
 	case -1:
-	    DrawStr(strokeBase, linstring);
+	    DrawStr(strokeBase, T(linstring));
 	    break;
 	case 0:
-	    DrawStr(strokeBase, lowstring);
+	    DrawStr(strokeBase, T(lowstring));
 	    break;
 	case 1:
-	    DrawStr(strokeBase, medstring);
+	    DrawStr(strokeBase, T(medstring));
 	    break;
 	case 2:
-	    DrawStr(strokeBase, highstring);
+	    DrawStr(strokeBase, T(highstring));
 	    break;
 	}
     glPopMatrix();
@@ -1010,16 +1067,16 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, keyName(ACTSOUND));
 
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase,  str_sound);
+	DrawStr(strokeBase,  T(sound));
     glPopMatrix();
 
     glPushMatrix();
 	glTranslatef(-2.65,  -3,  0);
 
 	if (noSound)
-	    DrawStr(strokeBase,unavailablestring);
+	    DrawStr(strokeBase,T(unavailablestring));
 	else
-	    soundOn ? DrawStr(strokeBase,onstring) : DrawStr(strokeBase,offstring);
+	    soundOn ? DrawStr(strokeBase,T(onstring)) : DrawStr(strokeBase,T(offstring));
     glPopMatrix();
 
 
@@ -1028,16 +1085,16 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, keyName(ACTMUSIC));
 
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase,  str_music);
+	DrawStr(strokeBase,  T(music));
     glPopMatrix();
 
     glPushMatrix();
 	glTranslatef(-2.65,  -3.5,  0);
 
 	if (noSound)
-	    DrawStr(strokeBase,unavailablestring);
+	    DrawStr(strokeBase,T(unavailablestring));
 	else
-	    musicOn ? DrawStr(strokeBase,onstring) : DrawStr(strokeBase,offstring);
+	    musicOn ? DrawStr(strokeBase,T(onstring)) : DrawStr(strokeBase,T(offstring));
     glPopMatrix();
 	
 	
@@ -1046,12 +1103,12 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, keyName(ACTPAUSE));
 
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase,  str_pause);
+	DrawStr(strokeBase,  T(pause));
     glPopMatrix();
 
     glPushMatrix();
 	glTranslatef(-2.65,  -4,  0);
-	paused ? DrawStr(strokeBase,onstring) : DrawStr(strokeBase,offstring);
+	paused ? DrawStr(strokeBase,T(onstring)) : DrawStr(strokeBase,T(offstring));
     glPopMatrix();
 
 
@@ -1060,17 +1117,17 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, "g");
 
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase,  str_grab);
+	DrawStr(strokeBase,  T(grab));
     glPopMatrix();
 
     glPushMatrix();
 	glTranslatef(-2.65,  -4.5,  0);
 
 #ifdef MACVERSION
-	    DrawStr(strokeBase,unavailablestring);
+	    DrawStr(strokeBase,T(unavailablestring));
 #else
-	ptrGrab ? DrawStr(strokeBase,onstring) :
-		  DrawStr(strokeBase,offstring);
+	ptrGrab ? DrawStr(strokeBase,T(onstring)) :
+		  DrawStr(strokeBase,T(offstring));
 #endif
     glPopMatrix();
 
@@ -1090,9 +1147,9 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	glTranslatef(-2.65, -4.5,  0);
 
 	if (no3D)
-	    DrawStr(strokeBase,unavailablestring);
+	    DrawStr(strokeBase,T(unavailablestring));
 	else
-	    mode3D ? DrawStr(strokeBase,onstring) : DrawStr(strokeBase,offstring);
+	    mode3D ? DrawStr(strokeBase,T(onstring)) : DrawStr(strokeBase,T(offstring));
 
     glPopMatrix();
 */
@@ -1102,14 +1159,14 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	DrawStr(strokeBase, "h");
 
 	glTranslatef(0.2,  0,  0);
-	DrawStr(strokeBase,  str_showcase);
+	DrawStr(strokeBase,  T(showcase));
     glPopMatrix();
 
 #ifndef SGIVERSION
     glPushMatrix();
 	glTranslatef(-2.65,  -5,  0);
 
-	DrawStr(strokeBase,unavailablestring);
+	DrawStr(strokeBase,T(unavailablestring));
 
     glPopMatrix();
 #endif
@@ -1153,7 +1210,7 @@ void showText3(int detail)
     glPushMatrix();
 	glTranslatef(1.6 ,  +3.85,  0);
 	glScalef(0.57, 0.83, 1);
-	DrawStr(strokeBase,  str_andy);
+	DrawStr(strokeBase,  T(andy));
     glPopMatrix();
 
     /************************/
@@ -1166,7 +1223,7 @@ void showText3(int detail)
     glPushMatrix();
 	glTranslatef(3.5,  -5.1,  0);
 	glScalef(0.75, 0.75, 1);
-	DrawStr(strokeBase,  str_version);
+	DrawStr(strokeBase,  T(version));
     glPopMatrix();
 
 glPopAttrib();
@@ -1185,7 +1242,7 @@ void showText4()
 
     glPushMatrix();
 	glTranslatef(-3.85,  2.3,  0);
-	DrawStr(strokeBase,  str_space);
+	DrawStr(strokeBase,  T(space));
     glPopMatrix();
     }
 
@@ -1261,24 +1318,27 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-2.72,  1.75,  0);	
-	DrawStr(strokeBase, str_choosemonster);
+	DrawStr(strokeBase, T(choosemonster));
     glPopMatrix();
 
-    drawTextAt(-4.4, -0.5,  str_googelon);
-    drawTextAt(strlen(str_mekagon) * CHARWIDTH * -0.5, -0.5,  str_mekagon);
-    drawTextAt(2.0,  -0.5,  str_techs);
-    drawTextAt(-3.6, -2.85, str_vapour);
-    drawTextAt(0.8,  -2.85, str_flutter);
+    drawTextAt(-4.4, -0.5,  T(googelon));
+    drawTextAt(strlen(T(mekagon)) * CHARWIDTH * -0.5, -0.5,  T(mekagon));
+    drawTextAt(2.0,  -0.5,  T(techs));
+    drawTextAt(-3.6, -2.85, T(vapour));
+    drawTextAt(0.8,  -2.85, T(flutter));
 
-    snprintf(textline, sizeof(textline), "e-%s: %s", str_difficulty,
-	     str_difficulties[difficulty]);
+    snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
+	     TDIFFICULTY(difficulty));
     drawTextAt(-4.4, -3.45, textline);
-    snprintf(textline, sizeof(textline), "v-%s: %s", str_startcity, levelNames[startCity]);
+    snprintf(textline, sizeof(textline), "v-%s: %s", T(startcity), levelNames[startCity]);
     drawTextAt(-4.4, -3.9, textline);
-    snprintf(textline, sizeof(textline), "b-%s: %s", str_mode, survival ? str_survival : str_campaign);
+    snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), survival ? T(survival) : T(campaign));
     drawTextAt(-4.4, -4.35, textline);
-    snprintf(textline, sizeof(textline), "r-%s", str_choosekeys);
-    drawTextAt(-4.4, -4.8, textline);
+
+    snprintf(textline, sizeof(textline), "r-%s", T(keys));
+    drawTextAt(2.0, -3.45, textline);
+    snprintf(textline, sizeof(textline), "o-%s", T(settings));
+    drawTextAt(2.0, -3.9, textline);
 
 
     /*****************/
@@ -1392,28 +1452,28 @@ static    float summaryBox[4][3] = {
 	(killmechags > 0) || (killfighters > 0) || (killCHHs > 0) || (killheros > 0) || (killplanes > 0))
 	    strcpy(resultString, ":");
     else
-	    strcpy(resultString, str_nothing);
+	    strcpy(resultString, T(nothing));
 
     if (victory)
 	{
-	 snprintf(monsterString, sizeof(monsterString), "%s %d", str_victory, score);
+	 snprintf(monsterString, sizeof(monsterString), "%s %d", T(victory), score);
 	}
     else if (moreThanOne)    
 	{
-	 sprintf(monsterString, "%s %s", str_monstersdestroyed, resultString);
+	 sprintf(monsterString, "%s %s", T(monstersdestroyed), resultString);
 	}
     else
 	{
 	switch(monster){
-	    case GOOGELON:  sprintf(monsterString, "%s %s", str_googelondest, resultString);
+	    case GOOGELON:  sprintf(monsterString, "%s %s", T(googelondest), resultString);
 			    break;
-	    case VAPOUR:    sprintf(monsterString, "%s %s", str_vapourdest, resultString);
+	    case VAPOUR:    sprintf(monsterString, "%s %s", T(vapourdest), resultString);
 			    break;
-	    case TECHS:     sprintf(monsterString, "%s %s",str_techsdest, resultString);
+	    case TECHS:     sprintf(monsterString, "%s %s",T(techsdest), resultString);
 			    break;
-	    case FLUTTER:   sprintf(monsterString, "%s %s", str_flutterdest, resultString);
+	    case FLUTTER:   sprintf(monsterString, "%s %s", T(flutterdest), resultString);
 			    break;
-	    case MEKAGON:   sprintf(monsterString, "%s %s", str_mekagondest, resultString);
+	    case MEKAGON:   sprintf(monsterString, "%s %s", T(mekagondest), resultString);
 			    break;
 	    default:	    showError("Bogus Monster! (doSummary)");
 			    break;
@@ -1431,9 +1491,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(-2.9-1.3,  -2.3,  0);
 	if (killfighters > 1)
-		sprintf(textline,  "%1u %ss", killfighters,str_fighter);
+		sprintf(textline,  "%1u %ss", killfighters,T(fighter));
 	else
-		sprintf(textline,  "%1u %s", killfighters,str_fighter);
+		sprintf(textline,  "%1u %s", killfighters,T(fighter));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1443,9 +1503,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(-3-1.1,  -1,  0);
 	if (killtanks > 1)
-		sprintf(textline,  "%1u %ss", killtanks,str_tank);
+		sprintf(textline,  "%1u %ss", killtanks,T(tank));
 	else
-		sprintf(textline,  "%1u %s", killtanks,str_tank);
+		sprintf(textline,  "%1u %s", killtanks,T(tank));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1455,9 +1515,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(2.6-1.6,  -2.3,  0);
 	if (killlaunchers > 1)
-		sprintf(textline,  "%1u %ss", killlaunchers,str_launcher);
+		sprintf(textline,  "%1u %ss", killlaunchers,T(launcher));
 	else
-		sprintf(textline,  "%1u %s", killlaunchers,str_launcher);
+		sprintf(textline,  "%1u %s", killlaunchers,T(launcher));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1467,9 +1527,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(3.1-1.0,  -1,  0);
 	if (killhelos > 1)
-		sprintf(textline,  "%1u %ss", killhelos,str_helo);
+		sprintf(textline,  "%1u %ss", killhelos,T(helo));
 	else
-		sprintf(textline,  "%1u %s", killhelos,str_helo);
+		sprintf(textline,  "%1u %s", killhelos,T(helo));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1479,9 +1539,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
     	glTranslatef(-0.2-1.2, -2.8,  0);
 	if (killmtanks > 1)
-		sprintf(textline,  "%1u %ss", killmtanks,str_maser);
+		sprintf(textline,  "%1u %ss", killmtanks,T(maser));
 	else
-		sprintf(textline,  "%1u %s", killmtanks,str_maser);
+		sprintf(textline,  "%1u %s", killmtanks,T(maser));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1492,9 +1552,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(0-1.4,  -1,  0);
 	if (killplanes > 1)
-		sprintf(textline,  "%1u %s", killplanes,str_bomber);
+		sprintf(textline,  "%1u %s", killplanes,T(bomber));
 	else
-		sprintf(textline,  "%1u %s", killplanes,str_bomber);
+		sprintf(textline,  "%1u %s", killplanes,T(bomber));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1505,9 +1565,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(2.8-1.4,  -4.7,  0);
 	if (killmechags > 1)
-		sprintf(textline,  "%1u %ss", killmechags,str_mechag);
+		sprintf(textline,  "%1u %ss", killmechags,T(mechag));
 	else
-		sprintf(textline,  "%1u %s", killmechags,str_mechag);
+		sprintf(textline,  "%1u %s", killmechags,T(mechag));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1517,9 +1577,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(0-1.3,  -4.7,  0);
 	if (killCHHs > 1)
-		sprintf(textline,  "%1u %ss", killCHHs,str_hunter);
+		sprintf(textline,  "%1u %ss", killCHHs,T(hunter));
 	else
-		sprintf(textline,  "%1u %s", killCHHs,str_hunter);
+		sprintf(textline,  "%1u %s", killCHHs,T(hunter));
 	DrawStr(strokeBase, textline);
     glPopMatrix();
 	}
@@ -1529,9 +1589,9 @@ static    float summaryBox[4][3] = {
     glPushMatrix();
 	glTranslatef(-3-1.0,  -4.7,  0);
 	if (killheros > 1)
-		sprintf(textline,  "%1u %ss", killheros,str_hero);
+		sprintf(textline,  "%1u %ss", killheros,T(hero));
 	else
-		sprintf(textline,  "%1u %s", killheros,str_hero);
+		sprintf(textline,  "%1u %s", killheros,T(hero));
 		DrawStr(strokeBase, textline);
     glPopMatrix();
 	}

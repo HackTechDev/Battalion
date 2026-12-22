@@ -901,7 +901,9 @@ textLineWidth = 1.01;
 	    showframes, paused, pointerGrab,
 	    (mode == PLAYMODE) ? buildingsToDestroy : -1);
 
-	if (showControls)
+	if (showSettings)
+	    showSettingsScreen(settingsLine, lod);
+	else if (showControls)
 	    showControlsScreen(controlsLine, controlsWaiting, lod);
 	else if (mode == DEMOMODE)
     {
@@ -958,7 +960,7 @@ textLineWidth = 1.01;
 	    }
 
 	/* it stays under the summary of the game */
-	if (survivalGame && !showOptions && !showControls)
+	if (survivalGame && !showOptions && !showControls && !showSettings)
 	    showWave(wave, 0, lod);
 	
 	    glPopMatrix();

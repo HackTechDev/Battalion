@@ -1,332 +1,140 @@
 /**********************************************************/
-/*   File added in the 2004 Release                       */
-/*   Here are stored all literal strings so it is easy    */
-/*   to do a translation of the game to other languages   */
+/*   Every text of the game, in one line for each: name,  */
+/*   then Spanish, French and English. T(name) gives the  */
+/*   text in the language chosen by the player            */
 /*                                                        */
-/*                                                        */
+/*   The accented letters are Latin-1 characters written  */
+/*   in octal; font.c must have a glyph for them          */
 /**********************************************************/
 
 #ifndef LANGUAGE_H
 #define LANGUAGE_H
 
-#ifdef SPANISHLANG
-static    char str_energy[]		= "energia:";
-static    char str_paused[]		= "<p>ausado";
-static    char str_grabbed[]	= "en<g>anchado";
+#define TEXTS(TEXT) \
+    TEXT(energy, "energia:", "\351nergie:", "energy:") \
+    TEXT(paused, "<p>ausado", "<p>ause", "<p>aused") \
+    TEXT(grabbed, "en<g>anchado", "<g> souris", "<g>rabbed") \
+    TEXT(score, "puntos", "points", "score") \
+    TEXT(highscores, "Mejores Puntuaciones", "Meilleurs scores", "Highscores") \
+    TEXT(none, "ninguno", "aucun", "none") \
+    TEXT(views, "Vistas:", "Vues:", "Views:") \
+    TEXT(views1, "-Monstruo", "-Monstre", "-Monster") \
+    TEXT(views2, "-Aerea", "-A\351rienne", "-Overview") \
+    TEXT(views3, "-Ejercito", "-Arm\351e", "-Army") \
+    TEXT(onstring, " (ON)", " (ON)", " (ON)") \
+    TEXT(offstring, " (OFF)", " (OFF)", " (OFF)") \
+    TEXT(linstring, " (VEC)", " (VEC)", " (VEC)") \
+    TEXT(lowstring, " (BAJO)", " (BAS)", " (LOW)") \
+    TEXT(medstring, " (MEDIO)", " (MOYEN)", " (MED)") \
+    TEXT(highstring, " (ALTO)", " (HAUT)", " (HIGH)") \
+    TEXT(unavailablestring, " ( - )", " ( - )", " ( - )") \
+    TEXT(mouse_keys, "raton/flechas", "fl\350ches", "arrows") \
+    TEXT(grab, "-PtGrab", "-PtGrab", "-PtGrab") \
+    TEXT(rotate, "- Rotar Vista", "- Tourner la vue", "- Rotate Overview") \
+    TEXT(showcase, "-Ayuda", "-Aide", "-Help") \
+    TEXT(pause, "-Pausa", "-Pause", "-Pause") \
+    TEXT(detail, "-Grafic", "-D\351tail", "-Detail") \
+    TEXT(sound, "-Sonido", "-Son", "-Sound") \
+    TEXT(music, "-Musica", "-Musique", "-Music") \
+    TEXT(controls, "-Control:", "-Commandes:", "-Controls:") \
+    TEXT(options, "-Opciones:", "-Options:", "-Options:") \
+    TEXT(move, "-Mover", "-Bouger", "-Move") \
+    TEXT(attack, "-Ataque", "-Attaquer", "-Attack") \
+    TEXT(tilthead, "-Inclinacion", "-Viser", "-Tilt Head") \
+    TEXT(space, "Pulsa espacio para empezar", "Appuyez sur espace", "Press the spacebar to begin") \
+    TEXT(googelon, "Googelon-6", "Googelon-6", "Googelon-6") \
+    TEXT(techs, "Techs-7", "Techs-7", "Techs-7") \
+    TEXT(vapour, "El Vapor-8", "La Vapeur-8", "The Vapour-8") \
+    TEXT(flutter, "Flutter-9", "Flutter-9", "Flutter-9") \
+    TEXT(mekagon, "Mekagon-0", "Mekagon-0", "Mekagon-0") \
+    TEXT(andy, "andy johnson's", "andy johnson's", "andy johnson's") \
+    TEXT(version, "2004b", "2004b", "2004b") \
+    TEXT(choosemonster, "Elige tu monstruo:", "Choisissez un monstre:", "Choose your monster:") \
+    TEXT(hero, "Heroe", "H\351ros", "Hero") \
+    TEXT(tank, "Tanque", "Char", "Tank") \
+    TEXT(helo, "Helo", "H\351lico", "Helo") \
+    TEXT(maser, "Maser", "Maser", "Maser") \
+    TEXT(hunter, "Caza", "Hunter", "Hunter") \
+    TEXT(launcher, "Lazadera", "Lanceur", "Launcher") \
+    TEXT(fighter, "Fragata", "Chasseur", "Fighter") \
+    TEXT(bomber, "Bomber", "Bombardier", "Bomber") \
+    TEXT(mechag, "MechaG", "MechaG", "MechaG") \
+    TEXT(googelondest, "Googelon destruyo", "Googelon a d\351truit", "Googelon destroyed") \
+    TEXT(vapourdest, "El Vapor destruyo", "La Vapeur a d\351truit", "The Vapour destroyed") \
+    TEXT(techsdest, "Techs destruyo", "Techs a d\351truit", "Techs destroyed") \
+    TEXT(flutterdest, "Flutter destruyo", "Flutter a d\351truit", "Flutter destroyed") \
+    TEXT(mekagondest, "Mekagon destruyo", "Mekagon a d\351truit", "Mekagon destroyed") \
+    TEXT(nothing, "...nada", "...rien", "...nothing") \
+    TEXT(monstersdestroyed, "los monstruos destruyeron", "Les monstres ont d\351truit", "Monsters destroyed") \
+    TEXT(victory, "Victoria!  Puntos:", "Victoire!  Points:", "Victory!  Score:") \
+    TEXT(citydestroyed, "destruida!", "est d\351truite!", "destroyed!") \
+    TEXT(bonus, "Bonus:", "Bonus:", "Bonus:") \
+    TEXT(buildings, "edificios", "b\342timents", "buildings") \
+    TEXT(difficulty, "Dificultad", "Difficult\351", "Difficulty") \
+    TEXT(difficulty_easy, "facil", "facile", "easy") \
+    TEXT(difficulty_normal, "normal", "normal", "normal") \
+    TEXT(difficulty_hard, "dificil", "difficile", "hard") \
+    TEXT(combo, "combo", "combo", "combo") \
+    TEXT(startcity, "Ciudad", "Ville", "City") \
+    TEXT(mode, "Modo", "Mode", "Mode") \
+    TEXT(campaign, "campa\361a", "campagne", "campaign") \
+    TEXT(survival, "supervivencia", "survie", "survival") \
+    TEXT(wave, "oleada", "vague", "wave") \
+    TEXT(speed, "velocidad", "vitesse", "speed") \
+    TEXT(shield, "escudo", "bouclier", "shield") \
+    TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \
+    TEXT(choosekeys, "Elige las teclas", "Choix des touches", "Choose the keys") \
+    TEXT(keys, "Teclas", "Touches", "Keys") \
+    TEXT(settings, "Opciones", "Options", "Options") \
+    TEXT(settingshelp, "Flechas: cambiar  Esc: volver", "Fl\350ches: changer  Echap: retour", "Arrows: change   Esc: back") \
+    TEXT(yes, "si", "oui", "yes") \
+    TEXT(no, "no", "non", "no") \
+    TEXT(vectors, "vectorial", "vectoriel", "vectors") \
+    TEXT(low, "bajo", "bas", "low") \
+    TEXT(medium, "medio", "moyen", "medium") \
+    TEXT(high, "alto", "haut", "high") \
+    TEXT(languagename, "espa\361ol", "fran\347ais", "English") \
+    TEXT(option_difficulty, "Dificultad", "Difficult\351", "Difficulty") \
+    TEXT(option_detail, "Detalle", "D\351tail", "Detail") \
+    TEXT(option_minimap, "Minimapa", "Mini-carte", "Mini-map") \
+    TEXT(option_language, "Idioma", "Langue", "Language") \
+    TEXT(spacekey, "espacio", "espace", "space") \
+    TEXT(arrows, "flechas", "fl\350ches", "arrows") \
+    TEXT(keyshelp1, "Intro: cambiar  Esc: volver", "Entr\351e: changer  Echap: retour", "Enter: change   Esc: back") \
+    TEXT(keyshelp2, "Retroceso: teclas originales", "Retour arri\350re: touches d'origine", "Backspace: original keys") \
+    TEXT(action_forward, "Avanzar", "Avancer", "Forward") \
+    TEXT(action_back, "Retroceder", "Reculer", "Backward") \
+    TEXT(action_left, "Izquierda", "Gauche", "Left") \
+    TEXT(action_right, "Derecha", "Droite", "Right") \
+    TEXT(action_fire, "Atacar", "Attaquer", "Attack") \
+    TEXT(action_special, "Especial", "Sp\351cial", "Special") \
+    TEXT(action_lookup, "Mirar arriba", "Viser haut", "Aim up") \
+    TEXT(action_lookdown, "Mirar abajo", "Viser bas", "Aim down") \
+    TEXT(action_viewup, "Vista arriba", "Vue haut", "View up") \
+    TEXT(action_viewdown, "Vista abajo", "Vue bas", "View down") \
+    TEXT(action_viewleft, "Vista izq.", "Vue gauche", "View left") \
+    TEXT(action_viewright, "Vista der.", "Vue droite", "View right") \
+    TEXT(action_zoomin, "Mapa +", "Carte +", "Map +") \
+    TEXT(action_zoomout, "Mapa -", "Carte -", "Map -") \
+    TEXT(action_pause, "Pausa", "Pause", "Pause") \
+    TEXT(action_detail, "Detalle", "D\351tail", "Detail") \
+    TEXT(action_sound, "Sonido", "Son", "Sound") \
+    TEXT(action_music, "Musica", "Musique", "Music") \
+    TEXT(action_minimap, "Minimapa", "Mini-carte", "Mini-map") \
 
-/**********************************************/
-static    char str_score[]	= "puntos";
-static    char str_highscores[]	= "Mejores Puntuaciones";
-static    char str_none[]	= "ninguno";
+enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 
-/***********************************************/
-static    char str_views[]	= "Vistas:";
-static    char str_views1[]	= "-Monstruo";
-static    char str_views2[]	= "-Aerea";
-static    char str_views3[]	= "-Ejercito";
+#define TEXTNAME(name, es, fr, en) TEXT_##name,
+enum text { TEXTS(TEXTNAME) NUMTEXTS };
+#undef TEXTNAME
 
-static    char onstring[]		= " (ON)";
-static    char offstring[]		= " (OFF)";
-static    char linstring[]		= " (VEC)";
-static    char lowstring[]		= " (BAJO)";
-static    char medstring[]		= " (MEDIO)";
-static    char highstring[]		= " (ALTO)";
-static    char unavailablestring[] 	= " ( - )";
+extern int language;
+extern char * texts[NUMTEXTS][NUMLANGUAGES];
 
-static    char str_mouse_keys[]		= "raton/flechas";
-static    char str_shoot[]		= "boton/x";
-static    char str_az[]		    = "a z";
+#define T(name) (texts[TEXT_##name][language])
 
-static    char str_grab[]		    = "-PtGrab";
-/* static    char videoEnglish[]	= "-3D"; */
-
-static    char str_rotate[]		= "- Rotar Vista";
-static    char str_ijkl[]		= "ijkl";
-static    char str_showcase[]	= "-Ayuda";
-
-static    char str_pause[]		= "-Pausa";
-static    char str_detail[]		= "-Grafic";
-static    char str_sound[]		= "-Sonido";
-static    char str_music[]		= "-Musica";
-
-
-static    char str_controls[]		= "-Control:";
-static    char str_options[]		= "-Opciones:";
-static    char str_move[]		    = "-Mover";
-static    char str_attack[]		    = "-Ataque";
-static    char str_tilthead[]		= "-Inclinacion";
-
-static    char str_space[]		= "Pulsa espacio para empezar";
-
-static    char str_googelon[]	= "Googelon-6";    
-static    char str_techs[]		= "Techs-7";    
-static    char str_vapour[]		= "El Vapor-8";    
-static    char str_flutter[]		= "Flutter-9";
-static    char str_mekagon[]		= "Mekagon-0";
-
-static    char str_andy[]		= "andy johnson's";
-static    char str_version[]		= "2004b";
-
-static char str_choosemonster[]     = "Elige tu monstruo:";
-static char str_hero[]     = "Heroe";
-
-static char str_tank[]     = "Tanque";
-static char str_helo[]     = "Helo";
-static char str_maser[]     = "Maser";
-static char str_hunter[]     = "Caza";
-static char str_launcher[]     = "Lazadera";
-static char str_fighter[]     = "Fragata";
-static char str_bomber[]     = "Bomber";
-static char str_mechag[]     = "MechaG";
-
-static char str_googelondest[] = "Googelon destruyo";
-static char str_vapourdest[] = "El Vapor destruyo";
-static char str_techsdest[] = "Techs destruyo";
-static char str_flutterdest[] = "Flutter destruyo";
-static char str_mekagondest[] = "Mekagon destruyo";
-
-
-static char str_nothing[] = "...nada";
-static char str_monstersdestroyed[] = "los monstruos destruyeron"; 
-
-static char str_victory[] = "Victoria!  Puntos:";
-static char str_citydestroyed[] = "destruida!";
-static char str_bonus[] = "Bonus:";
-static char str_buildings[] = "edificios";
-static char str_difficulty[] = "Dificultad";
-static char * str_difficulties[] = {"facil", "normal", "dificil"};
-static char str_combo[] = "combo";
-static char str_startcity[] = "Ciudad";
-static char str_mode[] = "Modo";
-static char str_campaign[] = "historia";
-static char str_survival[] = "supervivencia";
-static char str_wave[] = "oleada";
-static char str_speed[] = "velocidad";
-static char str_shield[] = "escudo";
-static char str_boss[] = "MechaG gigante!";
-static char str_choosekeys[] = "Elige las teclas";
-static char str_spacekey[] = "espacio";
-static char str_arrows[] = "flechas";
-static char str_keyshelp1[] = "Intro: cambiar  Esc: volver";
-static char str_keyshelp2[] = "Retroceso: teclas originales";
-static char * str_actions[NUMACTIONS] = {"Avanzar", "Retroceder", "Izquierda", "Derecha",
-	"Atacar", "Especial", "Mirar arriba", "Mirar abajo", "Vista arriba", "Vista abajo",
-	"Vista izq.", "Vista der.", "Mapa +", "Mapa -",
-	"Pausa", "Detalle", "Sonido", "Musica", "Minimapa"};
-
-#elif defined(FRENCHLANG)
-
-/* the accented letters are Latin-1 characters written in octal, see font.c */
-
-static    char str_energy[]		= "\351nergie:";
-static    char str_paused[]		= "<p>ause";
-static    char str_grabbed[]	= "<g> souris";
-
-/**********************************************/
-static    char str_score[]	= "points";
-static    char str_highscores[]	= "Meilleurs scores";
-static    char str_none[]	= "aucun";
-
-/***********************************************/
-static    char str_views[]	= "Vues:";
-static    char str_views1[]	= "-Monstre";
-static    char str_views2[]	= "-A\351rienne";
-static    char str_views3[]	= "-Arm\351e";
-
-static    char onstring[]		= " (ON)";
-static    char offstring[]		= " (OFF)";
-static    char linstring[]		= " (VEC)";
-static    char lowstring[]		= " (BAS)";
-static    char medstring[]		= " (MOYEN)";
-static    char highstring[]		= " (HAUT)";
-static    char unavailablestring[] 	= " ( - )";
-
-static    char str_mouse_keys[]		= "fl\350ches";
-static    char str_shoot[]		= "x";
-static    char str_az[]		    = "a z";
-
-static    char str_grab[]		    = "-PtGrab";
-/* static    char videoEnglish[]	= "-3D"; */
-
-static    char str_rotate[]		= "- Tourner la vue";
-static    char str_ijkl[]		= "ijkl";
-static    char str_showcase[]	= "-Aide";
-
-static    char str_pause[]		= "-Pause";
-static    char str_detail[]		= "-D\351tail";
-static    char str_sound[]		= "-Son";
-static    char str_music[]		= "-Musique";
-
-
-static    char str_controls[]		= "-Commandes:";
-static    char str_options[]		= "-Options:";
-static    char str_move[]		    = "-Bouger";
-static    char str_attack[]		    = "-Attaquer";
-static    char str_tilthead[]		= "-Viser";
-
-static    char str_space[]		= "Appuyez sur espace";
-
-static    char str_googelon[]	= "Googelon-6";    
-static    char str_techs[]		= "Techs-7";    
-static    char str_vapour[]		= "La Vapeur-8";    
-static    char str_flutter[]		= "Flutter-9";
-static    char str_mekagon[]		= "Mekagon-0";
-
-static    char str_andy[]		= "andy johnson's";
-static    char str_version[]		= "2004b";
-
-static char str_choosemonster[]     = "Choisissez un monstre:";
-static char str_hero[]     = "H\351ros";
-
-static char str_tank[]     = "Char";
-static char str_helo[]     = "H\351lico";
-static char str_maser[]     = "Maser";
-static char str_hunter[]     = "Hunter";
-static char str_launcher[]     = "Lanceur";
-static char str_fighter[]     = "Chasseur";
-static char str_bomber[]     = "Bombardier";
-static char str_mechag[]     = "MechaG";
-
-static char str_googelondest[] = "Googelon a d\351truit";
-static char str_vapourdest[] = "La Vapeur a d\351truit";
-static char str_techsdest[] = "Techs a d\351truit";
-static char str_flutterdest[] = "Flutter a d\351truit";
-static char str_mekagondest[] = "Mekagon a d\351truit";
-
-
-static char str_nothing[] = "...rien";
-static char str_monstersdestroyed[] = "Les monstres ont d\351truit"; 
-
-static char str_victory[] = "Victoire!  Points:";
-static char str_citydestroyed[] = "est d\351truite!";
-static char str_bonus[] = "Bonus:";
-static char str_buildings[] = "b\342timents";
-static char str_difficulty[] = "Difficult\351";
-static char * str_difficulties[] = {"facile", "normal", "difficile"};
-static char str_combo[] = "combo";
-static char str_startcity[] = "Ville";
-static char str_mode[] = "Mode";
-static char str_campaign[] = "campagne";
-static char str_survival[] = "survie";
-static char str_wave[] = "vague";
-static char str_speed[] = "vitesse";
-static char str_shield[] = "bouclier";
-static char str_boss[] = "MechaG g\351ant!";
-static char str_choosekeys[] = "Choix des touches";
-static char str_spacekey[] = "espace";
-static char str_arrows[] = "fl\350ches";
-static char str_keyshelp1[] = "Entr\351e: changer  Echap: retour";
-static char str_keyshelp2[] = "Retour arri\350re: touches d'origine";
-static char * str_actions[NUMACTIONS] = {"Avancer", "Reculer", "Gauche", "Droite",
-	"Attaquer", "Sp\351cial", "Viser haut", "Viser bas", "Vue haut", "Vue bas",
-	"Vue gauche", "Vue droite", "Carte +", "Carte -",
-	"Pause", "D\351tail", "Son", "Musique", "Mini-carte"};
-
-#else
-
-/* Default language is english */
-
-static    char str_energy[]		= "energy:";
-static    char str_paused[]		= "<p>aused";
-static    char str_grabbed[]	= "<g>rabbed";
-/**********************************************/
-static    char str_score[]	= "score";
-static    char str_highscores[]	= "Highscores";
-static    char str_none[]	= "none";
-
-/***********************************************/
-static    char str_views[]	= "Views:";
-static    char str_views1[]	= "-Monster";
-static    char str_views2[]	= "-Overview";
-static    char str_views3[]	= "-Army";
-
-static    char onstring[]		= " (ON)";
-static    char offstring[]		= " (OFF)";
-static    char linstring[]		= " (VEC)";
-static    char lowstring[]		= " (LOW)";
-static    char medstring[]		= " (MED)";
-static    char highstring[]		= " (HIGH)";
-static    char unavailablestring[] 	= " ( - )";
-
-static    char str_mouse_keys[]		= "arrows";
-static    char str_shoot[]		= "left btn/x";
-static    char str_az[]		    = "a z";
-
-static    char str_grab[]		= "-PtGrab";
-/* static    char videoEnglish[]	= "-3D"; */
-
-static    char str_rotate[]		= "- Rotate Overview";
-static    char str_ijkl[]		= "ijkl";
-static    char str_showcase[]	= "-Help";
-
-static    char str_pause[]		= "-Pause";
-static    char str_detail[]		= "-Detail";
-static    char str_sound[]		= "-Sound";
-static    char str_music[]		= "-Music";
-
-static    char str_controls[]		= "-Controls:";
-static    char str_options[]		= "-Options:";
-static    char str_move[]		    = "-Move";
-static    char str_attack[]		    = "-Attack";
-static    char str_tilthead[]		= "-Tilt Head";
-
-static    char str_space[]		= "Press the spacebar to begin";
-
-static    char str_googelon[]	= "Googelon-6";    
-static    char str_techs[]		= "Techs-7";    
-static    char str_vapour[]		= "The Vapour-8";    
-static    char str_flutter[]		= "Flutter-9";
-static    char str_mekagon[]		= "Mekagon-0";
-
-static    char str_andy[]		= "andy johnson's";
-static    char str_version[]		= "2004b";
-
-static char str_choosemonster[]     = "Choose your monster:";
-static char str_hero[]     = "Hero";
-
-static char str_tank[]     = "Tank";
-static char str_helo[]     = "Helo";
-static char str_maser[]     = "Maser";
-static char str_hunter[]     = "Hunter";
-static char str_launcher[]     = "Launcher";
-static char str_fighter[]     = "Fighter";
-static char str_bomber[]     = "Bomber";
-static char str_mechag[]     = "MechaG";
-
-static char str_googelondest[] = "Googelon destroyed";
-static char str_vapourdest[] = "The Vapour destroyed";
-static char str_techsdest[] = "Techs destroyed";
-static char str_flutterdest[] = "Flutter destroyed";
-static char str_mekagondest[] = "Mekagon destroyed";
-
-static char str_nothing[] = "...nothing";
-static char str_monstersdestroyed[] = "Monsters destroyed";
-
-static char str_victory[] = "Victory!  Score:";
-static char str_citydestroyed[] = "destroyed!";
-static char str_bonus[] = "Bonus:";
-static char str_buildings[] = "buildings";
-static char str_difficulty[] = "Difficulty";
-static char * str_difficulties[] = {"easy", "normal", "hard"};
-static char str_combo[] = "combo";
-static char str_startcity[] = "City";
-static char str_mode[] = "Mode";
-static char str_campaign[] = "campaign";
-static char str_survival[] = "survival";
-static char str_wave[] = "wave";
-static char str_speed[] = "speed";
-static char str_shield[] = "shield";
-static char str_boss[] = "Giant MechaG!";
-static char str_choosekeys[] = "Choose the keys";
-static char str_spacekey[] = "space";
-static char str_arrows[] = "arrows";
-static char str_keyshelp1[] = "Enter: change   Esc: back";
-static char str_keyshelp2[] = "Backspace: original keys";
-static char * str_actions[NUMACTIONS] = {"Forward", "Backward", "Left", "Right",
-	"Attack", "Special", "Aim up", "Aim down", "View up", "View down",
-	"View left", "View right", "Map +", "Map -",
-	"Pause", "Detail", "Sound", "Music", "Mini-map"};
-#endif
-
+/* texts which follow each other in the list */
+#define TACTION(i)	(texts[TEXT_action_forward + (i)][language])
+#define TDIFFICULTY(i)	(texts[TEXT_difficulty_easy + (i)][language])
 
 #endif

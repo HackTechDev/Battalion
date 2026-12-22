@@ -1365,7 +1365,7 @@ GLint strokeFont[][1+MAX_STROKES*3] = {
 
 /* accented letters (Latin-1): a letter of the font and an accent above it */
 
-enum { ACUTE, GRAVE, CIRCUMFLEX, DIAERESIS, CEDILLA };
+enum { ACUTE, GRAVE, CIRCUMFLEX, DIAERESIS, CEDILLA, TILDE };
 
 static const struct
 {
@@ -1376,6 +1376,7 @@ static const struct
     {0xE8, 'e', GRAVE},      {0xE9, 'e', ACUTE},      {0xEA, 'e', CIRCUMFLEX},
     {0xEB, 'e', DIAERESIS},
     {0xED, 'i', ACUTE},      {0xEE, 'i', CIRCUMFLEX}, {0xEF, 'i', DIAERESIS},
+    {0xF1, 'n', TILDE},
     {0xF3, 'o', ACUTE},      {0xF4, 'o', CIRCUMFLEX},
     {0xF9, 'u', GRAVE},      {0xFA, 'u', ACUTE},      {0xFB, 'u', CIRCUMFLEX}
 };
@@ -1388,7 +1389,8 @@ static void drawAccent(int accent)
 	{1, 9,  2.5, 7.5,    0, 0,  0, 0},	/* grave */
 	{0.5, 7.5,  2, 9,    2, 9,  3.5, 7.5},	/* circumflex */
 	{1, 7.5,  1, 8.5,    3, 7.5,  3, 8.5},	/* diaeresis */
-	{2, 2,  2.5, 1,      2.5, 1,  1.5, 0}	/* cedilla */
+	{2, 2,  2.5, 1,      2.5, 1,  1.5, 0},	/* cedilla */
+	{0.5, 7.5,  1.5, 8.5,  1.7, 8.5,  3, 7.7}	/* tilde */
     };
     int i;
 

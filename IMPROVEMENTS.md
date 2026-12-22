@@ -52,7 +52,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [ ] **44. Lumières de nuit** : fenêtres éclairées, phares et incendies qui éclairent autour d'eux.
 - [ ] **45. Sons propres à chaque monstre** : cris, pas, attaques spéciales, bonus et boss.
 - [ ] **46. Réglage du volume** : séparé pour les sons et la musique.
-- [ ] **47. Choix de la langue dans le menu** : au lieu de recompiler.
+- [x] **47. Choix de la langue dans le menu** : au lieu de recompiler.
 - [ ] **48. Tutoriel** : quelques messages pendant la première partie.
 
 ## Technique

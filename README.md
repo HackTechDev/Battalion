@@ -23,8 +23,8 @@ Compilation avec le script fourni :
 | Option | Effet |
 |---|---|
 | `--no-sound` | Compile sans le son (OpenAL et ALUT inutiles) |
-| `--spanish` | Compile la version espagnole |
-| `--french` | Compile la version française |
+| `--spanish` | Démarre en espagnol |
+| `--french` | Démarre en français |
 | `--run` | Lance le jeu après la compilation |
 | `--clean` | Supprime les fichiers compilés, sans compiler |
 | `--help` | Affiche l'aide |
@@ -62,7 +62,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `9` | Flutter |
 | `0` | Mekagon |
 
-Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Dans le menu, `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne ou survie) et `R` les touches.
+Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne ou survie) et `R` les touches.
 
 ### Commandes
 
@@ -94,7 +94,7 @@ Deux villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port av
 
 Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
 
-Les réglages (son, musique, détail, difficulté, ville de départ, mode, mini-carte et touches) sont enregistrés dans `~/.config/battalion/settings`, ou dans `$XDG_CONFIG_HOME/battalion/`.
+Les réglages (son, musique, détail, difficulté, ville de départ, mode, mini-carte, langue et touches) sont enregistrés dans `~/.config/battalion/settings`, ou dans `$XDG_CONFIG_HOME/battalion/`.
 
 Les villes sont décrites par des fichiers texte dans `battalion.data/data/`. Leur format est expliqué à la fin de chaque fichier.
 

@@ -82,7 +82,7 @@ play() {
         unset BATTALIONSCOREDIR BATTALIONDATADIR XDG_DATA_HOME XDG_CONFIG_HOME
         # un fichier <scénario>.d est copié dans le dossier personnel du jeu
         [ ! -d "$root/tests/scenarios/$name.d" ] || cp -r "$root/tests/scenarios/$name.d/." home/
-        HOME="$dir/home" ALSOFT_DRIVERS=null ASAN_OPTIONS=detect_leaks=0 \
+        LC_ALL=C HOME="$dir/home" ALSOFT_DRIVERS=null ASAN_OPTIONS=detect_leaks=0 \
             BENCH_SCENARIO="$root/tests/scenarios/$name.txt" \
             timeout 120 "$work/$variant/battalion"
     ) >"$dir/log" 2>&1

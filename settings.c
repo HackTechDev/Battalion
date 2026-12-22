@@ -11,9 +11,14 @@
 
 #include "battalion.h"
 #include <ctype.h>
+#include "language.h"
 
 extern char playerHome[256];
 extern int lod, difficulty, startCity, reachedCity, survival, miniMap;
+
+/* the screen of the options */
+int showSettings;	/* is it on the screen? */
+int settingsLine;	/* the selected option */
 
 /* the screen where the keys are chosen */
 int showControls;	/* is it on the screen? */
@@ -35,6 +40,7 @@ static const struct
 	{"music",	&music,		0, 1},
 	{"detail",	&lod,		-1, 2},
 	{"difficulty",	&difficulty,	0, MAXDIFFICULTY},
+	{"language",	&language,	0, NUMLANGUAGES - 1},
 	{"survival",	&survival,	0, 1},
 	{"minimap",	&miniMap,	0, 1},
 	{"city_start",	&startCity,	0, 98},
@@ -121,6 +127,24 @@ static int validKey(int key)
     return((key == ' ') || ((key > ' ') && (key < 127) && !isdigit(key)));
 }
 
+/* the language of the system, or English if it is unknown */
+
+static int systemLanguage(void)
+{
+    static const char * variables[] = {"LC_ALL", "LC_MESSAGES", "LANG", NULL};
+    char * value;
+    int i;
+
+    for (i = 0; variables[i] != NULL; i++)
+	{
+	value = getenv(variables[i]);
+	if ((value != NULL) && (*value != '\0'))
+	    return((strncmp(value, "fr", 2) == 0) ? LANGFRENCH :
+		   (strncmp(value, "es", 2) == 0) ? LANGSPANISH : LANGENGLISH);
+	}
+    return(LANGENGLISH);
+}
+
 /* read the settings, and apply those which need it */
 
 void loadSettings(void)
@@ -128,6 +152,9 @@ void loadSettings(void)
     FILE * f;
     char name[32];
     int i, value;
+
+    if (language < 0)
+	language = systemLanguage();
 
     findSettings();
 
@@ -267,4 +294,49 @@ void controlsKey(int key)
 		    saveSettings();
 		    break;
 	}
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* keys of the screen of the options                                */
+
+/* what each option changes; same order as enum option */
+static const struct
+    {
+    int * value;
+    int min, max;
+    } options[NUMOPTIONS] = {
+	{&difficulty,	0, MAXDIFFICULTY},
+	{&lod,		-1, 2},
+	{&miniMap,	0, 1},
+	{&language,	0, NUMLANGUAGES - 1}};
+
+int optionValue(int option)
+{
+    return(*options[option].value);
+}
+
+void settingsMove(int change)
+{
+    settingsLine = (settingsLine + change + NUMOPTIONS) % NUMOPTIONS;
+}
+
+void settingsChange(int change)
+{
+    int * value = options[settingsLine].value;
+
+    *value += change;
+    if (*value > options[settingsLine].max)
+	*value = options[settingsLine].min;
+    if (*value < options[settingsLine].min)
+	*value = options[settingsLine].max;
+
+    if (settingsLine == OPTDETAIL)
+	{
+	if (lod == -1)
+	    goToLowDetail();
+	else
+	    goToHighDetail();
+	}
+
+    saveSettings();
 }

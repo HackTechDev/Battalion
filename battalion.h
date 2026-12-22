@@ -771,13 +771,20 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervb"
+#define MENUKEYS	" ervbo"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
 void controlsKey(int key);
 void controlsMove(int change);
 void saveSettings(void);
+
+/* lines of the screen of the options, see settings.c and text.c */
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTLANGUAGE, NUMOPTIONS };
+
+int  optionValue(int option);
+void settingsMove(int change);
+void settingsChange(int change);
 
 /****************************************************
  * powers.c
@@ -1022,6 +1029,7 @@ void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
 void showControlsScreen(int, int, int);
+void showSettingsScreen(int, int);
 void showWave(int, int, int);
 void showSurvivalTitle(void);
 void showEffects(void);

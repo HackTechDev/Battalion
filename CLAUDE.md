@@ -27,7 +27,7 @@ make clean                    # removes the .o files, not the binary
 - The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
 - The Makefile has no header dependencies: run `make clean` after editing a `.h` or changing flags.
 - Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
-- Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
+- Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`: first language, instead of the one of the system), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
 - `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.
 
 Run from the repository root:
@@ -71,11 +71,11 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Effects (`effects.c`)**: mini-map, smoke, camera shake, sky and weather. Drawn only: they never change the game. They use the same ground-relative places.
 
-**Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and `str_actions` in the three languages, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes.
+**Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and the `action_` lines of `language.h`, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes; to put it on the options screen, add it to `enum option`, `options[]`, the `option_` texts and `optionText()`.
 
 **Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`.
 
-**Text**: user-visible strings live in `language.h`, in one block per language (Spanish, French, English); add new ones to all three. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.
+**Text**: user-visible strings live in `language.h`, one line per text with its Spanish, French and English versions; `T(name)` gives the one of the current `language`. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.
 
 ## Levels
 
