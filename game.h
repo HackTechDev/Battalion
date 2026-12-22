@@ -168,6 +168,7 @@ extern int biggestTankNumberSent;
 
 /* in settings.c and effects.c */
 extern int miniMap;
+extern int upgrades[], choicesLeft, upgradeLine;
 extern int showSettings, settingsLine;
 extern int showControls, controlsLine, controlsWaiting;
 

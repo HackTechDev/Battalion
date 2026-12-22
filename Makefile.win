@@ -87,3 +87,6 @@ city.o: city.c
 
 lights.o: lights.c
 	$(CC) -c lights.c -o lights.o $(CFLAGS)
+
+evolution.o: evolution.c
+	$(CC) -c evolution.c -o evolution.o $(CFLAGS)

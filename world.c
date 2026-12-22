@@ -1006,8 +1006,8 @@ void doUpdate()
 	{
 	Googelon.energyRemaining += Googelon.regenRate;
 		
-	if (Googelon.energyRemaining > MAXLIFE)
-	    Googelon.energyRemaining = MAXLIFE;
+	if (Googelon.energyRemaining > maxEnergy())
+	    Googelon.energyRemaining = maxEnergy();
 
 	Googelon.rot1 = cos(Googelon.moveCount) * 0.02;
 	Googelon.rot2 = sin(Googelon.moveCount) * 0.05;

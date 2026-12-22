@@ -69,6 +69,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Player's powers (`powers.c`)**: combos, special attacks, items. Their places are stored relative to the ground (local position minus `globalxshift`/`globalzshift`), so they do not have to be scrolled. `addScore()` feeds the combo and the gauge.
 
+**Evolution (`evolution.c`)**: after each city the player chooses an improvement (`choicesLeft` stops the simulation until then). The player's energy is limited by `maxEnergy()`, not `MAXLIFE`; `resetUpgrades()` starts a game.
+
 **Buildings (`city.c`)**: every weapon that hits a tree or a building must call `hitTree()`, never clear `intact` itself: big buildings need several hits (`buildingStrength()`), and show their `wounds`. Those of `explodes()` damage what is around, a few steps later.
 
 **Effects (`effects.c`)**: mini-map, smoke, camera shake, sky and weather. At night, `lights.c` draws the windows, headlights and fires over the darkness; a new building shape needs a line in its `windows[]`. Drawn only: they never change the game. They use the same ground-relative places.

@@ -74,7 +74,7 @@ void fillPower(int building)
     if (emptyTime > 0)
 	return;
 
-    power += building ? BUILDINGPOWER : VEHICLEPOWER;
+    power += (building ? BUILDINGPOWER : VEHICLEPOWER) * upgradeGauge();
     if (power > FULLPOWER)
 	power = FULLPOWER;
 }
@@ -320,7 +320,7 @@ int itemEffect(int type)
 
 float speedFactor(void)
 {
-    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1);
+    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed();
 }
 
 /* called before testing whether the monster dies */
@@ -355,8 +355,8 @@ static void updateItems(void)
 	    if (items[i].type == ITEMENERGIZER)
 		{
 		Googelon.energyRemaining += ITEMENERGY;
-		if (Googelon.energyRemaining > MAXLIFE)
-		    Googelon.energyRemaining = MAXLIFE;
+		if (Googelon.energyRemaining > maxEnergy())
+		    Googelon.energyRemaining = maxEnergy();
 		}
 	    else
 		effectTime[items[i].type] = EFFECTTIME;

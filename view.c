@@ -761,14 +761,15 @@ void doDrawing (int eyeball)
  
     if ((Googelon.beamOn) && hasBeam(Googelon.monster))
 	drawBeam(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate,
-			Googelon.monster, lod);
+			Googelon.monster, lod, beamLength(Googelon.headVertRotate, 1));
 
     for (temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
 	if ((temptarget->monster.beamOn) && hasBeam(temptarget->monster.monster))
 	    drawBeam(temptarget->x, temptarget->z,
 			temptarget->monster.headHorzRotate,
 			temptarget->monster.headVertRotate,
-			temptarget->monster.monster, lod);
+			temptarget->monster.monster, lod,
+			beamLength(temptarget->monster.headVertRotate, 0));
 
 
 
@@ -911,6 +912,8 @@ textLineWidth = 1.01;
 	    showSettingsScreen(settingsLine, lod);
 	else if (showControls)
 	    showControlsScreen(controlsLine, controlsWaiting, lod);
+	else if ((mode == PLAYMODE) && (choicesLeft > 0))
+	    showUpgrades(lod);
 	else if (mode == DEMOMODE)
     {
 	    if (!(Googelon.timeDead > 100) && !victory && !showOptions)

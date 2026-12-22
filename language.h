@@ -84,6 +84,12 @@
     TEXT(shield, "escudo", "bouclier", "shield") \
     TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \
     TEXT(choosekeys, "Elige las teclas", "Choix des touches", "Choose the keys") \
+    TEXT(evolution, "Tu monstruo evoluciona", "Votre monstre \351volue", "Your monster evolves") \
+    TEXT(evolutionhelp, "Flechas y Intro, o 1 a 4", "Fl\350ches et Entr\351e, ou 1 \340 4", "Arrows and Enter, or 1 to 4") \
+    TEXT(upgrade_energy, "Energ\355a m\341xima", "Energie maximale", "Maximum energy") \
+    TEXT(upgrade_speed, "Velocidad", "Vitesse", "Speed") \
+    TEXT(upgrade_range, "Alcance del ataque", "Port\351e d'attaque", "Attack range") \
+    TEXT(upgrade_gauge, "Medidor m\341s r\341pido", "Jauge plus rapide", "Faster gauge") \
     TEXT(keys, "Teclas", "Touches", "Keys") \
     TEXT(settings, "Opciones", "Options", "Options") \
     TEXT(settingshelp, "Flechas: cambiar  Esc: volver", "Fl\350ches: changer  Echap: retour", "Arrows: change   Esc: back") \

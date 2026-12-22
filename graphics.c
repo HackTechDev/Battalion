@@ -4054,12 +4054,11 @@ void drawBooms(struct boom * boomers, int detail)
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void drawBeam(float x, float z, int horz, int vert, int monsterName,
-	int detail)
+	int detail, float R)
     {
     float loc1[3],  loc2[3],  loc3[3];
     float c[4] = {0, 0, 0, 0};
     float * col;
-    float R;
     register int i, nlines;
     GLfloat lineWidthNow;
 
@@ -4081,16 +4080,6 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
 
     /* if line widths are integral Mesa chokes in a large window */
     glLineWidth(5.01);
-
-    if (vert < 175)
-	R = 4;
-    else
-	R = 1.2 / (cos((900 - vert) * BIG_DEG_TO_RAD));
-
-    if (R < 0)
-	R = 0;
-    if (R > 4)
-	R = 4;
 
     if (vert < 0)
 	loc3[1] = PLANEY + 1.2 + R * sin(fabs(vert * BIG_DEG_TO_RAD));

@@ -79,6 +79,19 @@ Sauf les chiffres et `Échap`, toutes ces touches se changent : dans le menu, ap
 
 Les options (`O` dans le menu) se choisissent avec `↑` / `↓` et se changent avec `←` / `→` : difficulté, détail, mini-carte, volume des sons, volume de la musique et langue (français, anglais ou espagnol).
 
+## Évolution du monstre
+
+Après chaque ville, choisissez une amélioration avec `↑` / `↓` et `Entrée`, ou avec les touches `1` à `4`. Chacune a trois niveaux :
+
+| Amélioration | Effet d'un niveau |
+|---|---|
+| Énergie maximale | +25 |
+| Vitesse | +12 % |
+| Portée d'attaque | Rayon plus long de 20 %, obus plus rapides pour Techs, flammes plus larges pour La Vapeur |
+| Jauge plus rapide | La jauge de l'attaque spéciale se remplit 35 % plus vite |
+
+Si vous commencez dans une ville plus lointaine, vous choisissez d'abord les améliorations des villes précédentes. En mode survie, vous en gagnez une chaque fois que la ville est rasée.
+
 ## Énergie
 
 La barre en haut à gauche va de 0 à 100. Elle est verte, passe au marron sous un tiers et au rouge sous 10.

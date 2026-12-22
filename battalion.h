@@ -822,6 +822,22 @@ void forgetPlaces(void);
 int  buildingStrength(int shape);
 void hitTree(struct tree * t, struct monsterInfo * m, int force);
 void updateCity(void);
+
+/* improvements of the player's monster, see evolution.c */
+enum upgrade { UPENERGY, UPSPEED, UPRANGE, UPGAUGE, NUMUPGRADES };
+
+#define MAXUPGRADE	3
+#define UPGRADEENERGY	25
+
+void  resetUpgrades(int choices);
+void  earnUpgrade(void);
+void  moveUpgrade(int change);
+void  chooseUpgrade(int which);
+float maxEnergy(void);
+float upgradeSpeed(void);
+float upgradeRange(void);
+float upgradeGauge(void);
+float beamLength(int vert, int player);
 void forgetBlasts(void);
 void hitTank(struct tank * t, int damage, struct monsterInfo * m);
 int  weaponForce(struct monsterInfo * m);
@@ -1061,6 +1077,7 @@ void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
 void showControlsScreen(int, int, int);
+void showUpgrades(int);
 void showSettingsScreen(int, int);
 void showWave(int, int, int);
 void showSurvivalTitle(void);
@@ -1156,7 +1173,7 @@ void drawBooms(struct boom *, int);
 void drawWave(float, float, float, float, float, int);
 void drawItems(float, float, int, int);
 void drawShield(float height, int time, int detail);
-void drawBeam(float, float, int,  int, int, int);
+void drawBeam(float, float, int,  int, int, int, float);
 
 void drawRoads(struct road *,  float,  float, int, int, int);
 void drawProjectiles(struct projectile *, int, struct fireType*, int, int, int);

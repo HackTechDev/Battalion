@@ -14,6 +14,10 @@
 8 press v
 9 press 6
 12 check level = 2
+# deux améliorations à choisir, pour les deux villes déjà passées
+13 check choices = 2
+14 press 1
+14 press 2
 40 press d
 41 check detail = 1
 41 end

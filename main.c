@@ -853,6 +853,10 @@ static void stepGame(void)
     if (!paused)
 	updateEffects();
 
+    /* the game waits for the choice of an improvement */
+    if ((mode == PLAYMODE) && (choicesLeft > 0))
+	return;
+
     if ((mode == PLAYMODE) && (levelStartCount > 0))
         levelStartCount -= 1;
 
@@ -870,7 +874,10 @@ static void stepGame(void)
                 if(levelEndCount == 0)
                 {
                     if (survivalGame)
+                        {
                         loadLevel(currentLevel);	/* the city is rebuilt */
+                        earnUpgrade();
+                        }
                     else if (currentLevel < maxLevels-1)
                     {
                         currentLevel +=1;
@@ -880,6 +887,8 @@ static void stepGame(void)
                             saveSettings();
                         }
                         loadLevel(currentLevel);
+                        if (mode == PLAYMODE)
+                            earnUpgrade();
                     }
                     else if (mode == DEMOMODE)
                         setPlayConditions();

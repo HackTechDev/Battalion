@@ -91,6 +91,7 @@ extern GLuint masertank;
 extern GLuint launchertank;
 
 extern int difficulty, startCity, survival, mode;
+extern int upgrades[], upgradeLine;
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -197,7 +198,7 @@ static float energyBar[4][3] = {
     else
 	glColor3fv(colorred); 
 	
-    energyBar[2][0] = energyBar[3][0] = energy / MAXLIFE * 3 - 4;
+    energyBar[2][0] = energyBar[3][0] = energy / maxEnergy() * 3 - 4;
 
     glPushAttrib(GL_POLYGON_BIT);
     glPolygonMode(GL_FRONT_AND_BACK, GL_FILL); 
@@ -877,6 +878,50 @@ void showSettingsScreen(int selected, int detail)
 
     glColor3fv(colorwhite);
     drawTextAt(strlen(T(settingshelp)) * CHARWIDTH * -0.5, -4.1, T(settingshelp));
+
+    glPopAttrib();
+}
+
+/* the improvements offered between two cities */
+
+void showUpgrades(int detail)
+{
+    char line[80];
+    int i, j;
+
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+
+    drawBox(-5, 5, -3.2, 2.6, detail);
+
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(T(evolution)) * CHARWIDTH * -0.5, 1.9, T(evolution));
+
+    for (i = 0; i < NUMUPGRADES; i++)
+	{
+	float y = 0.9 - 0.7 * i;
+
+	if (upgrades[i] >= MAXUPGRADE)
+	    glColor3fv(colorgrey2);
+	else
+	    glColor3fv((i == upgradeLine) ? coloryellow : colorwhite);
+	snprintf(line, sizeof(line), "%d %s", i + 1, texts[TEXT_upgrade_energy + i][language]);
+	drawTextAt(-4.6, y, line);
+
+	/* one square for each level, filled when it is acquired */
+	for (j = 0; j < MAXUPGRADE; j++)
+	    {
+	    glBegin((j < upgrades[i]) ? GL_QUADS : GL_LINE_LOOP);
+	    glVertex2f(3.2 + j * 0.55, y);
+	    glVertex2f(3.6 + j * 0.55, y);
+	    glVertex2f(3.6 + j * 0.55, y + 0.4);
+	    glVertex2f(3.2 + j * 0.55, y + 0.4);
+	    glEnd();
+	    }
+	}
+
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(T(evolutionhelp)) * CHARWIDTH * -0.5, -2.7, T(evolutionhelp));
 
     glPopAttrib();
 }

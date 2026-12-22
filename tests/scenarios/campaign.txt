@@ -12,17 +12,26 @@
 18 check score = 1500
 100 check level = 1
 100 check buildings = 95
+100 check choices = 1
+100 press 1
+100 check maxenergy = 125
 101 raze
 105 killboss
 200 check level = 2
+200 press down
+200 press enter
+200 check choices = 0
 201 raze
 205 killboss
 300 check level = 3
 300 check buildings = 103
+300 press 3
 301 raze
 305 killboss
 400 check level = 4
 400 check buildings = 138
+400 press 4
+400 check choices = 0
 401 raze
 405 killboss
 500 check victory > 0
@@ -33,4 +42,5 @@
 510 check level = 0
 510 check score = 0
 510 check monster = 2
+510 check maxenergy = 100
 510 end

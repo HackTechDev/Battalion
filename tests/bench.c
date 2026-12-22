@@ -17,6 +17,7 @@ extern int mainCounter, mode, view, buildingsToDestroy, currentLevel, maxLevels;
 extern int levelEndCount, paused, lod, difficulty, arrivalTime, victory;
 extern int keycontrol, numTanksOnPlane;
 extern int startCity, reachedCity, survival, survivalGame, wave, miniMap, language, soundVolume, musicVolume;
+extern int choicesLeft;
 extern struct monsterInfo Googelon;
 extern struct score G[3];
 extern struct tree * treelist;
@@ -80,6 +81,11 @@ static double rivalHit(void)
 static double moved(void)
 {
     return(fabs(globalxshift) + fabs(globalzshift));
+}
+
+static double maxEnergyNow(void)
+{
+    return maxEnergy();
 }
 
 static double skyNow(void)

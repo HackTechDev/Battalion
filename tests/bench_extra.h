@@ -16,3 +16,5 @@
 {"language", &language},
 {"soundvolume", &soundVolume},
 {"musicvolume", &musicVolume},
+{"choices", &choicesLeft},
+{"maxenergy", NULL, NULL, maxEnergyNow},

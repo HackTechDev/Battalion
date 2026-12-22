@@ -379,6 +379,7 @@ void setPlayConditions()
 
     Googelon = resetMonsterParameters(Googelon);
     resetPowers();
+    resetUpgrades((mode == PLAYMODE) ? currentLevel : 0);
 
 #ifdef SOUND
     if (mode == PLAYMODE)
@@ -568,8 +569,8 @@ static int addBoss(void)
 void giveCityEnergy(void)
 {
     Googelon.energyRemaining += CITYENERGY;
-    if (Googelon.energyRemaining > MAXLIFE)
-	Googelon.energyRemaining = MAXLIFE;
+    if (Googelon.energyRemaining > maxEnergy())
+	Googelon.energyRemaining = maxEnergy();
 }
 /* the city is destroyed: can the player leave it? */
 

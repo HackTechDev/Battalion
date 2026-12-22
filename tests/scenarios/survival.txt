@@ -13,6 +13,8 @@
 766 picture wave
 800 set energy 100
 801 raze
+885 picture upgrades
+890 press 1
 900 check level = 0
 900 check buildings = 57
 900 check score > 499

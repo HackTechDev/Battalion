@@ -15,6 +15,9 @@
 
 #include "battalion.h"
 
+extern int upgrades[];
+extern struct monsterInfo Googelon;
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* output an error message                                       */
@@ -213,6 +216,13 @@ void updateGun(float xhead, float zhead, int horz, int vert, int counter, struct
 	y = 0.2*  cos((900+vert) * BIG_DEG_TO_RAD);
 	z = 0.2*  sin((900+horz) * BIG_DEG_TO_RAD);
 
+	/* a faster shell goes farther before it falls */
+	if (m == &Googelon)
+	    {
+	    x *= upgradeRange();
+	    z *= upgradeRange();
+	    }
+
 	addProjectile(xhead, PLANEY+1.2, zhead, PROJTECHS, x, y, z, 1000, m);
 	}
     }
@@ -255,8 +265,20 @@ int hasBeam(int monster)
 
 void updateVap(float x,  float z, int counter, struct monsterInfo *m)
     {
+    int i, extra = (m == &Googelon) ? upgrades[UPRANGE] : 0;
+    float angle;
+
     if (counter % 2)
 	addProjectile( x, PLANEY+0.12, z, PROJFIRE, 0, -0.0005, 0, 10000, m);
+
+    /* the range of the vapour: other flames around it */
+    else
+	for (i = 0; i < extra; i++)
+	    {
+	    angle = counter * 0.7 + i * TWOPI / extra;
+	    addProjectile( x + 0.45 * sin(angle), PLANEY+0.12, z + 0.45 * cos(angle),
+			   PROJFIRE, 0, -0.0005, 0, 10000, m);
+	    }
     }
 
 
@@ -290,10 +312,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     horz = m->headHorzRotate;
     vert = m->headVertRotate;
 
-    if (vert < 175)
-	R = 4;
-    else
-	R = 1.2 / (cos((900 - vert) * BIG_DEG_TO_RAD));
+    R = beamLength(vert, m == g);
 	
     loc3[0] = x + R * -cos((900 + horz) * BIG_DEG_TO_RAD);
     loc3[2] = z + R * sin((900 + horz) * BIG_DEG_TO_RAD);

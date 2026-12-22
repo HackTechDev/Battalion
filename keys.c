@@ -221,6 +221,15 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if ((mode == PLAYMODE) && (choicesLeft > 0))
+	{
+	if (key == GLUT_KEY_UP)
+	    moveUpgrade(-1);
+	else if (key == GLUT_KEY_DOWN)
+	    moveUpgrade(1);
+	return;
+	}
+
     if ((mode == PLAYMODE) && !paused)
     {
         switch(key)
@@ -270,6 +279,16 @@ void processNormalKey(unsigned char key, int x, int y)
 	if ((key == 27) || (key == 13) || (key == 'o'))
 	    showSettings = 0;
 	return;
+	}
+
+    if ((mode == PLAYMODE) && (choicesLeft > 0))
+	{
+	if ((key == 13) || (key == ' ') || (translateKey(key, 0) == 'x'))
+	    chooseUpgrade(upgradeLine);
+	else if ((key >= '1') && (key <= '4'))
+	    chooseUpgrade(key - '1');
+	if (key != 27)
+	    return;
 	}
 
     key = translateKey(key, mode == DEMOMODE);
