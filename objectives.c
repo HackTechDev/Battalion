@@ -32,7 +32,7 @@ void startObjectives(int buildings)
 
 static int watched(void)
 {
-    return((mode == PLAYMODE) && !survivalGame);
+    return((mode == PLAYMODE) && !survivalGame && !duoGame);
 }
 
 /* one step; the boss does not count */

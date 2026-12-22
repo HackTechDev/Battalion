@@ -1,0 +1,38 @@
+# Un duel : le coup de patte du second joueur, puis sa mort
+4 press space
+5 press t
+5 press t
+5 check players = 2
+6 press 5
+7 press 6
+10 check duo = 2
+10 check monster = 5
+# le second se tourne vers le premier, avance et frappe
+20 press h
+80 release h
+80 press t
+110 release t
+111 check distance2 < 1.1
+111 set energy 100
+112 press c
+117 picture strike
+118 check energy < 97
+# le premier se tourne vers lui et tire
+120 press left
+161 release left
+162 second 100
+162 press enter
+185 check energy2 < 95
+186 release enter
+190 second 0
+192 check winner = 0
+290 check winner = 1
+290 check mode = 0
+295 picture won
+300 press space
+301 press t
+301 check players = 0
+303 press 7
+305 check duo = 0
+305 check energy2 = -1
+306 end

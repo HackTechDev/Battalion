@@ -88,7 +88,7 @@ static void burnTargets(struct projectile * flame)
     struct targetInfo * target;
 
     for (target = targets->next; target != NULL; target = target->next)
-	if ((flame->mine != &(target->monster)) && (target->monster.energyRemaining > 0) &&
+	if ((flame->mine != &(target->monster)) && !friends(flame->mine, &target->monster) && (target->monster.energyRemaining > 0) &&
 	    (target->monster.bottom < PLANEY + 0.5) &&
 	    (fabs(flame->x - target->x) <= target->monster.width + 0.15) &&
 	    (fabs(flame->z - target->z) <= target->monster.width + 0.15))
@@ -196,7 +196,7 @@ void updateProjectiles()
 		(px <= Googelon.width) && (pz <= Googelon.width) &&
 		(py <= Googelon.height) && (py >= Googelon.bottom))    
 		    {
-		    if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &Googelon)))
+		    if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &Googelon) && !friends(pproj->mine, &Googelon)))
 			{
 			Googelon.energyRemaining -= BLASTPOINTS;
 			monsterHit = 1;
@@ -223,7 +223,8 @@ void updateProjectiles()
 		    (qx >= (monsterX-thaMonster.width)) && (qz >= (monsterZ-thaMonster.width)) &&
 		    (qy <= thaMonster.height) && (qy >= thaMonster.bottom))    
 			{
-			if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &(temptarget->monster))))
+			if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &(temptarget->monster)) &&
+			     !friends(pproj->mine, &(temptarget->monster))))
 			    {
 			    temptarget->monster.energyRemaining -= BLASTPOINTS;
 			    monsterHit = 1;
@@ -1006,6 +1007,9 @@ void doUpdate()
     /****************************/
 
     Googelon.energyRemaining = shieldEnergy(Googelon.energyRemaining);
+
+    if (secondPlayer() != NULL)
+	lendEnergy(&Googelon, &secondPlayer()->monster);
 
     if (Googelon.energyRemaining > 0)
 	{

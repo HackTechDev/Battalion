@@ -516,7 +516,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
     while(temptarget != NULL)
 	{
-	if (temptarget->monster.monsterID != m->monsterID)
+	if ((temptarget->monster.monsterID != m->monsterID) && !friends(m, &temptarget->monster))
 	    {
 	    if ((temptarget->z - loc1[2]) == 0)
 		loc1[2] += NEARZERO; 
@@ -585,7 +585,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 /* check player's monster */
 /**************************/
 
-	if (g != m)
+	if ((g != m) && !friends(g, m))
 	    {
 	    if ((0 - loc1[2]) == 0)
 		loc1[2] += NEARZERO; 

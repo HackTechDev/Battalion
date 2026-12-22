@@ -45,6 +45,24 @@ La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, ave
 
 Une ville tirée au sort d'après la date : elle est la même pour tous les joueurs, avec la même météo et le même boss, et change chaque jour. La partie s'arrête quand elle est détruite. Le classement est celui du jour : il est effacé le lendemain.
 
+### À deux joueurs
+
+Dans le menu, `T` choisit entre **1 joueur**, **équipe** et **duel**. Le premier joueur prend son monstre, puis le second. La vue recule quand les monstres s'éloignent, jusqu'à 8 pas.
+
+| Action | Joueur 1 (marque jaune) | Joueur 2 (marque bleue) |
+|---|---|---|
+| Avancer, reculer, tourner | Flèches | `T` `G` `F` `H` |
+| Attaquer | `Entrée` | `X` |
+| Coup de queue | `L` | `C` |
+| Viser plus haut, plus bas | `I` `K` | `E` `D` |
+| Attraper et lancer | `J` | |
+| Attaque spéciale | `O` | |
+
+- **Équipe** : les monstres ne se blessent pas et le score est commun. Quand l'un n'a plus d'énergie, l'autre lui donne la moitié de la sienne, s'il lui en reste au moins 20. Si le second meurt, il revient dans la ville suivante ; la mort du premier termine la partie.
+- **Duel** : tous les coups sont permis. Le dernier debout gagne ; après la dernière ville, c'est le meilleur score.
+
+Les améliorations choisies entre deux villes profitent aux deux pour l'énergie et la vitesse. Il n'y a ni médaille, ni classement, ni sauvegarde à deux.
+
 ## Commandes
 
 ### Monstre

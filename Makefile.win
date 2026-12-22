@@ -111,3 +111,6 @@ savegame.o: savegame.c
 
 tutorial.o: tutorial.c
 	$(CC) -c tutorial.c -o tutorial.o $(CFLAGS)
+
+duo.o: duo.c
+	$(CC) -c duo.c -o duo.o $(CFLAGS)

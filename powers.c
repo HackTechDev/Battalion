@@ -296,7 +296,7 @@ static void updateWave(void)
 	    hitTree(tree, &Googelon, 3);
 
     for (target = targets->next; target != NULL; target = target->next)
-	if (!target->monster.monsterIsDead && waveReaches(target->x, target->z))
+	if (!friends(&Googelon, &target->monster) && !target->monster.monsterIsDead && waveReaches(target->x, target->z))
 	    {
 	    target->monster.energyRemaining -= WAVEDAMAGE;
 	    target->monster.hitByPlayer = 1;

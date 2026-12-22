@@ -192,6 +192,7 @@ static void showColumn(struct score * scores, float x)
 void showText(struct targetInfo * targets, float energy, int score,
 	    long winX, int paused,  int grabbed, int buildings)
     {
+    char duoText[40];
     float pixtoSpace;
     struct targetInfo * temptarget;
     float drop;
@@ -270,6 +271,8 @@ static float energyBar[4][3] = {
 		else
 		    glColor3fv(colorred); 
 		    
+		if (energy > MAXLIFE)
+		    energy = MAXLIFE;
 		energyBar[2][0] = energyBar[3][0] = energy / MAXLIFE * 3 - 4;
 	    
 
@@ -296,7 +299,15 @@ static float energyBar[4][3] = {
 	    glPushMatrix();
 		glTranslatef(-3.8,  4.4+drop,  0);
 		
-		switch(temptarget->monster.monster)
+		if (temptarget->monster.human)
+		    {
+		    if (duoGame == DUEL)
+			snprintf(duoText, sizeof(duoText), "%s: %d", T(player2), temptarget->monster.monsterScore);
+		    else
+			snprintf(duoText, sizeof(duoText), "%s", T(player2));
+		    DrawStr(strokeBase, duoText);
+		    }
+		else switch(temptarget->monster.monster)
 		    {
 		    case GOOGELON:  DrawStr(strokeBase,"Googelon");
 				    break;
@@ -908,6 +919,22 @@ static void showPlayerEffects(void)
     glColor3fv(colorwhite);
 }
 
+/* the keys of both players, at the beginning of the game */
+
+void showDuoHelp(int detail)
+{
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+    drawBox(-5, 2.6, -4.9, -3.1, detail);
+    glColor3f(1, 0.9, 0.1);
+    drawTextAt(-4.8, -3.55, T(duohelp1));
+    drawTextAt(-4.8, -4.0, T(duohelp2));
+    glColor3f(0.4, 0.8, 1);
+    drawTextAt(-4.8, -4.7, T(duohelp3));
+    glColor3fv(colorwhite);
+    glPopAttrib();
+}
+
 /* an advice for the first games, at the bottom left; | ends a line */
 
 void showHint(int hint, int detail)
@@ -1501,7 +1528,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-2.72,  1.75,  0);	
-	DrawStr(strokeBase, T(choosemonster));
+	DrawStr(strokeBase, secondChooses() ? T(choosesecond) : T(choosemonster));
     glPopMatrix();
 
     drawTextAt(-4.4, -0.5,  T(googelon));
@@ -1530,6 +1557,8 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	glColor3fv(colorwhite);
 	}
 
+    snprintf(textline, sizeof(textline), "t-%s", texts[TEXT_oneplayer + players][language]);
+    drawTextAt(2.0, -4.35, textline);
     snprintf(textline, sizeof(textline), "r-%s", T(keys));
     drawTextAt(2.0, -3.45, textline);
     snprintf(textline, sizeof(textline), "o-%s", T(settings));
@@ -1655,7 +1684,11 @@ static    float summaryBox[4][3] = {
     else
 	    strcpy(resultString, T(nothing));
 
-    if (victory)
+    if ((duoGame == DUEL) && (winner != 0))
+	{
+	 snprintf(monsterString, sizeof(monsterString), T(duelwon), winner, score, secondScore());
+	}
+    else if (victory)
 	{
 	 snprintf(monsterString, sizeof(monsterString), "%s %d", T(victory), score);
 	}

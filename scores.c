@@ -159,6 +159,13 @@ void loadModeScores(void)
 
 void recordScore(void)
 {
+    /* the score of two players cannot be compared with those of one */
+    if (duoGame)
+	{
+	loadModeScores();
+	return;
+	}
+
     updateScores(survivalGame ? survivalFullPath : dailyGame ? dailyFullPath : scorefullPath, Googelon.monster,
 		 Googelon.monsterScore, mode, playerName);
     loadModeScores();

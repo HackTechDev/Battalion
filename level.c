@@ -281,6 +281,8 @@ void loadLevel(int level)
     startObjectives(buildingsToDestroy);
     loadSky(level);
 
+    placeSecond();
+
     /* do not blend with the previous city */
     rememberStep();
     
@@ -374,6 +376,7 @@ void setPlayConditions()
 	startCity = reachedCity;
 
     currentLevel = (mode == PLAYMODE) ? startCity : 0;
+    startDuo();
     dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);
     if (dailyGame)
 	{
@@ -404,6 +407,7 @@ void setPlayConditions()
 	    buildingBoomSoFarCounter = 0;
 
     Googelon = resetMonsterParameters(Googelon);
+    Googelon.human = (duoGame != ONEPLAYER);
     resetPowers();
     resetUpgrades((mode == PLAYMODE) ? currentLevel : 0);
 
@@ -461,6 +465,7 @@ void addRandomTarget()
 	/* reset general monster parmeters  */
 	/************************************/
     
+	newMonster.human = 0;
 	newMonster = resetMonsterParameters(newMonster);
 	
 	newMonster.energyRemaining = MAXLIFE / 2;	

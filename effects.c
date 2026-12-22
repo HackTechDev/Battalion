@@ -112,7 +112,13 @@ void showMiniMap(void)
 
     glColor3f(1, 0.3, 1);
     for (target = targets->next; target != NULL; target = target->next)
-	mapPoint(target->x, target->z, 0.055);
+	{
+	if (target->monster.human)
+	    glColor3f(0.2, 0.7, 1);
+	else
+	    glColor3f(1, 0.3, 1);
+	mapPoint(target->x, target->z, target->monster.human ? 0.08 : 0.055);
+	}
 
     glEnd();
 

@@ -83,6 +83,36 @@ static double moved(void)
     return(fabs(globalxshift) + fabs(globalzshift));
 }
 
+static double p2(int what)
+{
+    struct targetInfo * t = secondPlayer();
+
+    if (t == NULL)
+	return -1;
+    return (what == 0) ? t->monster.energyRemaining : (what == 1) ? hypot(t->x, t->z) :
+	   (what == 2) ? t->monster.headHorzRotate : t->monster.beamOn;
+}
+
+static double energy2Now(void)
+{
+    return p2(0);
+}
+
+static double distance2Now(void)
+{
+    return p2(1);
+}
+
+static double heading2Now(void)
+{
+    return p2(2);
+}
+
+static double beam2Now(void)
+{
+    return p2(3);
+}
+
 static double hintNow(void)
 {
     return currentHint();
@@ -371,6 +401,11 @@ static void run(char * line)
 	    addBoom(x, PLANEY + 0.1, z, NULL);
 	else
 	    printf("FAIL step %d: nothing to bomb\n", step), failures++;
+	}
+    else if (!strcmp(cmd, "second"))	/* second <energy>: that of the second player */
+	{
+	if (secondPlayer() != NULL)
+	    secondPlayer()->monster.energyRemaining = atof(a);
 	}
     else if (!strcmp(cmd, "tree"))	/* tree <x> <z> */
 	{

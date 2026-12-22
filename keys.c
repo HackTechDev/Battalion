@@ -16,6 +16,7 @@ void demoKeys(int key)
 	{
 	case ' ':  
             showOptions = 1;
+            forgetChoice();
 			break;
 			
 	case 'e':
@@ -37,6 +38,10 @@ void demoKeys(int key)
 			    continueGame();
 			break;
 
+	case 't':	if (showOptions)
+			    changePlayers();
+			break;
+
 	case 'b':	if (showOptions)
 			    {
 			    gameMode = (gameMode + 1) % NUMGAMEMODES;
@@ -56,40 +61,22 @@ void demoKeys(int key)
 			    }
 			break;
 
-	case '6':	mode = PLAYMODE;
-			    showOptions = 0;
-			    Googelon.monster = GOOGELON;
-			    setPlayConditions();
+	case '6':	chooseMonster(GOOGELON);
 			    break;
 
-	case '7':	mode = PLAYMODE;
-			    showOptions = 0;
-			    Googelon.monster = TECHS;
-			    setPlayConditions();
+	case '7':	chooseMonster(TECHS);
 			    break;
 
-	case '8':	mode = PLAYMODE;
-			    showOptions = 0;
-			    Googelon.monster = VAPOUR;
-			    setPlayConditions();
+	case '8':	chooseMonster(VAPOUR);
 			    break;
 
-	case '9':	mode = PLAYMODE;
-			    showOptions = 0;
-			    Googelon.monster = FLUTTER;
-			    setPlayConditions();
+	case '9':	chooseMonster(FLUTTER);
 			    break;
 
-	case '5':	mode = PLAYMODE;
-			    showOptions = 0;
-			    Googelon.monster = ARACHNA;
-			    setPlayConditions();
+	case '5':	chooseMonster(ARACHNA);
 			    break;
 
-	case '0':	mode = PLAYMODE;
-			    showOptions = 0;
-			    Googelon.monster = MEKAGON;
-			    setPlayConditions();
+	case '0':	chooseMonster(MEKAGON);
 			    break;
 			    
 	}
@@ -161,7 +148,15 @@ static int arrowOf(int code)
 }
 void releaseNormalKey(unsigned char key, int x, int y)
 {
-    key = translateKey(key, 0);
+    /* the original key of the first player, or nothing to do */
+    if (duoKey(key, 0))
+	{
+	if (duoKey(key, 0) == 1)
+	    return;
+	key = duoKey(key, 0);
+	}
+    else
+	key = translateKey(key, 0);
 
     if (arrowOf(key))
 	{
@@ -299,6 +294,13 @@ void processNormalKey(unsigned char key, int x, int y)
 	    chooseUpgrade(key - '1');
 	if (key != 27)
 	    return;
+	}
+
+    if (duoKey(key, 1))
+	{
+	if ((duoKey(key, 1) != 1) && !paused)
+	    playNoPauseKeys(duoKey(key, 1));
+	return;
 	}
 
     key = translateKey(key, mode == DEMOMODE);
@@ -481,7 +483,7 @@ void playNoPauseKeys(int key)
 			    saveSettings();
 			    break;
 
-    case 'f':	startStrike();
+    case 'f':	startStrike(0);
 			    break;
 
     case 'g':	grabOrThrow();

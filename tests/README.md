@@ -25,6 +25,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `build forme x z` | Ajoute un bâtiment |
 | `tree x z`, `tank type x z` | Ajoute un arbre, ou un véhicule immobile |
 | `bomb n` | Fait exploser une voiture (0), un passant (1) ou le train (2) |
+| `second énergie` | Change l'énergie du second joueur |
 | `hit forme force` | Frappe tous les bâtiments de cette forme, comme le joueur |
 | `item type x z` | Pose un bonus : 0 énergie, 1 vitesse, 2 bouclier |
 | `fillpower` | Remplit la jauge de l'attaque spéciale |

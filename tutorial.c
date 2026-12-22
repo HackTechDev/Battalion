@@ -41,7 +41,7 @@ static int followed(void)
 	case HINTMOVE:	    return(Googelon.moveCount > startMoves + 8);
 	case HINTTURN:	    return(abs((int) Googelon.headHorzRotate - startHeading) > 250);
 	case HINTFIRE:	    return(Googelon.beamOn && (hintTime > 15));
-	case HINTSTRIKE:    return(strikeAngle(1) > 0);
+	case HINTSTRIKE:    return(strikeAngle(0, 1) > 0);
 	case HINTGRAB:	    return(holding());
 	case HINTVEHICLES:  return((hintTime > HINTREAD) && (vehiclesDestroyed() > startVehicles));
 	case HINTPOWER:	    return(powerGauge() < FULLPOWER);
@@ -53,7 +53,7 @@ static int followed(void)
 
 void updateTutorial(void)
 {
-    if (!tutorial || (mode != PLAYMODE) || Googelon.monsterIsDead ||
+    if (!tutorial || (duoGame != ONEPLAYER) || (mode != PLAYMODE) || Googelon.monsterIsDead ||
 	(levelStartCount > 0) || (levelEndCount > 0) || (bossCount > 0))
 	return;
 
@@ -91,7 +91,7 @@ void updateTutorial(void)
 
 int currentHint(void)
 {
-    if (!tutorial || (mode != PLAYMODE) || (hintTime < 0) || Googelon.monsterIsDead ||
+    if (!tutorial || (duoGame != ONEPLAYER) || (mode != PLAYMODE) || (hintTime < 0) || Googelon.monsterIsDead ||
 	(levelStartCount > 0) || (levelEndCount > 0) || (bossCount > 0) || (choicesLeft > 0))
 	return(-1);
     return(hint);

@@ -378,8 +378,8 @@ void updateTargets()
 
 	    if (!blocked)
 		{
-		temptarget->z += cos(mAngle) * thaMonster.speed;
-		temptarget->x += sin(mAngle) * thaMonster.speed;
+		temptarget->z += cos(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1);
+		temptarget->x += sin(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1);
 		}
 	}
 
@@ -442,12 +442,14 @@ void updateTargets()
 	/* update energy */
 	/*****************/
 		
+	lendEnergy(&thaMonster, &Googelon);
+
 	if (thaMonster.energyRemaining > 0)
 	    {
 	    thaMonster.energyRemaining += thaMonster.regenRate;
 		    
-	    if (thaMonster.energyRemaining > MAXLIFE)
-		thaMonster.energyRemaining = MAXLIFE;
+	    if (thaMonster.energyRemaining > (thaMonster.human ? maxEnergy() : MAXLIFE))
+		thaMonster.energyRemaining = thaMonster.human ? maxEnergy() : MAXLIFE;
     
 	    thaMonster.rot1 = cos(thaMonster.moveCount) * 0.02;
 	    thaMonster.rot2 = sin(thaMonster.moveCount) * 0.05;

@@ -518,6 +518,7 @@ struct monsterInfo
 	int monsterBack;	    /* is the monster going backward? */
 	int monsterMoving;	    /* is the monster moving? */
 	int hitByPlayer;	    /* has the player hit this rival? */
+	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
 #ifdef SOUND
     ALuint source;
 #endif
@@ -797,7 +798,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervboc"
+#define MENUKEYS	" ervboct"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -851,6 +852,29 @@ int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
 
+/* two players, see duo.c */
+enum duo { ONEPLAYER, COOPERATION, DUEL, NUMDUOS };
+extern int players, duoGame, winner;
+void changePlayers(void);
+int  secondChooses(void);
+void forgetChoice(void);
+void chooseMonster(int monster);
+struct targetInfo * secondPlayer(void);
+int  friends(struct monsterInfo * a, struct monsterInfo * b);
+void startDuo(void);
+void placeSecond(void);
+void driveSecond(struct monsterInfo * m);
+void lendEnergy(struct monsterInfo * poor, struct monsterInfo * rich);
+void updateDuo(void);
+void endOfDuo(void);
+int  secondScore(void);
+int  duoHelp(void);
+int  duoKey(int key, int down);
+float duoDistance(void);
+void centerDuo(void);
+void drawMarks(void);
+void showDuoHelp(int detail);
+
 /* advice for the first games, see tutorial.c; same order as the hint_ texts */
 enum hint { HINTMOVE, HINTTURN, HINTFIRE, HINTBUILDINGS, HINTVEHICLES, HINTENERGY,
 	    HINTSTRIKE, HINTGRAB, HINTITEMS, HINTPOWER, NUMHINTS };
@@ -887,10 +911,10 @@ void halo(float x, float y, float z, float radius, float r, float g, float b);
 
 /* attacks of the body, see melee.c */
 void  forgetMelee(void);
-void  startStrike(void);
+void  startStrike(int who);
 void  updateMelee(void);
-float strikeAngle(float still);
-void  drawStrike(float still);
+float strikeAngle(int who, float still);
+void  drawStrike(int who, float x, float z, int heading, float still);
 void  forgetThrow(void);
 int   holding(void);
 void  grabOrThrow(void);

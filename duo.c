@@ -1,0 +1,362 @@
+/*
+ * duo.c
+ * two players on the same keyboard, together or against each other: the
+ * second one plays one of the targets
+ */
+
+#include <ctype.h>
+
+#include "game.h"
+
+int players;		    /* a setting: see enum duo */
+int duoGame;		    /* the same for the current game */
+int winner;		    /* of a duel: 1, 2, or 0 as long as nobody has won */
+
+#define LEASH	    8.0	    /* the players must stay on the same screen */
+#define HELPTIME    250	    /* steps */
+#define LENDENERGY  20	    /* energy that a player needs to help the other one */
+
+static struct monsterInfo second;   /* follows from one city to the next */
+static int firstMonster = -1;	    /* chosen by the first player in the menu */
+static int control;		    /* keys held by the second player, as keycontrol */
+static int helpTime;
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the menu                                                         */
+
+void changePlayers(void)
+{
+    players = (players + 1) % NUMDUOS;
+    firstMonster = -1;
+    saveSettings();
+}
+
+/* is the second player choosing a monster? */
+
+int secondChooses(void)
+{
+    return((players != ONEPLAYER) && (firstMonster >= 0));
+}
+
+void forgetChoice(void)
+{
+    firstMonster = -1;
+}
+
+void chooseMonster(int monster)
+{
+    if ((players != ONEPLAYER) && (firstMonster < 0))
+	{
+	firstMonster = monster;
+	showOptions = 1;
+	return;
+	}
+
+    if (players != ONEPLAYER)
+	{
+	second.monster = monster;
+	monster = firstMonster;
+	firstMonster = -1;
+	}
+
+    mode = PLAYMODE;
+    showOptions = 0;
+    Googelon.monster = monster;
+    setPlayConditions();
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+struct targetInfo * secondPlayer(void)
+{
+    struct targetInfo * t;
+
+    if (duoGame == ONEPLAYER)
+	return(NULL);
+    for (t = targets->next; t != NULL; t = t->next)
+	if (t->monster.human)
+	    return(t);
+    return(NULL);
+}
+
+/* the weapons of these monsters do not hurt each other */
+
+int friends(struct monsterInfo * a, struct monsterInfo * b)
+{
+    return((duoGame == COOPERATION) && (a != NULL) && (b != NULL) && a->human && b->human);
+}
+
+/* before the first city is loaded */
+
+void startDuo(void)
+{
+    duoGame = (mode == PLAYMODE) ? players : ONEPLAYER;
+    winner = 0;
+    control = 0;
+    helpTime = (duoGame == ONEPLAYER) ? 0 : HELPTIME;
+    if (duoGame == ONEPLAYER)
+	return;
+
+    second = resetMonsterParameters(second);
+    second.human = 2;
+}
+
+/* a city is loaded: the second monster comes in it, beside the first one */
+
+void placeSecond(void)
+{
+    struct targetInfo * t;
+    struct tree * tree;
+    float angle, x = 0, z = 0;
+    int i, isFree = 0;
+
+    if (duoGame == ONEPLAYER)
+	return;
+
+    /* it comes back if it was dead */
+    if (second.monsterIsDead || (second.energyRemaining <= 0))
+	{
+	i = second.monsterScore;
+	second = resetMonsterParameters(second);
+	second.monsterScore = i;
+	second.energyRemaining = MAXLIFE / 2;
+	}
+
+    for (i = 0; (i < 12) && !isFree; i++)
+	{
+	angle = PI / 2 + i * TWOPI / 12;
+	x = 1.5 * sin(angle);
+	z = 1.5 * cos(angle);
+	isFree = 1;
+	for (tree = treelist->next; tree != NULL; tree = tree->next)
+	    if ((tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < 0.8))
+		isFree = 0;
+	}
+    if (!isFree)
+	{
+	x = 1.5;
+	z = 0;
+	}
+
+    t = (struct targetInfo *) calloc(1, sizeof(struct targetInfo));
+    if (t == NULL)
+	return;
+    t->monster = second;
+    t->net_clientFrom = COMPUTER_MONSTER;
+    t->x = x;
+    t->z = z;
+    setMotion(&t->motion, x, 0, z);
+    t->oldHorz = t->monster.headHorzRotate;
+    t->oldVert = t->monster.headVertRotate;
+    t->next = targets->next;
+    targets->next = t;
+}
+
+/* instead of the autopilot; the turns do not cost energy */
+
+void driveSecond(struct monsterInfo * m)
+{
+    if (paused || m->monsterIsDead || (mode != PLAYMODE))
+	return;
+
+    if (control & KEY_LEFT)
+	m->headHorzRotate += (int) (0.5 * m->xspeed);
+    if (control & KEY_RIGHT)
+	m->headHorzRotate -= (int) (0.5 * m->xspeed);
+    if (control & (KEY_LEFT | KEY_RIGHT))
+	m->monsterMoving = 1;
+    if (control & KEY_UP)
+	m->headVertRotate -= 15;
+    if (control & KEY_DOWN)
+	m->headVertRotate += 15;
+
+    m->monsterGo = (control & KEY_FORW) != 0;
+    m->monsterBack = !m->monsterGo && (control & KEY_BACK);
+    m->beamOn = (control & KEY_FIRE) != 0;
+}
+
+/* in cooperation, nobody dies as long as the other one can help */
+
+void lendEnergy(struct monsterInfo * poor, struct monsterInfo * rich)
+{
+    if (!friends(poor, rich) || (poor->energyRemaining > 0) || poor->monsterIsDead ||
+	rich->monsterIsDead || (rich->energyRemaining < LENDENERGY))
+	return;
+
+    poor->energyRemaining = rich->energyRemaining = rich->energyRemaining / 2;
+#ifdef SOUND
+    doSoundAt(getFreeSource(), ITEMSOUND, AL_FALSE, 0, 0, 0);
+#endif
+}
+
+static void endDuel(int who)
+{
+    winner = who;
+    if (who == 1)
+	{
+	/* the first monster is still alive */
+	victory = 1;
+	mode = DEMOMODE;
+	view = OMNISCIENTVIEW;
+	Googelon.beamOn = 0;
+	}
+}
+
+/* one step, after everything has moved */
+
+void updateDuo(void)
+{
+    struct targetInfo * t = secondPlayer();
+    float d;
+
+    if ((duoGame == ONEPLAYER) || victory)
+	return;
+
+    if (helpTime > 0)
+	helpTime -= 1;
+
+    if (t != NULL)
+	{
+	d = hypot(t->x, t->z);
+	if (d > LEASH)
+	    {
+	    t->x *= LEASH / d;
+	    t->z *= LEASH / d;
+	    }
+
+	/* only one score when they play together */
+	if (duoGame == COOPERATION)
+	    {
+	    if (mode == PLAYMODE)
+		Googelon.monsterScore += t->monster.monsterScore;
+	    t->monster.monsterScore = 0;
+	    }
+	second = t->monster;
+	}
+
+    if ((duoGame == DUEL) && (winner == 0))
+	{
+	if (Googelon.monsterIsDead)
+	    endDuel(2);
+	else if (second.monsterIsDead && (second.timeDead > 30))
+	    endDuel(1);
+	}
+}
+
+/* the last city is destroyed: the best score wins the duel */
+
+void endOfDuo(void)
+{
+    if ((duoGame == DUEL) && (winner == 0))
+	winner = (second.monsterScore > Googelon.monsterScore) ? 2 : 1;
+}
+
+int secondScore(void)
+{
+    return(second.monsterScore);
+}
+
+int duoHelp(void)
+{
+    return((helpTime > 0) && (mode == PLAYMODE));
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* The keyboard is shared: the first player has the arrows and the  */
+/* right hand side of the letters, the second one the left hand     */
+/* side. Returns 0 if the key belongs to nobody, 1 if it was the    */
+/* second player's, or the original key for the first one.          */
+
+int duoKey(int key, int down)
+{
+    static const struct { int key, original; } first[] = {
+	{13, 'x'}, {'i', 'a'}, {'k', 'z'}, {'l', 'f'}, {'j', 'g'}, {'o', 'c'}, {0, 0}};
+    static const struct { int key, bit; } other[] = {
+	{'t', KEY_FORW}, {'g', KEY_BACK}, {'f', KEY_LEFT}, {'h', KEY_RIGHT},
+	{'e', KEY_UP}, {'d', KEY_DOWN}, {'x', KEY_FIRE}, {0, 0}};
+    int i;
+
+    if ((duoGame == ONEPLAYER) || (mode != PLAYMODE))
+	return(0);
+
+    key = tolower(key);
+
+    for (i = 0; first[i].key != 0; i++)
+	if (first[i].key == key)
+	    return(first[i].original);
+
+    for (i = 0; other[i].key != 0; i++)
+	if (other[i].key == key)
+	    {
+	    if (down)
+		control |= other[i].bit;
+	    else
+		control &= ~other[i].bit;
+	    return(1);
+	    }
+
+    if (key == 'c')
+	{
+	if (down && !paused)
+	    startStrike(1);
+	return(1);
+	}
+    return(0);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+/* called after the rotations of the view from above: the middle of the */
+/* screen is between the two monsters, and farther when they are apart   */
+
+float duoDistance(void)
+{
+    struct targetInfo * t = secondPlayer();
+
+    return((t == NULL) ? 0 : 0.6 * hypot(t->x, t->z));
+}
+
+void centerDuo(void)
+{
+    struct targetInfo * t = secondPlayer();
+
+    if (t != NULL)
+	glTranslatef(-t->x / 2, 0, -t->z / 2);
+}
+
+static void drawMark(float x, float z, float height, float r, float g, float b)
+{
+    int i;
+
+    glPushMatrix();
+    glTranslatef(x, height + 0.35 + 0.05 * sin(mainCounter * 0.2), z);
+    glRotatef(mainCounter * 5, 0, 1, 0);
+    glBegin(GL_TRIANGLES);
+    for (i = 0; i < 4; i++)
+	{
+	glColor3f(r * (1 - i * 0.12), g * (1 - i * 0.12), b * (1 - i * 0.12));
+	glVertex3f(0, -0.2, 0);
+	glVertex3f(0.12 * cos(i * PI / 2), 0.06, 0.12 * sin(i * PI / 2));
+	glVertex3f(0.12 * cos((i + 1) * PI / 2), 0.06, 0.12 * sin((i + 1) * PI / 2));
+	}
+    glEnd();
+    glPopMatrix();
+}
+
+/* a mark over each player: yellow for the first one, blue for the second */
+
+void drawMarks(void)
+{
+    struct targetInfo * t = secondPlayer();
+
+    if ((duoGame == ONEPLAYER) || (mode != PLAYMODE))
+	return;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    if ((view != MONSTERVIEW) && !Googelon.monsterIsDead)
+	drawMark(0, 0, Googelon.height, 1, 0.9, 0.1);
+    if ((t != NULL) && !t->monster.monsterIsDead)
+	drawMark(t->x, t->z, t->monster.height, 0.2, 0.7, 1);
+    glPopAttrib();
+}

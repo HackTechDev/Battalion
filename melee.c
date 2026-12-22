@@ -10,27 +10,39 @@
 #define STRIKEHIT   5	    /* step when it hits */
 #define STRIKERANGE 1.2
 
-static int strikeTime;	    /* steps since the start of the strike, 0 = none */
+static int strikeTime[2];   /* steps since the start of the strike of each player, 0 = none */
 
 void forgetMelee(void)
 {
-    strikeTime = 0;
+    strikeTime[0] = strikeTime[1] = 0;
 }
 
-/* a turn on itself, tail, wings or claws forward: it costs no energy */
+/* a turn on itself, tail, wings or claws forward: it costs no energy; */
+/* who is 0, or 1 for the second player                                */
 
-void startStrike(void)
+void startStrike(int who)
 {
-    if ((strikeTime > 0) || Googelon.monsterIsDead)
+    struct targetInfo * second = secondPlayer();
+    struct monsterInfo * m = &Googelon;
+
+    if (who == 1)
+	{
+	if (second == NULL)
+	    return;
+	m = &second->monster;
+	}
+    if ((strikeTime[who] > 0) || m->monsterIsDead)
 	return;
 
-    strikeTime = 1;
+    strikeTime[who] = 1;
 #ifdef SOUND
-    doSoundAt(getFreeSource(), SWIPE, AL_FALSE, 0, 0, 0);
+    doSoundAt(getFreeSource(), SWIPE, AL_FALSE, who ? second->x : 0, 0, who ? second->z : 0);
 #endif
 }
 
-static void strike(void)
+/* the monster m, which is in x, z, strikes what is around it */
+
+static void strike(struct monsterInfo * m, float x, float z)
 {
     struct tree * tree;
     struct tank * tank;
@@ -38,59 +50,77 @@ static void strike(void)
     int i, force;
 
     /* the heavy ones hit harder */
-    force = ((Googelon.monster == GOOGELON) || (Googelon.monster == MEKAGON)) ? 2 : 1;
+    force = ((m->monster == GOOGELON) || (m->monster == MEKAGON)) ? 2 : 1;
 
     for (tree = treelist->next; tree != NULL; tree = tree->next)
-	if ((tree->type <= 1) && (tree->treeshape != 33) && (hypot(tree->x, tree->z) < STRIKERANGE))
-	    hitTree(tree, &Googelon, force);
+	if ((tree->type <= 1) && (tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < STRIKERANGE))
+	    hitTree(tree, m, force);
 
     for (tank = tanklist->next; tank != NULL; tank = tank->next)
-	if ((hypot(tank->x, tank->z) < STRIKERANGE) && (tank->y < PLANEY + 1.6))
-	    hitTank(tank, 3 * force, &Googelon);
+	if ((hypot(tank->x - x, tank->z - z) < STRIKERANGE) && (tank->y < PLANEY + 1.6))
+	    hitTank(tank, 3 * force, m);
 
     for (target = targets->next; target != NULL; target = target->next)
-	if (!target->monster.monsterIsDead && (hypot(target->x, target->z) < STRIKERANGE))
+	if ((&target->monster != m) && !friends(m, &target->monster) && !target->monster.monsterIsDead &&
+	    (hypot(target->x - x, target->z - z) < STRIKERANGE))
 	    {
 	    target->monster.energyRemaining -= 3 * force;
-	    target->monster.hitByPlayer = 1;
+	    if (m == &Googelon)
+		target->monster.hitByPlayer = 1;
 	    for (i = 0; i < 3 * force; i++)
-		addScore(MONSTER, &Googelon);
+		addScore(MONSTER, m);
 	    }
+
+    /* a duel */
+    if ((m != &Googelon) && !friends(m, &Googelon) && !Googelon.monsterIsDead && (hypot(x, z) < STRIKERANGE))
+	{
+	Googelon.energyRemaining -= 3 * force;
+	for (i = 0; i < 3 * force; i++)
+	    addScore(MONSTER, m);
+	}
 }
 
 void updateMelee(void)
 {
-    if (strikeTime == 0)
-	return;
+    struct targetInfo * second = secondPlayer();
+    int who;
 
-    strikeTime += 1;
-    if (strikeTime == STRIKEHIT)
-	strike();
-    if (strikeTime > STRIKETIME + STRIKEREST)
-	strikeTime = 0;
+    for (who = 0; who < 2; who++)
+	{
+	if (strikeTime[who] == 0)
+	    continue;
+
+	strikeTime[who] += 1;
+	if ((strikeTime[who] == STRIKEHIT) && (who == 0))
+	    strike(&Googelon, 0, 0);
+	if ((strikeTime[who] == STRIKEHIT) && (who == 1) && (second != NULL))
+	    strike(&second->monster, second->x, second->z);
+	if (strikeTime[who] > STRIKETIME + STRIKEREST)
+	    strikeTime[who] = 0;
+	}
 }
 
 /* how much the monster has turned on itself, in degrees; still is the */
 /* part of the current step                                            */
 
-float strikeAngle(float still)
+float strikeAngle(int who, float still)
 {
-    float t = strikeTime - 1 + still;
+    float t = strikeTime[who] - 1 + still;
 
-    if ((strikeTime == 0) || (t >= STRIKETIME))
+    if ((strikeTime[who] == 0) || (t >= STRIKETIME))
 	return(0);
     return(360 * t / STRIKETIME);
 }
 
 /* the trail of its tail */
 
-void drawStrike(float still)
+void drawStrike(int who, float x, float z, int heading, float still)
 {
-    float angle = (strikeAngle(still) + 180) * PI / 180 + Googelon.headHorzRotate * BIG_DEG_TO_RAD;
+    float angle = (strikeAngle(who, still) + 180) * PI / 180 + heading * BIG_DEG_TO_RAD;
     float a;
     int i;
 
-    if ((strikeAngle(still) == 0) || (lod < 0))
+    if ((strikeAngle(who, still) == 0) || (lod < 0))
 	return;
 
     glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_LIGHTING_BIT);
@@ -104,9 +134,9 @@ void drawStrike(float still)
 	{
 	a = angle - i * 0.17;
 	glColor4f(1, 1, 0.8, 0.75 * (1 - i / 12.0));
-	glVertex3f(STRIKERANGE * sin(a), PLANEY + 0.3, STRIKERANGE * cos(a));
+	glVertex3f(x + STRIKERANGE * sin(a), PLANEY + 0.3, z + STRIKERANGE * cos(a));
 	glColor4f(1, 1, 0.8, 0);
-	glVertex3f(0.6 * sin(a), PLANEY + 0.35, 0.6 * cos(a));
+	glVertex3f(x + 0.6 * sin(a), PLANEY + 0.35, z + 0.6 * cos(a));
 	}
     glEnd();
 
@@ -254,7 +284,7 @@ static int hitsSomething(float x, float y, float z)
 	    return(1);
 
     for (target = targets->next; target != NULL; target = target->next)
-	if (!target->monster.monsterIsDead && (hypot(target->x - x, target->z - z) < 0.5) &&
+	if (!friends(&Googelon, &target->monster) && !target->monster.monsterIsDead && (hypot(target->x - x, target->z - z) < 0.5) &&
 	    (y < target->monster.height))
 	    return(1);
     return(0);
@@ -276,7 +306,7 @@ static void crash(float x, float y, float z)
 	    hitTank(tank, THROWPOWER, &Googelon);
 
     for (target = targets->next; target != NULL; target = target->next)
-	if (!target->monster.monsterIsDead && (hypot(target->x - x, target->z - z) < THROWBLAST))
+	if (!friends(&Googelon, &target->monster) && !target->monster.monsterIsDead && (hypot(target->x - x, target->z - z) < THROWBLAST))
 	    {
 	    target->monster.energyRemaining -= THROWPOWER;
 	    target->monster.hitByPlayer = 1;

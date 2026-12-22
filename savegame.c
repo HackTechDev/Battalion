@@ -59,7 +59,7 @@ void saveGame(void)
     FILE * f;
     int i;
 
-    if ((mode != PLAYMODE) || survivalGame || dailyGame || Googelon.monsterIsDead)
+    if ((mode != PLAYMODE) || survivalGame || dailyGame || duoGame || Googelon.monsterIsDead)
 	return;
 
     saved.city = currentLevel;
@@ -117,13 +117,14 @@ int savedScore(void)
 
 void continueGame(void)
 {
-    int chosenMode = gameMode, chosenCity = startCity;
+    int chosenMode = gameMode, chosenCity = startCity, chosenPlayers = players;
 
     if (!available)
 	return;
 
     /* the choices of the menu stay as they were */
     gameMode = GAMECAMPAIGN;
+    players = ONEPLAYER;
     startCity = saved.city;
     if (reachedCity < saved.city)
 	reachedCity = saved.city;
@@ -136,6 +137,7 @@ void continueGame(void)
 
     gameMode = chosenMode;
     startCity = chosenCity;
+    players = chosenPlayers;
 
     Googelon.monsterScore = saved.score;
     memcpy(upgrades, saved.upgrades, sizeof(saved.upgrades));

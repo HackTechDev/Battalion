@@ -47,6 +47,7 @@ static const struct
 	{"language",	&language,	0, NUMLANGUAGES - 1},
 	{"survival",	&gameMode,	0, NUMGAMEMODES - 1},	/* see enum gamemode */
 	{"tutorial",	&tutorial,	0, 1},
+	{"players",	&players,	0, NUMDUOS - 1},	/* see enum duo */
 	{"daily_date",	&dailyDate,	0, 99999999},
 	{"minimap",	&miniMap,	0, 1},
 	{"city_start",	&startCity,	0, 98},

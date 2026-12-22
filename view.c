@@ -705,11 +705,17 @@ void doDrawing (int eyeball)
     if (!paused)
 	shakeCamera(blend);
 
+    if (view == OMNISCIENTVIEW)
+	glTranslatef(0, 0, -duoDistance());
+
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
 
     if (yrot != 0)
     	glRotatef(0.1 * yrot, 0,1,0);
+
+    if (view == OMNISCIENTVIEW)
+	centerDuo();
 
     aimMiniMap();
 
@@ -833,7 +839,17 @@ void doDrawing (int eyeball)
     /**********************************/
     
     for(temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
-	drawAMonster(temptarget->x, temptarget->monster, temptarget->z, 1,view);
+	if (temptarget->monster.human)
+	    {
+	    glPushMatrix();
+	    glTranslatef(temptarget->x, 0, temptarget->z);
+	    glRotatef(strikeAngle(1, still), 0, 1, 0);
+	    glTranslatef(-temptarget->x, 0, -temptarget->z);
+	    drawAMonster(temptarget->x, temptarget->monster, temptarget->z, 1,view);
+	    glPopMatrix();
+	    }
+	else
+	    drawAMonster(temptarget->x, temptarget->monster, temptarget->z, 1,view);
 
 
     /**********************************/ 
@@ -841,10 +857,14 @@ void doDrawing (int eyeball)
     /**********************************/
 
     glPushMatrix();
-    glRotatef(strikeAngle(still), 0, 1, 0);
+    glRotatef(strikeAngle(0, still), 0, 1, 0);
     drawAMonster(0, Googelon, 0, 0,view);
     glPopMatrix();
-    drawStrike(still);
+    temptarget = secondPlayer();
+    drawStrike(0, 0, 0, Googelon.headHorzRotate, still);
+    if (temptarget != NULL)
+	drawStrike(1, temptarget->x, temptarget->z, temptarget->monster.headHorzRotate, still);
+    drawMarks();
     drawThrow(still);
 
     /**********************************/
@@ -985,6 +1005,8 @@ textLineWidth = 1.01;
 
 	if (mode == PLAYMODE)
 	    {
+	    if (duoHelp())
+		showDuoHelp(lod);
 	    if (currentHint() >= 0)
 		showHint(currentHint(), lod);
 	    showEffects();

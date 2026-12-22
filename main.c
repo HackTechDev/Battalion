@@ -903,6 +903,7 @@ static void stepGame(void)
                     {
                         /* that was the last city: the player wins */
                         victory = 1;
+                        endOfDuo();
                         forgetSave();
                         recordScore();
                         mode = DEMOMODE;
@@ -1061,7 +1062,12 @@ static void stepGame(void)
                  Googelon = autopilot(0, 0, Googelon);
              
              for(temptarget = targets->next; temptarget != NULL; temptarget = temptarget->next)
-                 temptarget->monster = autopilot(temptarget->x, temptarget->z, temptarget->monster);
+                 {
+                 if (temptarget->monster.human)
+                     driveSecond(&temptarget->monster);
+                 else
+                     temptarget->monster = autopilot(temptarget->x, temptarget->z, temptarget->monster);
+                 }
              
              /**********************************/
              /* update everything              */
@@ -1083,6 +1089,7 @@ static void stepGame(void)
              {
 	             doUpdate();
 	             updatePowers();
+	             updateDuo();
 	             updateMelee();
 	             updateTutorial();
 	             updateThrow();
