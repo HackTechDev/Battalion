@@ -67,6 +67,7 @@ static struct
 	{"key_right",	  CODERIGHT,   0},
 	{"key_fire",	  'x', 'x'},
 	{"key_special",	  'c', 'c'},
+	{"key_second",	  'v', 'v'},
 	{"key_melee",	  'f', 'f'},
 	{"key_grab",	  'g', 'g'},
 	{"key_lookup",	  'a', 'a'},

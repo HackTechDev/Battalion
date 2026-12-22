@@ -816,6 +816,7 @@ void doDrawing (int eyeball)
     /* draw the special attack        */
     /**********************************/
 
+    drawSecond(blend);
     if (getWave(still, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
 	drawWave(waveX + scrollX, waveZ + scrollZ, waveRadius, waveDirection, waveAngle, lod);
 

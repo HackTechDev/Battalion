@@ -492,6 +492,9 @@ void playNoPauseKeys(int key)
     case 'c':	startPower();
 			    break;
 
+    case 'v':	startSecond();
+			    break;
+
     case 'x': 
     case 'X':
                 keycontrol |= KEY_FIRE; 

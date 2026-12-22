@@ -1,0 +1,22 @@
+# Seconde attaque de googelon : le souffle brûle ce qui est devant lui
+3 press 6
+4 set tutorial 0
+64 fillpower
+65 press v
+67 check secondtime = -1
+67 check power = 100
+70 evolve 2
+80 check secondtime = 0
+100 set energy 50
+100 set score 0
+109 army 0 0 2.5
+109 army 0 0.5 1.8
+110 press v
+112 check secondtime > 30
+112 check power = 0
+114 press c
+130 picture attack
+157 show score
+157 show energy
+157 check score > 50
+158 end

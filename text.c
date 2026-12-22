@@ -119,7 +119,7 @@ void initFonts(void)
 
 /* the name of the key chosen by the player for an action */
 
-static char * keyName(int action)
+char * keyName(int action)
 {
     static char name[2];
     int key = actionKey(action);
@@ -369,6 +369,8 @@ static float energyBar[4][3] = {
 	{
 	glColor3fv(coloryellow);
 	drawTextAt(-0.8, 4.1, keyName(ACTSPECIAL));
+	if (secondReady())
+	    drawTextAt(-0.4, 4.1, keyName(ACTSECOND));
 	glColor3fv(colorwhite);
 	}
  
@@ -938,7 +940,7 @@ void showEffects(void)
     if (currentNews() != NULL)
 	{
 	glColor3f(1, 0.75, 0);
-	drawTextAt(strlen(currentNews()) * CHARWIDTH * -0.5, 3.1, (char *) currentNews());
+	drawTextAt(strlen(currentNews()) * CHARWIDTH * -0.5, 2.7, (char *) currentNews());
 	glColor3fv(colorwhite);
 	}
 }

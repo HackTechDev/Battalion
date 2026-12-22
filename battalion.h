@@ -788,7 +788,7 @@ void loadSettings(void);
 enum action
 	{
 	ACTFORWARD, ACTBACK, ACTLEFT, ACTRIGHT,
-	ACTFIRE, ACTSPECIAL, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
+	ACTFIRE, ACTSPECIAL, ACTSECOND, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
 	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP,
@@ -952,6 +952,18 @@ float climateSpeed(int type);
 float sightRange(struct tank * t, struct monsterInfo * m);
 int   tooFar(struct tank * t, struct monsterInfo * m);
 float rainOnFire(struct monsterInfo * owner);
+
+/* second special attack, see second.c */
+char * keyName(int action);
+void  resetSecond(void);
+int   secondReady(void);
+int   secondTime(void);
+void  startSecond(void);
+void  updateSecond(void);
+void  drawSecond(float now);
+int   inMist(struct monsterInfo * m);
+int   spendPower(void);
+void  giveEffect(int item, int time);
 
 /* craters and bridges, see terrain.c */
 #define BRIDGESHAPE	    39

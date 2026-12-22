@@ -135,3 +135,6 @@ swim.o: swim.c
 
 terrain.o: terrain.c
 	$(CC) -c terrain.c -o terrain.o $(CFLAGS)
+
+second.o: second.c
+	$(CC) -c second.c -o second.o $(CFLAGS)

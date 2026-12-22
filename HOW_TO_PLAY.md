@@ -63,6 +63,7 @@ Dans le menu, `T` choisit entre **1 joueur**, **équipe** et **duel**. Le premie
 | Viser plus haut, plus bas | `I` `K` | `E` `D` |
 | Attraper et lancer | `J` | |
 | Attaque spéciale | `O` | |
+| Seconde attaque spéciale | `U` | |
 
 - **Équipe** : les monstres ne se blessent pas et le score est commun. Quand l'un n'a plus d'énergie, l'autre lui donne la moitié de la sienne, s'il lui en reste au moins 20. Si le second meurt, il revient dans la ville suivante ; la mort du premier termine la partie.
 - **Duel** : tous les coups sont permis. Le dernier debout gagne ; après la dernière ville, c'est le meilleur score.
@@ -79,6 +80,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `←` / `→` | Tourner |
 | `X` (maintenir) | Attaquer |
 | `C` | Attaque spéciale, quand sa jauge est pleine |
+| `V` | Seconde attaque spéciale, après deux améliorations |
 | `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
 | `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
@@ -209,6 +211,17 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | Flutter | Bourrasque : un coup d'ailes qui rase tout devant elle, très loin |
 | Mekagon | Salve : cinq volées de missiles en éventail |
 | Arachna | Toile : elle immobilise pendant 8 secondes les véhicules au sol et les hélicoptères, et abat ce qui est près de son centre |
+
+Dès que le monstre a reçu **deux améliorations**, il apprend une seconde attaque, sur la touche `V`. Elle vide la même jauge : à vous de choisir laquelle utiliser.
+
+| Monstre | Seconde attaque |
+|---|---|
+| Googelon | Souffle de feu : des flammes jusqu'à 5 pas devant lui, qui suivent sa tête |
+| Techs | Tir orbital : dix frappes venues du ciel, sur les véhicules les plus proches puis sur les bâtiments |
+| The Vapour | Brume : 40 d'énergie, et l'armée la perd de vue pendant 8 secondes |
+| Flutter | Cyclone : renvoie les projectiles et détruit les véhicules de plus en plus loin |
+| Mekagon | Dôme électrique : plus aucun dégât pendant 8 secondes, et les véhicules qui s'approchent grillent |
+| Arachna | Venin : pendant 6 secondes, il touche l'un après l'autre les véhicules les plus proches |
 
 L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros.
 

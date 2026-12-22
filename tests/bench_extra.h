@@ -55,3 +55,4 @@
 {"craters", NULL, NULL, cratersNow},
 {"roads", NULL, NULL, roadsNow},
 {"water", NULL, NULL, waterNow},
+{"secondtime", NULL, NULL, secondNow},

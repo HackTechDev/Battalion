@@ -1,0 +1,22 @@
+# Seconde attaque de techs : le ciel tombe sur les véhicules
+3 press 7
+4 set tutorial 0
+64 fillpower
+65 press v
+67 check secondtime = -1
+67 check power = 100
+70 evolve 2
+80 check secondtime = 0
+100 set energy 50
+100 set score 0
+109 army 0 3 3
+109 army 0 -3 2
+110 press v
+112 check secondtime > 30
+112 check power = 0
+114 press c
+130 picture attack
+182 show score
+182 show energy
+182 check score > 300
+183 end

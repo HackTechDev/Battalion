@@ -110,6 +110,12 @@
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
     TEXT(air, "aire", "air", "air") \
+    TEXT(second_googelon, "aliento de fuego", "souffle de feu", "fire breath") \
+    TEXT(second_vapour, "niebla", "brume", "mist") \
+    TEXT(second_techs, "rayo orbital", "tir orbital", "orbital strike") \
+    TEXT(second_flutter, "ciclon", "cyclone", "cyclone") \
+    TEXT(second_mekagon, "cupula electrica", "d\364me \351lectrique", "electric dome") \
+    TEXT(second_arachna, "veneno", "venin", "venom") \
     TEXT(speed, "velocidad", "vitesse", "speed") \
     TEXT(shield, "escudo", "bouclier", "shield") \
     TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \
@@ -156,6 +162,7 @@
     TEXT(action_right, "Derecha", "Droite", "Right") \
     TEXT(action_fire, "Atacar", "Attaquer", "Attack") \
     TEXT(action_special, "Especial", "Sp\351cial", "Special") \
+    TEXT(action_second, "Especial 2", "Sp\351cial 2", "Special 2") \
     TEXT(action_melee, "Golpe", "Coup de queue", "Strike") \
     TEXT(action_grab, "Agarrar", "Attraper", "Grab") \
     TEXT(action_lookup, "Mirar arriba", "Viser haut", "Aim up") \

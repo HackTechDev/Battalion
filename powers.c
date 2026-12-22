@@ -193,16 +193,29 @@ void drawWeb(float still)
     glPopAttrib();
 }
 
+/* empty the gauge for an attack; returns 0 if it is not full */
+
+int spendPower(void)
+{
+    if ((power < FULLPOWER) || (powerTime > 0) || Googelon.monsterIsDead)
+	return(0);
+    power = 0;
+    emptyTime = EMPTYTIME;
+#ifdef SOUND
+    doSoundAt(getFreeSource(), POWERSOUND, AL_FALSE, 0, 0, 0);
+    doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);
+#endif
+    return(1);
+}
+
 /* the player asks for the special attack; returns 0 if it is not ready */
 
 int startPower(void)
 {
-    if ((power < FULLPOWER) || (powerTime > 0) || Googelon.monsterIsDead)
+    if ((secondTime() > 0) || !spendPower())
 	return(0);
 
-    power = 0;
     powerTime = POWERTIME;
-    emptyTime = EMPTYTIME;
     powerAngle = Googelon.headHorzRotate;
 
     if (Googelon.monster == GOOGELON)
@@ -214,11 +227,6 @@ int startPower(void)
 	startWave(0.35, 8, 0.7);
     else if (Googelon.monster == ARACHNA)
 	spinWeb();
-
-#ifdef SOUND
-    doSoundAt(getFreeSource(), POWERSOUND, AL_FALSE, 0, 0, 0);
-    doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);
-#endif
     return(1);
 }
 
@@ -480,6 +488,13 @@ static void updateItems(void)
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* a new game starts                                                */
+
+/* the effect of an item without the item */
+
+void giveEffect(int item, int time)
+{
+    effectTime[item] = time;
+}
 
 void resetPowers(void)
 {

@@ -88,6 +88,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Adaptation of the army (`army.c`)**: in play mode `chooseVehicle()` draws the type of the reinforcements from their usual shares, the losses and the habits of the player. `announce()` shows a few words on the screen.
 
+**Second special attack (`second.c`)**: `startSecond()` uses the same gauge as `startPower()`; `durations[]`, the `switch` of `updateSecond()` and `drawSecond()`, and the `second_` texts have one entry for each monster.
+
 **Ground (`terrain.c`)**: `addCrater()` cuts the roads and slows the vehicles down. A bridge is a building of shape `BRIDGESHAPE` on which everybody walks, not counted in `buildingsToDestroy`; it is replaced by water in `updateTerrain()`, not while the scenery is updated.
 
 **Lakes (`swim.c`)**: only the players enter the water (`canSwim()`). A boat is a `LAUNCHER` whose field `boat` is set; `isDiving()` hides the monster from every weapon.

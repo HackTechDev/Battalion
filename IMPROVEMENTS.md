@@ -35,7 +35,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **54. Base militaire** : les renforts arrivent tant qu'elle est debout ; la raser donne un répit.
 - [x] **55. Terrain destructible** : cratères, routes coupées et ponts qui s'effondrent.
 - [x] **56. Nager et plonger** : se cacher et récupérer dans l'eau, où patrouillent des navires.
-- [ ] **57. Deuxième attaque spéciale** : une par monstre, débloquée par l'évolution.
+- [x] **57. Deuxième attaque spéciale** : une par monstre, débloquée par l'évolution.
 - [ ] **60. Défis** : des missions courtes avec une contrainte, comme gagner sans tirer ou battre trois boss à la suite.
 
 ## Contenu

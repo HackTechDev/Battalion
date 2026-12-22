@@ -83,6 +83,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | Flèches gauche / droite | Tourner |
 | `X` | Attaquer |
 | `C` | Attaque spéciale, quand sa jauge est pleine |
+| `V` | Seconde attaque spéciale, après deux améliorations |
 | `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
 | `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
 | `A` / `Z` | Incliner la tête |

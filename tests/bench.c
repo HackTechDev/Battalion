@@ -191,6 +191,11 @@ static double waterNow(void)
     return(n);
 }
 
+static double secondNow(void)
+{
+    return secondReady() ? secondTime() : -1;
+}
+
 static double baseNow(void)
 {
     float x, z;
@@ -538,6 +543,11 @@ static void run(char * line)
 	for (i = 0; i < n; i++)
 	    for (j = 0; j < n; j++)
 		addScenery((i - n / 2) * 0.6, (j - n / 2) * 0.6, 2, 0);
+	}
+    else if (!strcmp(cmd, "evolve"))	/* evolve <n>: n improvements, one of each kind */
+	{
+	for (i = 0; (i < atoi(a)) && (i < NUMUPGRADES); i++)
+	    upgrades[i] = 1;
 	}
     else if (!strcmp(cmd, "boss"))	/* boss <x> <z>: move it */
 	{
