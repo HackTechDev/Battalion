@@ -5,8 +5,8 @@ CPP  = g++.exe
 CC   = gcc.exe
 WINDRES = windres.exe
 RES  = 
-OBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o settings.o $(RES)
-LINKOBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o settings.o $(RES)
+OBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o font.o tgaload.o $(RES)
+LINKOBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o font.o tgaload.o $(RES)
 LIBS =  -L"D:/DEV-CPP/lib" -lglut32 -lopengl32 -lglu32 -lwinmm -ldsound -lalut -lopenal32 
 INCS =  -I"D:/DEV-CPP/include" 
 CXXINCS =  -I"D:/DEV-CPP/include/c++"  -I"D:/DEV-CPP/include/c++/mingw32"  -I"D:/DEV-CPP/include/c++/backward"  -I"D:/DEV-CPP/include" 
@@ -144,3 +144,45 @@ worm.o: worm.c
 
 challenge.o: challenge.c
 	$(CC) -c challenge.c -o challenge.o $(CFLAGS)
+
+input.o: input.c
+	$(CC) -c input.c -o input.o $(CFLAGS)
+
+clash.o: clash.c
+	$(CC) -c clash.c -o clash.o $(CFLAGS)
+
+rage.o: rage.c
+	$(CC) -c rage.c -o rage.o $(CFLAGS)
+
+climb.o: climb.c
+	$(CC) -c climb.c -o climb.o $(CFLAGS)
+
+defense.o: defense.c
+	$(CC) -c defense.c -o defense.o $(CFLAGS)
+
+campaign.o: campaign.c
+	$(CC) -c campaign.c -o campaign.o $(CFLAGS)
+
+weak.o: weak.c
+	$(CC) -c weak.c -o weak.o $(CFLAGS)
+
+defend.o: defend.c
+	$(CC) -c defend.c -o defend.o $(CFLAGS)
+
+stats.o: stats.c
+	$(CC) -c stats.c -o stats.o $(CFLAGS)
+
+tv.o: tv.c
+	$(CC) -c tv.c -o tv.o $(CFLAGS)
+
+landmarks.o: landmarks.c
+	$(CC) -c landmarks.c -o landmarks.o $(CFLAGS)
+
+colors.o: colors.c
+	$(CC) -c colors.c -o colors.o $(CFLAGS)
+
+plant.o: plant.c
+	$(CC) -c plant.c -o plant.o $(CFLAGS)
+
+editor.o: editor.c
+	$(CC) -c editor.c -o editor.o $(CFLAGS)
