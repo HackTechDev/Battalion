@@ -67,7 +67,7 @@ Florax (point 80) a été mesuré à part, sur 12 parties (tirages 601 à 612) :
 
 Les résistances se règlent dans `woundOf()` et les vitesses dans `resetMonsterParameters()` (`update.c`). Après un réglage, vérifiez-le avec d'autres tirages que ceux qui ont servi à le trouver.
 
-Résultats du 22 décembre 2026, en points, sur 30 parties : avant l'équilibrage, après (tirages 201 à 230), puis avec les points 51 à 60 d'`IMPROVEMENTS.md` et de nouvelles résistances (tirages 601 à 630) :
+Résultats du 22 décembre 2026, en points, sur 30 parties : avant l'équilibrage, après (tirages 201 à 230), puis avec les points 51 à 60 de `FEATURES.md` et de nouvelles résistances (tirages 601 à 630) :
 
 | Monstre | Avant | Après | Points 51 à 60 |
 |---|---|---|---|

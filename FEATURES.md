@@ -1,0 +1,94 @@
+# Fonctionnalités
+
+Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004. Le numéro entre parenthèses est celui du point dans l'ancienne liste d'améliorations. Les idées à venir sont dans [IMPROVEMENTS.md](IMPROVEMENTS.md), et le mode d'emploi dans [HOW_TO_PLAY.md](HOW_TO_PLAY.md).
+
+## Monstres
+
+- **Mekagon** : un robot géant, avec un rayon et des missiles, touche `0` (16).
+- **Arachna** : une araignée géante, touche `5` (42).
+- **Vermis** : un ver géant qui passe sous terre, touche `4` (59).
+- **Florax** : une plante géante qui s'enracine, étend ses lianes et repousse, touche `3` (80).
+- **Bras animés** : Googelon et Mekagon les bougent en marchant et en attaquant (27).
+- **Couleurs à débloquer** : gagnées avec les médailles et les défis (81).
+
+## Attaques et pouvoirs
+
+- **Attaques spéciales** : une par monstre, avec une jauge qui se remplit en détruisant (17), puis une seconde débloquée par l'évolution (57).
+- **Mêlée** : un coup de queue ou de griffes, sans coût d'énergie (38).
+- **Attraper et lancer** : un arbre ou un véhicule devient un projectile (37).
+- **Escalader les tours** : pour attraper les hélicoptères, au risque que la tour s'effondre (73).
+- **Nager et plonger** : se cacher dans l'eau, où patrouillent des navires (56).
+- **Duel de rayons** : quand deux rayons se rencontrent, le plus rapide au clavier repousse l'autre (71).
+- **Rage** : sous 15 d'énergie, quelques secondes de force et de vitesse, une fois par ville (72).
+- **Évolution** : une amélioration à choisir entre deux villes (34), visible sur le monstre (58).
+- **Bonus à ramasser** : énergie, vitesse ou bouclier (18).
+- **The Vapour contre les rivaux** : son feu les blesse aussi (23).
+
+## Modes de jeu
+
+- **Campagne** : huit villes, une carte pour choisir sa route (75), le choix de la ville de départ (22) et une partie sauvegardée (49).
+- **Survie** : une ville sans fin, des vagues de plus en plus dures et un classement à part (21).
+- **Ville du jour** : tirée au sort à partir de la date, la même pour tous (43).
+- **Défis** : des missions courtes avec une contrainte (60).
+- **Défense** : le joueur place l'armée contre un monstre dirigé par l'ordinateur (76).
+- **Ma ville** : un éditeur pour dessiner sa ville à la souris, puis y jouer (62).
+- **Deux joueurs** : sur le même clavier, en équipe ou en duel (33).
+- **Monstre allié** : un compagnon dirigé par l'ordinateur (77).
+
+## Villes
+
+- **Port-Vapeur et Monstropolis** (10).
+- **Volcania, Base-Polaire et Neopolis** : une île volcanique, une station dans la neige et une ville de néon (63).
+- **Bâtiments abîmés** : plusieurs états visibles avant l'effondrement (41).
+- **Réactions en chaîne** : les réservoirs et les centrales explosent et endommagent leurs voisins (40).
+- **Terrain destructible** : cratères, routes coupées et ponts qui s'effondrent (55).
+- **Civils et circulation** : des voitures, des passants qui fuient et des trains (39).
+
+## Armée et boss
+
+- **Un boss à la fin de chaque ville** (20), de cinq sortes (35), avec un point faible qui désactive une arme (78).
+- **Niveau d'alerte** : il monte avec les dégâts et fait venir des renforts plus lourds (53).
+- **Armée qui s'adapte** : elle choisit ses véhicules selon le monstre et la façon de jouer (52).
+- **Base militaire** : la raser donne un répit (54).
+- **Tourelles et boucliers** : des quartiers sont protégés tant que leur générateur est debout (74).
+- **Climat actif** : la pluie éteint les incendies, la neige ralentit les véhicules et la nuit réduit la vue de l'armée (51).
+
+## Score et progression
+
+- **Victoire** : un écran de fin après la dernière ville, avec le score enregistré (1).
+- **Combos** : les destructions enchaînées multiplient les points (19).
+- **Médailles** : pour une ville finie vite ou sans trop de dégâts (36).
+- **Succès et statistiques** : bâtiments rasés, trains déraillés, monstre préféré (61).
+- **Journal télévisé** : entre deux villes, une dépêche humoristique raconte ce que le joueur vient de faire (82).
+- **Récupération entre les villes** : de l'énergie et un bonus de points (5).
+- **Points pour les monstres rivaux** (8).
+- **Trois niveaux de difficulté** (7).
+- **Scores conservés** : enregistrés même si l'on quitte avec `Échap` (2), dans `~/.local/share/battalion/` (3).
+
+## Image et son
+
+- **Animation fluide** : l'affichage ne dépend plus de la simulation, à 25 pas par seconde (14).
+- **Image non déformée** : elle s'adapte aux fenêtres 4:3 et 16:9 (4).
+- **Heure et météo** : nuit, coucher de soleil, pluie, neige ou cendres selon la ville (25).
+- **Lumières de nuit** : fenêtres, phares et incendies (44).
+- **Destruction plus spectaculaire** : fumée, débris et tremblement de l'écran (26).
+- **Sons propres à chaque monstre** : cris, pas, attaques spéciales, bonus et boss (45).
+
+## Confort
+
+- **Souris et manette** (9).
+- **Touches configurables** (29).
+- **Réglages mémorisés** : son, musique, détail et difficulté (28).
+- **Volume** : séparé pour les sons et la musique (46).
+- **Trois langues** : espagnol, français (11) et anglais, à choisir dans le menu (47).
+- **Tutoriel** : quelques messages pendant la première partie (48).
+- **Mini-carte** : les bâtiments restants et les ennemis (24).
+- **Compteur de bâtiments restants** (6).
+
+## Technique
+
+- **Tests automatiques** : un banc d'essai joue des scénarios et vérifie leur résultat (30).
+- **Équilibrage mesuré** : des parties automatiques comparent le score et la survie des monstres (69).
+- **Générateur de villes** : `tools/makeCity.py` (31).
+- **Code découpé** : `main.c`, qui dépassait 6 000 lignes, est réparti en plusieurs fichiers (50).
+- **Prototypes** : toutes les fonctions sont déclarées, et le code se compile sans `-std=gnu89` (12).

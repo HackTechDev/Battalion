@@ -45,7 +45,7 @@ Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans l
 
 `tests/run.sh` vérifie le jeu en jouant des scénarios : voir [tests/README.md](tests/README.md).
 
-Les évolutions prévues et réalisées sont dans [IMPROVEMENTS.md](IMPROVEMENTS.md).
+Ce qui a été ajouté est dans [FEATURES.md](FEATURES.md), et les idées à venir dans [IMPROVEMENTS.md](IMPROVEMENTS.md).
 
 Pour Windows, le dépôt contient les projets Dev-C++ d'origine (`battalion2004_en.dev` et `battalion2004_es.dev`).
 
