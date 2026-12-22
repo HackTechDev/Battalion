@@ -112,6 +112,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and the `action_` lines of `language.h`, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes; to put it on the options screen, add it to `enum option`, `options[]`, the `option_` texts and `optionText()`.
 
+**Turrets and shields (`defense.c`)**: `defenses[]` gives their number for each city. They are buildings (`TURRETSHAPE`, `GENERATORSHAPE`) not counted in `buildingsToDestroy`; `isDefense()` tells them apart. `hitTree()` asks `shieldStops()`, and what looks for a building to attack must skip those which are `isShielded()`.
+
 **Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
 **Rage (`rage.c`)**: once per city, under 15 of energy; it goes through `speedFactor()`, `woundOf()`, `hitTree()` and `hitTank()`.

@@ -94,8 +94,18 @@ void showMiniMap(void)
 
     glColor3f(0.8, 0.8, 0.8);
     for (tree = treelist->next; tree != NULL; tree = tree->next)
-	if ((tree->type == 1) && (tree->treeshape != 33) && (tree->treeshape != BASESHAPE) && !isBridge(tree) && tree->intact)
+	if ((tree->type == 1) && (tree->treeshape != 33) && (tree->treeshape != BASESHAPE) && !isDefense(tree) && !isBridge(tree) && tree->intact)
 	    mapPoint(tree->x, tree->z, 0.022);
+
+    for (tree = treelist->next; tree != NULL; tree = tree->next)
+	if (isDefense(tree) && tree->intact)
+	    {
+	    if (tree->treeshape == TURRETSHAPE)
+		glColor3f(1, 0.5, 0.1);
+	    else
+		glColor3f(0.3, 0.9, 1);
+	    mapPoint(tree->x, tree->z, 0.045);
+	    }
 
     if (basePlace(&x, &z))
 	{

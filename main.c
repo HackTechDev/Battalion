@@ -1041,6 +1041,7 @@ static void stepGame(void)
 #endif
              if (!paused)
              {
+	             updateDefenses();
 	             updateRage();
 	             updateClimb();
 	             updateClash();

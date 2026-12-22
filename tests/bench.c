@@ -270,6 +270,36 @@ static double maxEnergyNow(void)
     return maxEnergy();
 }
 
+static double turretsNow(void)
+{
+    struct tree * t;
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	n += isDefense(t) && (t->treeshape == TURRETSHAPE);
+    return n;
+}
+
+static double generatorsNow(void)
+{
+    struct tree * t;
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	n += isDefense(t) && (t->treeshape == GENERATORSHAPE);
+    return n;
+}
+
+static double shieldedNow(void)
+{
+    struct tree * t;
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	n += isShielded(t);
+    return n;
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);
@@ -485,7 +515,7 @@ static void run(char * line)
     else if (!strcmp(cmd, "raze"))
 	{
 	for (t = treelist->next; t != NULL; t = t->next)
-	    if ((t->type == 1) && (t->treeshape != BASESHAPE) && !isBridge(t))
+	    if ((t->type == 1) && (t->treeshape != BASESHAPE) && !isDefense(t) && !isBridge(t))
 		t->intact = 0;
 	}
     else if (!strcmp(cmd, "build"))	/* build <shape> <x> <z>: a building near the player */
@@ -547,6 +577,16 @@ static void run(char * line)
 	for (t = treelist->next; t != NULL; t = t->next)
 	    if ((t->type == 1) && (t->treeshape == atoi(a)))
 		hitTree(t, &Googelon, atoi(b));
+	}
+    else if (!strcmp(cmd, "bring"))	/* bring <shape> <x> <z>: moves the world so that such a building is there */
+	{
+
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if ((t->type == 1) && (t->treeshape == atoi(a)))
+		{
+		scrollWorld(t->x - atof(b), t->z - atof(c));
+		break;
+		}
 	}
     else if (!strcmp(cmd, "base"))	/* base <x> <z>: brings the military base there */
 	{

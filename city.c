@@ -25,6 +25,8 @@ int buildingStrength(int shape)
 	case 37:    return(3);
 
 	case BASESHAPE:	return(12);
+	case TURRETSHAPE:
+	case GENERATORSHAPE:	return(3);
 
 	case 0:
 	case 2:
@@ -63,7 +65,7 @@ static struct
 static int explodes(struct tree * t)
 {
     return((t->type == 1) && ((t->treeshape == 4) || (t->treeshape == 11) ||
-			      (t->treeshape == 12) || (t->treeshape == GASTANK) || (t->treeshape == BASESHAPE)));
+			      (t->treeshape == 12) || (t->treeshape == GASTANK) || (t->treeshape == GENERATORSHAPE) || (t->treeshape == BASESHAPE)));
 }
 
 /* from 0 to 3, whatever its strength is */
@@ -134,7 +136,7 @@ static void explode(float x, float z, int mine)
 
 void hitTree(struct tree * t, struct monsterInfo * m, int force)
 {
-    if (!t->intact)
+    if (!t->intact || shieldStops(t, m))
 	return;
 
     if (t->type == 1)

@@ -344,6 +344,23 @@ Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plu
 - aucun renfort n'arrive pendant 30 secondes ;
 - jusqu'à la fin de la ville, ils mettent moitié plus de temps à venir.
 
+### Tourelles et boucliers
+
+À partir d'Andyville, des défenses fixes gardent la ville. Elles ne comptent pas parmi les bâtiments à raser, mais rapportent des points.
+
+- **Tourelle** (orange sur la mini-carte) : ses deux canons suivent les monstres et tirent des obus lourds, 3 points d'énergie chacun, jusqu'à 6 pas. Trois coups suffisent, et elle ne peut pas tirer sur ce qui est à son pied.
+- **Générateur** (bleu clair) : son bouclier, un dôme bleu, protège tout un quartier contre toutes les armes, même les attaques spéciales. Détruisez d'abord le générateur, qui est juste en dehors : il explose et le dôme disparaît.
+
+| Ville | Tourelles | Générateurs |
+|---|---|---|
+| Kasperville | 0 | 0 |
+| Andyville | 2 | 1 |
+| Garden-City | 3 | 1 |
+| Port-Vapeur | 3 | 2 |
+| Monstropolis | 4 | 2 |
+
+Les défis n'ont pas de défenses fixes.
+
 ### L'armée s'adapte
 
 Elle retient ce qui lui réussit : les véhicules que vous détruisez facilement viennent moins souvent, et d'autres les remplacent. Elle tient aussi compte de votre façon de jouer :

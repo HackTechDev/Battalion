@@ -286,6 +286,7 @@ void loadLevel(int level)
     forgetCraters();
     startTraffic(level);
     placeBase();
+    placeDefenses(level);
     forgetThrow();
     startObjectives(buildingsToDestroy);
     loadSky(level);

@@ -3275,6 +3275,10 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case BASESHAPE: drawBase(counter, detail);
 					break;
+			    case TURRETSHAPE: drawTurret(x, z);
+					break;
+			    case GENERATORSHAPE: drawGenerator(counter);
+					break;
 			    default:    showError("Bogus Building in Tree List! (drawtrees)");
 					break;
 			}

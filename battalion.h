@@ -878,6 +878,20 @@ int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
 
+/* turrets and shields, see defense.c */
+#define TURRETSHAPE	    40
+#define GENERATORSHAPE	    41
+int   isDefense(struct tree * t);
+void  placeDefenses(int city);
+int   isShielded(struct tree * t);
+int   shieldStops(struct tree * t, struct monsterInfo * m);
+void  defenseFalls(struct tree * t);
+void  updateDefenses(void);
+void  drawTurret(float x, float z);
+void  drawGenerator(int counter);
+void  drawShields(float now);
+int   freePlace(float x, float z, float room);
+
 /* the tall buildings on which the monster climbs, see climb.c */
 void  resetClimb(void);
 void  updateClimb(void);

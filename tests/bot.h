@@ -62,7 +62,7 @@ static void playBot(void)
 	}
     if (!isVehicle)
 	for (b = treelist->next; b != NULL; b = b->next)
-	    if ((b->type == 1) && b->intact && ((r = hypot(b->x, b->z)) < best))
+	    if ((b->type == 1) && b->intact && !isShielded(b) && ((r = hypot(b->x, b->z)) < best))
 		{
 		best = r;
 		x = b->x;

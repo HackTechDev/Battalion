@@ -19,18 +19,20 @@
 static struct tree * base;  /* NULL = razed, or none */
 static int fallen, respite;
 
-static int isFree(float x, float z)
+/* is nothing built here? */
+
+int freePlace(float x, float z, float room)
 {
     struct tree * t;
     int i;
 
-    if (fabs(z - railwayPlace()) < BASEROOM)
+    if (fabs(z - railwayPlace()) < room)
 	return(0);
     for (t = treelist->next; t != NULL; t = t->next)
-	if ((fabs(t->x - x) < BASEROOM) && (fabs(t->z - z) < BASEROOM))
+	if ((fabs(t->x - x) < room) && (fabs(t->z - z) < room))
 	    return(0);
     for (i = 0; (roadSystem != NULL) && (roadSystem[i].type != NULLROAD); i++)
-	if ((fabs(roadSystem[i].x - x) < 1.1) && (fabs(roadSystem[i].y - z) < 1.1))
+	if ((fabs(roadSystem[i].x - x) < room - 0.4) && (fabs(roadSystem[i].y - z) < room - 0.4))
 	    return(0);
     return(1);
 }
@@ -50,7 +52,7 @@ void placeBase(void)
 	for (i = 0; i < 24; i++)
 	    {
 	    a = (i * 7 + 3) * TWOPI / 24;
-	    if (isFree(r * sin(a), r * cos(a)))
+	    if (freePlace(r * sin(a), r * cos(a), BASEROOM))
 		{
 		addScenery(r * sin(a), r * cos(a), 1, BASESHAPE);
 		/* the city can be won without it */

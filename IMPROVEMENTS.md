@@ -40,7 +40,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **71. Rayons qui se percutent** : quand deux monstres se tirent dessus, un duel de touches décide lequel repousse l'autre.
 - [x] **72. Mode rage** : sous 15 d'énergie, quelques secondes de force et de vitesse, une fois par ville.
 - [x] **73. Escalader les tours** : grimper sur un grand immeuble pour attraper les hélicoptères, au risque qu'il s'effondre.
-- [ ] **74. Tourelles et boucliers** : des défenses fixes, et des quartiers protégés tant que leur générateur est debout.
+- [x] **74. Tourelles et boucliers** : des défenses fixes, et des quartiers protégés tant que leur générateur est debout.
 - [ ] **75. Carte de campagne** : choisir la ville suivante entre deux chemins, l'un plus facile, l'autre mieux récompensé.
 - [ ] **76. Défendre la ville** : un mode inversé, où le joueur place les véhicules de l'armée contre un monstre de l'ordinateur.
 - [ ] **77. Monstre allié** : un compagnon dirigé par l'ordinateur, pour jouer en équipe tout seul.

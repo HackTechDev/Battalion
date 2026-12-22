@@ -516,6 +516,8 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
 	    /* every construction except the hero teleporter*/
 	    if(temptree->type == 1 && temptree->treeshape == BASESHAPE)
 		 baseFalls(temptree);
+	    else if (isDefense(temptree))
+		 defenseFalls(temptree);
 	    else if (isBridge(temptree))
 		 bridgeFalls(x, z);
 	    else if(temptree->type == 1 && temptree->treeshape != 33)

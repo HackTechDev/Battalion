@@ -513,7 +513,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
     /*************************************/
 
     for(ttree = treelist->next; ttree != NULL; ttree = ttree->next)
-	if ((ttree->type == 1)  && (ttree->intact == 1))
+	if ((ttree->type == 1)  && (ttree->intact == 1) && !isShielded(ttree))
 	    {
 	    zdiff = ttree->z-centerZ;
 	    xdiff = ttree->x-centerX;

@@ -1,0 +1,36 @@
+# Tourelles et boucliers : rien dans la première ville, puis de plus en plus
+2 set tutorial 0
+3 press 6
+5 check turrets = 0
+5 check generators = 0
+6 city 1
+8 check turrets = 2
+8 check generators = 1
+8 check shielded > 3
+9 bring 41 0 2.5
+11 set energy 100
+12 picture shield
+# les bâtiments protégés résistent à tout
+13 hit 22 5
+14 hit 0 5
+15 check shielded > 3
+# le générateur, lui, n'est pas protégé
+16 press x
+60 release x
+61 check generators = 0
+61 check shielded = 0
+70 picture down
+# une tourelle tire
+80 bring 40 2 -2.5
+81 set energy 100
+81 army 0
+85 picture turret
+125 check energy < 99
+241 hit 40 3
+243 check turrets = 0
+250 city 4
+252 check turrets = 4
+252 check generators = 2
+252 bring 41 0 6
+255 picture two
+260 end
