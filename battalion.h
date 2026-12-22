@@ -386,8 +386,17 @@
 #define  randy(x) (((rand() % 2001) - 1000) * x * 0.001)
 
 
+/* Positions at the previous step of the simulation, to draw the images in  */
+/* between, and at the current one, to restore it once the image is drawn   */
+struct motion
+	{
+	float oldx, oldy, oldz;
+	float curx, cury, curz;
+	};
+
 struct projectile
 	{
+	struct motion motion;
 	struct projectile * next;   /* pointer to next projectile */
 	struct monsterInfo * mine;  /* pointer to ownder of projectile */
 	float x, y, z;		    /* location of projectile */
@@ -398,6 +407,7 @@ struct projectile
 
 struct boom
 	{
+	struct motion motion;
 	struct boom * next;	    /* pointer to next explosion */
 	struct monsterInfo * mine;  /* pointer to ownder of boom */
 	float x, y, z;		    /* location of explosion */
@@ -420,6 +430,9 @@ struct tree
 
 struct tank
 	{
+	struct motion motion;
+	float oldtheta, curtheta;
+	float oldrad, currad;
 	struct tank * next;
 	struct monsterInfo* goforit;
 	float x, y, z;		    /* location of vehicle */
@@ -483,6 +496,9 @@ struct monsterInfo
 
 struct targetInfo
 	{
+	struct motion motion;	    /* y is not used */
+	int oldHorz, curHorz;	    /* head angles */
+	int oldVert, curVert;
 	struct monsterInfo monster;
 	struct targetInfo * next;
 	float x,z;

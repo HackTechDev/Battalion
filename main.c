@@ -34,6 +34,10 @@
  
 #include "battalion.h"
 
+#define STEPTIME	40   /* milliseconds between two steps of the simulation */
+#define MAXSTEPS	5    /* beyond, the game slows down instead of catching up */
+#define MINFRAMETIME	4    /* milliseconds between two images */
+
 /* openAL headers*/
 #ifdef SOUND
 
@@ -70,6 +74,7 @@ int currentTankNumber;
 /* times */
 /*********/
 unsigned int last_time, now_time,time_second;
+unsigned int last_drawing;
 int timePaused,timeMusic,timeSound,timeDetail;
 
 
@@ -369,6 +374,229 @@ void clearAll()
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* The simulation runs at a fixed rate, the drawing as fast as it can. */
+/* Each image shows the world between the last two steps: rememberStep */
+/* keeps the state before a step, blendStep moves everything part of   */
+/* the way, and restoreStep puts it back once the image is drawn.      */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+static float blend = 1;		    /* 0 = previous step, 1 = last step */
+static float scrollX, scrollZ;	    /* offset of what does not move by itself */
+
+static float oldxshift, oldzshift;
+static float oldxrot, oldyrot, curxrot, curyrot;
+static float oldoffsetX, curoffsetX;
+static int   oldStepView, rotationBlended;
+static struct monsterInfo oldGoogelon, curGoogelon;
+static struct fireType curFires[MAXFIRESONPLANE];
+
+static void setMotion(struct motion * m, float x, float y, float z)
+{
+    m->oldx = x;
+    m->oldy = y;
+    m->oldz = z;
+}
+
+static void blendMotion(struct motion * m, float * x, float * y, float * z)
+{
+    m->curx = *x;
+    m->cury = *y;
+    m->curz = *z;
+
+    *x = m->oldx + (*x - m->oldx) * blend;
+    *y = m->oldy + (*y - m->oldy) * blend;
+    *z = m->oldz + (*z - m->oldz) * blend;
+}
+
+static void restoreMotion(struct motion * m, float * x, float * y, float * z)
+{
+    *x = m->curx;
+    *y = m->cury;
+    *z = m->curz;
+}
+
+/* angles take the shortest way around the circle */
+
+static float blendAngle(float old, float cur, float circle)
+{
+    float change = fmod(cur - old, circle);
+
+    if (change > circle / 2)
+	change -= circle;
+    else if (change < -circle / 2)
+	change += circle;
+
+    return(old + change * blend);
+}
+
+static void rememberStep(void)
+{
+    struct projectile * proj;
+    struct boom * bboom;
+    struct tank * ttank;
+    struct targetInfo * target;
+    int i;
+
+    for (proj = projectFlight->next; proj != NULL; proj = proj->next)
+	setMotion(&proj->motion, proj->x, proj->y, proj->z);
+
+    for (bboom = projectboom->next; bboom != NULL; bboom = bboom->next)
+	setMotion(&bboom->motion, bboom->x, bboom->y, bboom->z);
+
+    for (i = 0; i < 2; i++)
+	for (ttank = (i ? slaglist : tanklist)->next; ttank != NULL; ttank = ttank->next)
+	    {
+	    setMotion(&ttank->motion, ttank->x, ttank->y, ttank->z);
+	    ttank->oldtheta = ttank->theta;
+	    ttank->oldrad = ttank->rad;
+	    }
+
+    for (target = targets->next; target != NULL; target = target->next)
+	{
+	setMotion(&target->motion, target->x, 0, target->z);
+	target->oldHorz = target->monster.headHorzRotate;
+	target->oldVert = target->monster.headVertRotate;
+	}
+
+    oldGoogelon	= Googelon;
+    oldxshift	= globalxshift;
+    oldzshift	= globalzshift;
+    oldxrot	= xrot;
+    oldyrot	= yrot;
+    oldoffsetX	= offsetX;
+    oldStepView	= view;
+}
+
+/* the newest vehicle visible on the plane is the one of the army view */
+
+static void findNewestTank(void)
+{
+    struct tank * ttank;
+
+    lastTankY = NOTANKONPLANE;
+    lastTankTheta = lastTankRad = 0;
+
+    for (ttank = tanklist->next; (ttank != NULL) && (lastTankY <= NOTANKONPLANE); ttank = ttank->next)
+	if ((fabs(ttank->x) <= PLANESIZE) && (fabs(ttank->z) <= PLANESIZE) && (ttank->damage > 0)
+	    && (ttank->rad < 10))
+	    {
+	    lastTankY	    = ttank->y + 0.4;
+	    lastTankTheta   = ttank->theta + PI;
+	    lastTankRad	    = ttank->rad + 1.5;
+	    }
+}
+
+static void blendStep(void)
+{
+    struct projectile * proj;
+    struct boom * bboom;
+    struct tank * ttank;
+    struct targetInfo * target;
+    float unused;
+    int i;
+
+    for (proj = projectFlight->next; proj != NULL; proj = proj->next)
+	blendMotion(&proj->motion, &proj->x, &proj->y, &proj->z);
+
+    for (bboom = projectboom->next; bboom != NULL; bboom = bboom->next)
+	blendMotion(&bboom->motion, &bboom->x, &bboom->y, &bboom->z);
+
+    for (i = 0; i < 2; i++)
+	for (ttank = (i ? slaglist : tanklist)->next; ttank != NULL; ttank = ttank->next)
+	    {
+	    blendMotion(&ttank->motion, &ttank->x, &ttank->y, &ttank->z);
+	    ttank->curtheta = ttank->theta;
+	    ttank->currad = ttank->rad;
+	    ttank->theta = blendAngle(ttank->oldtheta, ttank->theta, TWOPI);
+	    ttank->rad = ttank->oldrad + (ttank->rad - ttank->oldrad) * blend;
+	    }
+
+    for (target = targets->next; target != NULL; target = target->next)
+	{
+	unused = 0;
+	blendMotion(&target->motion, &target->x, &unused, &target->z);
+	target->curHorz = target->monster.headHorzRotate;
+	target->curVert = target->monster.headVertRotate;
+	target->monster.headHorzRotate = blendAngle(target->oldHorz, target->curHorz, 3600);
+	target->monster.headVertRotate = blendAngle(target->oldVert, target->curVert, 3600);
+	}
+
+    curGoogelon = Googelon;
+    Googelon.headHorzRotate = blendAngle(oldGoogelon.headHorzRotate, Googelon.headHorzRotate, 3600);
+    Googelon.headVertRotate = blendAngle(oldGoogelon.headVertRotate, Googelon.headVertRotate, 3600);
+    Googelon.rot1 = oldGoogelon.rot1 + (Googelon.rot1 - oldGoogelon.rot1) * blend;
+    Googelon.rot2 = oldGoogelon.rot2 + (Googelon.rot2 - oldGoogelon.rot2) * blend;
+
+    curoffsetX = offsetX;
+    offsetX = oldoffsetX + (offsetX - oldoffsetX) * blend;
+
+    /* the other views compute their own rotation */
+    rotationBlended = (view == OMNISCIENTVIEW) && (oldStepView == OMNISCIENTVIEW);
+    if (rotationBlended)
+	{
+	curxrot = xrot;
+	curyrot = yrot;
+	xrot = blendAngle(oldxrot, xrot, 3600);
+	yrot = blendAngle(oldyrot, yrot, 3600);
+	}
+
+    /* the flames are created again at each step, but follow the ground */
+    scrollX = (oldxshift - globalxshift) * (1 - blend);
+    scrollZ = (oldzshift - globalzshift) * (1 - blend);
+
+    memcpy(curFires, fires, flameCount * sizeof(struct fireType));
+    for (i = 0; i < flameCount; i++)
+	{
+	fires[i].x += scrollX;
+	fires[i].z += scrollZ;
+	}
+
+    findNewestTank();
+}
+
+static void restoreStep(void)
+{
+    struct projectile * proj;
+    struct boom * bboom;
+    struct tank * ttank;
+    struct targetInfo * target;
+    float unused;
+    int i;
+
+    for (proj = projectFlight->next; proj != NULL; proj = proj->next)
+	restoreMotion(&proj->motion, &proj->x, &proj->y, &proj->z);
+
+    for (bboom = projectboom->next; bboom != NULL; bboom = bboom->next)
+	restoreMotion(&bboom->motion, &bboom->x, &bboom->y, &bboom->z);
+
+    for (i = 0; i < 2; i++)
+	for (ttank = (i ? slaglist : tanklist)->next; ttank != NULL; ttank = ttank->next)
+	    {
+	    restoreMotion(&ttank->motion, &ttank->x, &ttank->y, &ttank->z);
+	    ttank->theta = ttank->curtheta;
+	    ttank->rad = ttank->currad;
+	    }
+
+    for (target = targets->next; target != NULL; target = target->next)
+	{
+	restoreMotion(&target->motion, &target->x, &unused, &target->z);
+	target->monster.headHorzRotate = target->curHorz;
+	target->monster.headVertRotate = target->curVert;
+	}
+
+    Googelon = curGoogelon;
+    offsetX = curoffsetX;
+
+    if (rotationBlended)
+	{
+	xrot = curxrot;
+	yrot = curyrot;
+	}
+
+    memcpy(fires, curFires, flameCount * sizeof(struct fireType));
+}
 
 /* perspective with the proportions of the window. The angle given is the    */
 /* one of the smallest side, so what fits in a square window always fits.   */
@@ -1003,6 +1231,9 @@ void loadLevel(int level)
     
     /* transition between levels */
     levelEndCount = 0;
+
+    /* do not blend with the previous city */
+    rememberStep();
     
 }
 
@@ -1112,7 +1343,7 @@ void initialization()
 
     /* init time values (milliseconds)*/
     timePaused = timeMusic = timeSound = timeDetail = 0;
-    last_time = now_time = time_second = 0;
+    last_time = now_time = time_second = last_drawing = 0;
     /******************************/
     /* set up sone network stuff  */
     /******************************/
@@ -1657,7 +1888,7 @@ void doDrawing (int eyeball)
 
     glDisable(GL_DEPTH_TEST);
 
-    drawBattlefield(roadSystem, globalxshift, globalzshift, lod,
+    drawBattlefield(roadSystem, globalxshift + scrollX, globalzshift + scrollZ, lod,
 		itsChristmas, view);
 
     if (lod != -1)   
@@ -1696,6 +1927,9 @@ void doDrawing (int eyeball)
     /* draw structures  */
     /********************/
 
+    glPushMatrix();
+    glTranslatef(scrollX, 0, scrollZ);
+
     if (treelist->next != NULL)
 	if (view == MAPVIEW)
 	    drawtrees(allTreesEverywhere, numTreesEverywhere, mainCounter,
@@ -1703,6 +1937,8 @@ void doDrawing (int eyeball)
 	else
 	    drawtrees(allTreesOnPlane, numTreesOnPlane, mainCounter,
 				lod, itsChristmas, view);
+
+    glPopMatrix();
 
 
 
@@ -1869,7 +2105,6 @@ textLineWidth = 1.01;
             else if(levelStartCount > 0)
             {
                 showMessage(levelNames[currentLevel], NULL, lod);
-                levelStartCount -=1;
             }
 	
 	    glPopMatrix();
@@ -2089,6 +2324,8 @@ void setPlayConditions()
 	    buildingBoomSoFarCounter = 0;
 
     Googelon = resetMonsterParameters(Googelon);
+
+    rememberStep();
     
 
 /***********************************************************
@@ -2162,6 +2399,10 @@ void addRandomTarget()
 		nother->z = rand() % (PLANESIZE-1);
 	    while (fabs(nother->z) < 2);
 	 
+	    setMotion(&nother->motion, nother->x, 0, nother->z);
+	    nother->oldHorz = nother->monster.headHorzRotate;
+	    nother->oldVert = nother->monster.headVertRotate;
+
 	    nother->next    = targets->next;
 	    targets->next   = nother;
 	    
@@ -2282,6 +2523,7 @@ void addBoom(float x,  float y,  float z, struct monsterInfo* m)
 	    tempboom.y = PLANEY;
 	    
 	tempboom.z	    = z;
+	setMotion(&tempboom.motion, tempboom.x, tempboom.y, tempboom.z);
 	tempboom.next	    = projectboom->next;
 	*tempboom2	    = tempboom;
 	projectboom->next   = tempboom2;
@@ -2324,6 +2566,8 @@ void addProjectile( float x,  float y,  float z, int type,
 	    tempProj.zv += randy(5.0)/accuracy;
 	    }
 	    
+
+	setMotion(&tempProj.motion, x, y, z);
 
 	tempProj.next = projectFlight->next;
 	*temp = tempProj;
@@ -3010,6 +3254,10 @@ if ((!netUp) || (newtype == MASERTANK))
 #ifdef SOUND
 		temptank->source = 0;
 #endif
+	    setMotion(&temptank->motion, temptank->x, temptank->y, temptank->z);
+	    temptank->oldtheta = temptank->theta;
+	    temptank->oldrad = temptank->rad;
+
 	    temptank->next = tanklist->next;
 	    tanklist->next = temptank;
 	    }
@@ -5594,6 +5842,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 
 static void doDisplay(void)
 {
+    blendStep();
 
 
     if (!mode3D)
@@ -5655,6 +5904,8 @@ static void doDisplay(void)
 
 	doDrawing(1);
 	}
+
+    restoreStep();
  }
  
  
@@ -6032,32 +6283,14 @@ void playNoPauseKeys(int key)
 /* for the next frame and then draws the next frame              */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
     
-void id()
+static void stepGame(void)
 {
-    
-    struct tank * ttank;
     struct targetInfo * temptarget;
 
+    rememberStep();
 
-
-    /*limit the fps to 25 aprox*/
-#ifdef WIN32
-    /* Windows code milliseconds since program starts*/
-    now_time = GetTickCount();
-#else
-   /* milliseconds, from a clock that never jumps */
-   {
-   struct timespec ts;
-
-   clock_gettime(CLOCK_MONOTONIC, &ts);
-   now_time = (unsigned int) (ts.tv_sec * 1000 + ts.tv_nsec / 1000000);
-   }
-#endif
-
-
-    /* near 25 fps if possible */
-    if(now_time-last_time > 40)
-    {
+    if ((mode == PLAYMODE) && (levelStartCount > 0))
+        levelStartCount -= 1;
 
         /* after last building destroyed only projectiles are updated */
         if(levelEndCount > 0)
@@ -6213,7 +6446,6 @@ void id()
                  frames	    = 0;
                  time_second = now_time;
              }
-             frames += 1;
              
              totalCounter += 1;
              
@@ -6270,22 +6502,6 @@ void id()
              }
              
              /************************************************/
-             /* find newest vehicle visible on the plane     */
-             /************************************************/
-             
-             lastTankY = NOTANKONPLANE;
-             lastTankTheta = lastTankRad = 0;
-             
-             for(ttank = tanklist->next; (ttank != NULL) && (lastTankY <= NOTANKONPLANE); ttank = ttank->next)
-	             if ((fabs(ttank->x) <= PLANESIZE) && (fabs(ttank->z) <= PLANESIZE) && (ttank->damage > 0)
-	                 && (ttank->rad < 10))
-                 {
-                     lastTankY	    = ttank->y + 0.4;
-                     lastTankTheta   = ttank->theta + PI;
-                     lastTankRad	    = ttank->rad + 1.5;
-                 }
-             
-             /************************************************/
              /* ensure all monster variables are within range*/
              /************************************************/
              
@@ -6333,12 +6549,6 @@ void id()
 
           }		
           
-          /************************************************/
-          /* draw everything                              */
-          /************************************************/
-          
-          doDisplay();
-          
           /* is the city destroyed? */
           if( buildingsToDestroy <= 0 && 
               !Googelon.monsterIsDead &&
@@ -6365,13 +6575,52 @@ void id()
              stopSound(Googelon.source);
 #endif
           }
-          
-          /***************************************************/
-          /* limit the game to about 24fps for fast machines */
-          /***************************************************/
-          last_time = now_time;
-          
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* idle function: run the steps which are due, then draw an image   */
+
+void id()
+{
+#ifdef WIN32
+    /* Windows code milliseconds since program starts*/
+    now_time = GetTickCount();
+#else
+   /* milliseconds, from a clock that never jumps */
+   {
+   struct timespec ts;
+
+   clock_gettime(CLOCK_MONOTONIC, &ts);
+   now_time = (unsigned int) (ts.tv_sec * 1000 + ts.tv_nsec / 1000000);
+   }
+#endif
+
+    /* at the beginning, or when the computer is too slow or was suspended */
+    if (now_time - last_time > MAXSTEPS * STEPTIME)
+        last_time = now_time - STEPTIME;
+
+    while (now_time - last_time >= STEPTIME)
+    {
+        last_time += STEPTIME;
+        stepGame();
     }
+
+    if (now_time - last_drawing < MINFRAMETIME)
+    {
+        /* leave the processor to the others */
+#ifdef WIN32
+        Sleep(1);
+#else
+        usleep(1000);
+#endif
+        return;
+    }
+
+    last_drawing = now_time;
+    blend = (float) (now_time - last_time) / STEPTIME;
+    frames += 1;
+
+    doDisplay();
 }
 
 
