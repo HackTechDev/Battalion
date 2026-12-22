@@ -46,5 +46,5 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **14. Animation plus fluide** : le jeu est limité à 25 images par seconde et sa vitesse en dépend. Séparer la simulation de l'affichage.
 - [ ] **15. Jeu en réseau** : à réécrire, car `net.c` n'est pas dans le dépôt.
 - [x] **30. Tests automatiques** : ajouter au dépôt un banc d'essai qui joue des scénarios et vérifie leur résultat.
-- [ ] **31. Générateur de villes** : ajouter au dépôt le script qui a créé Port-Vapeur et Monstropolis.
+- [x] **31. Générateur de villes** : ajouter au dépôt le script qui a créé Port-Vapeur et Monstropolis.
 - [ ] **32. Installation facile** : paquet `.deb` ou AppImage. La licence demande l'accord de l'auteur pour distribuer une version modifiée.

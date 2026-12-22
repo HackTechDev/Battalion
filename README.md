@@ -90,6 +90,8 @@ Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se dépla
 
 Deux villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, et Monstropolis, une métropole en damier.
 
+Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
+
 Les villes sont décrites par des fichiers texte dans `battalion.data/data/`. Leur format est expliqué à la fin de chaque fichier.
 
 ## Licence
