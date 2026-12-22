@@ -97,6 +97,8 @@
     TEXT(option_difficulty, "Dificultad", "Difficult\351", "Difficulty") \
     TEXT(option_detail, "Detalle", "D\351tail", "Detail") \
     TEXT(option_minimap, "Minimapa", "Mini-carte", "Mini-map") \
+    TEXT(option_sound, "Sonidos", "Sons", "Sounds") \
+    TEXT(option_music, "M\372sica", "Musique", "Music") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
     TEXT(spacekey, "espacio", "espace", "space") \
     TEXT(arrows, "flechas", "fl\350ches", "arrows") \

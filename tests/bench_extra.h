@@ -14,3 +14,5 @@
 {"minimap", &miniMap},
 {"sky", NULL, NULL, skyNow},
 {"language", &language},
+{"soundvolume", &soundVolume},
+{"musicvolume", &musicVolume},

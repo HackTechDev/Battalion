@@ -29,6 +29,7 @@ static char settingsPath[MAXPATH];
 
 /* without sound, they are kept for the version with sound */
 static int sound = 1, music = 1;
+int soundVolume = MAXVOLUME, musicVolume = MAXVOLUME;	/* from 0 to MAXVOLUME */
 
 static const struct
     {
@@ -38,6 +39,8 @@ static const struct
     } settings[] = {
 	{"sound",	&sound,		0, 1},
 	{"music",	&music,		0, 1},
+	{"sound_volume", &soundVolume,	0, MAXVOLUME},
+	{"music_volume", &musicVolume,	0, MAXVOLUME},
 	{"detail",	&lod,		-1, 2},
 	{"difficulty",	&difficulty,	0, MAXDIFFICULTY},
 	{"language",	&language,	0, NUMLANGUAGES - 1},
@@ -184,6 +187,7 @@ void loadSettings(void)
 	turnSoundOff();
     if (!music)
 	turnMusicOff();
+    setVolumes();
 #endif
 }
 
@@ -308,6 +312,8 @@ static const struct
 	{&difficulty,	0, MAXDIFFICULTY},
 	{&lod,		-1, 2},
 	{&miniMap,	0, 1},
+	{&soundVolume,	0, MAXVOLUME},
+	{&musicVolume,	0, MAXVOLUME},
 	{&language,	0, NUMLANGUAGES - 1}};
 
 int optionValue(int option)
@@ -337,6 +343,12 @@ void settingsChange(int change)
 	else
 	    goToHighDetail();
 	}
+
+#ifdef SOUND
+    setVolumes();
+    if (settingsLine == OPTSOUND)	/* to hear the new volume */
+	doSound(getPlayersSource(), HELOROCKET, AL_FALSE);
+#endif
 
     saveSettings();
 }

@@ -31,6 +31,8 @@ extern int noSound;
 int soundOn = 1;
 int musicOn = 1;
 
+extern int soundVolume, musicVolume;
+
 int maxSources = 0;
 
 
@@ -162,7 +164,6 @@ int initSound()
 	/*  source[0] is the monster source, source[1] is music source */
    for(i=2; i<maxSources; i++)
    {
-        alSourcef(sources[i],AL_GAIN,1.0f);
         alSourcef(sources[i],AL_PITCH,1.0f);
         alSource3f(sources[i],AL_POSITION,0,0,0);
         alSource3f(sources[i],AL_VELOCITY,0,0,0);
@@ -173,6 +174,8 @@ int initSound()
         alSourcef(sources[i],AL_REFERENCE_DISTANCE,20.0f);
     }
 	
+    setVolumes();
+
     alListenerfv(AL_POSITION, listenerPos);
     alListenerfv(AL_VELOCITY, listenerVel);
     alListenerfv(AL_ORIENTATION,listenerOri);
@@ -248,6 +251,17 @@ void exitSound()
     alDeleteBuffers( NUM_BUFFERS, buffers );
     
     return;
+}
+
+/* apply the volumes; the ear is more sensitive to low ones */
+void setVolumes()
+{
+    float sound = (float) soundVolume / MAXVOLUME;
+    float music = (float) musicVolume / MAXVOLUME;
+    int i;
+
+    for (i = 0; i < maxSources; i++)
+	alSourcef(sources[i], AL_GAIN, (i == ID_MUSIC) ? music * music : sound * sound);
 }
 
 /* adds a sound */

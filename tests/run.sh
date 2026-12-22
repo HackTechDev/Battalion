@@ -22,7 +22,11 @@ for arg in "$@"; do
 done
 
 if [ "${#names[@]}" -eq 0 ]; then
-    for f in "$root"/tests/scenarios/*.txt; do names+=("$(basename "$f" .txt)"); done
+    # les plus longs d'abord, pour que tous finissent en même temps
+    while read -r _ f; do names+=("$(basename "$f" .txt)"); done < <(
+        for f in "$root"/tests/scenarios/*.txt; do
+            echo "$(awk '$2 == "end" { print $1 }' "$f") $f"
+        done | sort -rn)
 fi
 
 work="$(mktemp -d "${TMPDIR:-/tmp}/battalion-tests.XXXXXX")"
@@ -56,7 +60,7 @@ build() {
     mkdir "$dir"
     cp "$root"/*.c "$root"/*.h "$root/Makefile" "$root"/tests/bench.c "$root"/tests/bench_extra.h "$dir"
     ( cd "$dir" && make -j"$jobs" EXTRAOBJ=bench.o LIBFLAGS="$wrap -fsanitize=address" \
-        CC="cc -fsanitize=address -fno-omit-frame-pointer" "$@" ) >"$dir/build.log" 2>&1
+        CC="${BATTALION_TEST_CC:-cc} -fsanitize=address -fno-omit-frame-pointer" "$@" ) >"$dir/build.log" 2>&1
     if [ ! -x "$dir/battalion" ] || grep -q 'warning:' "$dir/build.log"; then
         echo "ÉCHEC compilation $(basename "$dir")"
         grep -E 'error|warning|undefined' "$dir/build.log" | head -20

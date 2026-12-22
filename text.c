@@ -831,10 +831,19 @@ void showSurvivalTitle(void)
 
 static char * optionText(int option)
 {
+    static char volume[16];
     int value = optionValue(option);
 
     switch (option)
 	{
+	case OPTSOUND:
+	case OPTMUSIC:
+#ifdef SOUND
+	    snprintf(volume, sizeof(volume), "%d", value);
+	    return(volume);
+#else
+	    return("-");
+#endif
 	case OPTDIFFICULTY: return(TDIFFICULTY(value));
 	case OPTDETAIL:	    return((value == -1) ? T(vectors) : (value == 0) ? T(low) :
 				   (value == 1) ? T(medium) : T(high));

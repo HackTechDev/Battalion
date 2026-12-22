@@ -2,9 +2,7 @@
 3 check language = 2
 4 press space
 5 press o
-6 press down
-6 press down
-6 press down
+6 press up
 7 press right
 8 check language = 0
 9 picture spanish

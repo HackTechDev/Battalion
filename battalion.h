@@ -315,6 +315,8 @@
 
 #define MAXSOUNDS 25
 
+#define MAXVOLUME 10
+
 /**********************/
 /*limits              */
 /**********************/
@@ -639,6 +641,7 @@ void turnSoundOff(void);
 void turnSoundOn(void);
 void toggleSound(void);
 int  getSoundOn(void);
+void setVolumes(void);
 void turnMusicOff(void);
 void turnMusicOn(void);
 void toggleMusic(void);
@@ -780,7 +783,7 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTLANGUAGE, NUMOPTIONS };
 
 int  optionValue(int option);
 void settingsMove(int change);
