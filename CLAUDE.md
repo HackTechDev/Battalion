@@ -47,7 +47,7 @@ There are no tests and no linter. `IMPROVEMENTS.md` tracks planned and completed
 
 **Interpolation**: `doDisplay()` calls `blendStep()`, which temporarily moves entities and view angles between the previous and the current step, then `restoreStep()`. `rememberStep()` saves the previous step. An entity created elsewhere must call `setMotion()`, and anything that teleports the world (new level, new game) must call `rememberStep()`. Counters such as `moveCount` are not interpolated.
 
-**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 6-9 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
+**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 6-9 and 0 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
 
 **Coordinates**: the player's monster (`Googelon`, whichever type is chosen) always stays at the origin and the world scrolls around it (`globalxshift` / `globalzshift`). Rival monsters are in the `targets` list. Monster and view angles are in tenths of a degree (0-3600); use `BIG_DEG_TO_RAD`.
 
@@ -60,6 +60,8 @@ There are no tests and no linter. `IMPROVEMENTS.md` tracks planned and completed
 **Rendering layers**: `gprim.c` (primitives) → `objects.c` (`make*()` functions returning display lists) → `graphics.c` (`makeObjects()` builds all the lists and loads textures once at startup; `draw*()` functions use them). `text.c` draws the HUD, menus and scores with the stroke font in `font.c`. Many objects have several variants by level of detail (`lod`, from -1 to 2).
 
 Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, and the level files.
+
+Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `main.c` (drawing, weapons of the player and of the rivals, autopilot, scores, key), and the menus, scores and summary in `text.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
 **Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`.
 

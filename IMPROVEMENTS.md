@@ -21,6 +21,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 
 - [x] **10. Nouvelles villes** : de simples fichiers texte dans `battalion.data/data/`, sans code à modifier.
 - [x] **11. Version française** : ajouter un bloc dans `language.h` et les lettres accentuées dans la police.
+- [x] **16. Nouveau monstre** : Mekagon, un robot géant avec un rayon et des missiles (touche `0`).
 
 ## Technique
 

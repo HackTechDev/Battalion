@@ -9,7 +9,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 1. Le jeu démarre en mode démonstration : l'ordinateur joue tout seul.
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
-4. Choisissez votre monstre avec `6`, `7`, `8` ou `9`. La partie commence aussitôt.
+4. Choisissez votre monstre avec `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
 ## But du jeu
 
@@ -74,6 +74,7 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Techs | +2,5 | 0 | +0,25 | −2,25 |
 | The Vapour | +3,5 | +2,25 | +1 | −0,25 |
 | Flutter | +2,5 | +1 | −1,25 | −2,75 |
+| Mekagon | +2,5 | 0 | −2 | −4,5 |
 
 ## Les monstres
 
@@ -83,7 +84,7 @@ Lance un rayon d'énergie continu à moyenne portée. Il est puissant mais coût
 
 ### Techs (`7`)
 
-Tire des projectiles en ligne droite, avec la plus longue portée du jeu. C'est le plus lent des quatre, mais il peut tirer sans s'épuiser tant qu'il reste immobile.
+Tire des projectiles en ligne droite, avec la plus longue portée du jeu. C'est le plus lent avec Mekagon, mais il peut tirer sans s'épuiser tant qu'il reste immobile.
 
 ### The Vapour (`8`)
 
@@ -92,6 +93,10 @@ Laisse une traînée de feu là où elle se trouve : il faut aller au contact de
 ### Flutter (`9`)
 
 Vole et tire le même type de rayon que Googelon. Rapide, elle survole les maisons, les lacs et les collines, mais les arbres et les hauts bâtiments l'arrêtent. Elle ne peut pas écraser les véhicules au sol.
+
+### Mekagon (`0`)
+
+Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré des yeux et des missiles lancés par les mains, qui portent plus loin que le rayon. C'est le monstre le mieux armé, mais il est lent, tourne lentement et son attaque est la plus coûteuse.
 
 ## Les ennemis
 
@@ -126,7 +131,7 @@ Les trois meilleurs scores de chaque monstre sont enregistrés à la fin de la p
 
 - **Donnez la priorité aux bâtiments** : ils rapportent le plus et font avancer la partie.
 - **Alternez attaque et repos** : ne marchez pas en attaquant si votre énergie est basse.
-- **Réglez la hauteur du tir** avec Googelon et Flutter : baissez la tête pour les cibles proches au sol, relevez-la pour les cibles lointaines et les avions.
+- **Réglez la hauteur du tir** avec Googelon, Flutter et Mekagon : baissez la tête pour les cibles proches au sol, relevez-la pour les cibles lointaines et les avions.
 - **Ne traînez pas** : plus la partie dure, plus les ennemis arrivent vite et visent juste.
 - **Finissez une ville quand votre énergie est basse** : la ville rasée vous rend 50 points d'énergie, sans dépasser 100.
 - **Utilisez la carte** (`4`) pour retrouver les derniers bâtiments.

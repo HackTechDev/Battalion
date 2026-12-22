@@ -260,6 +260,7 @@ struct score G[3];
 struct score F[3];
 struct score V[3];
 struct score T[3];
+struct score M[3];
 int multipleHighScores;
 
 struct projectile * tproj,  *deadproj;
@@ -968,6 +969,14 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				    drawTechs(monster,lod);
 				break;
 				
+		case MEKAGON:	if (monster.energyRemaining <= 0)
+				    {
+				    glTranslatef(0, -monster.deadCount * 0.015, 0);
+				    glRotatef(-monster.deadCount * 2, 1,0,0);
+				    }
+				drawMekagon(monster, mainCounter, lod);
+				break;
+
 		case FLUTTER:   if (monster.energyRemaining <= 0)
 				    {
 				    glTranslatef(0, -monster.deadCount * 0.025, 0);
@@ -1729,6 +1738,13 @@ void initialization()
     snprintf(scorefullPath, sizeof(scorefullPath), "%s/%s", scoredataPath, SCOREFILE);
     importOldScores(scorefullPath);
 
+    /* the score files written before Mekagon do not have these */
+    for(i=0;i<3;i++)
+	{
+	M[i].number = -1;
+	strcpy(M[i].name, "-");
+	}
+
     hiScoreFile = fopen(scorefullPath, "r");
 
     if (hiScoreFile == NULL)
@@ -1742,7 +1758,7 @@ void initialization()
 	    }
 	else
 	    {
-	    for(i=0;i<12;i++)
+	    for(i=0;i<15;i++)
 	        fprintf(hiScoreFile, "-1 -\n");
 		
 	    G[0].number = G[1].number = G[2].number = -1;
@@ -1786,6 +1802,9 @@ void initialization()
 	fscanf(hiScoreFile, "%d%c%255s", &(T[1].number), &garbage, T[1].name);
 	fscanf(hiScoreFile, "%d%c%255s", &(T[2].number), &garbage, T[2].name);
 
+	for(i=0;i<3;i++)
+	    fscanf(hiScoreFile, "%d%c%255s", &(M[i].number), &garbage, M[i].name);
+
 	fclose(hiScoreFile);
 	}
 
@@ -1793,7 +1812,7 @@ void initialization()
     /* pick a random monster to start   */
     /************************************/
 
-    Googelon.monster = rand() % 4;
+    Googelon.monster = rand() % NUMMONSTERS;
 
     atexit(saveScoreAtExit);
     
@@ -1946,15 +1965,12 @@ void doDrawing (int eyeball)
     /* draw monsterBeam               */
     /**********************************/
  
-    if ((Googelon.beamOn) && ((Googelon.monster == GOOGELON) ||
-			      (Googelon.monster == FLUTTER)))
+    if ((Googelon.beamOn) && hasBeam(Googelon.monster))
 	drawBeam(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate,
 			Googelon.monster, lod);
 
     for (temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
-	if ((temptarget->monster.beamOn) &&
-			((temptarget->monster.monster == GOOGELON) ||
-			 (temptarget->monster.monster == FLUTTER)))
+	if ((temptarget->monster.beamOn) && hasBeam(temptarget->monster.monster))
 	    drawBeam(temptarget->x, temptarget->z,
 			temptarget->monster.headHorzRotate,
 			temptarget->monster.headVertRotate,
@@ -2073,7 +2089,7 @@ textLineWidth = 1.01;
     {
 	    if (!(Googelon.timeDead > 100) && !victory && !showOptions)
 		if (Googelon.moveCount < 150)
-		    showScores(itsChristmas, G, V, T, F, Googelon, mainCounter, offsetX, lod);
+		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
 		else
 
 #ifdef SOUND
@@ -2369,7 +2385,7 @@ void addRandomTarget()
 	/* generate a random monster  */
 	/******************************/
     
-	newMonster.monster = rand() % 4;
+	newMonster.monster = rand() % NUMMONSTERS;
     
 	/************************************/
 	/* reset general monster parmeters  */
@@ -2603,6 +2619,8 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 	    fscanf(hiScoreFile, "%d%c%255s", &(F[c].number), &garbage, F[c].name);
 	for(c=0;c<3;c++)
 	    fscanf(hiScoreFile, "%d%c%255s", &(T[c].number), &garbage, T[c].name);
+	for(c=0;c<3;c++)    /* missing from the older files */
+	    fscanf(hiScoreFile, "%d%c%255s", &(M[c].number), &garbage, M[c].name);
 	
 	fclose(hiScoreFile);
 	
@@ -2618,6 +2636,9 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 				
 	    case FLUTTER:	currentOne = F;
 				break;				
+
+	    case MEKAGON:	currentOne = M;
+				break;
 	    } 
     
 	/* where does the new score belong */
@@ -2753,6 +2774,8 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 	    fprintf(hiScoreFile, "%d%c%s\n", F[c].number, ' ', F[c].name);    
 	for(c=0;c<3;c++)
 	    fprintf(hiScoreFile, "%d%c%s\n", T[c].number, ' ', T[c].name);    
+	for(c=0;c<3;c++)
+	    fprintf(hiScoreFile, "%d%c%s\n", M[c].number, ' ', M[c].name);    
 	
 	fclose(hiScoreFile);
 	}
@@ -3740,7 +3763,7 @@ void updateDeadMonster(float x, float z, struct monsterInfo * thaMonster)
 #ifdef SOUND
         /* if monster was alive and firing his beam */
         if(!thaMonster->monsterIsDead && thaMonster->beamOn &&
-            ( thaMonster->monster ==  FLUTTER || thaMonster->monster == GOOGELON) )
+            hasBeam(thaMonster->monster) )
             {
             stopSound(thaMonster->source);
             thaMonster->beamOn = 0;
@@ -3785,7 +3808,7 @@ void updateDeadMonster(float x, float z, struct monsterInfo * thaMonster)
 	    addProjectile( x+0.2,  PLANEY+0.25,  z-0.2, 3, 0,  -0.001,  0, 10000, NULL);
 	    }
 	    
-	if (thaMonster->monster == TECHS)
+	if ((thaMonster->monster == TECHS) || (thaMonster->monster == MEKAGON))
 	    {
 	    addProjectile( x-0.2,  PLANEY+0.2,  z+0.2, 3, 0,  -0.001,  0, 10000, NULL);
 	    addProjectile( x+0.2,  PLANEY+0.2,  z+0.2, 3, 0,  -0.001,  0, 10000, NULL);
@@ -3921,6 +3944,13 @@ void updateTargets()
 				    thaMonster.energyRemaining -= 0.15;
 				    break;
 				    
+				    
+		case MEKAGON:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
+					    numTreesEverywhere, &thaMonster);
+				    updateMissiles(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
+					    thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
+				    thaMonster.energyRemaining -= 0.18;
+				    break;
 				    
 		case TECHS:	    updateGun(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
                     thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
@@ -4105,6 +4135,13 @@ void updateTargets()
 					    numTreesEverywhere, &thaMonster);
 					    
 				    thaMonster.energyRemaining -= 0.15;
+				    break;
+				    
+		case MEKAGON:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
+					    numTreesEverywhere, &thaMonster);
+				    updateMissiles(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
+					    thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
+				    thaMonster.energyRemaining -= 0.18;
 				    break;
 				    
 		case TECHS:	    updateGun(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
@@ -5392,6 +5429,11 @@ void doUpdate()
 				Googelon.energyRemaining -= 0.15;
 				break;
 				
+	    case MEKAGON:	updateBeam(&Googelon, targets, 0, 0, tanklist, allTreesOnPlanePtrs, numTreesOnPlane, &Googelon);
+				updateMissiles(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate, mainCounter, &Googelon);
+				Googelon.energyRemaining -= 0.18;
+				break;
+				
 	    case TECHS:		updateGun(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate, mainCounter, &Googelon);
 #ifdef SOUND
 	           if(mainCounter%2)
@@ -5497,7 +5539,7 @@ void doUpdate()
 		temptarg = temptarget->next;
 		temptarget->next = temptarget->next->next;
     
-		if ((temptarg->monster.monster == FLUTTER) ||(temptarg->monster.monster == GOOGELON))
+		if (hasBeam(temptarg->monster.monster))
 		    {
 		    addProjectile( temptarg->x-0.2, PLANEY+0.25, temptarg->z+0.2, 3, 0, -0.003, 0, 10000, NULL);
 		    addProjectile( temptarg->x+0.2, PLANEY+0.25, temptarg->z+0.2, 3, 0, -0.003, 0, 10000, NULL);
@@ -5514,7 +5556,7 @@ void doUpdate()
 
    if ((mode == DEMOMODE) && (Googelon.timeDead > 400))
 	{
-	Googelon.monster = (Googelon.monster + 1) % 4;
+	Googelon.monster = (Googelon.monster + 1) % NUMMONSTERS;
 	setPlayConditions();
 	}
  
@@ -5799,6 +5841,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 
     switch(thaMonster.monster){
 	case GOOGELON:
+	case MEKAGON:
 	case TECHS:		
 	    if ((thaMonster.energyRemaining > 5) && (t != -1)  && (t != HERO) &&
 		(t != MECHAG) && ((fabs(speed) < 3) || (r < 1)))
@@ -5966,6 +6009,12 @@ void demoKeys(int key)
 	case '9':	mode = PLAYMODE;
 			    showOptions = 0;
 			    Googelon.monster = FLUTTER;
+			    setPlayConditions();
+			    break;
+
+	case '0':	mode = PLAYMODE;
+			    showOptions = 0;
+			    Googelon.monster = MEKAGON;
 			    setPlayConditions();
 			    break;
 			    
@@ -6409,7 +6458,7 @@ static void stepGame(void)
 #ifdef SOUND
                 /* start the beam sound only if monster is alive*/
                 if(!Googelon.monsterIsDead && Googelon.beamOn == 0 && 
-                   ((Googelon.monster == GOOGELON) || (Googelon.monster == FLUTTER)) 
+                   hasBeam(Googelon.monster) 
                    )
                 {       
                     doSound(Googelon.source, MONSTERBEAM,AL_TRUE); 
@@ -6421,7 +6470,7 @@ static void stepGame(void)
             {
 #ifdef SOUND
                 if(Googelon.beamOn == 1 && 
-                    ((Googelon.monster == GOOGELON) || (Googelon.monster == FLUTTER)) 
+                    hasBeam(Googelon.monster) 
                     )
                 {       
                     stopSound(Googelon.source); 

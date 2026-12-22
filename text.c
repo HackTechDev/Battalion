@@ -220,6 +220,8 @@ static float energyBar[4][3] = {
 				    break;
 		    case FLUTTER:   DrawStr(strokeBase,"Flutter");
 				    break;
+		    case MEKAGON:   DrawStr(strokeBase,"Mekagon");
+				    break;
 		    }
 		glPopMatrix();
 	    }	
@@ -296,18 +298,19 @@ static float energyBar[4][3] = {
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void showScores(int itsChristmas, struct score* gscore, struct score* vscore,
-		struct score* tscore, struct score* fscore, 
+		struct score* tscore, struct score* fscore, struct score* mscore,
 		struct monsterInfo monster, int counter,
 		float offsetX, int detail)
     {
     char textString[300];
     struct monsterInfo tempMonster;
     GLfloat lineWidthNow;
+    int i;
 
 static    float scoreBox[4][3] = {
 	-1,  0.42, 7.1,
-	-1, -0.6, 7.1,
-	 1, -0.6, 7.1, 
+	-1, -1.0, 7.1,
+	 1, -1.0, 7.1, 
 	 1,  0.42, 7.1};
 
 glPushAttrib(GL_DEPTH_BUFFER_BIT);
@@ -396,6 +399,12 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	glTranslatef(+.14,  -0.26,  7.2);
 	glScalef(.2,  .2,  .2);
 	drawFlutter(tempMonster, counter, itsChristmas, offsetX, OMNISCIENTVIEW, detail);
+    glPopMatrix();
+
+    glPushMatrix();
+	glTranslatef(-0.4,  -0.62,  7.2);
+	glScalef(.2,  .2,  .2);
+	drawMekagon(tempMonster, counter, detail);
     glPopMatrix();
 
     glLineWidth(lineWidthNow);
@@ -528,6 +537,22 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	glPopMatrix();
 	}
 	
+    /*************************************/
+
+    for (i = 0; i < 3; i++)
+	if ((i == 0) || (mscore[i].number > -1))
+	    {
+	    if (mscore[i].number > -1)
+		sprintf(textString, "%5d %s", mscore[i].number, mscore[i].name);
+	    else
+		sprintf(textString, " %s", str_none);
+
+	    glPushMatrix();
+		glTranslatef(-2,  -3.5 - 0.5 * i,  0);
+		DrawStr(strokeBase, textString);
+	    glPopMatrix();
+	    }
+
     /*************************************/
 
     if (fscore[0].number > -1)
@@ -1070,6 +1095,11 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	DrawStr(strokeBase,  str_flutter);
     glPopMatrix();
 
+    glPushMatrix();
+	glTranslatef(strlen(str_mekagon) * CHARWIDTH * -0.5,  -2.3,  0);
+	DrawStr(strokeBase,  str_mekagon);
+    glPopMatrix();
+
     snprintf(textline, sizeof(textline), "e-%s: %s", str_difficulty,
 	     str_difficulties[difficulty]);
     glPushMatrix();
@@ -1110,6 +1140,12 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	glTranslatef(+.5,  -0.4,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawFlutter(tempMonster, counter, itsChristmas, offsetX, OMNISCIENTVIEW, detail);
+    glPopMatrix();
+
+    glPushMatrix();
+	glTranslatef(0,  -0.08,  7.2);
+	glScalef(.25,  .25,  .25);
+	drawMekagon(tempMonster, counter, detail);
     glPopMatrix();
 
     glPopAttrib();
@@ -1203,6 +1239,8 @@ static    float summaryBox[4][3] = {
 	    case TECHS:     sprintf(monsterString, "%s %s",str_techsdest, resultString);
 			    break;
 	    case FLUTTER:   sprintf(monsterString, "%s %s", str_flutterdest, resultString);
+			    break;
+	    case MEKAGON:   sprintf(monsterString, "%s %s", str_mekagondest, resultString);
 			    break;
 	    default:	    showError("Bogus Monster! (doSummary)");
 			    break;

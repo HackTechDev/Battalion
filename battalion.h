@@ -150,6 +150,8 @@
 #define VAPOUR		    1
 #define	TECHS		    2
 #define FLUTTER		    3
+#define MEKAGON		    4
+#define NUMMONSTERS	    5
 
 /**********************/
 /* misc stuff         */
@@ -612,6 +614,8 @@ float centerText(char *,  float);
 
 void updateGun(float, float, int, int, int,struct monsterInfo *);
 void updateVap(float, float, int,struct monsterInfo *);
+void updateMissiles(float, float, int, int, int,struct monsterInfo *);
+int hasBeam(int);
 void updatetrees(struct tree *, int);
 void updateBeam(struct monsterInfo *, struct targetInfo *, float, float, struct tank *, struct tree **, int, struct monsterInfo *);
 void updateTanks(struct tank *, float, float, float, int, int, struct tank *, 
@@ -884,6 +888,11 @@ GLuint makeTechsSimpleBody(void);
 GLuint makeTechsSimpleHead(void);
 GLuint makeTechsShadow(void);
 
+GLuint makeMekagonHead(void);
+GLuint makeMekagonBody(void);
+GLuint makeMekagonLeg(void);
+GLuint makeMekagonTail(void);
+
 GLuint makePowerTower(void);
 GLuint makeGenericWindows(void);
 GLuint makebuilding1(int);
@@ -930,7 +939,7 @@ void doSummary(int,  int, long, int,
 		int, int, int,
 		int, int, int, int, int, int, int,int, int, int);
 
-void showScores(int, struct score*, struct score*, struct score*, struct score*, struct monsterInfo, int,float, int);
+void showScores(int, struct score*, struct score*, struct score*, struct score*, struct score*, struct monsterInfo, int,float, int);
 
 /*****************************************
  * graphics.c
@@ -955,6 +964,7 @@ void drawVapour(struct monsterInfo, int, int);
 
 void drawFlutter(struct monsterInfo, int, int, float, int, int);
 void drawTechs(struct monsterInfo, int);
+void drawMekagon(struct monsterInfo, int, int);
 void drawSimpleTechs(struct monsterInfo, int);
 void drawHeroDude(int, int,  int, int, int);
 void drawHeroDude2(int, int,  int, int, int);

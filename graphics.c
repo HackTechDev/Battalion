@@ -102,6 +102,8 @@
 
 	techsBody, techsHead, techsShadow, 
 	techsSimpleBody, techsSimpleHead, 
+
+	mekagonHead, mekagonBody, mekagonLeg, mekagonTail,
 	
 	watershellObj, heroshellObj,  
 
@@ -312,6 +314,10 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     techsSimpleBody	= makeTechsSimpleBody();
     techsSimpleHead	= makeTechsSimpleHead();
     techsShadow		= makeTechsShadow();
+    mekagonHead		= makeMekagonHead();
+    mekagonBody		= makeMekagonBody();
+    mekagonLeg		= makeMekagonLeg();
+    mekagonTail		= makeMekagonTail();
 
     tankShadow		= makeTankShadow();
     planeShadow		= makePlaneShadow();
@@ -966,6 +972,58 @@ void drawTechs(struct monsterInfo monster, int detail)
 	}
     }
 
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw Mekagon                                                  */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+void drawMekagon(struct monsterInfo monster, int counter, int detail)
+    {
+    float swing;
+
+    /* the tail of a machine is stiffer than Googelon's */
+    swing = sin(counter * 0.15915) * 5;
+
+    glPushMatrix();
+
+    glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
+
+    glPushMatrix();
+	glRotatef(0.1 * monster.headVertRotate, 1, 0, 0);
+	glCallList(mekagonHead);
+    glPopMatrix();
+
+    glCallList(mekagonBody);
+
+    glPushMatrix();
+	glTranslatef(0.18,  monster.rot1,  monster.rot2);
+	glCallList(mekagonLeg);
+	glTranslatef(-0.36,  -2*monster.rot1,  -2*monster.rot2);
+	glCallList(mekagonLeg);
+    glPopMatrix();
+
+    if ((!monster.monsterIsDead) && (detail > 0))
+	{
+	glColor4fv(colorblack);
+
+	drawShadow (0.0,   0.0,           0.3,  0.2);
+	drawShadow (0.18,  monster.rot2,  0.12, 0.25);
+	drawShadow (-0.18, -monster.rot2, 0.12, 0.25);
+	}
+
+    glRotatef(swing, 0, 1, 0);
+
+    glCallList(mekagonTail);
+
+    if ((!monster.monsterIsDead) && (detail > 0))
+	{
+	glColor4fv(colorblack);
+	drawShadow (0.0,  -0.5,  0.08,  0.35);
+	}
+
+    glPopMatrix();
+    }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -3735,7 +3793,7 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
 
     glGetFloatv(GL_LINE_WIDTH, &lineWidthNow);
     
-    if (monsterName == FLUTTER)
+    if ((monsterName == FLUTTER) || (monsterName == MEKAGON))
 	col = colororange;
     else
 	col = colorblue;
@@ -3805,6 +3863,13 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
 	loc2[2] = loc3[2] + randy(0.04);
 
 	c[1] = 0.5 + randy(0.5);
+
+	/* Mekagon's beam has all the colors of the rainbow */
+	if (monsterName == MEKAGON)
+	    {
+	    c[0] = 0.5 + randy(0.5);
+	    c[2] = 0.5 + randy(0.5);
+	    }
 	
 	glBegin(GL_LINES);
 	    glColor3fv(c);

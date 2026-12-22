@@ -182,6 +182,15 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.regenRate  = 0.1;
 			break;
 			
+	case MEKAGON:	Googelon.speed	    = 0.06;
+			Googelon.xspeed	    = 25;
+			Googelon.moveCost   = 0.1;
+			Googelon.height	    = PLANEY + 1.3;
+			Googelon.width	    = 0.3;
+			Googelon.bottom	    = PLANEY;
+			Googelon.regenRate  = 0.1;
+			break;
+			
 	default:	showError("Bogus Monster! (setPlayConditions)");
 			break;
     }
@@ -206,6 +215,37 @@ void updateGun(float xhead, float zhead, int horz, int vert, int counter, struct
 
 	addProjectile(xhead, PLANEY+1.2, zhead, PROJTECHS, x, y, z, 1000, m);
 	}
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* mekagon is launching a missile, from each hand in turn        */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+void updateMissiles(float x, float z, int horz, int vert, int counter, struct monsterInfo *m)
+    {
+    float xdir, zdir, side;
+
+    if (counter % 8)
+	return;
+
+    side = (counter % 16) ? 0.3 : -0.3;
+    xdir = sin(horz * BIG_DEG_TO_RAD);
+    zdir = cos(horz * BIG_DEG_TO_RAD);
+
+    /* the hands are lower than the eyes: the missiles go down slower than */
+    /* the beam, to reach the same place                                   */
+
+    addProjectile(x + xdir * 0.3 + zdir * side,  PLANEY + 0.7,  z + zdir * 0.3 - xdir * side,
+		  PROJTECHS, 0.2 * xdir,  -0.12 * sin(vert * BIG_DEG_TO_RAD),  0.2 * zdir, 1000, m);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* does this kind of monster fire an energy beam?                */
+
+int hasBeam(int monster)
+    {
+    return((monster == GOOGELON) || (monster == FLUTTER) || (monster == MEKAGON));
     }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -476,6 +516,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 			
 		case GOOGELON:
 		case VAPOUR:
+		case MEKAGON:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;
@@ -543,6 +584,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 			
 		case GOOGELON:
 		case VAPOUR:
+		case MEKAGON:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;

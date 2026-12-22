@@ -62,6 +62,7 @@ static    char str_googelon[]	= "Googelon-6";
 static    char str_techs[]		= "Techs-7";    
 static    char str_vapour[]		= "El Vapor-8";    
 static    char str_flutter[]		= "Flutter-9";
+static    char str_mekagon[]		= "Mekagon-0";
 
 static    char str_andy[]		= "andy johnson's";
 static    char str_version[]		= "2004b";
@@ -82,6 +83,7 @@ static char str_googelondest[] = "Googelon destruyo";
 static char str_vapourdest[] = "El Vapor destruyo";
 static char str_techsdest[] = "Techs destruyo";
 static char str_flutterdest[] = "Flutter destruyo";
+static char str_mekagondest[] = "Mekagon destruyo";
 
 
 static char str_nothing[] = "...nada";
@@ -150,6 +152,7 @@ static    char str_googelon[]	= "Googelon-6";
 static    char str_techs[]		= "Techs-7";    
 static    char str_vapour[]		= "La Vapeur-8";    
 static    char str_flutter[]		= "Flutter-9";
+static    char str_mekagon[]		= "Mekagon-0";
 
 static    char str_andy[]		= "andy johnson's";
 static    char str_version[]		= "2004b";
@@ -170,6 +173,7 @@ static char str_googelondest[] = "Googelon a d\351truit";
 static char str_vapourdest[] = "La Vapeur a d\351truit";
 static char str_techsdest[] = "Techs a d\351truit";
 static char str_flutterdest[] = "Flutter a d\351truit";
+static char str_mekagondest[] = "Mekagon a d\351truit";
 
 
 static char str_nothing[] = "...rien";
@@ -236,6 +240,7 @@ static    char str_googelon[]	= "Googelon-6";
 static    char str_techs[]		= "Techs-7";    
 static    char str_vapour[]		= "The Vapour-8";    
 static    char str_flutter[]		= "Flutter-9";
+static    char str_mekagon[]		= "Mekagon-0";
 
 static    char str_andy[]		= "andy johnson's";
 static    char str_version[]		= "2004b";
@@ -256,6 +261,7 @@ static char str_googelondest[] = "Googelon destroyed";
 static char str_vapourdest[] = "The Vapour destroyed";
 static char str_techsdest[] = "Techs destroyed";
 static char str_flutterdest[] = "Flutter destroyed";
+static char str_mekagondest[] = "Mekagon destroyed";
 
 static char str_nothing[] = "...nothing";
 static char str_monstersdestroyed[] = "Monsters destroyed";

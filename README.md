@@ -58,6 +58,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `7` | Techs |
 | `8` | The Vapour |
 | `9` | Flutter |
+| `0` | Mekagon |
 
 Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. La touche `E` du menu règle la difficulté.
 
