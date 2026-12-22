@@ -5,6 +5,9 @@ Exemples, depuis la racine du dépôt :
     tools/makeCity.py random --seed 7 --number 5
     tools/makeCity.py port --number 3        (la ville Port-Vapeur)
     tools/makeCity.py metropolis --number 4  (la ville Monstropolis)
+    tools/makeCity.py volcano --number 5     (la ville Volcania)
+    tools/makeCity.py polar --number 6       (la ville Base-Polaire)
+    tools/makeCity.py future --number 7      (la ville Neopolis)
 
 Il reste ensuite à ajouter le nom de la ville, sans espace, dans
 battalion.data/data/battalion.levels, et à augmenter le nombre au début. L'heure et la météo se choisissent dans
@@ -34,7 +37,15 @@ TREE_HELP = read_help('tree02.data', 'line of all 0s', 'nother possible') + (
     '\n				35  gas tank'
     '\n				36  medium office building'
     '\n				37  large office building'
-    '\n				39  bridge along z (not to be destroyed)\n')
+    '\n				39  bridge along z (not to be destroyed)'
+    '\n				42  hut'
+    '\n				43  temple'
+    '\n				44  igloo'
+    '\n				45  polar station'
+    '\n				46  neon tower'
+    '\n				47  spire'
+    '\n				48  garden under glass'
+    '\nother types:			0 2  palm tree, 3 20  volcano\n')
 ROAD_HELP = 'row of 0s ends the actual data\n\nhorz line	0\nvert line	1\nno line		2\ngrey		3\n'
 TANK_HELP = read_help('tank02.data', 'line of all 0s') + '\nlauncher	7\nfighter		8\n'
 
@@ -90,6 +101,8 @@ class City:
         def line(*a):
             return '\t'.join(f'{v:g}' for v in a) + '\n'
         trees = [t for t in s.t if not isinstance(t, str)]
+        # une case de route horizontale au centre serait la ligne de zéros qui termine le fichier
+        assert s.r.get((0, 0)) != 0, 'il faut un croisement au centre'
         for what, count, limit in (('routes', len(s.r), MAX_ROADS), ('éléments', len(trees), MAX_TREES)):
             if count >= limit:
                 raise SystemExit(f'Trop de {what} : {count}, la limite du jeu est {limit}')
@@ -175,6 +188,101 @@ def metropolis(seed):
     return c
 
 
+HUT, TEMPLE, IGLOO, STATION, NEON, SPIRE, BIODOME = range(42, 49)
+
+
+def volcano(seed):
+    """Volcania : une île volcanique, avec la mer tout autour."""
+    c = City(seed)
+    c.h(6, -12, 12); c.v(0, -9, 15); c.h(-9, -9, 9)     # une digue mène à la terre, au sud
+    c.lake(-14.4, -16.7, 49, 5)                       # la mer, au nord, où croise le cuirassé
+    c.section('')
+    c.lake(-14.4, 13.3, 23, 1); c.lake(1.2, 13.3, 23, 1)
+    c.lake(-15, -14.3, 1, 47); c.lake(15, -14.3, 1, 47)
+    c.section('')
+    c.put(-7, -1.5, 3, 20, force=True)              # le volcan
+    for x, z in ((6, -2), (9, -6), (-4, 9.5)):
+        c.put(x, z, 1, TEMPLE)
+    c.section('')
+    for x in (-11, -9.5, -8, -6.5, -5, -3.5, -2, 2, 3.5, 5, 6.5, 8, 9.5, 11):
+        c.put(x, 4.9, 1, HUT); c.put(x, 7.1, 1, HUT)
+    for x in (-8.4, -6.6, -4.8, -3, -1.4, 1.4, 3, 4.8, 6.6, 8.4):
+        c.put(x, -10.1, 1, 10 if x == 4.8 else 8 if abs(x) == 3 else HUT)
+    for x, z, sh in ((3, -4, 6), (4.5, -5.5, 29), (11.5, -1, 12), (13, -1, 30), (11.5, 1, 35), (13, 1, 4),
+                     (12, 10, 31), (-13, 10, 32), (2.2, 1.5, HUT), (3.7, 1.5, HUT), (5.2, 1.5, HUT), (-1.6, -5.5, 28),
+                     (-13, -6, 14)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    def palms(n, x0, x1, z0, z1):
+        for _ in range(n):
+            x, z = c.rnd.uniform(x0, x1), c.rnd.uniform(z0, z1)
+            if math.hypot(x + 7, z + 1.5) > 3.2:
+                c.put(x, z, 0, 2, .6)
+    palms(45, -14.5, 14.5, 8.2, 12.6); palms(40, -14.5, 14.5, -8, 4)
+    c.k = [(x, 20, 0) for x in (-6, 0, 6)] + [(-3, 24, 7), (3, 24, 7), (20, 0, 1), (20, 6, 1), (-14, -26, 2), (0, -28, 2),
+                                            (14, -26, 2), (22, 14, 2), (-22, 10, 4), (0, 30, 5)]
+    return c
+
+
+def polar(seed):
+    """Base-Polaire : des stations sur pilotis, des igloos et une mer gelée."""
+    c = City(seed)
+    c.h(0, -13, 13); c.v(0, -4, 3); c.v(-7, -9, 9); c.v(7, -9, 9)
+    c.grey(-3, 3, 4, 5); c.grey(-13, 13, -15, -14.5)       # héliport et piste
+    c.lake(-6, 12, 21, 5)
+    c.section('')
+    for x in (-11, -9, -5, -3, 3, 5, 9, 11):
+        c.put(x, -1.6, 1, STATION); c.put(x, 1.6, 1, STATION)
+    for x in (-11, -9, 9, 11):
+        for z in (-7, -5, -3.4):
+            c.put(x, z, 1, STATION if z == -5 else 36)
+    c.section('')
+    for cx, cz in ((-10.5, 6), (10.5, 6), (0, -7)):         # trois villages d'igloos
+        for i in range(8):
+            c.put(cx + 2 * math.sin(i * math.pi / 4), cz + 2 * math.cos(i * math.pi / 4), 1, IGLOO)
+        c.put(cx, cz, 1, 9)
+    c.section('')
+    for x, z, sh in ((-4, -10.5, 4), (4, -10.5, 4), (-1.5, 6.5, 32), (1.5, 6.5, 31), (-4.6, 5, 35), (4.6, 5, 35),
+                     (-10, -11.5, 8), (-8, -11.5, 8), (8, -11.5, 30), (10, -11.5, 30), (0, -12, 14), (-4.5, 8, 12),
+                     (4.5, 8, 12), (0, 9.5, BIODOME)):
+        c.put(x, z, 1, sh)
+    for x in range(-14, 15, 4):
+        c.put(x, -17, 1, 3)
+    for x, z in ((-15, -4), (15, -4), (-15, 11), (15, 11), (-16, 3), (16, 3)):
+        c.put(x, z, 3, 13)
+    c.trees(12, -15, -9, 9, 14)
+    c.k = [(x, 24, 0) for x in (-8, -4, 0, 4, 8)] + [(x, -26, 7) for x in (-5, 0, 5)] + [(24, z, 1) for z in (-4, 0, 4)] + \
+          [(-24, z, 1) for z in (-4, 0, 4)] + [(-16, -24, 2), (16, -24, 2), (0, 30, 3), (-26, 12, 4), (26, 12, 4), (20, -20, 5)]
+    return c
+
+
+def future(seed):
+    """Neopolis : des tours de néon en cercles autour d'une place."""
+    c = City(seed)
+    for a in (-10, 0, 10):
+        c.h(a, -14, 14); c.v(a, -14, 14)
+    c.section('')
+    for n, r, shapes in ((8, 4.2, (SPIRE, NEON)), (16, 7.3, (NEON, 37, NEON, BIODOME)), (24, 12.4, (NEON, 24, SPIRE, NEON, 22, 36))):
+        for i in range(n):
+            a = (i + .5) * 2 * math.pi / n
+            x, z = r * math.sin(a), r * math.cos(a)
+            if c.free(round(x, 2), round(z, 2), .75):
+                c.put(x, z, 1, shapes[i % len(shapes)])
+        c.section('')
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for x, z in ((2, 2), (12, 12), (14, 12), (12, 14), (14, 14), (5.5, 13.2), (13.2, 5.5), (2, 13), (13, 2), (8.5, 8.5), (11.5, 8.5), (8.5, 11.5)):
+                c.put(sx * x, sz * z, 1, BIODOME if x == z == 2 else c.rnd.choice((NEON, NEON, SPIRE, 37, 23, 36)))
+    for x, z, sh in ((-17, 0, 31), (17, 0, 32), (0, -17, 12), (2, -17, 4), (-2, -17, 4), (0, 17, 35), (17, 3, 31)):
+        c.put(x, z, 1, sh)
+    c.lake(4, 1.6, 4, 2); c.lake(-5.8, -2.2, 4, 2)
+    c.trees(50, -17, 17, -17, 17)
+    c.k = [(x, 26, 0) for x in (-8, -4, 0, 4, 8)] + [(x, -26, 7) for x in (-6, -2, 2, 6)] + [(26, z, 1) for z in (-6, 0, 6)] + \
+          [(-26, z, 1) for z in (-6, 0, 6)] + [(-20, -24, 2), (20, -24, 2), (-20, 24, 2), (20, 24, 2), (24, 14, 4),
+                                             (-24, -14, 4), (0, 30, 3), (-28, 0, 3), (17, 20, 5), (-17, -20, 5)]
+    return c
+
+
 def random_city(seed):
     """Un damier irrégulier, avec un thème tiré au sort pour chaque quartier."""
     c = City(seed)
@@ -229,7 +337,8 @@ def random_city(seed):
     return c
 
 
-CITIES = {'port': (port, 3), 'metropolis': (metropolis, 4), 'random': (random_city, None)}
+CITIES = {'port': (port, 3), 'metropolis': (metropolis, 4), 'volcano': (volcano, 5), 'polar': (polar, 6),
+          'future': (future, 7), 'random': (random_city, None)}
 
 
 def main():

@@ -32,6 +32,8 @@ static const struct
 	{36, 0.315, 0.315, 2, 4, 0.4, 0.4, 0.055, 0.08},
 	{BASESHAPE, 0.61, 0.6, 1, 2, 0.2, 0, 0.07, 0.05},
 	{37, 0.315, 0.315, 3, 4, 0.4, 0.4, 0.055, 0.08},
+	{STATIONSHAPE, 0.365, 0.306, 1, 3, 0.46, 0, 0.05, 0.05},
+	{NEONSHAPE, 0.308, 0.308, 3, 4, 0.2, 0.4, 0.045, 0.07},
 	{-1}};
 
 /* does somebody live behind this window? always the same answer */
@@ -203,6 +205,8 @@ void drawLights(float scrollX, float scrollZ)
     for (i = 0; i < numTreesOnPlane; i++)
 	{
 	t = &allTreesOnPlane[i];
+	if ((t->type == 1) && t->intact)
+	    lightLandmark(t, t->x + scrollX, t->z + scrollZ);
 	if ((t->type == 1) && t->intact && (t->wounds > 0))
 	    groundLight(t->x + scrollX, t->z + scrollZ, 1.0, 0.35, 0.17, 0.04);
 	}

@@ -34,9 +34,19 @@
 # 15000 dans la ville, dont 9500 depuis son début, comptés deux fois
 420 check score = 24500
 421 picture last
-# les deux routes mènent à la dernière ville
 422 press 2
-424 check level = 4
+424 check level = 5
 424 check hard = 1
 424 check choices = 2
-425 end
+# avant la dernière ville, les deux routes y mènent
+425 press 1
+425 press 2
+425 press 3
+425 press 4
+430 set level 6
+431 raze
+435 killboss
+520 check road = 1
+522 press 2
+524 check level = 7
+525 end

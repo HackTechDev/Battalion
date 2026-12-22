@@ -27,15 +27,20 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | Garden-City | 63 | Pluie |
 | Port-Vapeur | 103 | Neige |
 | Monstropolis | 138 | Nuit |
+| Volcania | 54 | Ciel de cendres |
+| Base-Polaire | 77 | Neige |
+| Neopolis | 87 | Nuit |
+
+Volcania est une île : la mer l'entoure, et une digue la relie à la terre au sud. On ne traverse pas son volcan, sauf avec la Vapeur ou Vermis.
 
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
 - Une maison tombe du premier coup, un petit immeuble au deuxième et une tour au troisième. Un bâtiment touché noircit, penche et brûle. Les attaques spéciales détruisent tout d'un coup.
 - Les réservoirs de gaz (boules blanches), les usines et les tours de refroidissement explosent en tombant. L'explosion touche les bâtiments, les véhicules et les monstres voisins, et peut en déclencher d'autres. Elle vous coûte 4 d'énergie si vous êtes trop près.
 - Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.
-- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 2500 pour la cinquième.
+- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 4000 pour la huitième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
 - Entre deux villes, vous choisissez votre route (voir plus bas).
-- Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
+- Neopolis est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
 
 ### Journal télévisé
@@ -51,7 +56,7 @@ Après chaque ville, une carte propose deux routes : choisissez avec les flèche
 | **Calme** (verte) | La ville suivante | 1 amélioration à la fin de la ville |
 | **Gardée** (rouge) | La ville d'après, plus difficile | 2 améliorations, et les points gagnés dans la ville comptent double |
 
-Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais sous deux étoiles. La ville que vous sautez est perdue, avec ses points et sa médaille. Avant Monstropolis, les deux routes y mènent. Il n'y a pas de carte en mode survie, ni pour la ville du jour ou les défis.
+Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais sous deux étoiles. La ville que vous sautez est perdue, avec ses points et sa médaille. Avant Neopolis, les deux routes y mènent. Il n'y a pas de carte en mode survie, ni pour la ville du jour ou les défis.
 
 ### Effets de la météo
 
@@ -409,6 +414,9 @@ Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plu
 | Garden-City | 3 | 1 |
 | Port-Vapeur | 3 | 2 |
 | Monstropolis | 4 | 2 |
+| Volcania | 3 | 1 |
+| Base-Polaire | 4 | 2 |
+| Neopolis | 6 | 2 |
 
 Les défis n'ont pas de défenses fixes.
 
@@ -457,6 +465,9 @@ Chaque ville a le sien :
 | Garden-City | Héros géant | Court vers vous et lance des rafales |
 | Port-Vapeur | Cuirassé | Reste dans le port et bombarde de loin : il faut aller le chercher |
 | Monstropolis | Soucoupe volante | Tourne au-dessus de vous, et descend par moments : visez-la avec `A`, ou attendez qu'elle descende |
+| Volcania | Cuirassé | Croise au nord de l'île |
+| Base-Polaire | Train blindé | Tourne autour de la base |
+| Neopolis | Soucoupe volante | Comme à Monstropolis, mais bien plus résistante |
 
 Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 

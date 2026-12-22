@@ -1,0 +1,32 @@
+# Les trois villes ajoutées : Volcania, Base-Polaire et Neopolis
+1 set tutorial 0
+2 press 2
+4 press space
+5 press 6
+7 check levels = 8
+10 city 5
+12 check sky = 5
+12 check buildings > 50
+80 picture island
+81 press 4
+83 picture map1
+84 press 2
+85 bring 43 1.5 -1.5
+90 picture temple
+100 city 6
+102 check sky = 4
+102 check buildings > 50
+180 picture polar
+181 press 4
+183 picture map2
+184 press 2
+200 city 7
+202 check sky = 2
+202 check buildings > 50
+280 picture neo
+281 press 4
+283 picture map3
+284 press 2
+290 hit 46 9
+300 check buildings < 100
+400 end

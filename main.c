@@ -1077,6 +1077,7 @@ static void stepGame(void)
 	             updateThrow();
 	             updateCity();
 	             updateTraffic();
+	             updateLandmarks();
 	             updateObjectives();
 	             updateStats();
              }

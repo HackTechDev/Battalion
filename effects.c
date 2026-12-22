@@ -359,6 +359,7 @@ static const struct
 	{"night",   {0.1,  0.12, 0.28, 1}, {0,	 0,   0.15, 0.45}, WEATHERNONE},
 	{"rain",    {0.5,  0.54, 0.6,  1}, {0.2, 0.25, 0.35, 0.25}, WEATHERRAIN},
 	{"snow",    {0.84, 0.86, 0.9,  1}, {0.9, 0.92, 1,   0.1},  WEATHERSNOW},
+	{"ash",	    {0.62, 0.4,  0.34, 1}, {0.6, 0.15, 0.05, 0.13}, WEATHERNONE},
 	{NULL}};
 
 static int sky;
@@ -379,7 +380,7 @@ void loadSky(int level)
     sky = 0;
     if (dailyGame)
 	{
-	sky = dailyChoice(4, sizeof(skies) / sizeof(skies[0]) - 1);
+	sky = dailyChoice(4, SKYASH);
 	return;
 	}
 
@@ -404,6 +405,7 @@ void paintSky(void)
 {
     const float * color = skies[(lod == -1) ? 0 : sky].sky;
 
+    paintGround((lod != -1) && (sky == SKYASH));
     glClearColor(color[0], color[1], color[2], 1);
     glFogfv(GL_FOG_COLOR, color);
 }

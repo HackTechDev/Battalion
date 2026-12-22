@@ -22,7 +22,9 @@ int buildingStrength(int shape)
 	case 22:
 	case 23:
 	case 24:
-	case 37:    return(3);
+	case 37:
+	case NEONSHAPE:
+	case TEMPLESHAPE:   return(3);
 
 	case BASESHAPE:	return(12);
 	case TURRETSHAPE:
@@ -40,6 +42,9 @@ int buildingStrength(int shape)
 	case 30:
 	case 34:
 	case 36:
+	case STATIONSHAPE:
+	case SPIRESHAPE:
+	case BIODOMESHAPE:
 	case BRIDGESHAPE:   return(2);
 	}
     return(1);

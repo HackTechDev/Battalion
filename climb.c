@@ -37,7 +37,8 @@ static float towerHeight(struct tree * t)
     switch (t->treeshape)
 	{
 	case 1:
-	case 14:    return(1.6);
+	case 14:
+	case NEONSHAPE:	return(1.6);
 	case 22:
 	case 23:
 	case 24:

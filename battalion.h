@@ -970,6 +970,26 @@ void  showMapName(float x, float y, char * name);
 /* turrets and shields, see defense.c */
 #define TURRETSHAPE	    40
 #define GENERATORSHAPE	    41
+/* those of landmarks.c */
+#define HUTSHAPE	42
+#define TEMPLESHAPE	43
+#define IGLOOSHAPE	44
+#define STATIONSHAPE	45
+#define NEONSHAPE	46
+#define SPIRESHAPE	47
+#define BIODOMESHAPE	48
+/* for a hill: the volcano, and what stops the walkers around it */
+#define VOLCANOSHAPE	20
+#define SLOPESHAPE	21
+#define PALMSHAPE	2	/* for a tree */
+void  drawLandmark(int shape, int counter);
+void  lightLandmark(struct tree * t, float x, float z);
+void  drawPalm(float x, float y, float z);
+void  drawVolcano(void);
+void  updateLandmarks(void);
+void  paintGround(int ash);
+void  groundLight(float x, float z, float radius, float r, float g, float b);
+void  halo(float x, float y, float z, float radius, float r, float g, float b);
 int   isDefense(struct tree * t);
 void  placeDefenses(int city);
 int   isShielded(struct tree * t);
@@ -1117,7 +1137,7 @@ float woundOf(struct monsterInfo * m, float energy);
 float strongWound(struct monsterInfo * m);
 
 /* effects of the weather on the game, see climate.c; same order as skies[] */
-enum sky { SKYDAY, SKYSUNSET, SKYNIGHT, SKYRAIN, SKYSNOW };
+enum sky { SKYDAY, SKYSUNSET, SKYNIGHT, SKYRAIN, SKYSNOW, SKYASH };
 
 void  resetClimate(void);
 void  updateClimate(void);

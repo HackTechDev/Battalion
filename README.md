@@ -106,7 +106,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, et de la partie sauvegardée `battalion_save` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
 | `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
 
-Deux villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, et Monstropolis, une métropole en damier.
+Cinq villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, Monstropolis, une métropole en damier, Volcania, une île volcanique, Base-Polaire, une station dans la neige, et Neopolis, une ville de néon.
 
 Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
 

@@ -2881,9 +2881,27 @@ static    float insidecorner[4][3] =	{-0.3, 0.6, -0.3,
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* the grass and the hills, or the cold lava of the volcanic island */
+
+void paintGround(int ash)
+    {
+    static const float grass[3][3] = {{0.21, 0.49, 0}, {0.25, 0.6, 0}, {0.1, 0.25, 0}};
+    static const float lava[3][3] = {{0.24, 0.2, 0.2}, {0.32, 0.27, 0.26}, {0.16, 0.12, 0.12}};
+    float * colors[3] = {planeGreen, planeGreen2, planeGreen3};
+    int i, j;
+
+    for (i = 0; i < 3; i++)
+	for (j = 0; j < 3; j++)
+	    colors[i][j] = ash ? lava[i][j] : grass[i][j];
+    }
+
  void drawHills(int shape,  int itsChristmas)
     {
     switch(shape){
+	case VOLCANOSHAPE:  drawVolcano();
+			    break;
+	case SLOPESHAPE:    break;
+
 	case 0:	    drawHill0(itsChristmas);
 		    break;
 		    
@@ -3038,7 +3056,9 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 
 	    if (allTreesOnPlane[treeCounter].type == 0)
 		{	    
-		if ((allTreesOnPlane[treeCounter].treeshape == 0) || (itsChristmas))
+		if (allTreesOnPlane[treeCounter].treeshape == PALMSHAPE)
+		    drawPalm(x, y, z);
+		else if ((allTreesOnPlane[treeCounter].treeshape == 0) || (itsChristmas))
 		    {
 		    /*************/
 		    /* pine tree */
@@ -3278,6 +3298,14 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 			    case TURRETSHAPE: drawTurret(x, z);
 					break;
 			    case GENERATORSHAPE: drawGenerator(counter);
+					break;
+			    case HUTSHAPE:
+			    case TEMPLESHAPE:
+			    case IGLOOSHAPE:
+			    case STATIONSHAPE:
+			    case NEONSHAPE:
+			    case SPIRESHAPE:
+			    case BIODOMESHAPE: drawLandmark(allTreesOnPlane[treeCounter].treeshape, counter);
 					break;
 			    default:    showError("Bogus Building in Tree List! (drawtrees)");
 					break;

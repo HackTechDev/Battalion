@@ -56,6 +56,17 @@ void addScenery(float x, float z, int type, int shape)
     if ((type == 1) && (shape == 32))
 	addNewTank(targets, x, z, 2, tanklist, treelist, mainCounter, firingDelay, &Googelon);
 
+    /* the volcano is wide: its slopes stop the walkers */
+    if ((type == 3) && (shape == VOLCANOSHAPE))
+	{
+	int i, j;
+
+	for (i = -3; i <= 3; i++)
+	    for (j = -3; j <= 3; j++)
+		if ((i || j) && (i * i + j * j < 14))
+		    buildHillPart(unitHill, SLOPESHAPE, x + 0.6 * i, z + 0.6 * j);
+	}
+
     if ((type == 3) && (shape == 13))
 	{
 	/* create all the parts of the unit-hill */
@@ -398,7 +409,7 @@ void setPlayConditions()
     if (dailyGame)
 	{
 	prepareDaily();
-	currentLevel = dailyChoice(3, maxLevels);	/* its boss and the bonus */
+	currentLevel = dailyChoice(3, (maxLevels < NUMBOSSES) ? maxLevels : NUMBOSSES);	/* its boss and the bonus */
 	}
     loadLevel(currentLevel);
     
