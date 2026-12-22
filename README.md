@@ -2,9 +2,19 @@
 
 *Des monstres, des explosions, de la destruction. Vous avez vu les films, vous savez quoi faire.*
 
+![Mekagon incendie Monstropolis, la nuit](captures/nuit.jpg)
+
 Battalion est un jeu 3D en C et OpenGL dans lequel vous incarnez un monstre géant qui rase des villes pendant que l'armée tente de l'arrêter. Le jeu original a été écrit par Andrew Johnson (1994-1996) ; cette version 2004 est l'œuvre de Jaime Alemany.
 
 La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Garden-City), le son 3D avec OpenAL, la gestion de la fenêtre et du clavier avec GLUT et des textures au format TGA. Le contrôle à la souris et le jeu en réseau de la version d'origine n'y sont plus disponibles.
+
+## Captures d'écran
+
+| | |
+|---|---|
+| ![Menu avec les six monstres](captures/menu.jpg)<br>Le choix du monstre | ![Googelon et son rayon sous la neige](captures/rayon.jpg)<br>Googelon à Port-Vapeur, sous la neige |
+| ![Arachna au centre de sa toile](captures/toile.jpg)<br>La toile d'Arachna immobilise les véhicules | ![Googelon face au héros géant](captures/boss.jpg)<br>Chaque ville a son boss |
+| ![Googelon et Flutter dans la même ville](captures/deux-joueurs.jpg)<br>À deux sur le même clavier | |
 
 ## Installation
 
