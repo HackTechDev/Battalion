@@ -743,6 +743,16 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
     }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* record the score of a game interrupted by the player, whether    */
+/* with ESCAPE or by closing the window                             */
+
+static void saveScoreAtExit(void)
+{
+    if ((mode == PLAYMODE) && !Googelon.monsterIsDead && (Googelon.monsterScore > 0))
+	updateScores(scorefullPath, Googelon.monster, Googelon.monsterScore, mode, playerName);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 void loadLevel(int level)
 {
     struct tree  *temptree;
@@ -1464,6 +1474,8 @@ void initialization()
     /************************************/
 
     Googelon.monster = rand() % 4;
+
+    atexit(saveScoreAtExit);
     
 #ifdef SOUND
 
@@ -2355,6 +2367,12 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 	    }
     
 	hiScoreFile = fopen(scorefullPath, "w");
+
+	if (hiScoreFile == NULL)
+	    {
+	    showError("Couldn't write high score file");
+	    return;
+	    }
     
 	for(c=0;c<3;c++)
 	    fprintf(hiScoreFile, "%d%c%s\n", G[c].number, ' ', G[c].name);    

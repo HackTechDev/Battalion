@@ -5,7 +5,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 ## Corrections
 
 - [x] **1. Écran de victoire** : après la dernière ville, la partie continue sans fin. Afficher une victoire et enregistrer le score.
-- [ ] **2. Score perdu en quittant** : enregistrer le score quand on quitte avec `Échap`.
+- [x] **2. Score perdu en quittant** : enregistrer le score quand on quitte avec `Échap`.
 - [ ] **3. Scores hors du dépôt** : les stocker par défaut dans `~/.local/share/battalion/`, pour que `battalion_hiscore` ne soit plus modifié par git.
 - [x] **4. Image déformée** : la perspective est calculée pour une fenêtre carrée, donc l'image s'étire en 4:3 ou en 16:9.
 
