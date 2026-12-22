@@ -1,0 +1,29 @@
+# Le journal télévisé entre deux villes, puis la carte
+1 tv 1
+1 roads 1
+2 set tutorial 0
+4 press space
+5 press 6
+10 raze
+11 show buildings
+60 killboss
+61 killboss
+200 killboss
+400 check tv = 1
+401 check road = 1
+405 picture first
+406 press left
+407 check tv = 1
+408 press enter
+410 check tv = 0
+410 check road = 1
+412 press enter
+420 check road = 0
+420 check level = 1
+421 tv 2 1
+430 picture r1
+431 tv 2 5
+520 picture r5
+521 tv 2 11
+530 picture r11
+531 end

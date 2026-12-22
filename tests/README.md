@@ -47,6 +47,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `roads 1` | Le scénario choisit lui-même sa route sur la carte de campagne (sinon, la route calme est prise aussitôt) |
 | `bringboss x z` | Déplace le monde pour amener le boss en x, z |
 | `provoke` | Les rivaux se tournent vers le joueur et lui tirent dessus |
+| `tv 1`, `tv 2 n` | Montre le journal télévisé (sinon il est passé aussitôt), ou le reportage n |
 | `cursor x z` | Place le curseur du mode défense |
 | `commander n` | Un joueur simulé achète l'armée du mode défense (1), sans rien dessiner (2) ; avec 3, rien n'est dessiné ni acheté |
 | `end` | Termine le scénario |

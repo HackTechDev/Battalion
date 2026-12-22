@@ -160,6 +160,8 @@ static void clickScreen(int px, int py)
 	    settingsChange((x > 1.2) || (x < 0.8) ? 1 : -1);
 	    }
 	}
+    else if ((mode == PLAYMODE) && newsOnAir)
+	stopNews();
     else if ((mode == PLAYMODE) && choosingRoad)
 	takeRoad((int) floor((-0.6 + 0.5 - y) / 0.95));
     else if ((mode == PLAYMODE) && (choicesLeft > 0))

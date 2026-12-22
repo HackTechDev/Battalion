@@ -340,6 +340,7 @@ static double shieldedNow(void)
     return n;
 }
 
+static int television;		/* nor the news */
 static int easyRoads = 1;	/* the scenarios do not see the map, unless they ask for it */
 
 static double riseNow(void)
@@ -707,6 +708,12 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "roads"))	/* roads 1: the player chooses its road */
 	easyRoads = !atoi(a);
+    else if (!strcmp(cmd, "tv"))	/* tv 1: the news are shown, tv 2 <n>: this report */
+	{
+	television = 1;
+	if (atoi(a) == 2)
+	    setNews(atoi(b));
+	}
     else if (!strcmp(cmd, "cursor"))	/* cursor <x> <z>: that of the player who defends the city */
 	setCursor(atof(a), atof(b));
     else if (!strcmp(cmd, "commander"))	/* commander 1: a simulated player buys the vehicles, 2: nothing is drawn, 3: nor bought */
@@ -751,7 +758,9 @@ static void benchIdle(void)
     int n;
 
     /* before the commands of this step, as if the next city came by itself */
-    if (choosingRoad && easyRoads)
+    if (newsOnAir && !television)
+	stopNews();
+    if (choosingRoad && easyRoads && !newsOnAir)
 	takeRoad(0);
 
     while (nextLine < lineCount && atoi(lines[nextLine]) <= step)

@@ -64,7 +64,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [ ] **79. Catastrophes** : séisme, tornade ou éruption, qui frappent la ville, l'armée et le monstre.
 - [ ] **80. Nouveau monstre** : une plante géante qui s'enracine, étend ses lianes et repousse.
 - [ ] **81. Couleurs à débloquer** : des apparences gagnées avec les médailles et les défis.
-- [ ] **82. Journal télévisé** : entre deux villes, une dépêche humoristique raconte ce que le joueur vient de faire.
+- [x] **82. Journal télévisé** : entre deux villes, une dépêche humoristique raconte ce que le joueur vient de faire.
 
 ## Image et confort
 

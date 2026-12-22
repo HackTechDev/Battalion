@@ -907,6 +907,15 @@ char * monsterName(int monster);
 void  showTrophiesScreen(void);
 void  showTitle(float y, char * line);
 
+/* the news between two cities, see tv.c */
+extern int newsOnAir;
+void  startNews(void);
+void  setNews(int which);
+void  stopNews(void);
+void  updateNews(void);
+void  showNews(void);
+void  showFitted(float x, float y, float width, char * line);
+
 /* the player commands the army, see defend.c */
 extern int defendGame;
 #define DEFENDSIGHT 2.2	    /* farther vehicles do not turn the monster away from the city */

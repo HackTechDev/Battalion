@@ -69,6 +69,7 @@
 {"shielded", NULL, NULL, shieldedNow},
 {"weak", NULL, NULL, brokenNow},
 {"road", &choosingRoad},
+{"tv", &newsOnAir},
 {"achievements", &achievements},
 {"trophies", &showTrophies},
 {"razed", NULL, NULL, razedNow},

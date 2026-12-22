@@ -1177,6 +1177,19 @@ void showTitle(float y, char * line)
     drawTextAt(strlen(line) * CHARWIDTH * -0.5, y, line);
 }
 
+/* centered, and narrower if it is too long */
+
+void showFitted(float x, float y, float width, char * line)
+{
+    float full = strlen(line) * CHARWIDTH, size = (full > width) ? width / full : 1;
+
+    glPushMatrix();
+	glTranslatef(x - full * size / 2, y, 0);
+	glScalef(size, (size + 1) / 2, 1);
+	DrawStr(strokeBase, line);
+    glPopMatrix();
+}
+
 /* smaller than the other texts */
 
 void showSmall(float x, float y, char * line)

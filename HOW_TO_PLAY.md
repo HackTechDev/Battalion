@@ -38,6 +38,10 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 - Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
 
+### Journal télévisé
+
+Entre deux villes, le journal raconte à sa façon ce que vous venez de faire : trains couchés, voitures aplaties, armée absente… `Entrée` ou un clic passe à la carte.
+
 ### Carte de campagne
 
 Après chaque ville, une carte propose deux routes : choisissez avec les flèches et `Entrée`, `1` ou `2`, ou d'un clic.

@@ -21,6 +21,7 @@ static int bonus;	    /* given at its end */
 
 void startCampaign(int hard)
 {
+    stopNews();
     choosingRoad = 0;
     hardRoad = hard;
     visited = 1 << currentLevel;
@@ -32,7 +33,7 @@ void startCampaign(int hard)
 
 int onHold(void)
 {
-    return((mode == PLAYMODE) && (choosingRoad || (choicesLeft > 0)));
+    return((mode == PLAYMODE) && (newsOnAir || choosingRoad || (choicesLeft > 0)));
 }
 
 /* the last city has only two ways to be reached: one of them is guarded */
@@ -47,6 +48,7 @@ int roadCity(int which)
 void askRoad(void)
 {
     choosingRoad = 1;
+    startNews();
     road = 0;
 }
 
@@ -66,6 +68,7 @@ void takeRoad(int which)
     for (i = 0; i < (hardRoad ? 1 + HARDUPGRADES : 1); i++)
 	earnUpgrade();
 
+    stopNews();
     choosingRoad = 0;
     hardRoad = which;
     bonus = 0;

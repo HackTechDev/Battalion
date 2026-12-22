@@ -813,7 +813,10 @@ static void stepGame(void)
 
     /* the game waits for the choice of a road or of an improvement */
     if (onHold())
+	{
+	updateNews();
 	return;
+	}
 
     if ((mode == PLAYMODE) && (levelStartCount > 0))
         levelStartCount -= 1;

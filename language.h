@@ -167,6 +167,35 @@
     TEXT(ach_score2, "25000 puntos en una partida", "25000 points en une partie", "25000 points in one game") \
     TEXT(ach_monsters, "Coleccionista", "Collectionneur", "Collector") \
     TEXT(ach_monsters2, "Jugar con cada monstruo", "Jouer chaque monstre", "Play every monster") \
+    TEXT(tv_1, "%s, borrada del mapa", "%s ray\351e de la carte", "%s wiped off the map") \
+    TEXT(tv_1b, "El alcalde habla de una simple corriente", "Le maire parle d'un simple courant d'air", "The mayor blames a slight draught") \
+    TEXT(tv_2, "Visita sorpresa: %s", "Visite surprise: %s", "Surprise visit: %s") \
+    TEXT(tv_2b, "La oficina de turismo no da abasto", "L'office du tourisme est d\351bord\351", "The tourist office is overwhelmed") \
+    TEXT(tv_3, "%s: caen los precios de los pisos", "%s: l'immobilier s'effondre", "%s: house prices collapse") \
+    TEXT(tv_3b, "Los pisos tambi\351n", "Les immeubles aussi", "So do the houses") \
+    TEXT(tv_4, "%d edificios por reconstruir", "%d b\342timents \340 reconstruire", "%d buildings to rebuild") \
+    TEXT(tv_4b, "Los alba\361iles dan las gracias al monstruo", "Les ma\347ons remercient le monstre", "The builders thank the monster") \
+    TEXT(tv_5, "Un tren se ha acostado en la v\355a", "Un train s'est couch\351 sur la voie", "A train lies down on the track") \
+    TEXT(tv_5b, "Se anuncia un retraso de seis meses", "On annonce un retard de six mois", "A delay of six months is expected") \
+    TEXT(tv_6, "%d coches aplastados", "%d voitures aplaties", "%d cars flattened") \
+    TEXT(tv_6b, "Por fin es f\341cil aparcar", "Se garer devient enfin facile", "Parking is easy at last") \
+    TEXT(tv_7, "El ej\351rcito pierde %d veh\355culos", "L'arm\351e perd %d v\351hicules", "The army loses %d vehicles") \
+    TEXT(tv_7b, "El general habla de un \351xito parcial", "Le g\351n\351ral parle d'un succ\350s partiel", "The general calls it a partial success") \
+    TEXT(tv_8, "Un monstruo muy profesional", "Un monstre tr\350s professionnel", "A most professional monster") \
+    TEXT(tv_8b, "Las empresas de derribo quieren contratarlo", "Les d\351molisseurs veulent l'embaucher", "Demolition firms want to hire it") \
+    TEXT(tv_9, "El ej\351rcito no ha aparecido", "L'arm\351e n'est pas venue", "The army did not show up") \
+    TEXT(tv_9b, "Se equivoc\363 de ciudad", "Elle s'est tromp\351e de ville", "It went to the wrong city") \
+    TEXT(tv_10, "%s se cre\355a bien defendida", "%s se croyait bien gard\351e", "%s thought it was well guarded") \
+    TEXT(tv_10b, "Los guardias estaban comiendo", "Les gardes \351taient partis d\351jeuner", "The guards were out for lunch") \
+    TEXT(tv_11, "El arma secreta no ha funcionado", "L'arme secr\350te n'a pas march\351", "The secret weapon failed") \
+    TEXT(tv_11b, "La garant\355a caduc\363 ayer", "La garantie expirait hier", "Its warranty ran out yesterday") \
+    TEXT(tv_12, "%s ha vuelto a crecer", "Encore une pouss\351e de croissance: %s", "Another growth spurt: %s") \
+    TEXT(tv_12b, "Su dietista dimite", "Son di\351t\351ticien d\351missionne", "The dietician resigns") \
+    TEXT(tv_ticker1, "El tiempo: lluvia de escombros por la tarde *** Deportes: partido aplazado, el estadio ya no est\341", "M\351t\351o: pluie de gravats dans l'apr\350s-midi *** Sport: match report\351, le stade a disparu", "Weather: showers of rubble in the afternoon *** Sport: match postponed, the stadium is gone") \
+    TEXT(tv_ticker2, "Tr\341fico: todas las calles cortadas, y tambi\351n las casas *** Bolsa: sube el hormig\363n", "Circulation: toutes les rues sont coup\351es, les maisons aussi *** Bourse: le b\351ton grimpe", "Traffic: all streets are cut, and so are the houses *** Markets: concrete is rising") \
+    TEXT(tv_ticker3, "Cultura: el museo ahora est\341 al aire libre *** Se busca gato, color gris polvo", "Culture: le mus\351e est d\351sormais en plein air *** Perdu chat, couleur gris poussi\350re", "Arts: the museum is now open-air *** Lost: one cat, dusty grey") \
+    TEXT(tv_live, "EN DIRECTO", "EN DIRECT", "LIVE") \
+    TEXT(tv_help, "Intro: continuar", "Entr\351e: continuer", "Enter: go on") \
     TEXT(choosefoe, "Contra qu\351 monstruo?", "Contre quel monstre ?", "Against which monster?") \
     TEXT(defendrule, "Salva 3 edificios de 4", "Sauvez 3 b\342timents sur 4", "Save 3 buildings out of 4") \
     TEXT(turret, "Torreta", "Tourelle", "Turret") \

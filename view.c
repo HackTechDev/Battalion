@@ -1000,6 +1000,8 @@ textLineWidth = 1.01;
 	    showSettingsScreen(settingsLine, lod);
 	else if (showControls)
 	    showControlsScreen(controlsLine, controlsWaiting, lod);
+	else if ((mode == PLAYMODE) && newsOnAir)
+	    showNews();
 	else if ((mode == PLAYMODE) && choosingRoad)
 	    showMap(lod);
 	else if ((mode == PLAYMODE) && (choicesLeft > 0))
@@ -1061,7 +1063,7 @@ textLineWidth = 1.01;
 	    if (currentHint() >= 0)
 		showHint(currentHint(), lod);
 	    showEffects();
-	    if (miniMap && (view != MAPVIEW))
+	    if (miniMap && (view != MAPVIEW) && !newsOnAir)
 		showMiniMap();
 	    }
 
