@@ -52,6 +52,7 @@ void addProjectile( float x,  float y,  float z, int type,
 	{
 	tempProj.count = 0;
 	
+	tempProj.strong = 0;
 	tempProj.mine = m;
 	
 	tempProj.x = x;
@@ -198,7 +199,7 @@ void updateProjectiles()
 		    {
 		    if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &Googelon) && !friends(pproj->mine, &Googelon)))
 			{
-			Googelon.energyRemaining -= woundOf(&Googelon, BLASTPOINTS);
+			Googelon.energyRemaining -= pproj->strong ? strongWound(&Googelon) : woundOf(&Googelon, BLASTPOINTS);
 			monsterHit = 1;
 			
     /*
@@ -226,7 +227,8 @@ void updateProjectiles()
 			if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &(temptarget->monster)) &&
 			     !friends(pproj->mine, &(temptarget->monster))))
 			    {
-			    temptarget->monster.energyRemaining -= woundOf(&temptarget->monster, BLASTPOINTS);
+			    temptarget->monster.energyRemaining -= pproj->strong ? strongWound(&temptarget->monster) :
+								woundOf(&temptarget->monster, BLASTPOINTS);
 			    monsterHit = 1;
 
 			    if (pproj->mine == &Googelon)

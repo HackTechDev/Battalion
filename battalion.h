@@ -419,6 +419,7 @@ struct motion
 
 struct projectile
 	{
+	int strong;		    /* of a boss: it goes through the resistance */
 	struct motion motion;
 	struct projectile * next;   /* pointer to next projectile */
 	struct monsterInfo * mine;  /* pointer to ownder of projectile */
@@ -938,6 +939,7 @@ int  medalPoints(void);
 
 /* energy lost by a monster for a hit of the army or of a debris, see update.c */
 float woundOf(struct monsterInfo * m, float energy);
+float strongWound(struct monsterInfo * m);
 
 /* effects of the weather on the game, see climate.c; same order as skies[] */
 enum sky { SKYDAY, SKYSUNSET, SKYNIGHT, SKYRAIN, SKYSNOW };

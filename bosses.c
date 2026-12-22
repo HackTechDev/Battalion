@@ -168,6 +168,7 @@ static void bossShell(float x, float z, float centerX, float centerZ)
     if (d < 0.1)
 	return;
     addProjectile(x, PLANEY + 0.6, z, PROJTANK, dx / d * v, v, dz / d * v, 220, NULL);
+    projectFlight->next->strong = 1;
 #ifdef SOUND
     doSoundAt(getFreeSource(), TANKFIRE, AL_FALSE, x, 0, z);
 #endif
@@ -177,6 +178,7 @@ static void bossRocket(struct tank * t, float up, float centerX, float centerZ, 
 {
     addProjectile(t->x, t->y + up, t->z, PROJHERO, (centerX - t->x) / 15,
 		  (PLANEY + 0.6 - t->y - up) / 15, (centerZ - t->z) / 15, 150, NULL);
+    projectFlight->next->strong = 1;
 #ifdef SOUND
     if (sound)
 	doSoundAt(getFreeSource(), HELOROCKET, AL_FALSE, t->x, t->y, t->z);

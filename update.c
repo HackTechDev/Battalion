@@ -125,6 +125,15 @@ float woundOf(struct monsterInfo * m, float energy)
     return(energy * weakness[m->monster]);
 }
 
+/* a shot of a boss: the resistance does not help */
+
+float strongWound(struct monsterInfo * m)
+{
+    float energy = woundOf(m, BLASTPOINTS);
+
+    return((energy > BLASTPOINTS) ? energy : BLASTPOINTS);
+}
+
 struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
     {
     register int i;

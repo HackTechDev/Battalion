@@ -775,6 +775,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	
 		addProjectile( ttank->x, ttank->y, ttank->z, PROJROCKET, 
 		    xv, yv, zv, accuracy*0.33, NULL);
+		projectFlight->next->strong = (ttank->strength > 0);
 		
 		ttank->count = firingDelay;
 		}
