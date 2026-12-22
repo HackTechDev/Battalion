@@ -78,6 +78,8 @@ extern GLuint plaintank;
 extern GLuint masertank;  
 extern GLuint launchertank;
 
+extern int difficulty;
+
     GLuint strokeBase;
     char textline[80];
 
@@ -1066,6 +1068,13 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glPushMatrix();
 	glTranslatef(1.1,  -4,  0);
 	DrawStr(strokeBase,  str_flutter);
+    glPopMatrix();
+
+    snprintf(textline, sizeof(textline), "e-%s: %s", str_difficulty,
+	     str_difficulties[difficulty]);
+    glPushMatrix();
+	glTranslatef(strlen(textline) * CHARWIDTH * -0.5,  -4.6,  0);
+	DrawStr(strokeBase,  textline);
     glPopMatrix();
 
 

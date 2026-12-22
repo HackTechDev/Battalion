@@ -155,6 +155,18 @@ int arrivalTime;
 int showframes; /* also used to filter out repetitive sounds */
 float accuracy;
 
+int difficulty = 1;    /* 0 = easy, 1 = normal, 2 = hard */
+
+/* how each difficulty changes the time between two arrivals of vehicles, */
+/* the time between two of their shots, and their accuracy                */
+static const struct
+	{
+	float arrival, firing, accuracy;
+	} difficulties[MAXDIFFICULTY+1] = {
+		{1.5,  1.5, 0.6},
+		{1.0,  1.0, 1.0},
+		{0.65, 0.7, 1.5}};
+
 int treeID;
 
 /****************/
@@ -2003,6 +2015,39 @@ void buildHillPart(struct tree unitHill, int shape, float x, float z)
 /* reset everything for a new game                               */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* the enemies become more dangerous with time */
+
+static void updateDifficulty(void)
+{
+    /*************************************/
+    /* vehicles arrive faster later on   */
+    /*************************************/
+  
+    arrivalTime = (int) (ARRIVALRATE - (mainCounter * 0.0010));
+    if (arrivalTime < 20)
+	arrivalTime = 20;
+
+    /*************************************/
+    /* vehicles more accurate later on   */
+    /*************************************/
+
+    accuracy = (STARTACCURACY + (mainCounter * 0.005));
+    if (accuracy > 500)
+	accuracy = 500;
+
+    /*************************************/
+    /* vehicles fire faster later on     */
+    /*************************************/
+
+    firingDelay = (int) (STARTFIRINGDELAY - (mainCounter * 0.0010));
+    if (firingDelay < 43)
+	firingDelay = 43;
+
+    arrivalTime *= difficulties[difficulty].arrival;
+    accuracy    *= difficulties[difficulty].accuracy;
+    firingDelay *= difficulties[difficulty].firing;
+}
+
 void setPlayConditions()
 {
 
@@ -2030,10 +2075,8 @@ void setPlayConditions()
 
     view = OMNISCIENTVIEW;
 
-    accuracy		    = STARTACCURACY;
-    arrivalTime		    = ARRIVALRATE;
-    firingDelay		    = STARTFIRINGDELAY;
     mainCounter		    = 0;
+    updateDifficulty();
 
     killtanks = killmtanks = killhelos = 0;
     killCHHs = killheros = killmechags = 0;
@@ -5198,29 +5241,7 @@ void doUpdate()
 	setPlayConditions();
 	}
  
-    /*************************************/
-    /* vehicles arrive faster later on   */
-    /*************************************/
-  
-    arrivalTime = (int) (ARRIVALRATE - (mainCounter * 0.0010));
-    if (arrivalTime < 20)
-	arrivalTime = 20;
-
-    /*************************************/
-    /* vehicles more accurate later on   */
-    /*************************************/
-
-    accuracy = (STARTACCURACY + (mainCounter * 0.005));
-    if (accuracy > 500)
-	accuracy = 500;
-
-    /*************************************/
-    /* vehicles fire faster later on     */
-    /*************************************/
-
-    firingDelay = (int) (STARTFIRINGDELAY - (mainCounter * 0.0010));
-    if (firingDelay < 43)
-	firingDelay = 43;
+    updateDifficulty();
  }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -5639,6 +5660,11 @@ void demoKeys(int key)
             showOptions = 1;
 			break;
 			
+	case 'e':
+	case 'E':	if (showOptions)
+			    difficulty = (difficulty + 1) % (MAXDIFFICULTY + 1);
+			break;
+
 	case '6':	mode = PLAYMODE;
 			    showOptions = 0;
 			    Googelon.monster = GOOGELON;

@@ -91,6 +91,8 @@ static char str_victory[] = "Victoria!  Puntos:";
 static char str_citydestroyed[] = "destruida!";
 static char str_bonus[] = "Bonus:";
 static char str_buildings[] = "edificios";
+static char str_difficulty[] = "Dificultad";
+static char * str_difficulties[] = {"facil", "normal", "dificil"};
 
 #else
 
@@ -174,6 +176,8 @@ static char str_victory[] = "Victory!  Score:";
 static char str_citydestroyed[] = "destroyed!";
 static char str_bonus[] = "Bonus:";
 static char str_buildings[] = "buildings";
+static char str_difficulty[] = "Difficulty";
+static char * str_difficulties[] = {"easy", "normal", "hard"};
 #endif
 
 

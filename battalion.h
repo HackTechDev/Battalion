@@ -188,6 +188,7 @@
 #define ARRIVALRATE	    62
 #define STARTACCURACY	    300
 #define STARTFIRINGDELAY    40
+#define MAXDIFFICULTY	    2
 
 #define GRAVITY		    0.01
 #define BEAMKILL	    0.31
