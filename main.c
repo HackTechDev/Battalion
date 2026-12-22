@@ -122,6 +122,7 @@ int viewW = 640,  viewH = 480;
 int alone;
 int oldview,  view;
 int showOptions;
+extern int miniMap;
 extern int showControls, controlsLine, controlsWaiting;
 int paused;
 int noSound;
@@ -1926,6 +1927,8 @@ void doDrawing (int eyeball)
     if (yrot != 0)
     	glRotatef(0.1 * yrot, 0,1,0);
 
+    aimMiniMap();
+
     glDisable(GL_DEPTH_TEST);
 
     drawBattlefield(roadSystem, globalxshift + scrollX, globalzshift + scrollZ, lod,
@@ -2172,7 +2175,11 @@ textLineWidth = 1.01;
                 showWave(wave, 1, lod);
 
 	if (mode == PLAYMODE)
+	    {
 	    showEffects();
+	    if (miniMap && (view != MAPVIEW))
+		showMiniMap();
+	    }
 
 	/* it stays under the summary of the game */
 	if (survivalGame && !showOptions && !showControls)
@@ -6532,6 +6539,10 @@ void playNoPauseKeys(int key)
 
 	case 'z':
 	case 'Z':	keycontrol |= KEY_DOWN; 
+			    break;
+
+    case 'n':	miniMap = !miniMap;
+			    saveSettings();
 			    break;
 
     case 'c':	startPower();

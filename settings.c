@@ -13,7 +13,7 @@
 #include <ctype.h>
 
 extern char playerHome[256];
-extern int lod, difficulty, startCity, reachedCity, survival;
+extern int lod, difficulty, startCity, reachedCity, survival, miniMap;
 
 /* the screen where the keys are chosen */
 int showControls;	/* is it on the screen? */
@@ -36,6 +36,7 @@ static const struct
 	{"detail",	&lod,		-1, 2},
 	{"difficulty",	&difficulty,	0, MAXDIFFICULTY},
 	{"survival",	&survival,	0, 1},
+	{"minimap",	&miniMap,	0, 1},
 	{"city_start",	&startCity,	0, 98},
 	{"city_reached", &reachedCity,	0, 98},
 	{NULL}};
@@ -64,7 +65,8 @@ static struct
 	{"key_pause",	  'p', 'p'},
 	{"key_detail",	  'd', 'd'},
 	{"key_sound",	  's', 's'},
-	{"key_music",	  'm', 'm'}};
+	{"key_music",	  'm', 'm'},
+	{"key_minimap",	  'n', 'n'}};
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create the missing directories of a path, one level at a time    */

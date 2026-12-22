@@ -11,3 +11,4 @@
 {"shield", NULL, NULL, shieldNow},
 {"speedup", NULL, NULL, speedNow},
 {"boss", NULL, NULL, bossNow},
+{"minimap", &miniMap},

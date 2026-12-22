@@ -112,7 +112,7 @@ static char str_keyshelp2[] = "Retroceso: teclas originales";
 static char * str_actions[NUMACTIONS] = {"Avanzar", "Retroceder", "Izquierda", "Derecha",
 	"Atacar", "Especial", "Mirar arriba", "Mirar abajo", "Vista arriba", "Vista abajo",
 	"Vista izq.", "Vista der.", "Mapa +", "Mapa -",
-	"Pausa", "Detalle", "Sonido", "Musica"};
+	"Pausa", "Detalle", "Sonido", "Musica", "Minimapa"};
 
 #elif defined(FRENCHLANG)
 
@@ -220,7 +220,7 @@ static char str_keyshelp2[] = "Retour arri\350re: touches d'origine";
 static char * str_actions[NUMACTIONS] = {"Avancer", "Reculer", "Gauche", "Droite",
 	"Attaquer", "Sp\351cial", "Viser haut", "Viser bas", "Vue haut", "Vue bas",
 	"Vue gauche", "Vue droite", "Carte +", "Carte -",
-	"Pause", "D\351tail", "Son", "Musique"};
+	"Pause", "D\351tail", "Son", "Musique", "Mini-carte"};
 
 #else
 
@@ -325,7 +325,7 @@ static char str_keyshelp2[] = "Backspace: original keys";
 static char * str_actions[NUMACTIONS] = {"Forward", "Backward", "Left", "Right",
 	"Attack", "Special", "Aim up", "Aim down", "View up", "View down",
 	"View left", "View right", "Map +", "Map -",
-	"Pause", "Detail", "Sound", "Music"};
+	"Pause", "Detail", "Sound", "Music", "Mini-map"};
 #endif
 
 

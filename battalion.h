@@ -760,7 +760,7 @@ enum action
 	ACTFIRE, ACTSPECIAL, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
-	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP,
 	NUMACTIONS
 	};
 
@@ -805,6 +805,14 @@ int  comboFactor(void);
 int  comboPoints(int points);
 void resetPowers(void);
 void updatePowers(void);
+
+/****************************************************
+ * effects.c
+ * what is only drawn to help or please the player
+ ****************************************************/
+
+void aimMiniMap(void);
+void showMiniMap(void);
 
 /*******************************
  * net.c

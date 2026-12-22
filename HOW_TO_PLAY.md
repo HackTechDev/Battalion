@@ -58,6 +58,9 @@ La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, ave
 | `4` | Carte vue de dessus |
 | `I` `J` `K` `L` | Faire pivoter la vue aérienne |
 | `Q` / `W` | Rapprocher / éloigner la carte |
+| `N` | Mini-carte |
+
+La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments restants (gris), les véhicules (rouge), le MechaG géant (gros carré rouge), les monstres rivaux (violet), les bonus (vert) et votre monstre (jaune). Ce qui est trop loin s'affiche sur son bord.
 
 ### Options
 

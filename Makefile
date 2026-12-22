@@ -63,7 +63,7 @@ LIBFLAGS     =
 
 TARGET 	= battalion
 
-OBJ 	= main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o  font.o tgaload.o 
+OBJ 	= main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o  font.o tgaload.o 
 # more objects to link, used by the tests
 EXTRAOBJ =
 

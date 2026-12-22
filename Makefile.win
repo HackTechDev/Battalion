@@ -57,3 +57,6 @@ settings.o: settings.c
 
 powers.o: powers.c
 	$(CC) -c powers.c -o powers.o $(CFLAGS)
+
+effects.o: effects.c
+	$(CC) -c effects.c -o effects.o $(CFLAGS)
