@@ -249,7 +249,10 @@ void addScore(int tank, struct monsterInfo * m)
 	}
 
     if ((m != NULL) && ((m == &Googelon) || m->human) && ((tank == BUILDING) || (tank < MONSTER)))
+	{
 	raiseAlert(tank == BUILDING);
+	noteLoss(tank);
+	}
 
     /* wounds are not enough for a combo */
     if ((m == &Googelon) && ((tank == BUILDING) || (tank < MONSTER)))

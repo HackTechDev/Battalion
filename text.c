@@ -926,6 +926,13 @@ void showEffects(void)
     showAlert();
     glPopAttrib();
     showPlayerEffects();
+
+    if (currentNews() != NULL)
+	{
+	glColor3f(1, 0.75, 0);
+	drawTextAt(strlen(currentNews()) * CHARWIDTH * -0.5, 3.1, (char *) currentNews());
+	glColor3fv(colorwhite);
+	}
 }
 
 static void showPlayerEffects(void)

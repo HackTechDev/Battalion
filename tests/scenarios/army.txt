@@ -1,0 +1,27 @@
+# Les pertes rendent un type plus rare, et l'armée annonce son changement
+3 press 6
+4 set tutorial 0
+5 check tankinterest > 0.9
+10 points 0
+10 points 0
+10 points 0
+10 points 0
+10 points 0
+10 points 0
+10 points 0
+10 points 0
+11 check tankinterest < 0.6
+11 check helointerest > 0.9
+# Il reste immobile : des lance-missiles
+300 set energy 100
+500 set energy 100
+700 set energy 100
+765 check news = 1
+766 picture news
+850 check news = 0
+# Contre Flutter, des hélicoptères
+851 set energy 0
+960 press 9
+962 check helointerest > 1.5
+962 check tankinterest < 0.6
+963 end

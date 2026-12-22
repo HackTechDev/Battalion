@@ -123,3 +123,6 @@ alert.o: alert.c
 
 climate.o: climate.c
 	$(CC) -c climate.c -o climate.o $(CFLAGS)
+
+army.o: army.c
+	$(CC) -c army.c -o army.o $(CFLAGS)

@@ -44,3 +44,6 @@
 {"lastdistance", NULL, NULL, lastDistance},
 {"lastsight", NULL, NULL, lastSight},
 {"flames", NULL, NULL, fireCount},
+{"tankinterest", NULL, NULL, tankInterest},
+{"helointerest", NULL, NULL, heloInterest},
+{"news", NULL, NULL, newsNow},

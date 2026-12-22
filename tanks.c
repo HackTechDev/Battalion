@@ -201,6 +201,8 @@ if (netUp)
     if (type > 50)
 	newtype = MASERTANK;
     }
+else if (mode == PLAYMODE)
+    newtype = chooseVehicle(mainCounter);
 else
     {
     if ((type < 28) && (mainCounter  > 750))

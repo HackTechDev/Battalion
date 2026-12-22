@@ -107,6 +107,7 @@
     TEXT(daily, "ciudad del d\355a", "ville du jour", "city of the day") \
     TEXT(city, "Ciudad", "Ville", "City") \
     TEXT(wave, "oleada", "vague", "wave") \
+    TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(speed, "velocidad", "vitesse", "speed") \
     TEXT(shield, "escudo", "bouclier", "shield") \
     TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \

@@ -1,7 +1,7 @@
 [Project]
 FileName=battalion2004_es.dev
 Name=battalion2004
-UnitCount=33
+UnitCount=34
 Type=1
 Ver=1
 ObjFiles=
@@ -369,6 +369,16 @@ BuildCmd=
 
 [Unit33]
 FileName=climate.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit34]
+FileName=army.c
 CompileCpp=0
 Folder=battalion2004
 Compile=1

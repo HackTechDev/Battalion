@@ -411,6 +411,7 @@ void setPlayConditions()
     Googelon = resetMonsterParameters(Googelon);
     Googelon.human = (duoGame != ONEPLAYER);
     resetPowers();
+    resetArmy();
     resetUpgrades((mode == PLAYMODE) ? currentLevel : 0);
 
 #ifdef SOUND

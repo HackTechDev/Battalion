@@ -950,6 +950,16 @@ float climateSpeed(int type);
 float sightRange(struct tank * t, struct monsterInfo * m);
 float rainOnFire(struct monsterInfo * owner);
 
+/* the army adapts itself to the player, see army.c */
+void  resetArmy(void);
+void  updateArmy(void);
+void  noteLoss(int type);
+void  noteStrike(void);
+int   chooseVehicle(int age);
+float vehicleInterest(int type);
+void  announce(const char * text);
+const char * currentNews(void);
+
 /* the alert of the army, see alert.c */
 #define MAXALERT 5
 

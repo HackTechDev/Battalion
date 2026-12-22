@@ -138,6 +138,21 @@ static double beam2Now(void)
     return p2(3);
 }
 
+static double tankInterest(void)
+{
+    return vehicleInterest(TANK);
+}
+
+static double heloInterest(void)
+{
+    return vehicleInterest(HELO);
+}
+
+static double newsNow(void)
+{
+    return currentNews() != NULL;
+}
+
 static double alertNow(void)
 {
     return alertLevel();

@@ -237,6 +237,17 @@ Les étoiles, en haut au milieu, montrent à quel point l'armée vous prend au s
 
 Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile toutes les 10 secondes, et deux fois plus vite si aucun véhicule n'est à moins de 8 pas. Elle repart de zéro dans chaque ville.
 
+### L'armée s'adapte
+
+Elle retient ce qui lui réussit : les véhicules que vous détruisez facilement viennent moins souvent, et d'autres les remplacent. Elle tient aussi compte de votre façon de jouer :
+
+- contre Flutter, plus d'hélicoptères et de chasseurs, moins de chars ;
+- si vous restez sur place, plus de bombardiers et de lance-missiles ;
+- si vous bougez sans arrêt, plus d'hélicoptères et de masers ;
+- si vous frappez beaucoup avec le corps, plus d'engins volants.
+
+Un message annonce ses changements de tactique. Elle oublie peu à peu : varier vos attaques la déroute.
+
 ## Les civils
 
 Des voitures circulent sur les routes, des passants sortent des bâtiments et un train traverse certaines villes. Tous s'enfuient à votre approche. Ils ne sont pas nécessaires pour gagner : une voiture vaut **5 points**, le train **100 points**, et les passants courent trop vite pour être touchés.

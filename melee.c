@@ -35,6 +35,7 @@ void startStrike(int who)
 	return;
 
     strikeTime[who] = 1;
+    noteStrike();
 #ifdef SOUND
     doSoundAt(getFreeSource(), SWIPE, AL_FALSE, who ? second->x : 0, 0, who ? second->z : 0);
 #endif
