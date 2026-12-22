@@ -1133,7 +1133,7 @@ void doSummary(int monster,  int deadTime, long winX, int killtanks,
     int angle;
     float pixtoSpace;
     char resultString[15];
-    char monsterString[40];
+    char monsterString[80];
     GLfloat lineWidthNow;
 
 static    float summaryBox[4][3] = {
