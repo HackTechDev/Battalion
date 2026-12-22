@@ -40,12 +40,31 @@ static EM_BOOL resized(int type, const EmscriptenUiEvent * event, void * data)
     return(EM_TRUE);
 }
 
+/* a page may be closed without any warning once it is hidden */
+
+static EM_BOOL hiddenOrShown(int type, const EmscriptenVisibilityChangeEvent * event, void * data)
+{
+    if (event->hidden)
+	saveStats();
+    return(EM_FALSE);
+}
+
+/* the key which is released in another window is never known */
+
+static EM_BOOL lostFocus(int type, const EmscriptenFocusEvent * event, void * data)
+{
+    keycontrol = 0;
+    return(EM_FALSE);
+}
+
 /* the browser calls id() before each image; this never returns */
 
 void runWeb(void)
 {
     resized(0, NULL, NULL);
     emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, NULL, EM_FALSE, resized);
+    emscripten_set_visibilitychange_callback(NULL, EM_FALSE, hiddenOrShown);
+    emscripten_set_blur_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, NULL, EM_FALSE, lostFocus);
     emscripten_set_main_loop(id, 0, 1);
 }
 

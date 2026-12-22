@@ -94,8 +94,9 @@ web/%.o: %.c battalion.h game.h language.h
 	@mkdir -p web
 	$(EMCC) $(WEBFLAGS) -c $< -o $@
 
-web/index.html: $(WEBOBJ) tools/web.html $(shell find battalion.data/data battalion.data/textures -type f)
+web/index.html: $(WEBOBJ) tools/web.html tools/web.js $(shell find battalion.data/data battalion.data/textures -type f)
 	$(EMCC) -O2 $(WEBOBJ) $(GL4ES)/lib/libGL.a -sFULL_ES2=1 -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1MB -lglut \
+		-lidbfs.js --pre-js tools/web.js \
 		--preload-file battalion.data --exclude-file "*/music/*" --exclude-file "*/sounds/*" \
 		--shell-file tools/web.html -o $@
 
