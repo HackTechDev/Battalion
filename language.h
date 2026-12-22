@@ -48,6 +48,7 @@
     TEXT(flutter, "Flutter-9", "Flutter-9", "Flutter-9") \
     TEXT(mekagon, "Mekagon-0", "Mekagon-0", "Mekagon-0") \
     TEXT(arachna, "Arachna-5", "Arachna-5", "Arachna-5") \
+    TEXT(vermis, "Vermis-4", "Vermis-4", "Vermis-4") \
     TEXT(andy, "andy johnson's", "andy johnson's", "andy johnson's") \
     TEXT(version, "2004b", "2004b", "2004b") \
     TEXT(choosemonster, "Elige tu monstruo:", "Choisissez un monstre:", "Choose your monster:") \
@@ -66,6 +67,7 @@
     TEXT(flutterdest, "Flutter destruyo", "Flutter a d\351truit", "Flutter destroyed") \
     TEXT(mekagondest, "Mekagon destruyo", "Mekagon a d\351truit", "Mekagon destroyed") \
     TEXT(arachnadest, "Arachna destruyo", "Arachna a d\351truit", "Arachna destroyed") \
+    TEXT(vermisdest, "Vermis destruyo", "Vermis a d\351truit", "Vermis destroyed") \
     TEXT(nothing, "...nada", "...rien", "...nothing") \
     TEXT(monstersdestroyed, "los monstruos destruyeron", "Les monstres ont d\351truit", "Monsters destroyed") \
     TEXT(victory, "Victoria!  Puntos:", "Victoire!  Points:", "Victory!  Score:") \
@@ -116,6 +118,7 @@
     TEXT(second_flutter, "ciclon", "cyclone", "cyclone") \
     TEXT(second_mekagon, "cupula electrica", "d\364me \351lectrique", "electric dome") \
     TEXT(second_arachna, "veneno", "venin", "venom") \
+    TEXT(second_vermis, "arenas movedizas", "sables mouvants", "quicksand") \
     TEXT(speed, "velocidad", "vitesse", "speed") \
     TEXT(shield, "escudo", "bouclier", "shield") \
     TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \

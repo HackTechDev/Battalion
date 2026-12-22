@@ -220,6 +220,11 @@ void updateTargets()
 				    thaMonster.energyRemaining -= 0.09;
 				    break;
 				    
+		case VERMIS:	    updateAcid(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
+					thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
+				    thaMonster.energyRemaining -= 0.1;
+				    break;
+				    
 		case VAPOUR:	    updateVap(temptarget->x, temptarget->z, mainCounter, &(temptarget->monster));
 				    thaMonster.energyRemaining -= 0.1;
 				    break;
@@ -268,7 +273,7 @@ void updateTargets()
  
 	    blocked = 0;
 	    
-	    if (thaMonster.monster != VAPOUR)
+	    if (!goesThrough(&thaMonster))
 		{	
 		/****************************************************/
 		/* cant move through trees until they are destroyed */
@@ -335,12 +340,12 @@ void updateTargets()
 	    /* cant move through other targets until they are destroyed or move out of the way */
 	    /***********************************************************************************/
     
-	    if (temptarget->monster.monster != VAPOUR)
+	    if (!goesThrough(&temptarget->monster))
 		{
 		temptarget2 = targets->next;
 		while ((temptarget2 != NULL) && (!blocked))
 		    {
-		    if ((temptarget2 != temptarget) && (temptarget2->monster.monster != VAPOUR))
+		    if ((temptarget2 != temptarget) && !goesThrough(&temptarget2->monster))
 			{
 			rad = sqrt((temptarget2->x - tx) * (temptarget2->x - tx) + (temptarget2->z - tz) * (temptarget2->z - tz));
 			
@@ -364,7 +369,7 @@ void updateTargets()
 	
 		rad = sqrt(tx * tx + tz * tz);
 		
-		if ((rad < mRad) && (Googelon.monster != VAPOUR))
+		if ((rad < mRad) && !goesThrough(&Googelon))
 		    {
 		    obsangle = computeAngle(-temptarget->z, 0, -temptarget->x, 0);
 		    
@@ -415,6 +420,11 @@ void updateTargets()
                                   temptarget->x, PLANEY, temptarget->z);
 #endif
 				    thaMonster.energyRemaining -= 0.09;
+				    break;
+				    
+		case VERMIS:	    updateAcid(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
+					thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
+				    thaMonster.energyRemaining -= 0.1;
 				    break;
 				    
 		case VAPOUR:	    updateVap(temptarget->x, temptarget->z, mainCounter, &(temptarget->monster));
@@ -751,6 +761,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 	case GOOGELON:
 	case MEKAGON:
 	case ARACHNA:
+	case VERMIS:
 	case TECHS:		
 	    if ((thaMonster.energyRemaining > 5) && (t != -1)  && (t != HERO) &&
 		(t != MECHAG) && ((fabs(speed) < 3) || (r < 1)))

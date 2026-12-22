@@ -46,6 +46,8 @@ int comboPoints(int points)
 
 #define BUILDINGPOWER	8
 #define VEHICLEPOWER	4
+#define SPLITDAMAGE	5	/* and energy lost at each opening */
+#define SPLITRANGE	0.9	/* width of the fault of Vermis */
 #define POWERTIME	40	/* steps of a special attack */
 #define EMPTYTIME	100	/* steps before the gauge fills again */
 
@@ -326,6 +328,29 @@ static void fireShell(float height, int horz, float slope)
 		  x * 0.2, slope, z * 0.2, 1000, &Googelon);
 }
 
+static void splitGround(float r)
+{
+    float x = r * sin(powerAngle * BIG_DEG_TO_RAD), z = r * cos(powerAngle * BIG_DEG_TO_RAD);
+    struct tree * tree;
+    struct tank * t;
+    struct targetInfo * target;
+
+    for (tree = treelist->next; tree != NULL; tree = tree->next)
+	if ((tree->type <= 1) && (tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < SPLITRANGE))
+	    hitTree(tree, &Googelon, 3);
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if ((t->y < PLANEY + 1.2) && (hypot(t->x - x, t->z - z) < SPLITRANGE))
+	    hitTank(t, SPLITDAMAGE, &Googelon);
+    for (target = targets->next; target != NULL; target = target->next)
+	if (!friends(&Googelon, &target->monster) && (hypot(target->x - x, target->z - z) < SPLITRANGE))
+	    {
+	    target->monster.energyRemaining -= SPLITDAMAGE;
+	    target->monster.hitByPlayer = 1;
+	    }
+    addCrater(x, z, 0.6);
+    addBoom(x, PLANEY + 0.2, z, &Googelon);
+}
+
 static void updatePower(void)
 {
     int i, step = POWERTIME - powerTime;
@@ -342,6 +367,11 @@ static void updatePower(void)
 	    if ((step % 8) == 0)
 		for (i = -4; i <= 4; i++)
 		    fireShell(0.7, powerAngle + i * 150, -0.005 * (step / 8));
+	    break;
+
+	case VERMIS:	/* the ground splits open in front of it */
+	    if ((step % 3) == 0)
+		splitGround(0.8 + step * 0.17);
 	    break;
 
 	case VAPOUR:	/* spiral of fire */

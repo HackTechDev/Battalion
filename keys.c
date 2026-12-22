@@ -76,6 +76,9 @@ void demoKeys(int key)
 	case '5':	chooseMonster(ARACHNA);
 			    break;
 
+	case '4':	chooseMonster(VERMIS);
+			    break;
+
 	case '0':	chooseMonster(MEKAGON);
 			    break;
 			    
@@ -312,7 +315,12 @@ void processNormalKey(unsigned char key, int x, int y)
 	}
 
     if (mode == DEMOMODE)
+	    {
 	    demoKeys(key);
+	    /* the key which chooses a monster is not one of the game */
+	    if (mode == PLAYMODE)
+		return;
+	    }
 	    
     if ((mode == PLAYMODE) && !paused)
 	    playNoPauseKeys(key);

@@ -138,3 +138,6 @@ terrain.o: terrain.c
 
 second.o: second.c
 	$(CC) -c second.c -o second.o $(CFLAGS)
+
+worm.o: worm.c
+	$(CC) -c worm.c -o worm.o $(CFLAGS)

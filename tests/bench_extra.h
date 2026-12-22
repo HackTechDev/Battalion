@@ -56,3 +56,5 @@
 {"roads", NULL, NULL, roadsNow},
 {"water", NULL, NULL, waterNow},
 {"secondtime", NULL, NULL, secondNow},
+{"dig", NULL, &Googelon.dig},
+{"bestworm", &W[0].number},

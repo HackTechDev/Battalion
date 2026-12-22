@@ -12,7 +12,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
 5. Choisissez avec `B` la campagne, le mode survie ou la ville du jour.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
-7. Ou choisissez votre monstre avec `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
+7. Ou choisissez votre monstre avec `4`, `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
 Pendant les premières parties, des conseils s'affichent en bas à gauche. Chacun disparaît quand vous l'avez suivi, ou au bout de 12 secondes. Pour les couper ou les revoir : `Espace`, `O`, puis la ligne « Conseils ».
 
@@ -152,16 +152,20 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Flutter | +2,5 | +1 | −1,25 | −2,75 |
 | Mekagon | +2,5 | 0 | −2 | −4,5 |
 | Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
+| Vermis | +2,5 | −1 | 0 | −3,5 |
 
 Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que leur retire un obus de char, ou un débris d'immeuble qui les touche :
 
 | Monstre | Énergie perdue |
 |---|---|
-| The Vapour | 0,5 |
-| Techs, Mekagon | 0,9 |
-| Googelon | 1,2 |
-| Arachna | 3,9 |
-| Flutter | 5,4 |
+| The Vapour | 0,2 |
+| Vermis | 0,8 |
+| Techs | 0,9 |
+| Googelon, Mekagon | 1,2 |
+| Arachna | 3,3 |
+| Flutter | 4,8 |
+
+Les tirs des boss ne tiennent pas compte de ces résistances : ils retirent au moins 3.
 
 Les deux plus fragiles sont aussi parmi les plus rapides : ils doivent éviter les tirs plutôt que les subir.
 
@@ -191,6 +195,10 @@ Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré
 
 Araignée géante, rapide au sol et la plus agile pour tourner. Elle lance un fil de soie de même portée que le rayon de Googelon, un peu moins coûteux.
 
+### Vermis (`4`)
+
+Ver géant. Dès qu'il avance, il s'enfonce, et rien ne l'arrête plus : il passe sous les immeubles, les collines et les lacs. Sous terre, personne ne le voit ni ne le touche, mais creuser lui coûte de l'énergie. Lâchez la touche pour le faire jaillir : la sortie détruit les véhicules et abîme fortement les bâtiments à moins d'un pas. À la surface, il crache de l'acide par rafales de trois.
+
 ### Coup de queue
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
@@ -211,6 +219,7 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | Flutter | Bourrasque : un coup d'ailes qui rase tout devant elle, très loin |
 | Mekagon | Salve : cinq volées de missiles en éventail |
 | Arachna | Toile : elle immobilise pendant 8 secondes les véhicules au sol et les hélicoptères, et abat ce qui est près de son centre |
+| Vermis | Faille : le sol s'ouvre sur 7 pas devant lui |
 
 Dès que le monstre a reçu **deux améliorations**, il apprend une seconde attaque, sur la touche `V`. Elle vide la même jauge : à vous de choisir laquelle utiliser.
 
@@ -222,8 +231,9 @@ Dès que le monstre a reçu **deux améliorations**, il apprend une seconde atta
 | Flutter | Cyclone : renvoie les projectiles et détruit les véhicules de plus en plus loin |
 | Mekagon | Dôme électrique : plus aucun dégât pendant 8 secondes, et les véhicules qui s'approchent grillent |
 | Arachna | Venin : pendant 6 secondes, il touche l'un après l'autre les véhicules les plus proches |
+| Vermis | Sables mouvants : pendant 4 secondes, ils attirent les véhicules au sol vers sa gueule ; chacun lui rend 3 d'énergie |
 
-L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros.
+L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros. La faille leur en retire 5 à chacune des ouvertures qui les touchent.
 
 ## Bonus
 

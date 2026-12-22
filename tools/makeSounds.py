@@ -109,6 +109,13 @@ def arachna():
     return shape(mix((hiss, 0.7), (clicks, 0.4)), 0.05, 0.5)
 
 
+def vermis():
+    """grondement de la terre et râle du ver"""
+    ground = lowpass(noise(1.6, 11), 260)
+    growl = lowpass(tone(1.6, lambda t: 62 + 30 * math.sin(math.pi * t / 1.6), SAW, 0.12, 11), 900)
+    return shape(mix((ground, 2), (growl, 0.6)), 0.15, 0.4)
+
+
 def clawstep():
     """pattes griffues"""
     taps = [0.0] * int(0.3 * RATE)
@@ -161,7 +168,7 @@ def swipe():
     return shape(lowpass(n, lambda t: 300 + 5000 * math.sin(math.pi * t / 0.35)), 0.08, 0.6)
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren]
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, vermis]
 VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4}
 
 

@@ -116,11 +116,12 @@ float woundOf(struct monsterInfo * m, float energy)
 {
     static const float weakness[NUMMONSTERS] = {
 	0.4,	/* Googelon */
-	0.18,	/* Vapour */
+	0.08,	/* Vapour */
 	0.3,	/* Techs */
-	1.8,	/* Flutter */
-	0.3,	/* Mekagon */
-	1.3};	/* Arachna */
+	1.6,	/* Flutter */
+	0.4,	/* Mekagon */
+	1.1,	/* Arachna */
+	0.25};	/* Vermis */
 
     return(energy * weakness[m->monster]);
 }
@@ -226,6 +227,16 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.width	    = 0.35;
 			Googelon.bottom	    = PLANEY;
 			Googelon.regenRate  = 0.1;
+			break;
+			
+	case VERMIS:	Googelon.speed	    = 0.09;
+			Googelon.xspeed	    = 40;
+			Googelon.moveCost   = 0.14;
+			Googelon.height	    = PLANEY + 1.3;
+			Googelon.width	    = 0.3;
+			Googelon.bottom	    = PLANEY;
+			Googelon.regenRate  = 0.1;
+			Googelon.dig = Googelon.oldDig = Googelon.burst = 0;
 			break;
 			
 	default:	showError("Bogus Monster! (setPlayConditions)");
@@ -541,7 +552,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
     while(temptarget != NULL)
 	{
-	if ((temptarget->monster.monsterID != m->monsterID) && !friends(m, &temptarget->monster))
+	if ((temptarget->monster.monsterID != m->monsterID) && !friends(m, &temptarget->monster) && !isHidden(&temptarget->monster))
 	    {
 	    if ((temptarget->z - loc1[2]) == 0)
 		loc1[2] += NEARZERO; 
@@ -582,6 +593,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case VAPOUR:
 		case MEKAGON:
 		case ARACHNA:
+		case VERMIS:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;
@@ -610,7 +622,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 /* check player's monster */
 /**************************/
 
-	if ((g != m) && !friends(g, m))
+	if ((g != m) && !friends(g, m) && !isHidden(g))
 	    {
 	    if ((0 - loc1[2]) == 0)
 		loc1[2] += NEARZERO; 
@@ -651,6 +663,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case VAPOUR:
 		case MEKAGON:
 		case ARACHNA:
+		case VERMIS:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;

@@ -152,7 +152,8 @@
 #define FLUTTER		    3
 #define MEKAGON		    4
 #define ARACHNA		    5
-#define NUMMONSTERS	    6
+#define VERMIS		    6
+#define NUMMONSTERS	    7
 
 /**********************/
 /* misc stuff         */
@@ -522,6 +523,8 @@ struct monsterInfo
 	int monsterBack;	    /* is the monster going backward? */
 	int monsterMoving;	    /* is the monster moving? */
 	int hitByPlayer;	    /* has the player hit this rival? */
+	float dig, oldDig;	    /* Vermis: 1 when it is under the ground */
+	int burst;		    /* it is going to come out */
 	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
 #ifdef SOUND
     ALuint source;
@@ -952,6 +955,16 @@ float climateSpeed(int type);
 float sightRange(struct tank * t, struct monsterInfo * m);
 int   tooFar(struct tank * t, struct monsterInfo * m);
 float rainOnFire(struct monsterInfo * owner);
+
+/* the giant worm, see worm.c */
+int   goesThrough(struct monsterInfo * m);
+int   isBuried(struct monsterInfo * m);
+int   isHidden(struct monsterInfo * m);
+void  updateWorms(void);
+float digDepth(struct monsterInfo * m, float now);
+void  updateAcid(float x, float z, int horz, int vert, int counter, struct monsterInfo * m);
+void  drawVermis(struct monsterInfo m, int counter, int detail);
+void  drawMound(float x, float z, struct monsterInfo * m, float now);
 
 /* second special attack, see second.c */
 char * keyName(int action);

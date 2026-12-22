@@ -556,12 +556,21 @@ void goToOverView(int eyeball)
 void drawAMonster(float x, struct monsterInfo monster, float z,
 			int isTarget, int view)
     {
+    static const GLdouble ground[4] = {0, 1, 0, -PLANEY};
+    float deep = swimDepth(&monster, isTarget, x, z, blend) + digDepth(&monster, blend);
     int grown;
 
     if ((fabs(x) <= PLANESIZE) && (fabs(z) <= PLANESIZE))
 	{
 	glPushMatrix();
-	    glTranslatef(x, -swimDepth(&monster, isTarget, x, z, blend), z);
+	    /* what is under the ground cannot be seen */
+	    if (deep > 0)
+		{
+		drawMound(x, z, &monster, blend);
+		glClipPlane(GL_CLIP_PLANE0, ground);
+		glEnable(GL_CLIP_PLANE0);
+		}
+	    glTranslatef(x, -deep, z);
 	    grown = hasUpgrades(&monster, isTarget) && (isTarget || (view != MONSTERVIEW));
 	    if (grown)
 		growMonster();
@@ -600,6 +609,12 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				drawMekagon(monster, mainCounter, lod);
 				break;
 
+		case VERMIS:	if (monster.energyRemaining <= 0)
+				    glTranslatef(0, -monster.deadCount * 0.03, 0);
+				if (isTarget || (view != MONSTERVIEW))
+				    drawVermis(monster, mainCounter, lod);
+				break;
+
 		case ARACHNA:	if (monster.energyRemaining <= 0)
 				    {
 				    /* it falls on its back */
@@ -625,6 +640,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 	    }
 	    if (grown)
 		drawGrowth(monster, mainCounter);
+	    glDisable(GL_CLIP_PLANE0);
 	glPopMatrix();
 	}
     }

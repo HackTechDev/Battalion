@@ -50,7 +50,7 @@ static struct tree * waterAt(float x, float z)
 
 static int sinks(struct monsterInfo * m)
 {
-    return((m->monster != VAPOUR) && (m->monster != FLUTTER));
+    return((m->monster != VAPOUR) && (m->monster != FLUTTER) && (m->monster != VERMIS));
 }
 
 /* only the players go in the water, as the others always did without it */

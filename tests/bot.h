@@ -80,6 +80,10 @@ static void playBot(void)
 	    horz = Googelon.headHorzRotate;
 	}
 
+    /* the worm comes out right under its target, and nothing stops it */
+    else if (Googelon.monster == VERMIS)
+	nearest = 0.5;
+
     /* what blocks the way is shot, or else avoided */
     left = abs(turnBot(horz, Googelon.headHorzRotate, 1800));
     if (botWalks && (hypot(globalxshift - botX, globalzshift - botZ) < 0.01))
@@ -116,11 +120,13 @@ static void playBot(void)
 
     /* tired, it only defends itself; it goes back from what is under its beam */
     Googelon.monsterGo = (left < 200) && ((r > nearest) || (botDetour > 0)) && (!botRests || isVehicle);
-    Googelon.monsterBack = !Googelon.monsterGo && isVehicle && (slope > 0.6) && (Googelon.monster != VAPOUR) && (botDetour == 0);
+    Googelon.monsterBack = !Googelon.monsterGo && isVehicle && (slope > 0.6) && !goesThrough(&Googelon) && (botDetour == 0);
     botWalks = Googelon.monsterGo || Googelon.monsterBack;
     Googelon.beamOn = ((r < range) || (botStuck > 3) || (botDetour > 0)) &&
 	((left < 60) || (Googelon.monster == VAPOUR)) &&
 	(!botRests || (isVehicle && (Googelon.energyRemaining > 5)));
+    if ((Googelon.monster == VERMIS) && Googelon.monsterGo)
+	Googelon.beamOn = 0;
 
     if ((r < 1.3) && (left < 450) && (Googelon.monster != VAPOUR))
 	startStrike(0);

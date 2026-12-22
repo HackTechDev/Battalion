@@ -49,6 +49,7 @@ static const char * soundFiles[] = {
     "sounds/step", "sounds/metalstep", "sounds/flap", "sounds/power", "sounds/item", "sounds/boss",
     "sounds/swipe", "sounds/clawstep", "sounds/siren",
     "sounds/googelon", "sounds/vapour", "sounds/techs", "sounds/flutter", "sounds/mekagon", "sounds/arachna",
+    "sounds/vermis",
     "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4"};
 
 #define NUM_BUFFERS  ((int) (sizeof(soundFiles) / sizeof(soundFiles[0])))
@@ -291,7 +292,7 @@ int stopMusic()
 /* the noise of the player's monster when it moves */
 int doStepSound(int monster)
 {
-    static const int steps[NUMMONSTERS] = {HEAVYSTEP, -1, -1, FLAP, METALSTEP, CLAWSTEP};
+    static const int steps[NUMMONSTERS] = {HEAVYSTEP, -1, -1, FLAP, METALSTEP, CLAWSTEP, -1};
 
     if (steps[monster] == -1)
 	return -1;

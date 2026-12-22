@@ -198,6 +198,7 @@ struct score V[3];
 struct score T[3];
 struct score M[3];
 struct score S[3];
+struct score W[3];
 int multipleHighScores;
 
 struct projectile * tproj,  *deadproj;
@@ -1097,6 +1098,7 @@ static void stepGame(void)
 	             updateSwim();
 	             updateTerrain();
 	             updateSecond();
+	             updateWorms();
 	             updateMelee();
 	             updateTutorial();
 	             updateThrow();

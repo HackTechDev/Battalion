@@ -149,7 +149,7 @@ static void sinkBridge(float x, float z)
 	    hitTank(t, 1, &Googelon);
 
     if ((fabs(x) < 0.4) && (fabs(z) < BRIDGEHALF) && (Googelon.bottom < PLANEY + 0.5) &&
-	(Googelon.monster != VAPOUR) && !Googelon.monsterIsDead)
+	!goesThrough(&Googelon) && !Googelon.monsterIsDead)
 	Googelon.energyRemaining -= BRIDGEFALL;
 }
 

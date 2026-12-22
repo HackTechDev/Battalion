@@ -1,0 +1,39 @@
+# Vermis creuse, passe sous les immeubles et sort sous ses ennemis
+2 press ' '
+3 press 4
+4 set tutorial 0
+64 build 37 0 1.6
+65 check dig = 0
+66 picture stand
+67 press up
+74 picture digging
+90 check dig = 1
+90 army 0 3 3
+92 check lastsight = 0
+92 picture under
+# il est passé sous la tour, qui l'aurait arrêté à la surface
+95 release up
+96 set score 0
+97 army 0 0.5 0.3
+104 check dig < 0.7
+112 check score > 5
+112 picture burst
+130 check dig = 0
+140 press x
+150 picture acid
+160 release x
+161 fillpower
+170 picture calm
+180 army 0 0 3
+190 press c
+205 picture fault
+235 check power = 0
+300 evolve 2
+301 fillpower
+305 army 0 3 2
+305 army 0 -3 2
+306 set score 0
+306 press v
+330 picture sand
+408 check score > 15
+409 end

@@ -193,7 +193,7 @@ void updateProjectiles()
 
 	if ((pproj->type != PROJWATER) && (pproj->type != PROJFIRE) && (pproj->type != PROJSCAR))
     	    {
-	    if ((Googelon.monsterIsDead != 1) && !isDiving(&Googelon) &&
+	    if ((Googelon.monsterIsDead != 1) && !isHidden(&Googelon) &&
 		(px <= Googelon.width) && (pz <= Googelon.width) &&
 		(py <= Googelon.height) && (py >= Googelon.bottom))    
 		    {
@@ -219,7 +219,7 @@ void updateProjectiles()
 		monsterX = temptarget->x;
 		monsterZ = temptarget->z;
 		
-		if ( (thaMonster.monsterIsDead != 1) &&
+		if ( (thaMonster.monsterIsDead != 1) && !isHidden(&(temptarget->monster)) &&
 		    (qx <= (monsterX+thaMonster.width)) && (qz <= (monsterZ+thaMonster.width)) &&
 		    (qx >= (monsterX-thaMonster.width)) && (qz >= (monsterZ-thaMonster.width)) &&
 		    (qy <= thaMonster.height) && (qy >= thaMonster.bottom))    
@@ -748,7 +748,7 @@ void doUpdate()
 
 	blocked = 0;
 	
-	if (Googelon.monster != VAPOUR)
+	if (!goesThrough(&Googelon))
 	    {	
 	    /****************************************************/
 	    /* cant move through trees until they are destroyed */
@@ -811,7 +811,7 @@ void doUpdate()
 		{
 		rad = sqrt(temptarget->x * temptarget->x + temptarget->z * temptarget->z);
     
-		if ((rad < mRad) && (temptarget->monster.monster != VAPOUR) && (temptarget->monster.monsterIsDead != 1))
+		if ((rad < mRad) && !goesThrough(&temptarget->monster) && (temptarget->monster.monsterIsDead != 1))
 		    {
 		    obsangle = computeAngle(temptarget->z, 0, temptarget->x, 0);
 		    
@@ -977,6 +977,10 @@ void doUpdate()
                   doSound(Googelon.source, TECHSHOOT,AL_FALSE);
 #endif
 				Googelon.energyRemaining -= 0.09;
+				break;
+				
+	    case VERMIS:	updateAcid(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate, mainCounter, &Googelon);
+				Googelon.energyRemaining -= 0.1;
 				break;
 				
 	    case VAPOUR:	updateVap(0, 0, mainCounter, &Googelon);

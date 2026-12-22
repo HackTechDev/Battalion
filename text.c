@@ -95,6 +95,7 @@ extern int upgrades[], upgradeLine;
 extern int currentLevel;
 extern int medals[], cityMedal;
 extern struct score S[3];
+extern struct score W[3];
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -320,6 +321,8 @@ static float energyBar[4][3] = {
 		    case MEKAGON:   DrawStr(strokeBase,"Mekagon");
 				    break;
 		    case ARACHNA:   DrawStr(strokeBase,"Arachna");
+				    break;
+		    case VERMIS:    DrawStr(strokeBase,"Vermis");
 				    break;
 		    }
 		glPopMatrix();
@@ -704,6 +707,13 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 
     showColumn(mscore, -4);
     showColumn(S, 0.6);
+
+    /* no room for more than its best one */
+    if (W[0].number > -1)
+	{
+	snprintf(textString, sizeof(textString), "Vermis: %d %s", W[0].number, W[0].name);
+	drawTextAt(-4, -5.05, textString);
+	}
 
     /*************************************/
 
@@ -1505,6 +1515,17 @@ void showText4()
     glPopMatrix();
     }
 
+/* the names of the monsters are a little smaller, there are four in a row */
+
+static void drawName(float x, float y, char * name)
+{
+    glPushMatrix();
+	glTranslatef(x, y, 0);
+	glScalef(0.8, 0.8, 1);
+	DrawStr(strokeBase, name);
+    glPopMatrix();
+}
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw option menu for choosing monster                         */
@@ -1580,12 +1601,13 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	DrawStr(strokeBase, secondChooses() ? T(choosesecond) : T(choosemonster));
     glPopMatrix();
 
-    drawTextAt(-4.4, -0.5,  T(googelon));
-    drawTextAt(strlen(T(mekagon)) * CHARWIDTH * -0.5, -0.5,  T(mekagon));
-    drawTextAt(2.0,  -0.5,  T(techs));
-    drawTextAt(-4.4, -2.85, T(vapour));
-    drawTextAt(strlen(T(arachna)) * CHARWIDTH * -0.5 + 0.2, -2.85, T(arachna));
-    drawTextAt(2.0,  -2.85, T(flutter));
+    drawName(-4.4,  -0.5,  T(googelon));
+    drawName(-0.9,  -0.5,  T(mekagon));
+    drawName(2.2,   -0.5,  T(techs));
+    drawName(-4.4,  -2.85, T(vapour));
+    drawName(-1.85, -2.85, T(arachna));
+    drawName(0.15,  -2.85, T(vermis));
+    drawName(2.1,   -2.85, T(flutter));
 
     snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
 	     TDIFFICULTY(difficulty));
@@ -1643,13 +1665,19 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(+.03,  -0.23,  7.2);
+	glTranslatef(-.17,  -0.23,  7.2);
 	glScalef(.21,  .21,  .21);
 	drawArachna(tempMonster, detail);
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(+.56,  -0.23,  7.2);
+	glTranslatef(+.16,  -0.23,  7.2);
+	glScalef(.24,  .24,  .24);
+	drawVermis(tempMonster, counter, detail);
+    glPopMatrix();
+
+    glPushMatrix();
+	glTranslatef(+.53,  -0.23,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawFlutter(tempMonster, counter, itsChristmas, offsetX, OMNISCIENTVIEW, detail);
     glPopMatrix();
@@ -1759,6 +1787,8 @@ static    float summaryBox[4][3] = {
 	    case MEKAGON:   sprintf(monsterString, "%s %s", T(mekagondest), resultString);
 			    break;
 	    case ARACHNA:   sprintf(monsterString, "%s %s", T(arachnadest), resultString);
+			    break;
+	    case VERMIS:    sprintf(monsterString, "%s %s", T(vermisdest), resultString);
 			    break;
 	    default:	    showError("Bogus Monster! (doSummary)");
 			    break;

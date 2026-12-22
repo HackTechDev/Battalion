@@ -4545,6 +4545,7 @@ void drawProjectiles(struct projectile * allProjs, int counter,
     {
     struct projectile *temp;
     float col[4] = {1.0, 0, 0, 0};
+    static float acid[4] = {0.55, 1, 0.1, 1};
     float v[3], v2[3];
     float x, y, z;
     float floatRatio;
@@ -4609,7 +4610,10 @@ void drawProjectiles(struct projectile * allProjs, int counter,
 				    glTranslatef(x,  y,  z);
 				    glRotatef(floatRatio, 1, 0, 0);
 				    glRotatef(floatRatio, 0, 1, 0);
-				    glCallList(shell2Obj);
+				    if ((temp->mine != NULL) && (temp->mine->monster == VERMIS))
+					makercube(0, 0, 0, 0.06, 0.06, 0.06, acid);
+				    else
+					glCallList(shell2Obj);
 				glPopMatrix();
 				if (detail > 0)
 				    {

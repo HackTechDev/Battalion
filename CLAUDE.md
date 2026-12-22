@@ -38,7 +38,7 @@ Run from the repository root:
 
 Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). A `battalion_hiscore` in the current directory (ignored by git) is only read, to initialize the user's file on the first run.
 
-`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the six monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` tracks planned and completed work.
+`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the seven monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` tracks planned and completed work.
 
 ## Architecture
 
@@ -48,7 +48,7 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 **Interpolation**: `doDisplay()` calls `blendStep()`, which temporarily moves entities and view angles between the previous and the current step, then `restoreStep()`. `rememberStep()` saves the previous step. An entity created elsewhere must call `setMotion()`, and anything that teleports the world (new level, new game) must call `rememberStep()`. Counters such as `moveCount` are not interpolated.
 
-**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 6-9 and 0 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
+**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 4-9 and 0 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
 
 **Coordinates**: the player's monster (`Googelon`, whichever type is chosen) always stays at the origin and the world scrolls around it (`globalxshift` / `globalzshift`). Rival monsters are in the `targets` list. Monster and view angles are in tenths of a degree (0-3600); use `BIG_DEG_TO_RAD`.
 
@@ -87,6 +87,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 **Alert (`alert.c`)**: `addScore()` calls `raiseAlert()`; the stars change the arrivals (`alertArrival()`) and which vehicles can come (`armyAge()`, instead of `danger()`, which still rules their accuracy and fire rate). Nothing changes in demo mode.
 
 **Adaptation of the army (`army.c`)**: in play mode `chooseVehicle()` draws the type of the reinforcements from their usual shares, the losses and the habits of the player. `announce()` shows a few words on the screen.
+
+**Vermis (`worm.c`)**: the worm digs when it walks (`dig` from 0 to 1) and `burst()` when it stops. Use `goesThrough()` for what blocks a monster, and `isHidden()` (under the ground or the water) before a weapon hurts one.
 
 **Second special attack (`second.c`)**: `startSecond()` uses the same gauge as `startPower()`; `durations[]`, the `switch` of `updateSecond()` and `drawSecond()`, and the `second_` texts have one entry for each monster.
 

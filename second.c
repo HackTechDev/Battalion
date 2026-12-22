@@ -22,12 +22,16 @@
 #define VENOMSTEP   6
 #define VENOMRANGE  8
 
+#define SANDTIME    100	    /* of Vermis */
+#define SANDRANGE   6
+#define SANDFOOD    3	    /* energy for each vehicle */
+
 static int timeLeft2;	    /* steps left to the attack */
 static int announced;
 static float strikeX, strikeZ;	/* last strike of Techs, relative to the ground */
 
 static const int durations[NUMMONSTERS] = {
-    BREATHTIME, MISTTIME, ORBITTIME, CYCLONETIME, ARMORTIME, VENOMTIME};
+    BREATHTIME, MISTTIME, ORBITTIME, CYCLONETIME, ARMORTIME, VENOMTIME, SANDTIME};
 
 void resetSecond(void)
 {
@@ -163,6 +167,32 @@ static void poison(void)
 	hitTank(nearest, 2, &Googelon);
 }
 
+/* the ground slides towards its mouth */
+
+static void swallow(void)
+{
+    struct tank * t;
+    float d;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if ((t->damage > 0) && (t->strength == 0) && !t->boat && (t->y < PLANEY + 1) &&
+	    ((d = hypot(t->x, t->z)) < SANDRANGE))
+	    {
+	    if (d < 0.6)
+		{
+		hitTank(t, 100, &Googelon);
+		Googelon.energyRemaining += SANDFOOD;
+		if (Googelon.energyRemaining > maxEnergy())
+		    Googelon.energyRemaining = maxEnergy();
+		}
+	    else
+		{
+		t->x -= 0.09 * t->x / d;
+		t->z -= 0.09 * t->z / d;
+		}
+	    }
+}
+
 /* one step */
 
 void updateSecond(void)
@@ -206,6 +236,9 @@ void updateSecond(void)
 
 	case ARACHNA:	if (step % VENOMSTEP == 0)
 			    poison();
+			break;
+
+	case VERMIS:	swallow();
 			break;
 	}
 }
@@ -290,6 +323,22 @@ void drawSecond(float now)
 		    glVertex3f(ARMORRANGE * cos(y) * sin(a), PLANEY + ARMORRANGE * sin(y), ARMORRANGE * cos(y) * cos(a));
 		    y = (i + 1) * PI / 12;
 		    glVertex3f(ARMORRANGE * cos(y) * sin(a), PLANEY + ARMORRANGE * sin(y), ARMORRANGE * cos(y) * cos(a));
+		    }
+		glEnd();
+		}
+	    break;
+
+	case VERMIS:	/* sand which turns towards the middle */
+	    glLineWidth(3);
+	    for (i = 0; i < 10; i++)
+		{
+		glBegin(GL_LINE_STRIP);
+		for (j = 0; j < 14; j++)
+		    {
+		    r = SANDRANGE * (j + 1 - fmod(t * 0.1, 1)) / 14;
+		    a = i * TWOPI / 10 + j * 0.25 + t * 0.1;
+		    glColor4f(0.85, 0.7, 0.4, 0.75 * (1 - j / 14.0));
+		    glVertex3f(r * sin(a), PLANEY + 0.02, r * cos(a));
 		    }
 		glEnd();
 		}
