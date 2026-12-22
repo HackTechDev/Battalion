@@ -63,7 +63,7 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, and the level files.
 
-Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, and the menus, scores and summary in `text.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
+Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, the menus, scores and summary in `text.c`, and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
 **Campaign and survival**: `survival` and `startCity` are the choices of the menu, `survivalGame` is the mode of the current game. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
 
@@ -73,7 +73,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and the `action_` lines of `language.h`, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes; to put it on the options screen, add it to `enum option`, `options[]`, the `option_` texts and `optionText()`.
 
-**Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`.
+**Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`, after the cries (`CRY` + monster). The files are listed in `soundFiles[]`; `tools/makeSounds.py` synthesizes those which are not from the original game.
 
 **Text**: user-visible strings live in `language.h`, one line per text with its Spanish, French and English versions; `T(name)` gives the one of the current `language`. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.
 

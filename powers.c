@@ -108,7 +108,8 @@ int startPower(void)
 	startWave(0.35, 8, 0.7);
 
 #ifdef SOUND
-    doSoundAt(getFreeSource(), EXPLOSION, AL_FALSE, 0, 0, 0);
+    doSoundAt(getFreeSource(), POWERSOUND, AL_FALSE, 0, 0, 0);
+    doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);
 #endif
     return(1);
 }
@@ -358,7 +359,7 @@ static void updateItems(void)
 		effectTime[items[i].type] = EFFECTTIME;
 
 #ifdef SOUND
-	    doSoundAt(getFreeSource(), TELEPORTER, AL_FALSE, 0, 0, 0);
+	    doSoundAt(getFreeSource(), ITEMSOUND, AL_FALSE, 0, 0, 0);
 #endif
 	    }
 	}

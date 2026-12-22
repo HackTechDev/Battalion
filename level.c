@@ -377,6 +377,11 @@ void setPlayConditions()
     Googelon = resetMonsterParameters(Googelon);
     resetPowers();
 
+#ifdef SOUND
+    if (mode == PLAYMODE)
+	doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);
+#endif
+
     rememberStep();
     
 
@@ -453,6 +458,12 @@ void addRandomTarget()
 	    setMotion(&nother->motion, nother->x, 0, nother->z);
 	    nother->oldHorz = nother->monster.headHorzRotate;
 	    nother->oldVert = nother->monster.headVertRotate;
+
+#ifdef SOUND
+	    if (mode == PLAYMODE)
+		doSoundAt(getFreeSource(), CRY + newMonster.monster, AL_FALSE,
+			  nother->x, 0, nother->z);
+#endif
 
 	    nother->next    = targets->next;
 	    targets->next   = nother;
@@ -546,6 +557,9 @@ static int addBoss(void)
     boss->finalR   = 2;
     boss->speed	   *= 1.5;
     setMotion(&boss->motion, boss->x, boss->y, boss->z);
+#ifdef SOUND
+    doSoundAt(getFreeSource(), BOSSSOUND, AL_FALSE, boss->x, boss->y, boss->z);
+#endif
     return(1);
 }
 void giveCityEnergy(void)

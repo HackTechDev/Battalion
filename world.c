@@ -1035,6 +1035,12 @@ void doUpdate()
     if (Googelon.monsterMoving)
 	Googelon.moveCount += 1;
 
+#ifdef SOUND
+    if ((mode == PLAYMODE) && !Googelon.monsterIsDead && (mainCounter % 10 == 0) &&
+	(Googelon.monsterGo || Googelon.monsterBack))
+	doStepSound(Googelon.monster);
+#endif
+
     /*************************************/
     /* update the high-score list        */
     /*************************************/

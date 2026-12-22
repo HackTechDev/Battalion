@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Fabrique par synthèse les sons de battalion.data/sounds/ propres aux
+monstres, aux bonus et aux boss. Les autres sons datent du jeu d'origine.
+
+Usage : tools/makeSounds.py [dossier] [son...]
+"""
+
+import math
+import random
+import struct
+import sys
+import wave
+
+RATE = 22050
+TAU = 2 * math.pi
+
+
+def envelope(t, length, attack=0.03, release=0.3):
+    return min(1, t / attack, (length - t) / (release * length))
+
+
+def lowpass(samples, cutoff):
+    """cutoff : fréquence en Hz, ou fonction du temps"""
+    out, y = [], 0
+    for i, x in enumerate(samples):
+        f = cutoff(i / RATE) if callable(cutoff) else cutoff
+        y += (1 - math.exp(-TAU * f / RATE)) * (x - y)
+        out.append(y)
+    return out
+
+
+def noise(length, seed):
+    r = random.Random(seed)
+    return [r.uniform(-1, 1) for _ in range(int(length * RATE))]
+
+
+def tone(length, pitch, harmonics, vibrato=0, rate=6):
+    """pitch : fonction du temps, en Hz ; harmonics : [(multiple, force)]"""
+    out, phase = [], 0
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        phase += TAU * pitch(t) * (1 + vibrato * math.sin(TAU * rate * t)) / RATE
+        out.append(sum(a * math.sin(phase * m) for m, a in harmonics))
+    return out
+
+
+def mix(*tracks):
+    size = max(len(s) for s, _ in tracks)
+    return [sum(s[i] * a for s, a in tracks if i < len(s)) for i in range(size)]
+
+
+def shape(samples, attack=0.03, release=0.3):
+    length = len(samples) / RATE
+    return [s * max(0, envelope(i / RATE, length, attack, release)) for i, s in enumerate(samples)]
+
+
+def decay(samples, speed):
+    return [s * math.exp(-speed * i / RATE) for i, s in enumerate(samples)]
+
+
+SAW = [(n, 1 / n) for n in range(1, 12)]
+SQUARE = [(n, 1 / n) for n in range(1, 12, 2)]
+
+
+def googelon():
+    """rugissement grave qui monte puis retombe"""
+    pitch = lambda t: 75 + 90 * math.sin(math.pi * min(1, t / 1.5)) ** 2
+    voice = tone(1.5, pitch, SAW, 0.06, 23)
+    return shape(lowpass(mix((voice, 0.8), (noise(1.5, 1), 0.5)), lambda t: 500 + 1500 * math.sin(math.pi * t / 1.5)), 0.08, 0.5)
+
+
+def vapour():
+    """souffle de vapeur"""
+    n = noise(1.4, 2)
+    low = lowpass(n, 900)
+    hiss = [a - b for a, b in zip(n, low)]
+    return shape(mix((hiss, 0.5), (tone(1.4, lambda t: 620 - 180 * t, [(1, 1), (1.5, 0.5)], 0.02, 9), 0.25)), 0.25, 0.6)
+
+
+def techs():
+    """suite de bips électroniques"""
+    notes = [440, 660, 330, 880, 550, 1100]
+    return shape(lowpass(tone(0.9, lambda t: notes[int(t / 0.15) % 6], SQUARE), 4000), 0.01, 0.2)
+
+
+def flutter():
+    """cri strident de rapace"""
+    pitch = lambda t: 1500 - 650 * t + 250 * math.sin(math.pi * t)
+    return shape(mix((tone(1.1, pitch, [(1, 1), (2, 0.5), (3, 0.4)], 0.05, 31), 0.8), (noise(1.1, 3), 0.15)), 0.04, 0.5)
+
+
+def mekagon():
+    """rugissement métallique"""
+    pitch = lambda t: 110 + 60 * math.sin(math.pi * t / 1.4)
+    metal = tone(1.4, pitch, [(1, 1), (2.76, 0.8), (5.4, 0.6), (8.93, 0.4)], 0.02, 40)
+    return shape(mix((metal, 0.6), (tone(1.4, lambda t: pitch(t) / 2, SQUARE), 0.5)), 0.03, 0.6)
+
+
+def step():
+    """pas lourd"""
+    thud = tone(0.35, lambda t: 70 - 90 * t, [(1, 1), (2, 0.3)])
+    return [0.45 * s for s in shape(decay(mix((thud, 1), (lowpass(noise(0.35, 4), 400), 1.5)), 9), 0.005)]
+
+
+def metalstep():
+    """pas métallique"""
+    ring = tone(0.35, lambda t: 210, [(1, 1), (2.76, 0.7), (5.4, 0.4)])
+    return [0.4 * s for s in shape(decay(mix((ring, 0.5), (step(), 1.5)), 11), 0.004)]
+
+
+def flap():
+    """battement d'ailes"""
+    return [0.5 * s for s in shape(lowpass(noise(0.35, 5), lambda t: 200 + 2500 * t), 0.12, 0.5)]
+
+
+def power():
+    """attaque spéciale : charge, puis déflagration"""
+    charge = shape(tone(0.4, lambda t: 200 + 2500 * t * t * 6, SAW), 0.05, 0.1)
+    blast = decay(lowpass(noise(1.1, 6), lambda t: 2500 * math.exp(-3 * t) + 80), 2.5)
+    return shape([0.5 * s for s in charge] + [2.5 * s for s in blast], 0.02, 0.2)
+
+
+def item():
+    """petit arpège montant"""
+    notes = [523, 659, 784, 1047]
+    return shape(tone(0.5, lambda t: notes[min(3, int(t / 0.09))], [(1, 1), (2, 0.3), (3, 0.1)]), 0.005, 0.5)
+
+
+def boss():
+    """sirène grave"""
+    pitch = lambda t: 150 + 70 * abs(math.sin(math.pi * t / 0.9))
+    return shape(lowpass(tone(1.8, pitch, SAW), 1800), 0.05, 0.2)
+
+
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss]
+VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6}
+
+
+def main():
+    folder = sys.argv[1] if len(sys.argv) > 1 else "battalion.data/sounds"
+    for sound in SOUNDS:
+        if sys.argv[2:] and sound.__name__ not in sys.argv[2:]:
+            continue
+        samples = sound()
+        top = max(abs(s) for s in samples)
+        gain = 28000 * VOLUME.get(sound, 0.9) / top
+        with wave.open(f"{folder}/{sound.__name__}.wav", "wb") as f:
+            f.setnchannels(1)
+            f.setsampwidth(2)
+            f.setframerate(RATE)
+            f.writeframes(b"".join(struct.pack("<h", int(s * gain)) for s in samples))
+
+
+main()

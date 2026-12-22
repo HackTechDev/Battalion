@@ -292,13 +292,20 @@
 #define TECHSHOOT	    7
 #define ELECTRIC        8
 #define TELEPORTER      9
+#define HEAVYSTEP           10
+#define METALSTEP      11
+#define FLAP           12
+#define POWERSOUND     13
+#define ITEMSOUND      14
+#define BOSSSOUND      15
+#define CRY            16	/* + number of the monster */
 
 /************************/
 /*   music              */
 /************************/ 
 #define ID_MUSIC        1
 
-#define MUSIC_OFFSET   10
+#define MUSIC_OFFSET   (CRY + NUMMONSTERS)
 
 #define PLAY_MUSIC      0
 #define DEMO_MUSIC      1
@@ -642,6 +649,7 @@ void turnSoundOn(void);
 void toggleSound(void);
 int  getSoundOn(void);
 void setVolumes(void);
+int  doStepSound(int monster);
 void turnMusicOff(void);
 void turnMusicOn(void);
 void toggleMusic(void);
