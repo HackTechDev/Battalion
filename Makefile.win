@@ -5,8 +5,8 @@ CPP  = g++.exe
 CC   = gcc.exe
 WINDRES = windres.exe
 RES  = 
-OBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o $(RES)
-LINKOBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o $(RES)
+OBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o settings.o $(RES)
+LINKOBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o settings.o $(RES)
 LIBS =  -L"D:/DEV-CPP/lib" -lglut32 -lopengl32 -lglu32 -lwinmm -ldsound -lalut -lopenal32 
 INCS =  -I"D:/DEV-CPP/include" 
 CXXINCS =  -I"D:/DEV-CPP/include/c++"  -I"D:/DEV-CPP/include/c++/mingw32"  -I"D:/DEV-CPP/include/c++/backward"  -I"D:/DEV-CPP/include" 
@@ -51,3 +51,6 @@ audio.o: audio.c
 
 tgaload.o: tgaload.c
 	$(CC) -c tgaload.c -o tgaload.o $(CFLAGS)
+
+settings.o: settings.c
+	$(CC) -c settings.c -o settings.o $(CFLAGS)

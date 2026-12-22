@@ -36,7 +36,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [ ] **25. Heure et météo** : nuit, coucher de soleil, pluie ou neige selon la ville.
 - [ ] **26. Destruction plus spectaculaire** : fumée, débris et tremblement de l'écran.
 - [ ] **27. Animation des bras** : Googelon et Mekagon les bougent en marchant et en attaquant.
-- [ ] **28. Réglages mémorisés** : son, musique, détail et difficulté.
+- [x] **28. Réglages mémorisés** : son, musique, détail et difficulté.
 - [ ] **29. Touches configurables** : les touches actuelles ont été pensées pour un clavier QWERTY.
 
 ## Technique

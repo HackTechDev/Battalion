@@ -1267,8 +1267,6 @@ static void findScoreDirectory(char * path, size_t size)
 #ifndef WIN32
     else
 	{
-	char * p;
-
 	dir = getenv("XDG_DATA_HOME");
 
 	if (dir != NULL && *dir == '/')
@@ -1278,17 +1276,7 @@ static void findScoreDirectory(char * path, size_t size)
 
 	if (length > 0 && length < (int) size)
 	    {
-	    /* create the missing directories, one level at a time */
-	    for (p = path + 1; *p != '\0'; p++)
-		if (*p == '/')
-		    {
-		    *p = '\0';
-		    mkdir(path, 0755);
-		    *p = '/';
-		    }
-	    mkdir(path, 0755);
-
-	    if (access(path, W_OK) != 0)
+	    if (!makeDirectories(path))
 		length = -1;
 	    }
 	}
@@ -5985,7 +5973,10 @@ void demoKeys(int key)
 			
 	case 'e':
 	case 'E':	if (showOptions)
+			    {
 			    difficulty = (difficulty + 1) % (MAXDIFFICULTY + 1);
+			    saveSettings();
+			    }
 			break;
 
 	case '6':	mode = PLAYMODE;
@@ -6196,6 +6187,7 @@ void processNormalKey(unsigned char key, int x, int y)
                 else
                     stopMusic();
 				timeMusic = now_time;
+				saveSettings();
 				}
 #endif	
               break;
@@ -6208,6 +6200,7 @@ void processNormalKey(unsigned char key, int x, int y)
 				{
 				toggleSound();
 				timeSound = now_time;
+				saveSettings();
 				}
 #endif
 			    break;
@@ -6230,6 +6223,7 @@ void processNormalKey(unsigned char key, int x, int y)
 				 {
 				    goToHighDetail();
 				 }
+				 saveSettings();
 
 
 				}
@@ -6763,6 +6757,7 @@ int main(int argc, char **argv)
 
     // Init openGL and game parameters
 	initialization();
+	loadSettings();
 	setPlayConditions();
 	
 

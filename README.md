@@ -92,6 +92,8 @@ Deux villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port av
 
 Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
 
+Les réglages (son, musique, détail, difficulté) sont enregistrés dans `~/.config/battalion/settings`, ou dans `$XDG_CONFIG_HOME/battalion/`.
+
 Les villes sont décrites par des fichiers texte dans `battalion.data/data/`. Leur format est expliqué à la fin de chaque fichier.
 
 ## Licence

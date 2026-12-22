@@ -740,6 +740,15 @@ void id(void);
 
 void showCommands(char *);
 
+/****************************************************
+ * settings.c
+ * remembers the choices of the player
+ ****************************************************/
+
+int makeDirectories(char *);
+void loadSettings(void);
+void saveSettings(void);
+
 /*******************************
  * net.c
  * holds the network primitives

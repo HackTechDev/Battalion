@@ -1,0 +1,9 @@
+# Les réglages de settings.d sont repris ; une valeur impossible est ignorée
+3 check detail = 0
+3 check difficulty = 2
+4 press space
+5 press e
+6 check difficulty = 0
+40 press d
+41 check detail = 1
+41 end
