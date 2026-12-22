@@ -419,6 +419,7 @@ void setPlayConditions()
 
     Googelon = resetMonsterParameters(Googelon);
     Googelon.human = (duoGame != ONEPLAYER);
+    startCampaign(0);
     resetPowers();
     resetSecond();
     resetArmy();

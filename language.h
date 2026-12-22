@@ -113,6 +113,12 @@
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
     TEXT(air, "aire", "air", "air") \
+    TEXT(map, "\277Adonde vas?", "O\371 aller ?", "Where to go?") \
+    TEXT(maphelp, "Flechas y Intro, o 1 y 2", "Fl\350ches et Entr\351e, ou 1 et 2", "Arrows and Enter, or 1 and 2") \
+    TEXT(easyroad, "Camino tranquilo", "Route calme", "Quiet road") \
+    TEXT(hardroad, "Camino vigilado", "Route gard\351e", "Guarded road") \
+    TEXT(easyreward, "1 mejora", "1 am\351lioration", "1 improvement") \
+    TEXT(hardreward, "2 mejoras, puntos x2, alerta 2", "2 am\351liorations, points x2, alerte 2", "2 improvements, score x2, alert 2") \
     TEXT(shielded, "Edificios protegidos: destruye el generador", "Quartier prot\351g\351 : visez le g\351n\351rateur", "Shielded: destroy the generator") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \

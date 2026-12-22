@@ -34,8 +34,20 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 - Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.
 - La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 2500 pour la cinquième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
+- Entre deux villes, vous choisissez votre route (voir plus bas).
 - Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
+
+### Carte de campagne
+
+Après chaque ville, une carte propose deux routes : choisissez avec les flèches et `Entrée`, `1` ou `2`, ou d'un clic.
+
+| Route | Mène à | Récompense |
+|---|---|---|
+| **Calme** (verte) | La ville suivante | 1 amélioration à la fin de la ville |
+| **Gardée** (rouge) | La ville d'après, plus difficile | 2 améliorations, et les points gagnés dans la ville comptent double |
+
+Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais sous deux étoiles. La ville que vous sautez est perdue, avec ses points et sa médaille. Avant Monstropolis, les deux routes y mènent. Il n'y a pas de carte en mode survie, ni pour la ville du jour ou les défis.
 
 ### Effets de la météo
 

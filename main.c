@@ -808,8 +808,8 @@ static void stepGame(void)
     if (!paused)
 	updateEffects();
 
-    /* the game waits for the choice of an improvement */
-    if ((mode == PLAYMODE) && (choicesLeft > 0))
+    /* the game waits for the choice of a road or of an improvement */
+    if (onHold())
 	return;
 
     if ((mode == PLAYMODE) && (levelStartCount > 0))
@@ -835,18 +835,10 @@ static void stepGame(void)
                         }
                     else if (!dailyGame && (currentLevel < maxLevels-1))
                     {
-                        currentLevel +=1;
-                        if ((mode == PLAYMODE) && (currentLevel > reachedCity))
-                        {
-                            reachedCity = currentLevel;
-                            saveSettings();
-                        }
-                        loadLevel(currentLevel);
                         if (mode == PLAYMODE)
-                            {
-                            earnUpgrade();
-                            saveGame();
-                            }
+                            askRoad();
+                        else
+                            loadLevel(++currentLevel);
                     }
                     else if (mode == DEMOMODE)
                         setPlayConditions();
@@ -1128,6 +1120,7 @@ static void stepGame(void)
               !challengeGame &&
               !Googelon.monsterIsDead &&
               !victory &&
+              !choosingRoad &&
               levelEndCount == 0 &&
               bossGone())
           {
@@ -1138,6 +1131,7 @@ static void stepGame(void)
                  winMedal();
                  Googelon.monsterScore += bossBonus + medalPoints() +
                      (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel));
+                 Googelon.monsterScore += winRoad();
                  if (survivalGame)
                      giveCityEnergy();
              }

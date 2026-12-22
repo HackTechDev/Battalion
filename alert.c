@@ -7,6 +7,7 @@
 #include "game.h"
 
 #define STARHEAT    20.0    /* heat of each star */
+#define HARDSTARS   2
 #define BUILDINGHEAT 4.0
 #define VEHICLEHEAT  1.5
 #define QUIETTIME   100	    /* steps without any destruction before it falls */
@@ -87,6 +88,9 @@ void updateAlert(void)
 	heat -= hidden() ? 2 * COOLING : COOLING;
     if (heat < 0)
 	heat = 0;
+    /* the city at the end of a hard road waits for the monster */
+    if (hardRoad && (heat < HARDSTARS * STARHEAT))
+	heat = HARDSTARS * STARHEAT;
 
     if (underSiege())
 	heat = STARHEAT * MAXALERT;

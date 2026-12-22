@@ -30,6 +30,8 @@ static void chooseForBot(void)
 {
     if (!bot || (mode != PLAYMODE))
 	return;
+    if (choosingRoad)
+	takeRoad(0);
     while (choicesLeft > 0)
 	chooseUpgrade((upgrades[0] + upgrades[1] + upgrades[2] + upgrades[3]) % NUMUPGRADES);
 }

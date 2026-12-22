@@ -992,6 +992,8 @@ textLineWidth = 1.01;
 	    showSettingsScreen(settingsLine, lod);
 	else if (showControls)
 	    showControlsScreen(controlsLine, controlsWaiting, lod);
+	else if ((mode == PLAYMODE) && choosingRoad)
+	    showMap(lod);
 	else if ((mode == PLAYMODE) && (choicesLeft > 0))
 	    showUpgrades(lod);
 	else if (mode == DEMOMODE)
@@ -1031,7 +1033,7 @@ textLineWidth = 1.01;
 
             if(levelEndCount > 0)
                 showCityDestroyed(cityName(),
-                    bossBonus + (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel)), lod);
+                    bossBonus + roadBonus() + (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel)), lod);
             else if(levelStartCount > 0)
             {
                 if (challengeGame)

@@ -67,6 +67,8 @@
 {"turrets", NULL, NULL, turretsNow},
 {"generators", NULL, NULL, generatorsNow},
 {"shielded", NULL, NULL, shieldedNow},
+{"road", &choosingRoad},
+{"hard", &hardRoad},
 {"rise", NULL, NULL, riseNow},
 {"held", NULL, NULL, heldNow},
 {"rage", NULL, NULL, rageNow},

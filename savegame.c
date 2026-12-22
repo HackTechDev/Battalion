@@ -12,14 +12,14 @@ char saveFullPath[MAXPATH];
 
 static struct
     {
-    int city, monster, difficulty, score, energy, choices;
+    int city, monster, difficulty, score, energy, choices, hard;
     int upgrades[NUMUPGRADES];
     } saved;
 
 static int available;	    /* there is a game to continue */
 static int current;	    /* and it is the one which is played */
 
-#define SAVEVERSION 1
+#define SAVEVERSION 2	    /* the first one had no road */
 
 /* a file which was changed or cut is ignored */
 
@@ -36,9 +36,12 @@ void loadSave(void)
 		   &saved.difficulty, &saved.score, &saved.energy, &saved.choices);
     for (i = 0; i < NUMUPGRADES; i++)
 	count += fscanf(f, "%d", &saved.upgrades[i]);
+    saved.hard = 0;
+    if (version == SAVEVERSION)
+	count += fscanf(f, "%d", &saved.hard) - 1;
     fclose(f);
 
-    if ((count != 7 + NUMUPGRADES) || (version != SAVEVERSION) ||
+    if ((count != 7 + NUMUPGRADES) || (version < 1) || (version > SAVEVERSION) ||
 	(saved.city < 0) || (saved.city >= maxLevels) ||
 	(saved.monster < 0) || (saved.monster >= NUMMONSTERS) ||
 	(saved.difficulty < 0) || (saved.difficulty > MAXDIFFICULTY) ||
@@ -68,6 +71,7 @@ void saveGame(void)
     saved.score = Googelon.monsterScore;
     saved.energy = (Googelon.energyRemaining < 1) ? 1 : (int) Googelon.energyRemaining;
     saved.choices = choicesLeft;
+    saved.hard = hardRoad;
     memcpy(saved.upgrades, upgrades, sizeof(saved.upgrades));
     available = current = 1;
 
@@ -78,7 +82,7 @@ void saveGame(void)
 	    saved.difficulty, saved.score, saved.energy, saved.choices);
     for (i = 0; i < NUMUPGRADES; i++)
 	fprintf(f, "%d ", saved.upgrades[i]);
-    fprintf(f, "\n");
+    fprintf(f, "%d\n", saved.hard);
     fclose(f);
 }
 
@@ -140,6 +144,7 @@ void continueGame(void)
     players = chosenPlayers;
 
     Googelon.monsterScore = saved.score;
+    startCampaign(saved.hard);
     memcpy(upgrades, saved.upgrades, sizeof(saved.upgrades));
     choicesLeft = saved.choices;
     Googelon.energyRemaining = saved.energy;

@@ -239,6 +239,12 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if ((mode == PLAYMODE) && choosingRoad)
+	{
+	moveRoad();
+	return;
+	}
+
     if ((mode == PLAYMODE) && (choicesLeft > 0))
 	{
 	if (key == GLUT_KEY_UP)
@@ -303,6 +309,16 @@ void processNormalKey(unsigned char key, int x, int y)
 	if ((key == 27) || (key == 13) || (key == 'o'))
 	    showSettings = 0;
 	return;
+	}
+
+    if ((mode == PLAYMODE) && choosingRoad)
+	{
+	if ((key == 13) || (key == ' '))
+	    takeSelectedRoad();
+	else if ((key == '1') || (key == '2'))
+	    takeRoad(key - '1');
+	if (key != 27)
+	    return;
 	}
 
     if ((mode == PLAYMODE) && (choicesLeft > 0))

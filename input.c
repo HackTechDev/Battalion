@@ -69,7 +69,7 @@ static int hidden;	    /* the pointer is hidden, and kept in the middle */
 
 static int driving(void)
 {
-    return((mode == PLAYMODE) && !paused && (choicesLeft == 0) && !showSettings && !showControls);
+    return((mode == PLAYMODE) && !paused && !onHold() && !showSettings && !showControls);
 }
 
 static void hidePointer(int hide)
@@ -153,6 +153,8 @@ static void clickScreen(int px, int py)
 	    settingsChange((x > 1.2) || (x < 0.8) ? 1 : -1);
 	    }
 	}
+    else if ((mode == PLAYMODE) && choosingRoad)
+	takeRoad((int) floor((-0.6 + 0.5 - y) / 0.95));
     else if ((mode == PLAYMODE) && (choicesLeft > 0))
 	chooseUpgrade((int) floor((0.9 + 0.5 - y) / 0.7));
     else if (mode == DEMOMODE)
@@ -255,7 +257,7 @@ static void padMenu(int pressed, int stick)
 	}
     if ((mode == PLAYMODE) || showControls || showSettings)
 	{
-	if ((pressed & (1 << PADSTART)) && (mode == PLAYMODE) && (choicesLeft == 0))
+	if ((pressed & (1 << PADSTART)) && (mode == PLAYMODE) && !onHold())
 	    paused = !paused;
 	else if (pressed & (1 << PADA))
 	    processNormalKey(13, 0, 0);

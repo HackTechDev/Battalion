@@ -44,6 +44,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `click bouton x y`, `up bouton` | Appuie (0 gauche, 1 milieu, 2 droit, 3 et 4 molette) en x, y, en millièmes de la fenêtre, puis relâche |
 | `pad boutons x y` | État de la manette : un bit par bouton, manche de -1000 à 1000 |
 | `bring forme x z` | Déplace le monde pour amener en x, z le premier bâtiment de cette forme |
+| `roads 1` | Le scénario choisit lui-même sa route sur la carte de campagne (sinon, la route calme est prise aussitôt) |
 | `provoke` | Les rivaux se tournent vers le joueur et lui tirent dessus |
 | `end` | Termine le scénario |
 

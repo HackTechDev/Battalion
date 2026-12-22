@@ -300,6 +300,8 @@ static double shieldedNow(void)
     return n;
 }
 
+static int easyRoads = 1;	/* the scenarios do not see the map, unless they ask for it */
+
 static double riseNow(void)
 {
     return climbHeight(1);
@@ -654,6 +656,8 @@ static void run(char * line)
 	targets->next->x = atof(b);
 	targets->next->z = atof(c);
 	}
+    else if (!strcmp(cmd, "roads"))	/* roads 1: the player chooses its road */
+	easyRoads = !atoi(a);
     else if (!strcmp(cmd, "provoke"))	/* the rivals turn and fire at the player */
 	{
 	struct targetInfo * r;
@@ -692,6 +696,10 @@ static void run(char * line)
 static void benchIdle(void)
 {
     int n;
+
+    /* before the commands of this step, as if the next city came by itself */
+    if (choosingRoad && easyRoads)
+	takeRoad(0);
 
     while (nextLine < lineCount && atoi(lines[nextLine]) <= step)
 	run(lines[nextLine++]);

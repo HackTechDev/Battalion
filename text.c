@@ -980,7 +980,7 @@ void showEffects(void)
 	glColor3fv(colorwhite);
 	}
 
-    if (currentNews() != NULL)
+    if ((currentNews() != NULL) && !onHold())
 	{
 	glColor3f(1, 0.75, 0);
 	drawTextAt(strlen(currentNews()) * CHARWIDTH * -0.5, 2.7, (char *) currentNews());
@@ -1136,6 +1136,40 @@ void showSettingsScreen(int selected, int detail)
     drawTextAt(strlen(T(settingshelp)) * CHARWIDTH * -0.5, -4.1, T(settingshelp));
 
     glPopAttrib();
+}
+
+/* the two roads of the map, under it */
+
+void showMapTexts(int road, int detail)
+{
+    char line[80];
+    int i;
+
+    drawBox(-5, 5, -3.2, 3.1, detail);
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(T(map)) * CHARWIDTH * -0.5, 2.4, T(map));
+
+    for (i = 0; i < 2; i++)
+	{
+	glColor3fv((i == road) ? coloryellow : colorwhite);
+	snprintf(line, sizeof(line), "%d %s: %s", i + 1, i ? T(hardroad) : T(easyroad), levelNames[roadCity(i)]);
+	drawTextAt(-4.6, -0.6 - 0.95 * i, line);
+	glColor3fv((i == road) ? colorwhite : colorgrey2);
+	drawTextAt(-4.1, -1.02 - 0.95 * i, i ? T(hardreward) : T(easyreward));
+	}
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(T(maphelp)) * CHARWIDTH * -0.5, -2.8, T(maphelp));
+}
+
+/* centered, and small enough for its neighbours */
+
+void showMapName(float x, float y, char * name)
+{
+    glPushMatrix();
+	glTranslatef(x - strlen(name) * CHARWIDTH * 0.3, y, 0);
+	glScalef(0.6, 0.6, 1);
+	DrawStr(strokeBase, name);
+    glPopMatrix();
 }
 
 /* the improvements offered between two cities */

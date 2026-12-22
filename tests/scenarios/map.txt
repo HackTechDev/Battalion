@@ -1,0 +1,42 @@
+# La carte de la campagne : la route calme, puis la route gardée
+2 roads 1
+2 set tutorial 0
+3 press 6
+5 check hard = 0
+10 raze
+14 killboss
+100 check road = 1
+100 check level = 0
+100 picture first
+# rien ne bouge tant que la route n'est pas choisie
+140 check level = 0
+141 press 1
+142 check level = 1
+142 check choices = 1
+142 check hard = 0
+143 press 1
+150 raze
+154 killboss
+240 check road = 1
+241 press down
+242 picture second
+243 press enter
+245 check level = 3
+245 check hard = 1
+245 check choices = 1
+246 press 2
+# l'alerte ne descend pas sous deux étoiles
+330 check alert > 1
+331 set score 11000
+332 raze
+336 killboss
+420 check road = 1
+# 15000 dans la ville, dont 9500 depuis son début, comptés deux fois
+420 check score = 24500
+421 picture last
+# les deux routes mènent à la dernière ville
+422 press 2
+424 check level = 4
+424 check hard = 1
+424 check choices = 2
+425 end

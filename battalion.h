@@ -878,6 +878,21 @@ int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
 
+/* the map of the campaign, see campaign.c */
+extern int choosingRoad, hardRoad;
+void  startCampaign(int hard);
+int   onHold(void);
+int   roadCity(int which);
+void  askRoad(void);
+void  moveRoad(void);
+void  takeRoad(int which);
+void  takeSelectedRoad(void);
+int   winRoad(void);
+int   roadBonus(void);
+void  showMap(int detail);
+void  showMapTexts(int road, int detail);
+void  showMapName(float x, float y, char * name);
+
 /* turrets and shields, see defense.c */
 #define TURRETSHAPE	    40
 #define GENERATORSHAPE	    41
