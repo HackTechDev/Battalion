@@ -24,6 +24,8 @@ int buildingStrength(int shape)
 	case 24:
 	case 37:    return(3);
 
+	case BASESHAPE:	return(12);
+
 	case 0:
 	case 2:
 	case 4:
@@ -60,7 +62,14 @@ static struct
 static int explodes(struct tree * t)
 {
     return((t->type == 1) && ((t->treeshape == 4) || (t->treeshape == 11) ||
-			      (t->treeshape == 12) || (t->treeshape == GASTANK)));
+			      (t->treeshape == 12) || (t->treeshape == GASTANK) || (t->treeshape == BASESHAPE)));
+}
+
+/* from 0 to 3, whatever its strength is */
+
+int shownWounds(struct tree * t)
+{
+    return((t->treeshape == BASESHAPE) ? (t->wounds + 3) / 4 : t->wounds);
 }
 
 static void addBlast(float x, float z, int mine)

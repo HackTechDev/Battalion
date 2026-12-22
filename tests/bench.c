@@ -153,6 +153,18 @@ static double newsNow(void)
     return currentNews() != NULL;
 }
 
+static double baseNow(void)
+{
+    float x, z;
+
+    return basePlace(&x, &z) ? hypot(x, z) : 0;
+}
+
+static double respiteNow(void)
+{
+    return inRespite();
+}
+
 static double alertNow(void)
 {
     return alertLevel();
@@ -409,7 +421,7 @@ static void run(char * line)
     else if (!strcmp(cmd, "raze"))
 	{
 	for (t = treelist->next; t != NULL; t = t->next)
-	    if (t->type == 1)
+	    if ((t->type == 1) && (t->treeshape != BASESHAPE))
 		t->intact = 0;
 	}
     else if (!strcmp(cmd, "build"))	/* build <shape> <x> <z>: a building near the player */
@@ -471,6 +483,15 @@ static void run(char * line)
 	for (t = treelist->next; t != NULL; t = t->next)
 	    if ((t->type == 1) && (t->treeshape == atoi(a)))
 		hitTree(t, &Googelon, atoi(b));
+	}
+    else if (!strcmp(cmd, "base"))	/* base <x> <z>: brings the military base there */
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if ((t->type == 1) && (t->treeshape == BASESHAPE))
+		{
+		t->x = atof(a);
+		t->z = atof(b);
+		}
 	}
     else if (!strcmp(cmd, "boss"))	/* boss <x> <z>: move it */
 	{

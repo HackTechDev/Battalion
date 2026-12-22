@@ -94,8 +94,14 @@ void showMiniMap(void)
 
     glColor3f(0.8, 0.8, 0.8);
     for (tree = treelist->next; tree != NULL; tree = tree->next)
-	if ((tree->type == 1) && (tree->treeshape != 33) && tree->intact)
+	if ((tree->type == 1) && (tree->treeshape != 33) && (tree->treeshape != BASESHAPE) && tree->intact)
 	    mapPoint(tree->x, tree->z, 0.022);
+
+    if (basePlace(&x, &z))
+	{
+	glColor3f(1, 0.75, 0);
+	mapPoint(x, z, 0.07);
+	}
 
     for (i = 0; getItem(i, &x, &z, &type, &time); i++)
 	if (time > 0)

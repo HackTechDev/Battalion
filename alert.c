@@ -96,7 +96,7 @@ void updateAlert(void)
 	return;
 
     /* from the third star, a few vehicles come at once */
-    if (stars >= 3)
+    if ((stars >= 3) && !inRespite())
 	for (i = 0; (i < 2) && (numTanksOnPlane + i < MAXTANKSONPLANE / 2); i++)
 	    addNewTank(targets, 0, 0, -1, tanklist, treelist, armyAge(), firingDelay, &Googelon);
 #ifdef SOUND

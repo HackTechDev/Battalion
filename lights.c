@@ -30,6 +30,7 @@ static const struct
 	{28, 0.36, 0.31, 1, 2, 0.2,  0,	  0.07, 0.07},
 	{34, 0.315, 0.315, 1, 4, 0.4, 0,   0.055, 0.08},
 	{36, 0.315, 0.315, 2, 4, 0.4, 0.4, 0.055, 0.08},
+	{BASESHAPE, 0.61, 0.6, 1, 2, 0.2, 0, 0.07, 0.05},
 	{37, 0.315, 0.315, 3, 4, 0.4, 0.4, 0.055, 0.08},
 	{-1}};
 
@@ -67,7 +68,7 @@ static void lightWindows(struct tree * t, float scrollX, float scrollZ)
 	    for (column = 0; column < windows[i].columns; column++)
 		{
 		n += 1;
-		if (!litWindow(t->number, n, t->wounds))
+		if (!litWindow(t->number, n, shownWounds(t)))
 		    continue;
 
 		along = (column - (windows[i].columns - 1) * 0.5) * 0.45 / windows[i].columns;

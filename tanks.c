@@ -401,6 +401,8 @@ if ((!netUp) || (newtype == MASERTANK))
 		temptank->x = startx;
 		temptank->z = startz;
 		}
+	    else
+		leaveBase(temptank);
 
 	    temptank->count = firingDelay;
 	    temptank->maserCount = 0;

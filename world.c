@@ -511,7 +511,9 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
 	    dead = 1;
 	    
 	    /* every construction except the hero teleporter*/
-	    if(temptree->type == 1 && temptree->treeshape != 33)
+	    if(temptree->type == 1 && temptree->treeshape == BASESHAPE)
+		 baseFalls(temptree);
+	    else if(temptree->type == 1 && temptree->treeshape != 33)
 	         buildingsToDestroy -= 1;
 
 	    rememberDestroyed(temptree->number);
@@ -703,7 +705,7 @@ void doUpdate()
  
     if (!client)
 	{  
-	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead)
+	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead && !inRespite())
 	    {
 	    addNewTank(targets, 0, 0, -1, tanklist, treelist, armyAge(), firingDelay, &Googelon);
 	    

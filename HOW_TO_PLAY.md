@@ -237,6 +237,13 @@ Les étoiles, en haut au milieu, montrent à quel point l'armée vous prend au s
 
 Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile toutes les 10 secondes, et deux fois plus vite si aucun véhicule n'est à moins de 8 pas. Elle repart de zéro dans chaque ville.
 
+### Base militaire
+
+Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plupart des chars, lance-missiles, masers et hélicoptères en sortent. Elle est bien plus solide qu'un immeuble, et vous pouvez gagner la ville sans y toucher. La raser rapporte 300 points et change la suite :
+
+- aucun renfort n'arrive pendant 30 secondes ;
+- jusqu'à la fin de la ville, ils mettent moitié plus de temps à venir.
+
 ### L'armée s'adapte
 
 Elle retient ce qui lui réussit : les véhicules que vous détruisez facilement viennent moins souvent, et d'autres les remplacent. Elle tient aussi compte de votre façon de jouer :

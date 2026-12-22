@@ -126,3 +126,6 @@ climate.o: climate.c
 
 army.o: army.c
 	$(CC) -c army.c -o army.o $(CFLAGS)
+
+base.o: base.c
+	$(CC) -c base.c -o base.o $(CFLAGS)

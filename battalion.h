@@ -950,6 +950,20 @@ float climateSpeed(int type);
 float sightRange(struct tank * t, struct monsterInfo * m);
 float rainOnFire(struct monsterInfo * owner);
 
+/* the military base of the city, see base.c */
+#define BASESHAPE	    38
+
+void  placeBase(void);
+void  updateBase(void);
+void  baseFalls(struct tree * t);
+int   basePlace(float * x, float * z);
+int   inRespite(void);
+float baseArrival(void);
+void  leaveBase(struct tank * t);
+void  drawBase(int counter, int detail);
+float railwayPlace(void);
+int   shownWounds(struct tree * t);
+
 /* the army adapts itself to the player, see army.c */
 void  resetArmy(void);
 void  updateArmy(void);

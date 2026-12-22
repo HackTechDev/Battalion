@@ -2965,8 +2965,8 @@ void leanBuilding(struct tree * t)
     {
     if (t->intact && (t->wounds > 0))
 	{
-	glRotatef(4 * t->wounds, sin(t->number), 0, cos(t->number));
-	glScalef(1, 1 - 0.1 * t->wounds, 1);
+	glRotatef(4 * shownWounds(t), sin(t->number), 0, cos(t->number));
+	glScalef(1, 1 - 0.1 * shownWounds(t), 1);
 	}
     }
 
@@ -3113,7 +3113,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 	    	    
 	    if (allTreesOnPlane[treeCounter].type == 1)
 		{
-		wounds = allTreesOnPlane[treeCounter].intact ? allTreesOnPlane[treeCounter].wounds : 0;
+		wounds = allTreesOnPlane[treeCounter].intact ? shownWounds(&allTreesOnPlane[treeCounter]) : 0;
 		if (wounds > 0)
 		    blacken(wounds);
 
@@ -3270,6 +3270,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 			    case 36:    drawBuilding36(colorblue2); /* small office building */
 					break;
 			    case 37:    drawBuilding37(colorblue2, detail);
+					break;
+			    case BASESHAPE: drawBase(counter, detail);
 					break;
 			    default:    showError("Bogus Building in Tree List! (drawtrees)");
 					break;

@@ -1,0 +1,32 @@
+# La base résiste, puis sa chute arrête les renforts sans compter comme bâtiment
+3 press 6
+4 set tutorial 0
+5 check base > 6
+5 check buildings = 57
+6 base 1.6 3.2
+40 picture base
+41 hit 38 11
+43 check base > 1
+44 picture hurt
+50 hit 38 1
+52 check base = 0
+52 check buildings = 57
+53 check respite = 1
+53 check news = 1
+54 picture fall
+700 set energy 100
+790 check respite = 1
+800 check respite = 0
+# Chaque ville a la sienne
+801 city 1
+803 check base > 6
+804 city 2
+806 check base > 6
+807 city 3
+809 check base > 6
+810 city 4
+811 show base
+812 check base > 6
+813 base 1.6 3.2
+815 picture night
+816 end

@@ -48,3 +48,5 @@
 {"helointerest", NULL, NULL, heloInterest},
 {"news", NULL, NULL, newsNow},
 {"bestspider", &S[0].number},
+{"base", NULL, NULL, baseNow},
+{"respite", NULL, NULL, respiteNow},

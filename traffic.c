@@ -330,6 +330,13 @@ static void findRailway(void)
 	    }
 }
 
+/* far away if there is none */
+
+float railwayPlace(void)
+{
+    return(railway ? railZ : 1e6);
+}
+
 static void updateTrain(void)
 {
     int i;
