@@ -53,7 +53,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **45. Sons propres à chaque monstre** : cris, pas, attaques spéciales, bonus et boss.
 - [x] **46. Réglage du volume** : séparé pour les sons et la musique.
 - [x] **47. Choix de la langue dans le menu** : au lieu de recompiler.
-- [ ] **48. Tutoriel** : quelques messages pendant la première partie.
+- [x] **48. Tutoriel** : quelques messages pendant la première partie.
 
 ## Technique
 

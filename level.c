@@ -363,6 +363,7 @@ void setPlayConditions()
 
     victory = 0;
     leaveSave();
+    startTutorial();
 
     /*********************************/
     /* load the first level          */

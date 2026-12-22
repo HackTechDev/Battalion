@@ -908,6 +908,42 @@ static void showPlayerEffects(void)
     glColor3fv(colorwhite);
 }
 
+/* an advice for the first games, at the bottom left; | ends a line */
+
+void showHint(int hint, int detail)
+{
+    static const int keys[NUMHINTS][2] = {
+	{ACTFORWARD}, {ACTLEFT, ACTRIGHT}, {ACTFIRE}, {0}, {0}, {0}, {ACTMELEE}, {ACTGRAB}, {0}, {ACTSPECIAL}};
+    char text[160], names[64], * second;
+    int length;
+
+    /* two keys, or the arrows if the player has chosen none */
+    snprintf(names, sizeof(names), "%s", keyName(keys[hint][0]));
+    if ((keys[hint][1] != 0) && (actionKey(keys[hint][1]) != 0))
+	{
+	length = strlen(names);
+	snprintf(names + length, sizeof(names) - length, ", %s", keyName(keys[hint][1]));
+	}
+    snprintf(text, sizeof(text), texts[TEXT_hint_move + hint][language], names);
+
+    second = strchr(text, '|');
+    if (second != NULL)
+	*second++ = '\0';
+    length = strlen(text);
+    if ((second != NULL) && ((int) strlen(second) > length))
+	length = strlen(second);
+
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+    drawBox(-5, -4.6 + length * CHARWIDTH, -4.9, (second != NULL) ? -3.7 : -4.2, detail);
+    glColor3fv(coloryellow);
+    drawTextAt(-4.8, (second != NULL) ? -4.15 : -4.7, text);
+    if (second != NULL)
+	drawTextAt(-4.8, -4.7, second);
+    glColor3fv(colorwhite);
+    glPopAttrib();
+}
+
 /* the scores on the screen are not those of the campaign */
 
 void showModeTitle(void)

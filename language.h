@@ -83,6 +83,16 @@
     TEXT(startcity, "Ciudad", "Ville", "City") \
     TEXT(mode, "Modo", "Mode", "Mode") \
     TEXT(continuegame, "Continuar", "Continuer", "Continue") \
+    TEXT(hint_move, "Avanza: %s", "Avancez : %s", "Walk: %s") \
+    TEXT(hint_turn, "Gira: %s", "Tournez : %s", "Turn: %s") \
+    TEXT(hint_fire, "Ataca con %s", "Attaquez avec %s", "Attack with %s") \
+    TEXT(hint_buildings, "Destruye todos los edificios|para ganar la ciudad", "Rasez tous les b\342timents|pour gagner la ville", "Destroy all the buildings|to win the city") \
+    TEXT(hint_vehicles, "Destruye los tanques|o apl\341stalos", "D\351truisez les chars|ou \351crasez-les", "Destroy the tanks|or crush them") \
+    TEXT(hint_energy, "La energ\355a vuelve|cuando descansas", "L'\351nergie remonte|quand vous vous reposez", "Your energy comes back|when you rest") \
+    TEXT(hint_strike, "%s: golpe alrededor,|sin gastar energ\355a", "%s : coup de queue,|sans perte d'\351nergie", "%s: strike around you,|it costs no energy") \
+    TEXT(hint_grab, "%s: agarra un \341rbol|y luego l\341nzalo", "%s : attrapez un arbre|puis lancez-le", "%s: grab a tree,|then throw it") \
+    TEXT(hint_items, "Camina sobre los objetos|que brillan", "Marchez sur les bonus|des b\342timents d\351truits", "Walk on the items|left by the buildings") \
+    TEXT(hint_power, "Barra llena:|ataque especial con %s", "Jauge pleine :|attaque sp\351ciale avec %s", "The gauge is full:|special attack with %s") \
     TEXT(campaign, "campa\361a", "campagne", "campaign") \
     TEXT(survival, "supervivencia", "survie", "survival") \
     TEXT(daily, "ciudad del d\355a", "ville du jour", "city of the day") \
@@ -122,6 +132,7 @@
     TEXT(option_minimap, "Minimapa", "Mini-carte", "Mini-map") \
     TEXT(option_sound, "Sonidos", "Sons", "Sounds") \
     TEXT(option_music, "M\372sica", "Musique", "Music") \
+    TEXT(option_tutorial, "Consejos", "Conseils", "Advice") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
     TEXT(spacekey, "espacio", "espace", "space") \
     TEXT(arrows, "flechas", "fl\350ches", "arrows") \

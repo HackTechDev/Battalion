@@ -14,6 +14,8 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
 7. Ou choisissez votre monstre avec `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
+Pendant les premières parties, des conseils s'affichent en bas à gauche. Chacun disparaît quand vous l'avez suivi, ou au bout de 12 secondes. Pour les couper ou les revoir : `Espace`, `O`, puis la ligne « Conseils ».
+
 ## But du jeu
 
 Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :

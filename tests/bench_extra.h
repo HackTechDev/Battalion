@@ -27,3 +27,5 @@
 {"train", NULL, NULL, trainNow},
 {"stuck", NULL, NULL, stuckNow},
 {"saved", NULL, NULL, savedNow},
+{"hint", NULL, NULL, hintNow},
+{"tutorial", &tutorial},

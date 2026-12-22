@@ -71,6 +71,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles.
 
+**Tutorial (`tutorial.c`)**: `enum hint` gives the order of the advice, which are the `hint_` texts (`%s` is the key, `|` a new line); `followed()` tells when the player has done what it says.
+
 **Saved campaign (`savegame.c`)**: `saveGame()` is called at the beginning of each new city, `forgetSave()` when the game ends, `continueGame()` from the menu. What must survive from one city to the next goes in the structure `saved`; change `SAVEVERSION` when its format changes.
 
 **Traffic (`traffic.c`)**: cars, passers-by and the train of the railway, which is placed by `findRailway()` where nothing is built. They use their own random numbers, so that they do not change the course of a game.

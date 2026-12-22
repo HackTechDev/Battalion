@@ -806,7 +806,7 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTLANGUAGE, NUMOPTIONS };
 
 int  optionValue(int option);
 void settingsMove(int change);
@@ -850,6 +850,15 @@ char * dailyName(void);
 int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
+
+/* advice for the first games, see tutorial.c; same order as the hint_ texts */
+enum hint { HINTMOVE, HINTTURN, HINTFIRE, HINTBUILDINGS, HINTVEHICLES, HINTENERGY,
+	    HINTSTRIKE, HINTGRAB, HINTITEMS, HINTPOWER, NUMHINTS };
+extern int tutorial;
+void startTutorial(void);
+void updateTutorial(void);
+int  currentHint(void);
+void showHint(int hint, int detail);
 
 /* the saved campaign, see savegame.c */
 void loadSave(void);

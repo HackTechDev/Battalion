@@ -985,6 +985,8 @@ textLineWidth = 1.01;
 
 	if (mode == PLAYMODE)
 	    {
+	    if (currentHint() >= 0)
+		showHint(currentHint(), lod);
 	    showEffects();
 	    if (miniMap && (view != MAPVIEW))
 		showMiniMap();

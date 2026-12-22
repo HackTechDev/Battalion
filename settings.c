@@ -46,6 +46,7 @@ static const struct
 	{"difficulty",	&difficulty,	0, MAXDIFFICULTY},
 	{"language",	&language,	0, NUMLANGUAGES - 1},
 	{"survival",	&gameMode,	0, NUMGAMEMODES - 1},	/* see enum gamemode */
+	{"tutorial",	&tutorial,	0, 1},
 	{"daily_date",	&dailyDate,	0, 99999999},
 	{"minimap",	&miniMap,	0, 1},
 	{"city_start",	&startCity,	0, 98},
@@ -324,6 +325,7 @@ static const struct
 	{&miniMap,	0, 1},
 	{&soundVolume,	0, MAXVOLUME},
 	{&musicVolume,	0, MAXVOLUME},
+	{&tutorial,	0, 1},
 	{&language,	0, NUMLANGUAGES - 1}};
 
 int optionValue(int option)
@@ -353,6 +355,9 @@ void settingsChange(int change)
 	else
 	    goToHighDetail();
 	}
+
+    if (settingsLine == OPTTUTORIAL)
+	startTutorial();
 
 #ifdef SOUND
     setVolumes();

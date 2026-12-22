@@ -83,6 +83,11 @@ static double moved(void)
     return(fabs(globalxshift) + fabs(globalzshift));
 }
 
+static double hintNow(void)
+{
+    return currentHint();
+}
+
 static double savedNow(void)
 {
     return canContinue() ? savedScore() : -1;

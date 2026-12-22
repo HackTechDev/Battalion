@@ -1,0 +1,61 @@
+# Les conseils de la première partie disparaissent quand ils sont suivis
+3 check tutorial = 1
+3 check hint = -1
+4 set language 1
+5 press 6
+95 check hint = 0
+96 picture move
+97 press up
+112 release up
+115 check hint = -1
+145 check hint = 1
+146 picture turn
+147 press left
+165 release left
+195 check hint = 2
+196 picture fire
+197 press x
+215 release x
+250 check hint = 3
+252 picture buildings
+# les autres passent d'eux-mêmes ; le dernier attend l'attaque spéciale
+253 speed 5
+300 set energy 100
+350 set energy 100
+400 set energy 100
+450 set energy 100
+500 set energy 100
+550 set energy 100
+600 set energy 100
+650 set energy 100
+700 set energy 100
+750 set energy 100
+800 set energy 100
+850 set energy 100
+900 set energy 100
+950 set energy 100
+1000 set energy 100
+1050 set energy 100
+1100 set energy 100
+1150 set energy 100
+1200 set energy 100
+1250 set energy 100
+1300 set energy 100
+1350 set energy 100
+1400 set energy 100
+1450 set energy 100
+1500 set energy 100
+1550 set energy 100
+1600 set energy 100
+1650 set energy 100
+1700 set energy 100
+1750 set energy 100
+1800 set energy 100
+1800 check hint = -1
+1801 fillpower
+1803 check hint = 9
+1804 picture power
+1810 press c
+1815 check tutorial = 0
+1815 check hint = -1
+1816 end
