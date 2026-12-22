@@ -10,7 +10,8 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
-5. Choisissez votre monstre avec `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
+5. Choisissez avec `B` la campagne ou le mode survie.
+6. Choisissez votre monstre avec `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
 ## But du jeu
 
@@ -29,6 +30,10 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
 - Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
+
+### Mode survie
+
+La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, avec le même bonus de 500 points et les 50 points d'énergie. Toutes les 30 secondes, une vague de renforts arrive. Chacune est plus grosse que la précédente, et les ennemis tirent plus vite et plus juste. Les scores ont leur propre classement.
 
 ## Commandes
 

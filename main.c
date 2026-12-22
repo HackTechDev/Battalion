@@ -95,6 +95,14 @@ int startCity;    /* where the next game starts, chosen by the player */
 int reachedCity;  /* the last city which can be chosen */
 int victory;      /* frames since the last city was destroyed, 0 = not won */
 
+int survival;	  /* survival mode chosen in the menu */
+int survivalGame; /* survival mode of the current game */
+int wave;	  /* waves of vehicles since the start of a survival game */
+int waveCount;	  /* for showing the number of the wave */
+
+#define WAVETIME    750	   /* steps between two waves */
+#define WAVEDANGER  1500   /* each wave ages the enemies by as many steps */
+
 #define CITYENERGY  50     /* energy given back when a city is destroyed */
 #define CITYBONUS(level) (500 * ((level) + 1))
 
@@ -210,6 +218,7 @@ struct tree * treelist;
 char dataPath[MAXPATH];
 char fullPath[MAXPATH];
 char scorefullPath[MAXPATH];
+char survivalFullPath[MAXPATH];
 
 /*****************/
 /* monster stuff */
@@ -999,13 +1008,15 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
     }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+static void recordScore(void);
+
 /* record the score of a game interrupted by the player, whether    */
 /* with ESCAPE or by closing the window                             */
 
 static void saveScoreAtExit(void)
 {
     if ((mode == PLAYMODE) && !Googelon.monsterIsDead && (Googelon.monsterScore > 0))
-	updateScores(scorefullPath, Googelon.monster, Googelon.monsterScore, mode, playerName);
+	recordScore();
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -1255,6 +1266,7 @@ void loadLevel(int level)
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 #define SCOREFILE "battalion_hiscore"
+#define SURVIVALFILE "battalion_survival"
 
 /* where the scores are kept: BATTALIONSCOREDIR if it is defined, else the  */
 /* user's data directory, else (or on Windows) the current directory        */
@@ -1317,6 +1329,80 @@ static void importOldScores(char * newPath)
 	}
 
     fclose(from);
+}
+
+/* the scores of each monster, in the order of the file; those of Mekagon */
+/* are missing from the older files                                       */
+
+static struct score * scoreTables[] = {G, V, F, T, M, NULL};
+
+static int readScores(char * path)
+{
+    FILE * f;
+    char garbage;
+    int i, c;
+
+    for (i = 0; scoreTables[i] != NULL; i++)
+	for (c = 0; c < 3; c++)
+	    {
+	    scoreTables[i][c].number = -1;
+	    strcpy(scoreTables[i][c].name, "-");
+	    }
+
+    f = fopen(path, "r");
+    if (f == NULL)
+	return(0);
+
+    for (i = 0; scoreTables[i] != NULL; i++)
+	for (c = 0; c < 3; c++)
+	    fscanf(f, "%d%c%255s", &(scoreTables[i][c].number), &garbage, scoreTables[i][c].name);
+
+    fclose(f);
+    return(1);
+}
+
+/* read the scores, or create the file */
+
+static void loadScores(char * path)
+{
+    char textBuffer[MAXPATH + 80];
+    FILE * f;
+    int i;
+
+    if (readScores(path))
+	return;
+
+    f = fopen(path, "w");
+    if (f == NULL)
+	{
+	snprintf(textBuffer, sizeof(textBuffer), "Couldn't create high score file: %s", path);
+	showError(textBuffer);
+	return;
+	}
+
+    for (i = 0; i < 15; i++)
+	fprintf(f, "-1 -\n");
+    fclose(f);
+
+# ifdef SOLARIS
+
+    /* Make hiscore file read/writeable for everyone */
+    if (chmod(path, 0666))
+	{
+	snprintf(textBuffer, sizeof(textBuffer), "Couldn't change permission of high score file: %s", path);
+	showError(textBuffer);
+	}
+# endif
+}
+
+/* record the score of the game which ends, in the table of its mode, then */
+/* show the table of the mode chosen in the menu                           */
+
+static void recordScore(void)
+{
+    updateScores(survivalGame ? survivalFullPath : scorefullPath, Googelon.monster,
+		 Googelon.monsterScore, mode, playerName);
+    loadScores(survival ? survivalFullPath : scorefullPath);
 }
 
 void initialization()
@@ -1729,75 +1815,8 @@ void initialization()
     snprintf(scorefullPath, sizeof(scorefullPath), "%s/%s", scoredataPath, SCOREFILE);
     importOldScores(scorefullPath);
 
-    /* the score files written before Mekagon do not have these */
-    for(i=0;i<3;i++)
-	{
-	M[i].number = -1;
-	strcpy(M[i].name, "-");
-	}
-
-    hiScoreFile = fopen(scorefullPath, "r");
-
-    if (hiScoreFile == NULL)
-	{
-	    hiScoreFile = fopen(scorefullPath, "w");
-	
-	if (hiScoreFile == NULL)
-	    {
-	    snprintf(textBuffer, sizeof(textBuffer), "Couldn't create high score file: %s", scorefullPath);
-	    showError(textBuffer);
-	    }
-	else
-	    {
-	    for(i=0;i<15;i++)
-	        fprintf(hiScoreFile, "-1 -\n");
-		
-	    G[0].number = G[1].number = G[2].number = -1;
-	    F[0].number = F[1].number = F[2].number = -1;
-	    V[0].number = V[1].number = V[2].number = -1;
-	    T[0].number = T[1].number = T[2].number = -1;
-
-	    G[0].name[0] = G[1].name[0] = G[2].name[0] = 0;
-	    F[0].name[0] = F[1].name[0] = F[2].name[0] = 0;
-	    V[0].name[0] = V[1].name[0] = V[2].name[0] = 0;
-	    T[0].name[0] = T[1].name[0] = T[2].name[0] = 0;
-	    
-	    fclose(hiScoreFile);
-
-# ifdef SOLARIS
-
-	    /* Make hiscore file read/writeable for everyone */
-	    if (chmod(scorefullPath, 0666))
-		{
-		  snprintf(textBuffer, sizeof(textBuffer), "Couldn't change permission of high score file: %s", scorefullPath);
-		  showError(textBuffer);
-		}
-# endif
-	    }
-	}
-    else
-	{	
-	fscanf(hiScoreFile, "%d%c%255s", &(G[0].number), &garbage, G[0].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(G[1].number), &garbage, G[1].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(G[2].number), &garbage, G[2].name);
-
-	fscanf(hiScoreFile, "%d%c%255s", &(V[0].number), &garbage, V[0].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(V[1].number), &garbage, V[1].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(V[2].number), &garbage, V[2].name);
-
-	fscanf(hiScoreFile, "%d%c%255s", &(F[0].number), &garbage, F[0].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(F[1].number), &garbage, F[1].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(F[2].number), &garbage, F[2].name);
-
-	fscanf(hiScoreFile, "%d%c%255s", &(T[0].number), &garbage, T[0].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(T[1].number), &garbage, T[1].name);
-	fscanf(hiScoreFile, "%d%c%255s", &(T[2].number), &garbage, T[2].name);
-
-	for(i=0;i<3;i++)
-	    fscanf(hiScoreFile, "%d%c%255s", &(M[i].number), &garbage, M[i].name);
-
-	fclose(hiScoreFile);
-	}
+    snprintf(survivalFullPath, sizeof(survivalFullPath), "%s/%s", scoredataPath, SURVIVALFILE);
+    loadScores(scorefullPath);
 
     /************************************/
     /* pick a random monster to start   */
@@ -2082,7 +2101,11 @@ textLineWidth = 1.01;
     {
 	    if (!(Googelon.timeDead > 100) && !victory && !showOptions)
 		if (Googelon.moveCount < 150)
+		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
+		    if (survival)
+			showSurvivalTitle();
+		    }
 		else
 
 #ifdef SOUND
@@ -2110,11 +2133,18 @@ textLineWidth = 1.01;
         else
 
             if(levelEndCount > 0)
-                showCityDestroyed(levelNames[currentLevel], CITYBONUS(currentLevel), lod);
+                showCityDestroyed(levelNames[currentLevel],
+                    survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel), lod);
             else if(levelStartCount > 0)
             {
                 showMessage(levelNames[currentLevel], NULL, lod);
             }
+            else if (waveCount > 0)
+                showWave(wave, 1, lod);
+
+	/* it stays under the summary of the game */
+	if (survivalGame && !showOptions && !showControls)
+	    showWave(wave, 0, lod);
 	
 	    glPopMatrix();
 	}
@@ -2259,7 +2289,12 @@ void buildHillPart(struct tree unitHill, int shape, float x, float z)
 /* reset everything for a new game                               */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-/* the enemies become more dangerous with time */
+/* age of the game for the enemies: they become more dangerous with time */
+
+static int danger(void)
+{
+    return(mainCounter + wave * WAVEDANGER);
+}
 
 static void updateDifficulty(void)
 {
@@ -2267,7 +2302,7 @@ static void updateDifficulty(void)
     /* vehicles arrive faster later on   */
     /*************************************/
   
-    arrivalTime = (int) (ARRIVALRATE - (mainCounter * 0.0010));
+    arrivalTime = (int) (ARRIVALRATE - (danger() * 0.0010));
     if (arrivalTime < 20)
 	arrivalTime = 20;
 
@@ -2275,7 +2310,7 @@ static void updateDifficulty(void)
     /* vehicles more accurate later on   */
     /*************************************/
 
-    accuracy = (STARTACCURACY + (mainCounter * 0.005));
+    accuracy = (STARTACCURACY + (danger() * 0.005));
     if (accuracy > 500)
 	accuracy = 500;
 
@@ -2283,7 +2318,7 @@ static void updateDifficulty(void)
     /* vehicles fire faster later on     */
     /*************************************/
 
-    firingDelay = (int) (STARTFIRINGDELAY - (mainCounter * 0.0010));
+    firingDelay = (int) (STARTFIRINGDELAY - (danger() * 0.0010));
     if (firingDelay < 43)
 	firingDelay = 43;
 
@@ -2325,6 +2360,8 @@ void setPlayConditions()
     view = OMNISCIENTVIEW;
 
     mainCounter		    = 0;
+    survivalGame	    = survival && (mode == PLAYMODE);
+    wave = waveCount	    = 0;
     updateDifficulty();
 
     killtanks = killmtanks = killhelos = 0;
@@ -2601,7 +2638,6 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 {
     char thaName[MAXSTRING];
     FILE * hiScoreFile;
-    char garbage;
     struct score * currentOne;
     int c;
     int position = -1;    /* -1 = not a high score */
@@ -2612,23 +2648,8 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
     else
 	strcpy(thaName, playerName);
     
-    hiScoreFile = fopen(scorefullPath, "r");
-    
-    if (hiScoreFile != NULL)
+    if (readScores(scorefullPath))
 	{
-	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%255s", &(G[c].number), &garbage, G[c].name);    
-	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%255s", &(V[c].number), &garbage, V[c].name);
-	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%255s", &(F[c].number), &garbage, F[c].name);
-	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%255s", &(T[c].number), &garbage, T[c].name);
-	for(c=0;c<3;c++)    /* missing from the older files */
-	    fscanf(hiScoreFile, "%d%c%255s", &(M[c].number), &garbage, M[c].name);
-	
-	fclose(hiScoreFile);
-	
 	switch (monster){
 	    case GOOGELON:	currentOne = G;
 				break;
@@ -2786,6 +2807,26 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 	}
 }
 
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* a new wave, bigger than the previous one; there is a limit to    */
+/* the number of vehicles, but not to their efficiency              */
+
+static void addWave(void)
+{
+    int i, size;
+
+    wave += 1;
+    waveCount = 60;
+    updateDifficulty();
+
+    size = 3 + wave;
+    if (size > 15)
+	size = 15;
+
+    for (i = 0; (i < size) && (numTanksOnPlane + i < MAXTANKSONPLANE / 2); i++)
+	addNewTank(targets, 0, 0, -1, tanklist, treelist, danger(), firingDelay, &Googelon);
+}
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
@@ -5212,6 +5253,16 @@ void doUpdate()
 		addRandomTarget();
 	}
 	
+    /*********************************************/
+    /* in survival mode, vehicles come in waves  */
+    /*********************************************/
+
+    if (waveCount > 0)
+	waveCount -= 1;
+
+    if (survivalGame && ((mainCounter % WAVETIME) == 0) && !Googelon.monsterIsDead)
+	addWave();
+
     /*********************/
     /* add a new vehicle */
     /*********************/
@@ -5220,7 +5271,7 @@ void doUpdate()
 	{  
 	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead)
 	    {
-	    addNewTank(targets, 0, 0, -1, tanklist, treelist, mainCounter, firingDelay, &Googelon);
+	    addNewTank(targets, 0, 0, -1, tanklist, treelist, danger(), firingDelay, &Googelon);
 	    
 	    if ((mode == DEMOMODE) && !(rand() % 4) && (Googelon.moveCount >= 150))
 		view = (view + 1) % 3;
@@ -5553,7 +5604,7 @@ void doUpdate()
     /*************************************/
 
    if (Googelon.monsterIsDead && (Googelon.deadCount == 1))
-	updateScores(scorefullPath, Googelon.monster, Googelon.monsterScore, mode, playerName);
+	recordScore();
 
     /*********************************/
     /* deal with dead targets        */
@@ -6039,6 +6090,14 @@ void demoKeys(int key)
 			    }
 			break;
 
+	case 'b':	if (showOptions)
+			    {
+			    survival = !survival;
+			    loadScores(survival ? survivalFullPath : scorefullPath);
+			    saveSettings();
+			    }
+			break;
+
 	case 'r':	if (showOptions)
 			    {
 			    showControls = 1;
@@ -6478,7 +6537,9 @@ static void stepGame(void)
                 /* and next level is loaded */
                 if(levelEndCount == 0)
                 {
-                    if (currentLevel < maxLevels-1)
+                    if (survivalGame)
+                        loadLevel(currentLevel);	/* the city is rebuilt */
+                    else if (currentLevel < maxLevels-1)
                     {
                         currentLevel +=1;
                         if ((mode == PLAYMODE) && (currentLevel > reachedCity))
@@ -6494,7 +6555,7 @@ static void stepGame(void)
                     {
                         /* that was the last city: the player wins */
                         victory = 1;
-                        updateScores(scorefullPath, Googelon.monster, Googelon.monsterScore, mode, playerName);
+                        recordScore();
                         mode = DEMOMODE;
                         view = OMNISCIENTVIEW;
                     }
@@ -6743,7 +6804,7 @@ static void stepGame(void)
 
              if (mode == PLAYMODE)
              {
-                 Googelon.monsterScore += CITYBONUS(currentLevel);
+                 Googelon.monsterScore += survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel);
                  Googelon.energyRemaining += CITYENERGY;
                  if (Googelon.energyRemaining > MAXLIFE)
                      Googelon.energyRemaining = MAXLIFE;
@@ -6879,6 +6940,8 @@ int main(int argc, char **argv)
     // Init openGL and game parameters
 	initialization();
 	loadSettings();
+	if (survival)
+	    loadScores(survivalFullPath);
 	setPlayConditions();
 	
 

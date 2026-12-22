@@ -768,7 +768,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" erv"
+#define MENUKEYS	" ervb"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -980,6 +980,8 @@ void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
 void showControlsScreen(int, int, int);
+void showWave(int, int, int);
+void showSurvivalTitle(void);
 void showMessage(char *, char *, int);
 void showCityDestroyed(char *, int, int);
 

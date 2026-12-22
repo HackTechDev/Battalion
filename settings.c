@@ -13,7 +13,7 @@
 #include <ctype.h>
 
 extern char playerHome[256];
-extern int lod, difficulty, startCity, reachedCity;
+extern int lod, difficulty, startCity, reachedCity, survival;
 
 /* the screen where the keys are chosen */
 int showControls;	/* is it on the screen? */
@@ -35,6 +35,7 @@ static const struct
 	{"music",	&music,		0, 1},
 	{"detail",	&lod,		-1, 2},
 	{"difficulty",	&difficulty,	0, MAXDIFFICULTY},
+	{"survival",	&survival,	0, 1},
 	{"city_start",	&startCity,	0, 98},
 	{"city_reached", &reachedCity,	0, 98},
 	{NULL}};

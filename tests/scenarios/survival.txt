@@ -1,0 +1,40 @@
+# Vagues de plus en plus grosses, ville reconstruite, classement à part
+4 press space
+5 press b
+6 check survival = 1
+7 picture menu
+8 press 6
+9 check survivalgame = 1
+9 check wave = 0
+10 speed 5
+740 set energy 100
+765 check wave = 1
+765 check tanks > 3
+766 picture wave
+800 set energy 100
+801 raze
+900 check level = 0
+900 check buildings = 57
+900 check score > 499
+900 check victory = 0
+1000 set energy 100
+1300 set energy 100
+1500 check wave = 1
+1610 check wave = 2
+1610 set energy 0
+1700 check mode = 0
+1700 check wave = 2
+1720 check record > 499
+1800 picture summary
+1905 press space
+1905 check survival = 1
+1906 press b
+1907 check survival = 0
+1907 check record = -1
+1908 press b
+1908 check record > 499
+1909 press b
+1910 press 7
+1911 check survivalgame = 0
+1911 check wave = 0
+1912 end

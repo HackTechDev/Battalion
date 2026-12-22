@@ -78,7 +78,7 @@ extern GLuint plaintank;
 extern GLuint masertank;  
 extern GLuint launchertank;
 
-extern int difficulty, startCity;
+extern int difficulty, startCity, survival, mode;
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -691,6 +691,38 @@ void showCityDestroyed(char * name, int bonus, int detail)
     showMessage(line1, line2, detail);
 }
 
+/* the number of the wave, in a box when it starts or below the score */
+
+void showWave(int wave, int starts, int detail)
+{
+    char line[40];
+
+    snprintf(line, sizeof(line), "%s %d", str_wave, wave);
+
+    if (starts)
+	showMessage(line, NULL, detail);
+    else
+	{
+	glColor3fv(colorwhite);
+	if (mode == PLAYMODE)
+	    drawTextAt(1.8, 2.7, line);
+	else
+	    drawTextAt(-4.25, -5, line);
+	}
+}
+
+/* the scores on the screen are those of the survival mode */
+
+void showSurvivalTitle(void)
+{
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glColor3fv(coloryellow);
+    drawTextAt(strlen(str_survival) * CHARWIDTH * -0.5, -4.9, str_survival);
+    glColor3fv(colorwhite);
+    glPopAttrib();
+}
+
 /* the name of the key chosen by the player for an action */
 
 static char * keyName(int action)
@@ -1164,11 +1196,13 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     snprintf(textline, sizeof(textline), "e-%s: %s", str_difficulty,
 	     str_difficulties[difficulty]);
-    drawTextAt(-4.4, -3.5, textline);
+    drawTextAt(-4.4, -3.45, textline);
     snprintf(textline, sizeof(textline), "v-%s: %s", str_startcity, levelNames[startCity]);
-    drawTextAt(-4.4, -4.0, textline);
+    drawTextAt(-4.4, -3.9, textline);
+    snprintf(textline, sizeof(textline), "b-%s: %s", str_mode, survival ? str_survival : str_campaign);
+    drawTextAt(-4.4, -4.35, textline);
     snprintf(textline, sizeof(textline), "r-%s", str_choosekeys);
-    drawTextAt(-4.4, -4.5, textline);
+    drawTextAt(-4.4, -4.8, textline);
 
 
     /*****************/
