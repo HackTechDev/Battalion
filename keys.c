@@ -35,8 +35,8 @@ void demoKeys(int key)
 
 	case 'b':	if (showOptions)
 			    {
-			    survival = !survival;
-			    loadScores(survival ? survivalFullPath : scorefullPath);
+			    gameMode = (gameMode + 1) % NUMGAMEMODES;
+			    loadModeScores();
 			    saveSettings();
 			    }
 			break;

@@ -50,7 +50,8 @@ int startCity;    /* where the next game starts, chosen by the player */
 int reachedCity;  /* the last city which can be chosen */
 int victory;      /* frames since the last city was destroyed, 0 = not won */
 
-int survival;	  /* survival mode chosen in the menu */
+int gameMode;	  /* mode chosen in the menu, see enum gamemode */
+int dailyGame;	  /* the current game is in the city of the day */
 int survivalGame; /* survival mode of the current game */
 int wave;	  /* waves of vehicles since the start of a survival game */
 int waveCount;	  /* for showing the number of the wave */
@@ -142,7 +143,7 @@ struct tree * treelist;
 char dataPath[MAXPATH];
 char fullPath[MAXPATH];
 char scorefullPath[MAXPATH];
-char survivalFullPath[MAXPATH];
+char survivalFullPath[MAXPATH], dailyFullPath[MAXPATH];
 
 /*****************/
 /* monster stuff */
@@ -717,6 +718,7 @@ void initialization()
     importOldScores(scorefullPath);
 
     snprintf(survivalFullPath, sizeof(survivalFullPath), "%s/%s", scoredataPath, SURVIVALFILE);
+    snprintf(dailyFullPath, sizeof(dailyFullPath), "%s/%s", scoredataPath, DAILYFILE);
     loadScores(scorefullPath);
 
     /************************************/
@@ -877,7 +879,7 @@ static void stepGame(void)
                         loadLevel(currentLevel);	/* the city is rebuilt */
                         earnUpgrade();
                         }
-                    else if (currentLevel < maxLevels-1)
+                    else if (!dailyGame && (currentLevel < maxLevels-1))
                     {
                         currentLevel +=1;
                         if ((mode == PLAYMODE) && (currentLevel > reachedCity))
@@ -1269,8 +1271,7 @@ int main(int argc, char **argv)
     // Init openGL and game parameters
 	initialization();
 	loadSettings();
-	if (survival)
-	    loadScores(survivalFullPath);
+	loadModeScores();
 	setPlayConditions();
 	
 

@@ -347,6 +347,11 @@ void loadSky(int level)
     int i;
 
     sky = 0;
+    if (dailyGame)
+	{
+	sky = dailyChoice(4, sizeof(skies) / sizeof(skies[0]) - 1);
+	return;
+	}
 
     snprintf(path, sizeof(path), "%s%s", dataPath, SKYFILE);
     f = fopen(path, "r");

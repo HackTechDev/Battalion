@@ -147,11 +147,21 @@ void loadScores(char * path)
 /* record the score of the game which ends, in the table of its mode, then */
 /* show the table of the mode chosen in the menu                           */
 
+/* the scores of the mode chosen in the menu */
+
+void loadModeScores(void)
+{
+    if (gameMode == GAMEDAILY)
+	prepareDaily();
+    loadScores((gameMode == GAMESURVIVAL) ? survivalFullPath :
+	       (gameMode == GAMEDAILY) ? dailyFullPath : scorefullPath);
+}
+
 void recordScore(void)
 {
-    updateScores(survivalGame ? survivalFullPath : scorefullPath, Googelon.monster,
+    updateScores(survivalGame ? survivalFullPath : dailyGame ? dailyFullPath : scorefullPath, Googelon.monster,
 		 Googelon.monsterScore, mode, playerName);
-    loadScores(survival ? survivalFullPath : scorefullPath);
+    loadModeScores();
 }
     
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

@@ -90,7 +90,7 @@ extern GLuint plaintank;
 extern GLuint masertank;  
 extern GLuint launchertank;
 
-extern int difficulty, startCity, survival, mode;
+extern int difficulty, startCity, gameMode, mode;
 extern int upgrades[], upgradeLine;
 extern int currentLevel;
 extern int medals[], cityMedal;
@@ -891,14 +891,15 @@ static void showPlayerEffects(void)
     glColor3fv(colorwhite);
 }
 
-/* the scores on the screen are those of the survival mode */
+/* the scores on the screen are not those of the campaign */
 
-void showSurvivalTitle(void)
+void showModeTitle(void)
 {
     glPushAttrib(GL_DEPTH_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
     glColor3fv(coloryellow);
-    drawTextAt(strlen(T(survival)) * CHARWIDTH * -0.5, -4.9, T(survival));
+    drawTextAt(strlen(texts[TEXT_campaign + gameMode][language]) * CHARWIDTH * -0.5, -4.9,
+	       texts[TEXT_campaign + gameMode][language]);
     glColor3fv(colorwhite);
     glPopAttrib();
 }
@@ -1459,11 +1460,12 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
 	     TDIFFICULTY(difficulty));
     drawTextAt(-4.4, -3.45, textline);
-    snprintf(textline, sizeof(textline), "v-%s: %s", T(startcity), levelNames[startCity]);
+    snprintf(textline, sizeof(textline), "v-%s: %s", (gameMode == GAMEDAILY) ? T(city) : T(startcity),
+	     (gameMode == GAMEDAILY) ? dailyName() : levelNames[startCity]);
     drawTextAt(-4.4, -3.9, textline);
-    if (!survival)
+    if (gameMode == GAMECAMPAIGN)
 	drawMedal(medals[startCity], -4.1 + strlen(textline) * CHARWIDTH, -3.9);
-    snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), survival ? T(survival) : T(campaign));
+    snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), texts[TEXT_campaign + gameMode][language]);
     drawTextAt(-4.4, -4.35, textline);
 
     snprintf(textline, sizeof(textline), "r-%s", T(keys));

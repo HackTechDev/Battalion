@@ -50,7 +50,7 @@ extern int maxLevels;    /* number of existing levels */
 extern int startCity;    /* where the next game starts, chosen by the player */
 extern int reachedCity;  /* the last city which can be chosen */
 extern int victory;      /* frames since the last city was destroyed, 0 = not won */
-extern int survival;	  /* survival mode chosen in the menu */
+extern int gameMode;	  /* mode chosen in the menu, see enum gamemode */
 extern int survivalGame; /* survival mode of the current game */
 extern int wave;	  /* waves of vehicles since the start of a survival game */
 extern int waveCount;	  /* for showing the number of the wave */
@@ -67,6 +67,7 @@ extern int bossCount;	  /* for announcing the boss */
 #define CITYBONUS(level) (500 * ((level) + 1))
 #define SCOREFILE "battalion_hiscore"
 #define SURVIVALFILE "battalion_survival"
+#define DAILYFILE    "battalion_daily"
 
 #define VICTORYTIME 1500   /* frames before going back to the demo */
 extern char** levelNames;
@@ -127,7 +128,7 @@ extern struct tree * treelist;
 extern char dataPath[MAXPATH];
 extern char fullPath[MAXPATH];
 extern char scorefullPath[MAXPATH];
-extern char survivalFullPath[MAXPATH];
+extern char survivalFullPath[MAXPATH], dailyFullPath[MAXPATH];
 extern struct monsterInfo Googelon;
 extern float offsetX; /* needed global to bank flutter */
 extern struct targetInfo * targets;
@@ -182,6 +183,9 @@ void clearLists(void);
 void clearRoads(void);
 void clearAll(void);
 void loadLevel(int level);
+void addScenery(float x, float z, int type, int shape);
+void loadModeScores(void);
+char * cityName(void);
 void processSpKey(int key, int x, int y);
 void releaseSpKey(int key, int x, int y);
 void releaseNormalKey(unsigned char key, int x, int y);

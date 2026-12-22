@@ -14,7 +14,7 @@
 #include "language.h"
 
 extern char playerHome[256];
-extern int lod, difficulty, startCity, reachedCity, survival, miniMap;
+extern int lod, difficulty, startCity, reachedCity, gameMode, miniMap;
 extern int medals[];
 
 /* the screen of the options */
@@ -45,7 +45,8 @@ static const struct
 	{"detail",	&lod,		-1, 2},
 	{"difficulty",	&difficulty,	0, MAXDIFFICULTY},
 	{"language",	&language,	0, NUMLANGUAGES - 1},
-	{"survival",	&survival,	0, 1},
+	{"survival",	&gameMode,	0, NUMGAMEMODES - 1},	/* see enum gamemode */
+	{"daily_date",	&dailyDate,	0, 99999999},
 	{"minimap",	&miniMap,	0, 1},
 	{"city_start",	&startCity,	0, 98},
 	{"city_reached", &reachedCity,	0, 98},

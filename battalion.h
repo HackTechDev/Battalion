@@ -837,6 +837,16 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
+enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, NUMGAMEMODES };
+
+/* the city of the day, see daily.c */
+extern int dailyDate, dailyGame;
+void prepareDaily(void);
+char * dailyName(void);
+int  dailyChoice(int use, int n);
+void buildDailyCity(void);
+void addDailyTanks(void);
+
 /* cars, passers-by and trains, see traffic.c */
 void startTraffic(int city);
 void updateTraffic(void);
@@ -1131,7 +1141,7 @@ void showControlsScreen(int, int, int);
 void showUpgrades(int);
 void showSettingsScreen(int, int);
 void showWave(int, int, int);
-void showSurvivalTitle(void);
+void showModeTitle(void);
 void showEffects(void);
 void showBossMessage(int, int);
 void showMessage(char *, char *, int);

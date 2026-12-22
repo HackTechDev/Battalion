@@ -102,3 +102,6 @@ melee.o: melee.c
 
 traffic.o: traffic.c
 	$(CC) -c traffic.c -o traffic.o $(CFLAGS)
+
+daily.o: daily.c
+	$(CC) -c daily.c -o daily.o $(CFLAGS)

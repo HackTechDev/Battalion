@@ -82,6 +82,8 @@
     TEXT(mode, "Modo", "Mode", "Mode") \
     TEXT(campaign, "campa\361a", "campagne", "campaign") \
     TEXT(survival, "supervivencia", "survie", "survival") \
+    TEXT(daily, "ciudad del d\355a", "ville du jour", "city of the day") \
+    TEXT(city, "Ciudad", "Ville", "City") \
     TEXT(wave, "oleada", "vague", "wave") \
     TEXT(speed, "velocidad", "vitesse", "speed") \
     TEXT(shield, "escudo", "bouclier", "shield") \

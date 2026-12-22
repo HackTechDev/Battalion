@@ -623,6 +623,11 @@ float x=0.0f, y=20.0f, z=30.0f;
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw everything                                               */
+char * cityName(void)
+{
+    return(dailyGame ? dailyName() : levelNames[currentLevel]);
+}
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void doDrawing (int eyeball)
@@ -927,8 +932,8 @@ textLineWidth = 1.01;
 		if (Googelon.moveCount < 150)
 		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
-		    if (survival)
-			showSurvivalTitle();
+		    if (gameMode)
+			showModeTitle();
 		    }
 		else
 
@@ -957,11 +962,11 @@ textLineWidth = 1.01;
         else
 
             if(levelEndCount > 0)
-                showCityDestroyed(levelNames[currentLevel],
+                showCityDestroyed(cityName(),
                     bossBonus + (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel)), lod);
             else if(levelStartCount > 0)
             {
-                showMessage(levelNames[currentLevel], NULL, lod);
+                showMessage(cityName(), NULL, lod);
             }
             else if (bossCount > 0)
                 showBossMessage(bossOfCity(currentLevel), lod);

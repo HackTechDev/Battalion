@@ -19,64 +19,84 @@ static const struct
 		{1.0,  1.0, 1.0},
 		{0.65, 0.7, 1.5}};
 
-/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
-void loadLevel(int level)
+/* add a tree, a building, water or a hill to the city */
+
+void addScenery(float x, float z, int type, int shape)
 {
-    struct tree  *temptree;
-    float x, z;
-    
-    float garb1, garb2;
-    int i, garb3;
-    FILE * datafile;
-        
-    int type, shape;
+    struct tree * temptree = (struct tree *) malloc(sizeof(struct tree));
     struct tree unitHill;
 
-    /* appends the level number and extension to the name of file*/
-    char szLevelNumber[16];
-    
-    /*************************************************/
-    /*clear previous trees, tanks, buidings and roads*/
-    /*************************************************/
-    clearLists();
-    clearRoads();
-    
-    /******************************/
-    /* set up the dummy head nodes*/
-    /******************************/
-
-    projectFlight = (struct projectile *) malloc(sizeProjectile);
-    projectFlight->next = NULL;
-
-    projectboom = (struct boom *) malloc(sizeBoom);
-    projectboom->next = NULL;
-
-    tanklist = (struct tank *) malloc(sizeTank);
-    tanklist->next = NULL;
-
-    slaglist = (struct tank *) malloc(sizeTank);
-    slaglist->next = NULL;
-
-    treelist = (struct tree *) malloc(sizeof(struct tree));
-    treelist->next = NULL;
-
-    targets = (struct targetInfo *) malloc(sizeof(struct targetInfo));
-    targets->next = NULL;
-
-#ifdef SOUND
-    stopAllSounds();
-    if(mode == DEMOMODE)
-        playMusic(DEMO_MUSIC, AL_TRUE);
-    else
-        playMusic(PLAY_MUSIC, AL_TRUE);
-#endif
+    if (temptree == NULL)
+	return;
 
     unitHill.type	    = 3;
     unitHill.y		    = PLANEY;
     unitHill.deathCount	    = 0;
     unitHill.death2	    = -1;
-    unitHill.intact	    = 1;	
-    
+    unitHill.intact	    = 1;
+    unitHill.wounds	    = 0;
+    unitHill.lastHit	    = 0;
+
+    temptree->x		    = x;
+    temptree->z		    = z;
+    temptree->type	    = (char) type;
+    temptree->treeshape	    = (char) shape;
+    temptree->y		    = PLANEY;
+    temptree->deathCount    = 0;
+    temptree->wounds	    = 0;
+    temptree->lastHit	    = 0;
+    temptree->death2	    = -1;
+    temptree->intact	    = 1;
+    temptree->height	    = buildingHeight(temptree->type, temptree->treeshape);
+    temptree->number	    = treeID++;
+
+    if ((type == 1) && (shape == 31))
+	addNewTank(targets, x, z, 1, tanklist, treelist, mainCounter, firingDelay, &Googelon);
+
+    if ((type == 1) && (shape == 32))
+	addNewTank(targets, x, z, 2, tanklist, treelist, mainCounter, firingDelay, &Googelon);
+
+    if ((type == 3) && (shape == 13))
+	{
+	/* create all the parts of the unit-hill */
+	buildHillPart(unitHill, 0, x,     z);
+	buildHillPart(unitHill, 2, x-0.6, z);
+	buildHillPart(unitHill, 1, x,     z+0.6);
+	buildHillPart(unitHill, 4, x+0.6, z);
+	buildHillPart(unitHill, 3, x,     z-0.6);
+
+	buildHillPart(unitHill, 7, x-0.6, z-0.6);
+	buildHillPart(unitHill, 5, x+0.6, z+0.6);
+	buildHillPart(unitHill, 8, x+0.6, z-0.6);
+
+	*temptree = unitHill;
+	temptree->treeshape = 6;
+	temptree->x	    = x-0.6;
+	temptree->z	    = z+0.6;
+	temptree->height    = buildingHeight(temptree->type, temptree->treeshape);
+	}
+
+    if (type == 1)
+	buildingsToDestroy += 1;
+
+    temptree->next = treelist->next;
+    treelist->next = temptree;
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* read the files of a city */
+
+static void readCity(int level)
+{
+    float x, z;
+    float garb1, garb2;
+    int i, garb3;
+    int type, shape;
+    FILE * datafile;
+
+    /* appends the level number and extension to the name of file*/
+    char szLevelNumber[16];
+
     snprintf(szLevelNumber, sizeof(szLevelNumber), "%02u.data", level);
     
     /************************************/
@@ -143,66 +163,12 @@ void loadLevel(int level)
 	{
 	    do
 	    {
-	        temptree = (struct tree *) malloc(sizeof(struct tree));
-	        
-	        
-	        if (temptree != NULL)
-		    {
-		        fscanf(datafile,  "%f %f %d %d ", &x, &z, &type, &shape);
-                temptree->x		    = x;
-                temptree->z		    = z;
-                temptree->type		    = (char) type;
-                temptree->treeshape	    = (char) shape;
-                temptree->y		    = PLANEY;
-                temptree->deathCount	    = 0;
-                temptree->wounds = 0;
-                temptree->lastHit = 0;
-                temptree->death2	    = -1;
-                temptree->intact	    = 1;		
-                temptree->height	    = buildingHeight(temptree->type, temptree->treeshape);
-                temptree->number	    = treeID++;
-                
-                
-                
-                if ((type == 1) && (shape == 31))
-                    addNewTank(targets, x, z, 1, tanklist, treelist, mainCounter, firingDelay, &Googelon);
-		
-                if ((type == 1) && (shape == 32))
-                     addNewTank(targets, x, z, 2, tanklist, treelist, mainCounter, firingDelay, &Googelon);
-
-                if ((type == 3) && (shape == 13))
-		        {
-		            /* create all the parts of the unit-hill */
-                    buildHillPart(unitHill, 0, x,     z);
-                    buildHillPart(unitHill, 2, x-0.6, z);
-                    buildHillPart(unitHill, 1, x,     z+0.6);
-                    buildHillPart(unitHill, 4, x+0.6, z);
-                    buildHillPart(unitHill, 3, x,     z-0.6);
-                    
-                    buildHillPart(unitHill, 7, x-0.6, z-0.6);
-                    buildHillPart(unitHill, 5, x+0.6, z+0.6);
-                    buildHillPart(unitHill, 8, x+0.6, z-0.6);
-                    
-                    *temptree = unitHill;		    
-                    temptree->treeshape	    = 6;
-                    temptree->x		    = x-0.6;
-                    temptree->z		    = z+0.6;
-                    temptree->height	    = buildingHeight(temptree->type, temptree->treeshape);
-                }
-                
-                if(type == 1)
-                {
-                    buildingsToDestroy += 1;
-                }
-                    
-                temptree->next	    = treelist->next;
-                treelist->next	    = temptree;
-            }
+	        x = z = type = shape = 0;
+	        fscanf(datafile,  "%f %f %d %d ", &x, &z, &type, &shape);
+	        if (x || z || type || shape)
+	            addScenery(x, z, type, shape);
 	    }
 	    while (x || z || type || shape);
-	    
-        treelist->next = treelist->next->next;
-	    free(temptree);
 
 
 	/**************************************************************************/
@@ -245,7 +211,55 @@ void loadLevel(int level)
             fclose(datafile);
 	    }
 	}
-	
+}
+
+void loadLevel(int level)
+{
+    /*************************************************/
+    /*clear previous trees, tanks, buidings and roads*/
+    /*************************************************/
+    clearLists();
+    clearRoads();
+    
+    /******************************/
+    /* set up the dummy head nodes*/
+    /******************************/
+
+    projectFlight = (struct projectile *) malloc(sizeProjectile);
+    projectFlight->next = NULL;
+
+    projectboom = (struct boom *) malloc(sizeBoom);
+    projectboom->next = NULL;
+
+    tanklist = (struct tank *) malloc(sizeTank);
+    tanklist->next = NULL;
+
+    slaglist = (struct tank *) malloc(sizeTank);
+    slaglist->next = NULL;
+
+    treelist = (struct tree *) malloc(sizeof(struct tree));
+    treelist->next = NULL;
+
+    targets = (struct targetInfo *) malloc(sizeof(struct targetInfo));
+    targets->next = NULL;
+
+#ifdef SOUND
+    stopAllSounds();
+    if(mode == DEMOMODE)
+        playMusic(DEMO_MUSIC, AL_TRUE);
+    else
+        playMusic(PLAY_MUSIC, AL_TRUE);
+#endif
+
+    if (dailyGame)
+	{
+	treeID = buildingsToDestroy = 0;
+	buildDailyCity();
+	addDailyTanks();
+	}
+    else
+	readCity(level);
+
 	/* reset position*/
     
     globalxshift	    = 0;
@@ -358,6 +372,12 @@ void setPlayConditions()
 	startCity = reachedCity;
 
     currentLevel = (mode == PLAYMODE) ? startCity : 0;
+    dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);
+    if (dailyGame)
+	{
+	prepareDaily();
+	currentLevel = dailyChoice(3, maxLevels);	/* its boss and the bonus */
+	}
     loadLevel(currentLevel);
     
     /*********************************/
@@ -367,7 +387,7 @@ void setPlayConditions()
     view = OMNISCIENTVIEW;
 
     mainCounter		    = 0;
-    survivalGame	    = survival && (mode == PLAYMODE);
+    survivalGame	    = (gameMode == GAMESURVIVAL) && (mode == PLAYMODE);
     wave = waveCount	    = 0;
     updateDifficulty();
 

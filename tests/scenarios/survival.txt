@@ -1,7 +1,7 @@
 # Vagues de plus en plus grosses, ville reconstruite, classement à part
 4 press space
 5 press b
-6 check survival = 1
+6 check gamemode = 1
 7 picture menu
 8 press 6
 9 check survivalgame = 1
@@ -29,9 +29,10 @@
 1720 check record > 499
 1800 picture summary
 1905 press space
-1905 check survival = 1
+1905 check gamemode = 1
 1906 press b
-1907 check survival = 0
+1906 press b
+1907 check gamemode = 0
 1907 check record = -1
 1908 press b
 1908 check record > 499
