@@ -33,6 +33,8 @@ Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-s
 
 Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans le son). Dans ce cas, lancez `make clean` avant de changer d'options.
 
+Les évolutions prévues et réalisées sont dans [IMPROVEMENTS.md](IMPROVEMENTS.md).
+
 Pour Windows, le dépôt contient les projets Dev-C++ d'origine (`battalion2004_en.dev` et `battalion2004_es.dev`).
 
 ## Lancement
@@ -57,7 +59,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `8` | The Vapour |
 | `9` | Flutter |
 
-Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt.
+Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. La touche `E` du menu règle la difficulté.
 
 ### Commandes
 

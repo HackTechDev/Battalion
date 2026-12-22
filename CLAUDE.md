@@ -39,13 +39,15 @@ Run from the repository root:
 
 Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). The tracked `battalion_hiscore` is only read, to initialize the user's file on the first run.
 
-There are no tests and no linter.
+There are no tests and no linter. `IMPROVEMENTS.md` tracks planned and completed work.
 
 ## Architecture
 
-**Main loop (`main.c`)**: `id()`, the GLUT idle callback, drives everything at about 25 fps: apply `keycontrol` (bitmask of held keys, set and cleared by the key callbacks), run `autopilot()` for computer monsters, call `doUpdate()` for the simulation, then `doDisplay()` → `doDrawing()`. Simulation and rendering share this tick, so speeds and timers are expressed in frames.
+**Main loop (`main.c`)**: `id()`, the GLUT idle callback, runs `stepGame()` every 40 ms (`STEPTIME`) and draws with `doDisplay()` as often as the display allows. A step applies `keycontrol` (bitmask of held keys, set and cleared by the key callbacks), runs `autopilot()` for computer monsters, then `doUpdate()`. Speeds and timers are expressed in steps, so never change game state in drawing code.
 
-**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 6-9 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode.
+**Interpolation**: `doDisplay()` calls `blendStep()`, which temporarily moves entities and view angles between the previous and the current step, then `restoreStep()`. `rememberStep()` saves the previous step. An entity created elsewhere must call `setMotion()`, and anything that teleports the world (new level, new game) must call `rememberStep()`. Counters such as `moveCount` are not interpolated.
+
+**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 6-9 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
 
 **Coordinates**: the player's monster (`Googelon`, whichever type is chosen) always stays at the origin and the world scrolls around it (`globalxshift` / `globalzshift`). Rival monsters are in the `targets` list. Monster and view angles are in tenths of a degree (0-3600); use `BIG_DEG_TO_RAD`.
 

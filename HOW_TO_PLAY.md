@@ -8,7 +8,8 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 
 1. Le jeu démarre en mode démonstration : l'ordinateur joue tout seul.
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
-3. Choisissez votre monstre avec `6`, `7`, `8` ou `9`. La partie commence aussitôt.
+3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
+4. Choisissez votre monstre avec `6`, `7`, `8` ou `9`. La partie commence aussitôt.
 
 ## But du jeu
 
@@ -20,8 +21,10 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | Andyville | 95 |
 | Garden-City | 63 |
 
+- Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
+- Chaque ville rasée rend **50 points d'énergie** et rapporte un bonus : 500 points pour la première, 1000 pour la deuxième, 1500 pour la troisième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
-- Garden-City est la dernière ville : une fois rasée, la partie continue jusqu'à la mort de votre monstre.
+- Garden-City est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
 
 ## Commandes
@@ -53,7 +56,7 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | `P` | Pause |
 | `D` | Niveau de détail (vectoriel, bas, moyen, haut) |
 | `S` / `M` | Son / musique |
-| `Échap` | Quitter le jeu immédiatement |
+| `Échap` | Quitter le jeu (le score est enregistré) |
 
 La souris n'est pas utilisée.
 
@@ -109,13 +112,13 @@ De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plu
 
 ### Monstres rivaux
 
-Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé par l'ordinateur peut apparaître. Il y en a trois au maximum à la fois. Leur barre d'énergie s'affiche sous la vôtre et ils commencent à 50. Les combattre ne rapporte aucun point.
+Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé par l'ordinateur peut apparaître. Il y en a trois au maximum à la fois. Leur barre d'énergie s'affiche sous la vôtre et ils commencent à 50. Chaque point d'énergie que vous leur retirez rapporte 1 point, et leur mort 200 points si vous les avez touchés. The Vapour ne peut pas les blesser : son feu n'agit que sur les véhicules et les constructions.
 
 ## Score
 
 Un bâtiment détruit rapporte **50 points**, bien plus qu'un véhicule.
 
-Les trois meilleurs scores de chaque monstre sont enregistrés à la mort de votre monstre. **Quitter avec `Échap` en pleine partie fait perdre le score en cours.**
+Les trois meilleurs scores de chaque monstre sont enregistrés à la fin de la partie : mort de votre monstre, victoire ou sortie du jeu.
 
 ## Conseils
 
@@ -123,5 +126,5 @@ Les trois meilleurs scores de chaque monstre sont enregistrés à la mort de vot
 - **Alternez attaque et repos** : ne marchez pas en attaquant si votre énergie est basse.
 - **Réglez la hauteur du tir** avec Googelon et Flutter : baissez la tête pour les cibles proches au sol, relevez-la pour les cibles lointaines et les avions.
 - **Ne traînez pas** : plus la partie dure, plus les ennemis arrivent vite et visent juste.
-- **Ne comptez pas sur un répit entre deux villes** : l'énergie n'est pas rechargée. Récupérez avant de détruire le dernier bâtiment.
+- **Finissez une ville quand votre énergie est basse** : la ville rasée vous rend 50 points d'énergie, sans dépasser 100.
 - **Utilisez la carte** (`4`) pour retrouver les derniers bâtiments.
