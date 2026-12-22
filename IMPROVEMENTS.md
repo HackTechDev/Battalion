@@ -23,12 +23,23 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **21. Mode survie** : une ville sans fin, des vagues de plus en plus dures et un classement à part.
 - [x] **22. Choix de la ville de départ** : parmi celles déjà atteintes.
 - [x] **23. The Vapour contre les rivaux** : son feu ne peut pas les blesser, donc elle ne gagne jamais ces points.
+- [ ] **33. Deux joueurs** : sur le même clavier, en duel ou en coopération.
+- [ ] **34. Évolution du monstre** : une amélioration à choisir entre deux villes (énergie, vitesse, portée, jauge).
+- [ ] **35. Boss variés** : un boss différent dans chaque ville.
+- [ ] **36. Objectifs secondaires** : finir une ville vite ou sans trop de dégâts, avec une médaille à la clé.
+- [ ] **37. Attraper et lancer** : saisir un véhicule ou un arbre et le jeter sur une cible.
+- [ ] **38. Attaque de mêlée** : coup de queue ou de griffes, sans coût d'énergie.
 
 ## Contenu
 
 - [x] **10. Nouvelles villes** : de simples fichiers texte dans `battalion.data/data/`, sans code à modifier.
 - [x] **11. Version française** : ajouter un bloc dans `language.h` et les lettres accentuées dans la police.
 - [x] **16. Nouveau monstre** : Mekagon, un robot géant avec un rayon et des missiles (touche `0`).
+- [ ] **39. Civils et circulation** : des voitures et des passants qui fuient, des trains.
+- [ ] **40. Réactions en chaîne** : les réservoirs et les centrales explosent et endommagent leurs voisins.
+- [ ] **41. Bâtiments abîmés** : plusieurs états visibles avant l'effondrement.
+- [ ] **42. Nouveau monstre** : une araignée géante.
+- [ ] **43. Ville du jour** : une ville tirée au sort à partir de la date, la même pour tous.
 
 ## Image et confort
 
@@ -38,6 +49,11 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **27. Animation des bras** : Googelon et Mekagon les bougent en marchant et en attaquant.
 - [x] **28. Réglages mémorisés** : son, musique, détail et difficulté.
 - [x] **29. Touches configurables** : les touches actuelles ont été pensées pour un clavier QWERTY.
+- [ ] **44. Lumières de nuit** : fenêtres éclairées, phares et incendies qui éclairent autour d'eux.
+- [ ] **45. Sons propres à chaque monstre** : cris, pas, attaques spéciales, bonus et boss.
+- [ ] **46. Réglage du volume** : séparé pour les sons et la musique.
+- [ ] **47. Choix de la langue dans le menu** : au lieu de recompiler.
+- [ ] **48. Tutoriel** : quelques messages pendant la première partie.
 
 ## Technique
 
@@ -48,3 +64,5 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **30. Tests automatiques** : ajouter au dépôt un banc d'essai qui joue des scénarios et vérifie leur résultat.
 - [x] **31. Générateur de villes** : ajouter au dépôt le script qui a créé Port-Vapeur et Monstropolis.
 - [ ] **32. Installation facile** : paquet `.deb` ou AppImage. La licence demande l'accord de l'auteur pour distribuer une version modifiée.
+- [ ] **49. Sauvegarde de la partie** : reprendre une campagne avec son score et son énergie.
+- [ ] **50. Découper `main.c`** : il dépasse 6 000 lignes.
