@@ -129,6 +129,7 @@
     TEXT(action_fire, "Atacar", "Attaquer", "Attack") \
     TEXT(action_special, "Especial", "Sp\351cial", "Special") \
     TEXT(action_melee, "Golpe", "Coup de queue", "Strike") \
+    TEXT(action_grab, "Agarrar", "Attraper", "Grab") \
     TEXT(action_lookup, "Mirar arriba", "Viser haut", "Aim up") \
     TEXT(action_lookdown, "Mirar abajo", "Viser bas", "Aim down") \
     TEXT(action_viewup, "Vista arriba", "Vue haut", "View up") \

@@ -779,7 +779,7 @@ void loadSettings(void);
 enum action
 	{
 	ACTFORWARD, ACTBACK, ACTLEFT, ACTRIGHT,
-	ACTFIRE, ACTSPECIAL, ACTMELEE, ACTLOOKUP, ACTLOOKDOWN,
+	ACTFIRE, ACTSPECIAL, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
 	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP,
@@ -843,6 +843,13 @@ void  startStrike(void);
 void  updateMelee(void);
 float strikeAngle(float still);
 void  drawStrike(float still);
+void  forgetThrow(void);
+int   holding(void);
+void  grabOrThrow(void);
+void  updateThrow(void);
+void  drawThrow(float still);
+void  drawVehicle(int type);
+void  forgetTank(struct tank * t);
 
 /* secondary objectives, see objectives.c */
 enum medal { NOMEDAL, BRONZE, SILVER, GOLD };

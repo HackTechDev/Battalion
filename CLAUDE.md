@@ -71,7 +71,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles.
 
-**Attacks of the body (`melee.c`)**: the strike turns the drawing of the monster (`strikeAngle()`), not its head.
+**Attacks of the body (`melee.c`)**: the strike turns the drawing of the monster (`strikeAngle()`), not its head. What is grabbed is removed from its list; `forgetTank()` must be called before freeing a vehicle.
 
 **Objectives (`objectives.c`)**: `startObjectives()` starts a city, `updateObjectives()` watches the time and the energy, `winMedal()` ends it. The best medals are kept with the settings.
 

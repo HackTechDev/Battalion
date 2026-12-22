@@ -828,6 +828,7 @@ void doDrawing (int eyeball)
     drawAMonster(0, Googelon, 0, 0,view);
     glPopMatrix();
     drawStrike(still);
+    drawThrow(still);
 
     /**********************************/
     /* draw explosions                */

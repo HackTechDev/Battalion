@@ -73,6 +73,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `X` | Attaquer |
 | `C` | Attaque spéciale, quand sa jauge est pleine |
 | `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
+| `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
 | `A` / `Z` | Incliner la tête |
 | `1` / `2` / `3` / `4` | Vue monstre / aérienne / armée / carte |
 | `I` `J` `K` `L` | Faire pivoter la vue aérienne |

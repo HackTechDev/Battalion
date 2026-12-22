@@ -514,7 +514,7 @@ if ((!netUp) || (newtype == MASERTANK))
 /* a vehicle about to be freed must leave the array of the vehicles on the  */
 /* plane, which is still used by checkForBlock during the same step         */
 
-static void forgetTank(struct tank * ttank)
+void forgetTank(struct tank * ttank)
 {
     int i;
 

@@ -472,7 +472,10 @@ void playNoPauseKeys(int key)
 			    break;
 
     case 'f':	startStrike();
-		break;
+			    break;
+
+    case 'g':	grabOrThrow();
+			    break;
 
     case 'c':	startPower();
 			    break;

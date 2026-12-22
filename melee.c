@@ -112,3 +112,248 @@ void drawStrike(float still)
 
     glPopAttrib();
 }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* grabbing a tree or a vehicle, then throwing it                   */
+
+#define GRABRANGE   1.4
+#define THROWSPEED  0.32
+#define THROWBLAST  1.3
+#define THROWPOWER  20	    /* energy taken from what it hits */
+
+enum { NOTHING, HELDTREE, HELDVEHICLE };
+
+static int held;	    /* what is in its hands */
+static int heldShape;	    /* shape of the tree, or type of the vehicle */
+
+static struct
+    {
+    int what, shape;
+    float x, y, z;	    /* relative to the ground */
+    float xv, yv, zv;
+    int age;
+    } thrown;
+
+void forgetThrow(void)
+{
+    held = thrown.what = NOTHING;
+}
+
+int holding(void)
+{
+    return(held != NOTHING);
+}
+
+static void grab(void)
+{
+    struct tree * tree, * bestTree = NULL;
+    struct tank * tank, * bestTank = NULL;
+    float d, best = GRABRANGE;
+
+    /* the pointers are those which precede what is grabbed */
+    for (tank = tanklist; tank->next != NULL; tank = tank->next)
+	{
+	d = hypot(tank->next->x, tank->next->z);
+	if ((d < best) && (tank->next->damage > 0) && ((tank->next->type == TANK) ||
+	    (tank->next->type == LAUNCHER) || (tank->next->type == MASERTANK)))
+	    {
+	    best = d;
+	    bestTank = tank;
+	    }
+	}
+
+    for (tree = treelist; tree->next != NULL; tree = tree->next)
+	{
+	d = hypot(tree->next->x, tree->next->z);
+	if ((d < best) && (tree->next->type == 0) && tree->next->intact)
+	    {
+	    best = d;
+	    bestTree = tree;
+	    }
+	}
+
+    if (bestTree != NULL)
+	{
+	tree = bestTree->next;
+	held = HELDTREE;
+	heldShape = tree->treeshape;
+	bestTree->next = tree->next;
+	free(tree);
+	}
+    else if (bestTank != NULL)
+	{
+	tank = bestTank->next;
+	held = HELDVEHICLE;
+	heldShape = tank->type;
+	bestTank->next = tank->next;
+#ifdef SOUND
+	if ((tank->type == MASERTANK) && (tank->maserCount > 0))
+	    stopSound(tank->source);
+#endif
+	forgetTank(tank);
+	free(tank);
+	}
+    else
+	return;
+
+#ifdef SOUND
+    doSoundAt(getFreeSource(), SWIPE, AL_FALSE, 0, 0, 0);
+#endif
+}
+
+/* the same key grabs, then throws in front of the monster */
+
+void grabOrThrow(void)
+{
+    float angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
+
+    if (Googelon.monsterIsDead)
+	return;
+
+    if (held == NOTHING)
+	{
+	grab();
+	return;
+	}
+
+    if (thrown.what != NOTHING)
+	return;
+
+    thrown.what = held;
+    thrown.shape = heldShape;
+    held = NOTHING;
+    thrown.x = 0.4 * sin(angle) - globalxshift;
+    thrown.y = PLANEY + 1.3;
+    thrown.z = 0.4 * cos(angle) - globalzshift;
+    thrown.xv = THROWSPEED * upgradeRange() * sin(angle);
+    thrown.zv = THROWSPEED * upgradeRange() * cos(angle);
+    thrown.yv = 0.05;
+    thrown.age = 0;
+
+#ifdef SOUND
+    doSoundAt(getFreeSource(), SWIPE, AL_FALSE, 0, 0, 0);
+#endif
+}
+
+static int hitsSomething(float x, float y, float z)
+{
+    struct tree * tree;
+    struct tank * tank;
+    struct targetInfo * target;
+
+    if (y <= PLANEY + 0.1)
+	return(1);
+
+    for (tree = treelist->next; tree != NULL; tree = tree->next)
+	if ((tree->type == 1) && tree->intact && (hypot(tree->x - x, tree->z - z) < 0.5) &&
+	    (y < tree->y + tree->height + 0.8))
+	    return(1);
+
+    for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	if (tankHit(tank, x, y, z))
+	    return(1);
+
+    for (target = targets->next; target != NULL; target = target->next)
+	if (!target->monster.monsterIsDead && (hypot(target->x - x, target->z - z) < 0.5) &&
+	    (y < target->monster.height))
+	    return(1);
+    return(0);
+}
+
+static void crash(float x, float y, float z)
+{
+    struct tree * tree;
+    struct tank * tank;
+    struct targetInfo * target;
+    int i;
+
+    for (tree = treelist->next; tree != NULL; tree = tree->next)
+	if ((tree->type <= 1) && (tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < THROWBLAST))
+	    hitTree(tree, &Googelon, 2);
+
+    for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	if (tankHit(tank, x, y, z) || (hypot(tank->x - x, tank->z - z) < THROWBLAST))
+	    hitTank(tank, THROWPOWER, &Googelon);
+
+    for (target = targets->next; target != NULL; target = target->next)
+	if (!target->monster.monsterIsDead && (hypot(target->x - x, target->z - z) < THROWBLAST))
+	    {
+	    target->monster.energyRemaining -= THROWPOWER;
+	    target->monster.hitByPlayer = 1;
+	    for (i = 0; i < THROWPOWER; i++)
+		addScore(MONSTER, &Googelon);
+	    }
+
+    /* the vehicle which was thrown is destroyed too */
+    if (thrown.what == HELDVEHICLE)
+	addScore(thrown.shape, &Googelon);
+
+    for (i = 0; i < 5; i++)
+	addBoom(x + randy(0.4), y + randy(0.2), z + randy(0.4), &Googelon);
+    smokeTank(x, y, z, 0);
+#ifdef SOUND
+    doSoundAt(getFreeSource(), CRASH, AL_FALSE, x, y, z);
+#endif
+}
+
+void updateThrow(void)
+{
+    if (thrown.what == NOTHING)
+	return;
+
+    thrown.x += thrown.xv;
+    thrown.y += thrown.yv;
+    thrown.z += thrown.zv;
+    thrown.yv -= GRAVITY;
+    thrown.age += 1;
+
+    if (hitsSomething(thrown.x + globalxshift, thrown.y, thrown.z + globalzshift))
+	{
+	crash(thrown.x + globalxshift, thrown.y, thrown.z + globalzshift);
+	thrown.what = NOTHING;
+	}
+}
+
+static void drawThing(int what, int shape)
+{
+    static struct tree tree;
+
+    glTranslatef(0, -PLANEY, 0);
+    if (what == HELDVEHICLE)
+	drawVehicle(shape);
+    else
+	{
+	tree.y = PLANEY;
+	tree.treeshape = shape;
+	tree.intact = 1;
+	drawtrees(&tree, 1, mainCounter, (lod > 0) ? 0 : lod, itsChristmas, MAPVIEW);
+	}
+}
+
+/* what is held over the head, and what flies */
+
+void drawThrow(float still)
+{
+    float back = 1 - still;
+
+    if ((held != NOTHING) && (view != MONSTERVIEW))
+	{
+	glPushMatrix();
+	glRotatef(0.1 * Googelon.headHorzRotate, 0, 1, 0);
+	glTranslatef(0, PLANEY + 1.75, (held == HELDTREE) ? -0.5 : 0);
+	if (held == HELDTREE)
+	    glRotatef(90, 1, 0, 0);
+	drawThing(held, heldShape);
+	glPopMatrix();
+	}
+
+    if (thrown.what != NOTHING)
+	{
+	glPushMatrix();
+	glTranslatef(thrown.x - thrown.xv * back + globalxshift + scrollX, thrown.y - thrown.yv * back,
+		     thrown.z - thrown.zv * back + globalzshift + scrollZ);
+	glRotatef((thrown.age - back) * 35, 1, 0.3, 0);
+	drawThing(thrown.what, thrown.shape);
+	glPopMatrix();
+	}
+}

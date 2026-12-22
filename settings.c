@@ -65,6 +65,7 @@ static struct
 	{"key_fire",	  'x', 'x'},
 	{"key_special",	  'c', 'c'},
 	{"key_melee",	  'f', 'f'},
+	{"key_grab",	  'g', 'g'},
 	{"key_lookup",	  'a', 'a'},
 	{"key_lookdown",  'z', 'z'},
 	{"key_viewup",	  'i', 'i'},

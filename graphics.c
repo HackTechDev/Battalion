@@ -3456,6 +3456,24 @@ void drawMaser(float sourceX, float sourceY, float sourceZ,
 /* draw all tanks on the battlefield                             */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* a vehicle of the ground, without its shadow */
+
+void drawVehicle(int type)
+    {
+    glPushMatrix();
+    glTranslatef(0, PLANEY, 0);
+    if (type == LAUNCHER)
+	glCallList(launchertank);
+    else if (type == MASERTANK)
+	{
+	glScalef(0.15, 0.15, 0.15);
+	glCallList(masertank);
+	}
+    else
+	glCallList(plaintank);
+    glPopMatrix();
+    }
+
 void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 		struct targetInfo * targs, int detail, int view, int wid)
 

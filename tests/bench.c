@@ -17,7 +17,7 @@ extern int mainCounter, mode, view, buildingsToDestroy, currentLevel, maxLevels;
 extern int levelEndCount, paused, lod, difficulty, arrivalTime, victory;
 extern int keycontrol, numTanksOnPlane;
 extern int startCity, reachedCity, survival, survivalGame, wave, miniMap, language, soundVolume, musicVolume;
-extern int choicesLeft, cityMedal;
+extern int choicesLeft, cityMedal, firingDelay;
 extern struct monsterInfo Googelon;
 extern struct score G[3];
 extern struct tree * treelist;
@@ -81,6 +81,11 @@ static double rivalHit(void)
 static double moved(void)
 {
     return(fabs(globalxshift) + fabs(globalzshift));
+}
+
+static double holdingNow(void)
+{
+    return holding();
 }
 
 static double timeLeftNow(void)
@@ -304,6 +309,28 @@ static void run(char * line)
 	t->next = treelist->next;
 	treelist->next = t;
 	buildingsToDestroy += 1;
+	}
+    else if (!strcmp(cmd, "tank"))	/* tank <type> <x> <z>: a vehicle which does not move */
+	{
+	addNewTank(targets, atof(b), atof(c), atoi(a), tanklist, treelist, mainCounter, firingDelay, &Googelon);
+	if (tanklist->next != NULL)
+	    {
+	    tanklist->next->x = atof(b);
+	    tanklist->next->z = atof(c);
+	    tanklist->next->speed = 0;
+	    tanklist->next->range = 0;
+	    }
+	}
+    else if (!strcmp(cmd, "tree"))	/* tree <x> <z> */
+	{
+	t = (struct tree *) calloc(1, sizeof(struct tree));
+	t->x = atof(a);
+	t->z = atof(b);
+	t->y = PLANEY;
+	t->height = buildingHeight(0, 0);
+	t->intact = 1;
+	t->next = treelist->next;
+	treelist->next = t;
 	}
     else if (!strcmp(cmd, "hit"))	/* hit <shape> <force>: every building of this shape */
 	{
