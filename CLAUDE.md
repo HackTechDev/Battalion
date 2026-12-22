@@ -61,13 +61,15 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 **Rendering layers**: `gprim.c` (primitives) → `objects.c` (`make*()` functions returning display lists) → `graphics.c` (`makeObjects()` builds all the lists and loads textures once at startup; `draw*()` functions use them). `text.c` draws the HUD, menus and scores with the stroke font in `font.c`. Many objects have several variants by level of detail (`lod`, from -1 to 2).
 
-Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, and the level files.
+Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, `buildingStrength()` in `city.c`, and the level files.
 
 Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, the menus, scores and summary in `text.c`, and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
 **Campaign and survival**: `survival` and `startCity` are the choices of the menu, `survivalGame` is the mode of the current game. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
 
 **Player's powers (`powers.c`)**: combos, special attacks, items. Their places are stored relative to the ground (local position minus `globalxshift`/`globalzshift`), so they do not have to be scrolled. `addScore()` feeds the combo and the gauge.
+
+**Buildings (`city.c`)**: every weapon that hits a tree or a building must call `hitTree()`, never clear `intact` itself: big buildings need several hits (`buildingStrength()`), and show their `wounds`.
 
 **Effects (`effects.c`)**: mini-map, smoke, camera shake, sky and weather. Drawn only: they never change the game. They use the same ground-relative places.
 

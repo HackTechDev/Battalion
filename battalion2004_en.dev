@@ -1,7 +1,7 @@
 [Project]
 FileName=battalion2004_en.dev
 Name=battalion2004
-UnitCount=19
+UnitCount=20
 Type=1
 Ver=1
 ObjFiles=
@@ -229,6 +229,16 @@ BuildCmd=
 
 [Unit19]
 FileName=keys.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit20]
+FileName=city.c
 CompileCpp=0
 Folder=battalion2004
 Compile=1

@@ -2873,6 +2873,48 @@ static    float insidecorner[4][3] =	{-0.3, 0.6, -0.3,
 /* draw all structures on plane (buildings,trees,hills,lakes)    */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* a damaged building is blackened: a fog which does not depend on the */
+/* distance darkens it, whatever its colors and textures                */
+
+static void blacken(int wounds)
+    {
+    static GLfloat soot[4] = {0.07, 0.06, 0.05, 1};
+    float dark = 0.2 + 0.2 * wounds;
+
+    glPushAttrib(GL_FOG_BIT | GL_ENABLE_BIT);
+    glEnable(GL_FOG);
+    glFogi(GL_FOG_MODE, GL_LINEAR);
+    glFogfv(GL_FOG_COLOR, soot);
+    glFogf(GL_FOG_START, -10000 * dark);
+    glFogf(GL_FOG_END, 10000 * (1 - dark));
+    }
+
+/* flames on its walls; the counter of the images makes them move */
+
+static void drawWounds(float x, float y, float z, int wounds, int number, int counter)
+    {
+    int i;
+    float a, h, up;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    glBegin(GL_TRIANGLES);
+    for (i = 0; i < 6 * wounds; i++)
+	{
+	a  = number * 1.7 + i * 2.4;
+	h  = 0.25 + 0.08 * sin(counter * 0.9 + i * 2.1);
+	up = 0.05 + 0.13 * (i % 4);
+
+	glColor3f(1, 0.35 + 0.15 * (i % 3), 0);
+	glVertex3f(x + 0.36 * sin(a) - 0.1 * cos(a), y + up, z + 0.36 * cos(a) + 0.1 * sin(a));
+	glVertex3f(x + 0.36 * sin(a) + 0.1 * cos(a), y + up, z + 0.36 * cos(a) - 0.1 * sin(a));
+	glColor3f(1, 0.9, 0.2);
+	glVertex3f(x + 0.34 * sin(a), y + up + h, z + 0.34 * cos(a));
+	}
+    glEnd();
+    glPopAttrib();
+    }
+
 void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter, 
 		int detail, int itsChristmas, int view)
     {
@@ -2880,6 +2922,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
     float spheredat[4];
     float x, y, z;
     register int treeCounter;
+    int wounds;
     int sph;
     GLfloat lineWidthNow;
     GLint shadeNow;
@@ -2989,9 +3032,21 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 	    	    
 	    if (allTreesOnPlane[treeCounter].type == 1)
 		{
+		wounds = allTreesOnPlane[treeCounter].intact ? allTreesOnPlane[treeCounter].wounds : 0;
+		if (wounds > 0)
+		    blacken(wounds);
+
 		glPushMatrix();
 
 		    glTranslatef(x,  y,  z);
+
+		    /* it leans and sinks a little more at each hit */
+		    if (wounds > 0)
+			{
+			glRotatef(4 * wounds, sin(allTreesOnPlane[treeCounter].number), 0,
+				  cos(allTreesOnPlane[treeCounter].number));
+			glScalef(1, 1 - 0.1 * wounds, 1);
+			}
 		    
 		    if (allTreesOnPlane[treeCounter].treeshape <= 17)
 			switch(allTreesOnPlane[treeCounter].treeshape){
@@ -3144,6 +3199,12 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 			}
 
 		glPopMatrix();	
+
+		if (wounds > 0)
+		    {
+		    glPopAttrib();
+		    drawWounds(x, y, z, wounds, allTreesOnPlane[treeCounter].number, counter);
+		    }
 		}
 
 	    /**********************************/

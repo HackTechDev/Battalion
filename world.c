@@ -354,12 +354,7 @@ void updateProjectiles()
 			    dead = 1;
 			
 			    if ((pproj->type == PROJTECHS) || (pproj->type == PROJFIRE) || (pproj->type == PROJHERO))
-				{
-				if (allTreesEverywherePtrs[treeCounter]->intact && (allTreesEverywherePtrs[treeCounter]->type == 1)) 
-				    addScore(BUILDING, pproj->mine);
-
-				allTreesEverywherePtrs[treeCounter]->intact = 0;
-				}
+				hitTree(allTreesEverywherePtrs[treeCounter], pproj->mine, weaponForce(pproj->mine));
 			    
 			    if (((pproj->type == PROJTANK) || (pproj->type == PROJROCKET)) && (allTreesEverywhere[treeCounter].type == 0))
 				allTreesEverywherePtrs[treeCounter]->intact = 0;

@@ -81,3 +81,6 @@ monsters.o: monsters.c
 
 keys.o: keys.c
 	$(CC) -c keys.c -o keys.o $(CFLAGS)
+
+city.o: city.c
+	$(CC) -c city.c -o city.o $(CFLAGS)

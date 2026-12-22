@@ -130,6 +130,13 @@ static int waveReaches(float x, float z)
     return(angle <= wave.halfAngle);
 }
 
+/* the special attacks destroy a building at once */
+
+int weaponForce(struct monsterInfo * m)
+{
+    return(((m == &Googelon) && (powerTime > 0)) ? 3 : 1);
+}
+
 static void hitTank(struct tank * t, int damage)
 {
     int points = 0;
@@ -181,11 +188,7 @@ static void updateWave(void)
     for (tree = treelist->next; tree != NULL; tree = tree->next)
 	if (tree->intact && ((tree->type == 0) || (tree->type == 1)) &&
 	    (tree->treeshape != 33) && waveReaches(tree->x, tree->z))
-	    {
-	    if (tree->type == 1)
-		addScore(BUILDING, &Googelon);
-	    tree->intact = 0;
-	    }
+	    hitTree(tree, &Googelon, 3);
 
     for (target = targets->next; target != NULL; target = target->next)
 	if (!target->monster.monsterIsDead && waveReaches(target->x, target->z))

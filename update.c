@@ -668,11 +668,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
 	if ((tankz >= 0) && (tankz <= (beamz + 0.2)) &&
 	    (fabs(tankx) < 0.4) && (fabs(tanky) < height))
-		{
-		if ((ttree->intact) && (ttree->type == 1))
-		    addScore(BUILDING, m);
-		ttree->intact = 0;
-		}
+		hitTree(ttree, m, 1);
 	}
     }
 

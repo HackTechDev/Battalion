@@ -279,6 +279,12 @@ static void run(char * line)
 	    if (t->type == 1)
 		t->intact = 0;
 	}
+    else if (!strcmp(cmd, "hit"))	/* hit <shape> <force>: every building of this shape */
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if ((t->type == 1) && (t->treeshape == atoi(a)))
+		hitTree(t, &Googelon, atoi(b));
+	}
     else if (!strcmp(cmd, "boss"))	/* boss <x> <z>: move it */
 	{
 	for (tank = tanklist->next; tank != NULL; tank = tank->next)

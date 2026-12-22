@@ -37,7 +37,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **16. Nouveau monstre** : Mekagon, un robot géant avec un rayon et des missiles (touche `0`).
 - [ ] **39. Civils et circulation** : des voitures et des passants qui fuient, des trains.
 - [ ] **40. Réactions en chaîne** : les réservoirs et les centrales explosent et endommagent leurs voisins.
-- [ ] **41. Bâtiments abîmés** : plusieurs états visibles avant l'effondrement.
+- [x] **41. Bâtiments abîmés** : plusieurs états visibles avant l'effondrement.
 - [ ] **42. Nouveau monstre** : une araignée géante.
 - [ ] **43. Ville du jour** : une ville tirée au sort à partir de la date, la même pour tous.
 

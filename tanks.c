@@ -466,6 +466,8 @@ if ((!netUp) || (newtype == MASERTANK))
 					temptree->treeshape	= 33;
 					temptree->y		= PLANEY;
 					temptree->deathCount	= 0;	    
+					temptree->wounds = 0;
+					temptree->lastHit = 0;
 					temptree->death2	= -1;	    
 					temptree->intact	= 1;	    
 					temptree->height	= buildingHeight(temptree->type, temptree->treeshape);

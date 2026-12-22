@@ -212,6 +212,13 @@ void smokeBuilding(float x, float z, float height)
 
 /* a vehicle burns */
 
+/* a damaged building smokes, always from the same place */
+
+void smokeWound(float x, float z, int number)
+{
+    addPuff(x + 0.15 * sin(number), PLANEY + 0.5, z + 0.15 * cos(number), 0.004, 0.02, 0.16, 0.2, 40);
+}
+
 void smokeTank(float x, float y, float z, int big)
 {
     int i;

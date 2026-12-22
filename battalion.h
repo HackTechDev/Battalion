@@ -439,6 +439,8 @@ struct tree
 	char type; 
 	char treeshape; 
 	char intact;		    /* is structure intact? */
+	char wounds;		    /* hits received by a building */
+	int  lastHit;		    /* step of the last one, see city.c */
 	};
 
 struct tank
@@ -811,6 +813,12 @@ int  startPower(void);
 int  getWave(float, float *, float *, float *, float *, float *);
 void forgetPlaces(void);
 
+int  buildingStrength(int shape);
+void hitTree(struct tree * t, struct monsterInfo * m, int force);
+void updateCity(void);
+int  weaponForce(struct monsterInfo * m);
+
+
 enum item { ITEMENERGIZER, ITEMSPEED, ITEMSHIELD, NUMITEMS };
 
 void  addItem(float x, float z, int type);
@@ -835,6 +843,7 @@ void smokeBuilding(float x, float z, float height);
 void smokeTank(float x, float y, float z, int big);
 void shakeCamera(float blend);
 void forgetEffects(void);
+void smokeWound(float x, float z, int number);
 void updateEffects(void);
 void drawSmoke(float scrollX, float scrollZ, float blend);
 
