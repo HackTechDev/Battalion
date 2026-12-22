@@ -775,6 +775,16 @@ void controlsKey(int key);
 void controlsMove(int change);
 void saveSettings(void);
 
+/****************************************************
+ * powers.c
+ * what makes the player's monster stronger
+ ****************************************************/
+
+int  comboFactor(void);
+int  comboPoints(int points);
+void resetPowers(void);
+void updatePowers(void);
+
 /*******************************
  * net.c
  * holds the network primitives

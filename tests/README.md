@@ -22,6 +22,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `show variable` | L'écrit dans le résultat |
 | `city n` | Charge une ville, la première étant 0 |
 | `raze` | Détruit tous les bâtiments |
+| `points type` | Compte des points, comme si le joueur venait de détruire une cible |
 | `rival monstre x z` | Ajoute un monstre rival immobile |
 | `window largeur hauteur` | Change la taille de la fenêtre |
 | `picture nom` | Enregistre l'image dans `nom.ppm` |

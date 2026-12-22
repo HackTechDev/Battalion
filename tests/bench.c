@@ -73,6 +73,11 @@ static double moved(void)
     return(fabs(globalxshift) + fabs(globalzshift));
 }
 
+static double comboNow(void)
+{
+    return(comboFactor());
+}
+
 static const struct
     {
     const char * name;
@@ -228,6 +233,8 @@ static void run(char * line)
 	    if (t->type == 1)
 		t->intact = 0;
 	}
+    else if (!strcmp(cmd, "points"))	/* as if the player had destroyed this */
+	addScore(atoi(a), &Googelon);
     else if (!strcmp(cmd, "rival"))	/* rival <monster> <x> <z> */
 	{
 	addRandomTarget();

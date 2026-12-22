@@ -127,6 +127,8 @@ Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé p
 
 Un bâtiment détruit rapporte **50 points**, bien plus qu'un véhicule.
 
+Enchaînez les destructions sans laisser passer plus de 2 secondes : toutes les 4 cibles détruites, les suivantes valent double, triple, puis jusqu'à **5 fois** leurs points. Le multiplicateur s'affiche en jaune sous le nombre de bâtiments.
+
 Les trois meilleurs scores de chaque monstre sont enregistrés à la fin de la partie : mort de votre monstre, victoire ou sortie du jeu.
 
 ## Conseils

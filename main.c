@@ -2331,6 +2331,7 @@ void setPlayConditions()
 	    buildingBoomSoFarCounter = 0;
 
     Googelon = resetMonsterParameters(Googelon);
+    resetPowers();
 
     rememberStep();
     
@@ -2437,6 +2438,8 @@ void addRandomTarget()
 
 void addScore(int tank, struct monsterInfo * m)
 { 
+    int before = (m != NULL) ? m->monsterScore : 0;
+
     switch(tank){
 	case TANK:	killtanks += 1;
 			if (m!= NULL)
@@ -2504,6 +2507,10 @@ void addScore(int tank, struct monsterInfo * m)
 	default:	showError("Bogus Score! (addScore)");
 			break;
 	}
+
+    /* wounds are not enough for a combo */
+    if ((m == &Googelon) && ((tank == BUILDING) || (tank < MONSTER)))
+	m->monsterScore += comboPoints(m->monsterScore - before);
  }	    
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -6608,7 +6615,10 @@ static void stepGame(void)
                      buildingBoomThisFrameCounter, buildingBoomThisFrame);
 #endif
              if (!paused)
+             {
 	             doUpdate();
+	             updatePowers();
+             }
              
              /*************************************************/
              /* rotate the plane in demo mode omniscient view */

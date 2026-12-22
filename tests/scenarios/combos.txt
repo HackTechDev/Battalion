@@ -1,0 +1,18 @@
+# 99 = bâtiment (50 points), 101 = blessure d'un héros
+5 press 6
+10 points 99
+10 points 99
+10 points 99
+10 check score = 150
+10 check combo = 1
+11 points 99
+11 check combo = 2
+11 check score = 250
+12 points 101
+12 check score = 255
+13 picture combo
+40 points 99
+40 check score = 355
+# le combo est perdu après deux secondes
+95 check combo = 1
+96 end

@@ -54,3 +54,6 @@ tgaload.o: tgaload.c
 
 settings.o: settings.c
 	$(CC) -c settings.c -o settings.o $(CFLAGS)
+
+powers.o: powers.c
+	$(CC) -c powers.c -o powers.o $(CFLAGS)

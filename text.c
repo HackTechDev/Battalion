@@ -100,6 +100,38 @@ void initFonts(void)
     }
  
 
+/* draw the background of a box, in the units of the text */
+
+static void drawBox(float left, float right, float bottom, float top, int detail)
+{
+    glPushAttrib(GL_POLYGON_BIT);
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+
+    glColor4fv(colorbrown);
+
+    if (detail > 0)
+	glEnable(GL_BLEND);
+
+    /* the box is nearer than the text: it needs smaller coordinates */
+    glBegin(GL_QUADS);
+	glVertex3f(left  * BOXSCALE, top    * BOXSCALE, BOXDEPTH);
+	glVertex3f(left  * BOXSCALE, bottom * BOXSCALE, BOXDEPTH);
+	glVertex3f(right * BOXSCALE, bottom * BOXSCALE, BOXDEPTH);
+	glVertex3f(right * BOXSCALE, top    * BOXSCALE, BOXDEPTH);
+    glEnd();
+
+    glDisable(GL_BLEND);
+    glPopAttrib();
+}
+
+static void drawTextAt(float x, float y, char * text)
+{
+    glPushMatrix();
+	glTranslatef(x, y, 0);
+	DrawStr(strokeBase, text);
+    glPopMatrix();
+}
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw status display (energy and score)                        */
@@ -259,6 +291,18 @@ static float energyBar[4][3] = {
 	    glTranslatef(1.8,  3.8,  0);
 	    DrawStr(strokeBase, textline);
 	glPopMatrix();
+	}
+
+    /**********************************************/
+    /* print out the factor of the current combo  */
+    /**********************************************/
+
+    if ((buildings >= 0) && (comboFactor() > 1))
+	{
+	glColor3fv(coloryellow);
+	sprintf(textline, "%s x%d", str_combo, comboFactor());
+	drawTextAt(1.8, 3.25, textline);
+	glColor3fv(colorwhite);
 	}
 
     /****************************/
@@ -594,38 +638,6 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
     }
     
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
-
-/* draw the background of a box, in the units of the text */
-
-static void drawBox(float left, float right, float bottom, float top, int detail)
-{
-    glPushAttrib(GL_POLYGON_BIT);
-    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-
-    glColor4fv(colorbrown);
-
-    if (detail > 0)
-	glEnable(GL_BLEND);
-
-    /* the box is nearer than the text: it needs smaller coordinates */
-    glBegin(GL_QUADS);
-	glVertex3f(left  * BOXSCALE, top    * BOXSCALE, BOXDEPTH);
-	glVertex3f(left  * BOXSCALE, bottom * BOXSCALE, BOXDEPTH);
-	glVertex3f(right * BOXSCALE, bottom * BOXSCALE, BOXDEPTH);
-	glVertex3f(right * BOXSCALE, top    * BOXSCALE, BOXDEPTH);
-    glEnd();
-
-    glDisable(GL_BLEND);
-    glPopAttrib();
-}
-
-static void drawTextAt(float x, float y, char * text)
-{
-    glPushMatrix();
-	glTranslatef(x, y, 0);
-	DrawStr(strokeBase, text);
-    glPopMatrix();
-}
 
 /* draw one or two centered lines of text in a box; line2 may be NULL */
 
