@@ -20,11 +20,13 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | Kasperville | 57 |
 | Andyville | 95 |
 | Garden-City | 63 |
+| Port-Vapeur | 99 |
+| Monstropolis | 136 |
 
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
-- Chaque ville rasée rend **50 points d'énergie** et rapporte un bonus : 500 points pour la première, 1000 pour la deuxième, 1500 pour la troisième.
+- Chaque ville rasée rend **50 points d'énergie** et rapporte un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 2500 pour la cinquième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
-- Garden-City est la dernière ville : une fois rasée, vous avez gagné.
+- Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
 
 ## Commandes

@@ -1,0 +1,30 @@
+-6	24	0
+-3	24	0
+0	24	0
+3	24	0
+6	24	0
+-4	30	7
+0	30	7
+4	30	7
+26	-4	1
+26	0	1
+-26	4	1
+-14	-26	2
+-8	-28	2
+8	-28	2
+14	-26	2
+20	20	4
+
+0	0	0
+
+line of all 0s ends the actual data
+
+tank		0
+maser tank	1
+helicopter	2
+mechagoogelon	3
+hunter		4
+hero		5
+airplane	6
+launcher	7
+fighter		8

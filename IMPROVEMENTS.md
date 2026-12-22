@@ -19,7 +19,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 
 ## Contenu
 
-- [ ] **10. Nouvelles villes** : de simples fichiers texte dans `battalion.data/data/`, sans code à modifier.
+- [x] **10. Nouvelles villes** : de simples fichiers texte dans `battalion.data/data/`, sans code à modifier.
 - [x] **11. Version française** : ajouter un bloc dans `language.h` et les lettres accentuées dans la police.
 
 ## Technique
