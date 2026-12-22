@@ -923,6 +923,28 @@ GLuint makeSimpleTail()
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw Googelon's small arms, stretched forward, and their claws */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+void drawArms()
+    {
+    int side, claw;
+    float x;
+
+    for (side = -1; side <= 1; side += 2)
+	{
+	x = side * 0.215;
+
+	makercube(x, PLANEY+0.90, 0.03,  0.065, 0.08, 0.07, colorred);
+	makercube(x, PLANEY+0.80, 0.15,  0.05,  0.045, 0.15, colorred);
+
+	for (claw = -1; claw <= 1; claw++)
+	    makercube(x + claw * 0.033, PLANEY+0.79, 0.33,  0.012, 0.018, 0.035, colorwhite);
+	}
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create object for an Googelon's body                          */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
@@ -935,6 +957,7 @@ GLuint makeBody()
     
     makercube(     0.0, PLANEY+0.5, 0.0,  0.2,  0.3, 0.2,  colorred);
     makercubenobtm(0.0, PLANEY+0.9, 0.0,  0.15, 0.2, 0.15, colorred);
+    drawArms();
    
     glEndList();
     return(O);

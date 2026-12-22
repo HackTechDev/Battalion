@@ -744,6 +744,7 @@ void drawSimpleMonster(struct monsterInfo monster, int counter,
 
 	makercubeTopBack(0.0, PLANEY+0.5, 0.0,  0.2,  0.3, 0.2,  colorred);
 	makercubeTopBack(0.0, PLANEY+0.9, 0.0,  0.15, 0.2, 0.15, colorred);
+	drawArms();
     
 	/***********************/
 	/* legs, feet and toes */

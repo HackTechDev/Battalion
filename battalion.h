@@ -874,6 +874,7 @@ GLuint makeTail(void);
 GLuint makeSimpleHead(void);
 GLuint makeSimpleTail(void);
 GLuint makeBody(void);
+void drawArms(void);
 
 GLuint makeFlutterHead(void);
 GLuint makeFlutterShadow(void);
