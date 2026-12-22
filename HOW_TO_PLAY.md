@@ -17,13 +17,13 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 
 Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 
-| Ville | Bâtiments |
-|---|---|
-| Kasperville | 57 |
-| Andyville | 95 |
-| Garden-City | 63 |
-| Port-Vapeur | 99 |
-| Monstropolis | 136 |
+| Ville | Bâtiments | Heure et météo |
+|---|---|---|
+| Kasperville | 57 | Jour |
+| Andyville | 95 | Coucher de soleil |
+| Garden-City | 63 | Pluie |
+| Port-Vapeur | 99 | Neige |
+| Monstropolis | 136 | Nuit |
 
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
 - Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.

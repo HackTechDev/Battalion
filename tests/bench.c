@@ -82,6 +82,11 @@ static double moved(void)
     return(fabs(globalxshift) + fabs(globalzshift));
 }
 
+static double skyNow(void)
+{
+    return(currentSky());
+}
+
 static double bossNow(void)
 {
     return(bossHealth());

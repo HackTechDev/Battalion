@@ -7,7 +7,8 @@ Exemples, depuis la racine du dépôt :
     tools/makeCity.py metropolis --number 4  (la ville Monstropolis)
 
 Il reste ensuite à ajouter le nom de la ville, sans espace, dans
-battalion.data/data/battalion.levels, et à augmenter le nombre au début.
+battalion.data/data/battalion.levels, et à augmenter le nombre au début. L'heure et la météo se choisissent dans
+battalion.data/data/battalion.skies.
 """
 import argparse
 import math

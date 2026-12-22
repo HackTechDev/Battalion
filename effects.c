@@ -1,7 +1,7 @@
 /*
  * effects.c
  * what is only drawn to help or please the player: the mini-map,
- * the smoke and the trembling of the ground
+ * the smoke, the trembling of the ground and the weather
  */
 
 #include "battalion.h"
@@ -11,6 +11,8 @@ extern struct tree * treelist;
 extern struct targetInfo * targets;
 extern struct monsterInfo Googelon;
 extern float globalxshift, globalzshift;
+extern int lod, viewW, viewH;
+extern char dataPath[];
 extern float colorwhite[], coloryellow[];
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -145,6 +147,7 @@ static struct
     } puffs[MAXPUFFS];
 
 static int nextPuff;
+static int weatherTime;		/* in steps: the rain stops with the game */
 
 static void addPuff(float x, float y, float z, float spread, float rise, float size, float grey, int life)
 {
@@ -248,6 +251,7 @@ void updateEffects(void)
 		puffs[i].life = 0;
 	    }
 
+    weatherTime += 1;
     shakeAge += 1;
     shake -= 1.0 / SHAKETIME;
     if (shake < 0)
@@ -299,4 +303,146 @@ void drawSmoke(float scrollX, float scrollZ, float blend)
 	}
 
     glPopAttrib();
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* hour and weather of the city                                     */
+
+enum weather { WEATHERNONE, WEATHERRAIN, WEATHERSNOW };
+
+static const struct
+    {
+    const char * name;
+    float sky[4];		/* also the color of the fog */
+    float light[4];		/* laid over the image */
+    int weather;
+    } skies[] = {
+	{"day",	    {0.8,  0.8,  1.0,  1}, {0,	 0,   0,    0},	   WEATHERNONE},
+	{"sunset",  {0.98, 0.6,  0.42, 1}, {1.0, 0.35, 0.1, 0.17}, WEATHERNONE},
+	{"night",   {0.1,  0.12, 0.28, 1}, {0,	 0,   0.15, 0.45}, WEATHERNONE},
+	{"rain",    {0.5,  0.54, 0.6,  1}, {0.2, 0.25, 0.35, 0.25}, WEATHERRAIN},
+	{"snow",    {0.84, 0.86, 0.9,  1}, {0.9, 0.92, 1,   0.1},  WEATHERSNOW},
+	{NULL}};
+
+static int sky;
+
+int currentSky(void)
+{
+    return(sky);
+}
+
+/* find the sky of a city, the first one being 0 */
+
+void loadSky(int level)
+{
+    char path[MAXPATH + 32], word[32];
+    FILE * f;
+    int i;
+
+    sky = 0;
+
+    snprintf(path, sizeof(path), "%s%s", dataPath, SKYFILE);
+    f = fopen(path, "r");
+    if (f == NULL)
+	return;
+
+    for (i = 0; i <= level; i++)
+	if (fscanf(f, "%31s", word) != 1)
+	    word[0] = '\0';
+    fclose(f);
+
+    for (i = 0; skies[i].name != NULL; i++)
+	if (strcmp(word, skies[i].name) == 0)
+	    sky = i;
+}
+
+/* called before clearing the image; the vector mode always has day */
+
+void paintSky(void)
+{
+    const float * color = skies[(lod == -1) ? 0 : sky].sky;
+
+    glClearColor(color[0], color[1], color[2], 1);
+    glFogfv(GL_FOG_COLOR, color);
+}
+
+int groundIsWhite(void)
+{
+    return((lod != -1) && (skies[sky].weather == WEATHERSNOW));
+}
+
+/* a number from 0 to 1, always the same for a given drop */
+
+static float dropValue(int i, int which)
+{
+    float v = sin(i * 12.9898 + which * 78.233) * 43758.5453;
+
+    return(v - floor(v));
+}
+
+/* light and weather, in front of the world and behind the texts */
+
+void drawWeather(float blend)
+{
+    float time = weatherTime + blend;
+    float aspect = (float) viewW / viewH;
+    float width = 5.4 * ((aspect > 1) ? aspect : 1);
+    float height = 5.4 * ((aspect < 1) ? 1 / aspect : 1);
+    float x, y, speed;
+    int i, drops, weather = skies[sky].weather;
+
+    if ((lod == -1) || (sky == 0))
+	return;
+
+    glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_LINE_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glEnable(GL_BLEND);
+
+    glColor4fv(skies[sky].light);
+    glRectf(-width, -height, width, height);
+
+    drops = (lod == 0) ? 80 : 220;
+
+    if (weather == WEATHERRAIN)
+	{
+	glLineWidth(1.01);
+	glColor4f(0.8, 0.85, 1, 0.4);
+	glBegin(GL_LINES);
+	for (i = 0; i < drops; i++)
+	    {
+	    speed = 0.05 + 0.03 * dropValue(i, 1);
+	    y = dropValue(i, 2) - fmod(time * speed, 1);
+	    if (y < 0)
+		y += 1;
+	    x = (dropValue(i, 3) * 2.2 - 1.1) * width + y * 0.6;
+	    y = (y * 2.2 - 1.1) * height;
+	    glVertex2f(x, y);
+	    glVertex2f(x + 0.04, y + 0.45);
+	    }
+	glEnd();
+	}
+    else if (weather == WEATHERSNOW)
+	{
+	glColor4f(1, 1, 1, 0.8);
+	glBegin(GL_QUADS);
+	for (i = 0; i < drops; i++)
+	    {
+	    speed = 0.005 + 0.004 * dropValue(i, 1);
+	    y = dropValue(i, 2) - fmod(time * speed, 1);
+	    if (y < 0)
+		y += 1;
+	    x = (dropValue(i, 3) * 2.2 - 1.1) * width + sin(time * 0.05 + i) * 0.2;
+	    y = (y * 2.2 - 1.1) * height;
+	    speed = 0.02 + 0.025 * dropValue(i, 4);
+	    glVertex2f(x - speed, y);
+	    glVertex2f(x, y - speed);
+	    glVertex2f(x + speed, y);
+	    glVertex2f(x, y + speed);
+	    }
+	glEnd();
+	}
+
+    glPopAttrib();
+    glColor3f(1, 1, 1);
 }

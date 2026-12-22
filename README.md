@@ -85,14 +85,14 @@ Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se dépla
 | Variable d'environnement | Rôle |
 |---|---|
 | `BATTALIONDATADIR` | Dossier des données (par défaut `./battalion.data/`) ; les sons sont toujours lus dans `./battalion.data/` |
-| `BATTALIONSCOREDIR` | Dossier du fichier de scores `battalion_hiscore` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
+| `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore` et `battalion_survival` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
 | `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
 
 Deux villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, et Monstropolis, une métropole en damier.
 
 Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
 
-Les réglages (son, musique, détail, difficulté, ville de départ, mode et touches) sont enregistrés dans `~/.config/battalion/settings`, ou dans `$XDG_CONFIG_HOME/battalion/`.
+Les réglages (son, musique, détail, difficulté, ville de départ, mode, mini-carte et touches) sont enregistrés dans `~/.config/battalion/settings`, ou dans `$XDG_CONFIG_HOME/battalion/`.
 
 Les villes sont décrites par des fichiers texte dans `battalion.data/data/`. Leur format est expliqué à la fin de chaque fichier.
 

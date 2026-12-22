@@ -33,7 +33,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 ## Image et confort
 
 - [x] **24. Mini-carte** : les bâtiments restants et les ennemis, dans un coin de l'écran.
-- [ ] **25. Heure et météo** : nuit, coucher de soleil, pluie ou neige selon la ville.
+- [x] **25. Heure et météo** : nuit, coucher de soleil, pluie ou neige selon la ville.
 - [x] **26. Destruction plus spectaculaire** : fumée, débris et tremblement de l'écran.
 - [x] **27. Animation des bras** : Googelon et Mekagon les bougent en marchant et en attaquant.
 - [x] **28. Réglages mémorisés** : son, musique, détail et difficulté.

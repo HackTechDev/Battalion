@@ -1266,6 +1266,7 @@ void loadLevel(int level)
     bossState = bossBonus = bossCount = 0;
     forgetPlaces();
     forgetEffects();
+    loadSky(level);
 
     /* do not blend with the previous city */
     rememberStep();
@@ -1865,6 +1866,7 @@ void doDrawing (int eyeball)
     GLenum glErrorVal;
     GLint tmp[4];
     float waveX, waveZ, waveRadius, waveDirection, waveAngle;
+    float still = paused ? 1 : blend;	/* for what does not move during a pause */
     struct targetInfo * temptarget;
 
     /***********************/
@@ -1936,7 +1938,7 @@ void doDrawing (int eyeball)
     glDisable(GL_DEPTH_TEST);
 
     drawBattlefield(roadSystem, globalxshift + scrollX, globalzshift + scrollZ, lod,
-		itsChristmas, view);
+		itsChristmas || groundIsWhite(), view);
 
     if (lod != -1)   
 	glEnable(GL_DEPTH_TEST);
@@ -2019,7 +2021,7 @@ void doDrawing (int eyeball)
     /* draw the special attack        */
     /**********************************/
 
-    if (getWave(blend, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
+    if (getWave(still, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
 	drawWave(waveX + scrollX, waveZ + scrollZ, waveRadius, waveDirection, waveAngle, lod);
 
     /*************************************************/
@@ -2081,7 +2083,7 @@ void doDrawing (int eyeball)
 
     /* smoke is transparent: it comes after everything else */
     if (lod >= 1)
-	drawSmoke(scrollX, scrollZ, blend);
+	drawSmoke(scrollX, scrollZ, still);
 
     glDisable(GL_FOG);
 
@@ -2115,6 +2117,8 @@ void doDrawing (int eyeball)
 
 		    break;
 	    }
+
+	drawWeather(still);
 
 	textLineWidth = (viewR-viewL) / 300.0;
 	if (textLineWidth < 1)
@@ -6060,7 +6064,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 static void doDisplay(void)
 {
     blendStep();
-
+    paintSky();
 
     if (!mode3D)
 	{	

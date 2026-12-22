@@ -63,6 +63,14 @@ Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `mak
 
 Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `main.c` (drawing, weapons of the player and of the rivals, autopilot, scores, key), and the menus, scores and summary in `text.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
+**Campaign and survival**: `survival` and `startCity` are the choices of the menu, `survivalGame` is the mode of the current game. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
+
+**Player's powers (`powers.c`)**: combos, special attacks, items. Their places are stored relative to the ground (local position minus `globalxshift`/`globalzshift`), so they do not have to be scrolled. `addScore()` feeds the combo and the gauge.
+
+**Effects (`effects.c`)**: mini-map, smoke, camera shake, sky and weather. Drawn only: they never change the game. They use the same ground-relative places.
+
+**Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and `str_actions` in the three languages, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes.
+
 **Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`.
 
 **Text**: user-visible strings live in `language.h`, in one block per language (Spanish, French, English); add new ones to all three. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.
@@ -71,4 +79,6 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 `battalion.data/data/battalion.levels` holds the number of levels, then one name per line (no spaces: read with `%s`). `loadLevel(n)` reads `roadNN.data`, `treeNN.data` and `tankNN.data`, with `NN` starting at `00`. The versions without a number are not loaded.
 
-Each file is a list of numeric rows ended by a row of zeros; everything after that is ignored and documents the format and type codes. A level is won when every `type 1` entry (building) in the tree file is destroyed.
+Each file is a list of numeric rows ended by a row of zeros; everything after that is ignored and documents the format and type codes. `battalion.skies` gives the hour and weather of each city. `tools/makeCity.py` generates city files.
+
+A level is won when every `type 1` entry (building) in the tree file is destroyed (then the boss, in a campaign).

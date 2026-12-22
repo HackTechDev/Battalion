@@ -820,6 +820,14 @@ void forgetEffects(void);
 void updateEffects(void);
 void drawSmoke(float scrollX, float scrollZ, float blend);
 
+#define SKYFILE "data/battalion.skies"
+
+int  currentSky(void);
+void loadSky(int level);
+void paintSky(void);
+int  groundIsWhite(void);
+void drawWeather(float blend);
+
 /*******************************
  * net.c
  * holds the network primitives
