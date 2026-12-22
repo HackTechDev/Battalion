@@ -37,6 +37,12 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 - Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
 
+### Effets de la météo
+
+- **Pluie** : les incendies s'éteignent bien plus vite, et les flammes de la Vapeur durent un peu moins longtemps.
+- **Neige** : les chars, les lance-missiles et les masers roulent un tiers moins vite.
+- **Nuit** : les véhicules ne vous voient qu'aux deux tiers de leur portée habituelle, tant que vous ne tirez pas. Un tir vous trahit pendant deux secondes. Les boss ne sont pas concernés.
+
 ### Mode survie
 
 La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, avec le même bonus de 500 points et les 50 points d'énergie. Toutes les 30 secondes, une vague de renforts arrive. Chacune est plus grosse que la précédente, et les ennemis tirent plus vite et plus juste. Les scores ont leur propre classement.

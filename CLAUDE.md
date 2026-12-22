@@ -86,6 +86,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Alert (`alert.c`)**: `addScore()` calls `raiseAlert()`; the stars change the arrivals (`alertArrival()`) and which vehicles can come (`armyAge()`, instead of `danger()`, which still rules their accuracy and fire rate). Nothing changes in demo mode.
 
+**Climate (`climate.c`)**: what the sky of the city changes in the rules (speed on snow, sight at night, fires in the rain).
+
 **Damage**: what the army or a debris takes from a monster goes through `woundOf()` (`update.c`), which holds the resistance of each one.
 
 **Look of the evolution (`growth.c`)**: drawn only; a new monster needs a line in `places[]`.

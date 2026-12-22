@@ -120,3 +120,6 @@ growth.o: growth.c
 
 alert.o: alert.c
 	$(CC) -c alert.c -o alert.o $(CFLAGS)
+
+climate.o: climate.c
+	$(CC) -c climate.c -o climate.o $(CFLAGS)

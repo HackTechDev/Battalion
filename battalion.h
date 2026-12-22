@@ -939,6 +939,15 @@ int  medalPoints(void);
 /* energy lost by a monster for a hit of the army or of a debris, see update.c */
 float woundOf(struct monsterInfo * m, float energy);
 
+/* effects of the weather on the game, see climate.c; same order as skies[] */
+enum sky { SKYDAY, SKYSUNSET, SKYNIGHT, SKYRAIN, SKYSNOW };
+
+void  resetClimate(void);
+void  updateClimate(void);
+float climateSpeed(int type);
+float sightRange(struct tank * t, struct monsterInfo * m);
+float rainOnFire(struct monsterInfo * owner);
+
 /* the alert of the army, see alert.c */
 #define MAXALERT 5
 

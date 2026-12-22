@@ -264,6 +264,8 @@ void updateProjectiles()
 	    /* update projectile position     */
 	    /**********************************/
 
+	    if (pproj->type == PROJFIRE)
+		pproj->y -= rainOnFire(pproj->mine);
 	    px = pproj->x += pproj->xv;
 	    py = pproj->y += pproj->yv;
 	    pz = pproj->z += pproj->zv;

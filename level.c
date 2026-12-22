@@ -277,6 +277,7 @@ void loadLevel(int level)
     forgetBlasts();
     forgetMelee();
     resetAlert();
+    resetClimate();
     startTraffic(level);
     forgetThrow();
     startObjectives(buildingsToDestroy);

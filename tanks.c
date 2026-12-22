@@ -684,7 +684,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 
 	if ((ttank->strength > 0) && moveBoss(ttank))
 	    ;
-	else if ((ttank->rad > ttank->finalR) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
+	else if ((ttank->rad > ttank->finalR) || (ttank->rad > 0.9 * sightRange(ttank, nearestMonster)) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
     {
 
 	    /**********************************/
@@ -698,7 +698,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 
 	    if (!blocked)
 		{
-		    Vplane = ttank->speed;
+		    Vplane = ttank->speed * climateSpeed(tanktype);
 	    
 		    ttank->walking += 1;
 	    
@@ -717,7 +717,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
   
 #ifdef SOUND
     /* once the monster is dead removes the beam sound */
-    if ( ( nearestMonster->monsterIsDead == 1) || (ttank->rad > ttank->range) || (ttank->rad < ttank->minrange))
+    if ( ( nearestMonster->monsterIsDead == 1) || (ttank->rad > sightRange(ttank, nearestMonster)) || (ttank->rad < ttank->minrange))
 	{
          switch(tanktype)
          {
@@ -752,7 +752,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	}
 #endif
 	
-	if ((!dead) && (nearestMonster->monsterIsDead != 1) && (ttank->rad <= ttank->range) && (ttank->rad >= ttank->minrange))
+	if ((!dead) && (nearestMonster->monsterIsDead != 1) && (ttank->rad <= sightRange(ttank, nearestMonster)) && (ttank->rad >= ttank->minrange))
 	{
 	/**********************************/
 	/* mechaGoogelon firing           */

@@ -41,3 +41,6 @@
 {"uprange", &upgrades[UPRANGE]},
 {"upgauge", &upgrades[UPGAUGE]},
 {"alert", NULL, NULL, alertNow},
+{"lastdistance", NULL, NULL, lastDistance},
+{"lastsight", NULL, NULL, lastSight},
+{"flames", NULL, NULL, fireCount},

@@ -1,0 +1,35 @@
+# De jour : le char avance à pleine vitesse et voit à 6 pas
+3 press 6
+4 set tutorial 0
+5 army 0 0 25
+5 show lastdistance
+6 check lastsight = 6
+45 show lastdistance
+45 check lastdistance < 23.3
+# Neige : un tiers de moins
+50 city 3
+55 army 0 0 25
+90 show lastdistance
+90 check lastdistance > 24.2
+90 check lastdistance < 24.7
+# Nuit : la vue est plus courte, sauf après un tir
+100 city 4
+105 army 0 0 25
+106 check lastsight < 4
+107 press x
+109 release x
+111 check lastsight = 6
+165 set energy 100
+175 check lastsight < 4
+# Pluie : les incendies s'éteignent
+180 city 0
+182 raze
+190 show flames
+230 show flames
+230 check flames > 20
+240 city 2
+242 raze
+250 show flames
+290 show flames
+290 check flames < 20
+291 end

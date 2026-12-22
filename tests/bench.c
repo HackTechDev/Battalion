@@ -23,6 +23,7 @@ extern struct score G[3];
 extern struct tree * treelist;
 extern struct targetInfo * targets;
 extern struct tank * tanklist;
+extern struct projectile * projectFlight;
 extern float globalxshift, globalzshift;
 
 void loadLevel(int);
@@ -71,6 +72,28 @@ static double rivalCount(void)
 static double rivalEnergy(void)
 {
     return(targets->next ? targets->next->monster.energyRemaining : -1);
+}
+
+/* distance of the last vehicle, and how far it sees; the flames */
+
+static double lastDistance(void)
+{
+    return(tanklist->next ? hypot(tanklist->next->x, tanklist->next->z) : -1);
+}
+
+static double lastSight(void)
+{
+    return(tanklist->next ? sightRange(tanklist->next, &Googelon) : -1);
+}
+
+static double fireCount(void)
+{
+    struct projectile * p;
+    int n = 0;
+
+    for (p = projectFlight->next; p != NULL; p = p->next)
+	n += (p->type == PROJFIRE);
+    return(n);
 }
 
 /* has the player already wounded the last rival? */
@@ -389,6 +412,8 @@ static void run(char * line)
 	treelist->next = t;
 	buildingsToDestroy += 1;
 	}
+    else if (!strcmp(cmd, "army"))	/* army <type> <x> <z>: a vehicle which attacks */
+	addNewTank(targets, atof(b), atof(c), atoi(a), tanklist, treelist, mainCounter, firingDelay, &Googelon);
     else if (!strcmp(cmd, "tank"))	/* tank <type> <x> <z>: a vehicle which does not move */
 	{
 	addNewTank(targets, atof(b), atof(c), atoi(a), tanklist, treelist, mainCounter, firingDelay, &Googelon);

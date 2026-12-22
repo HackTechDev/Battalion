@@ -1091,6 +1091,7 @@ static void stepGame(void)
 	             updatePowers();
 	             updateDuo();
 	             updateAlert();
+	             updateClimate();
 	             updateMelee();
 	             updateTutorial();
 	             updateThrow();
