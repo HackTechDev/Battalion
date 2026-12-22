@@ -812,7 +812,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 
 #endif		
 		
-		nearestMonster->energyRemaining -= 0.5;
+		nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.5);
 		}					
 	    }
 
@@ -870,7 +870,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
         }
 #endif
 		
-		nearestMonster->energyRemaining -= 0.5;
+		nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.5);
 		}			
 	    }
 	    	    
@@ -1021,7 +1021,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 		    {
 		    maserOn = 1;
 
-		    nearestMonster->energyRemaining -= 0.5;
+		    nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.5);
 		    }
 		    
 		if ((ttank->maserCount > 10) && (ttank->maserCount < 30) && (ttank->subtype == 0))
@@ -1030,7 +1030,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 		    yv = ((height - bottom) *0.5 + bottom - ttank->y) / 15;	    
 		    zv = - (ttank->z-centerZ) / 15;
 
-		    addProjectile(ttank->x, ttank->y + 0.5, ttank->z, PROJHERO, xv, yv, zv, accuracy, NULL);
+		    /* only one: a burst of pairs killed any monster at once */
 		    addProjectile(ttank->x, ttank->y + 0.5, ttank->z, PROJHERO, xv, yv, zv, accuracy, NULL);
 		    }
 		}
@@ -1072,7 +1072,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
         ttank->source = 0;
 #endif	    
             }	
-            nearestMonster->energyRemaining -= 0.3;
+            nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.3);
 		}
 	    }	    
 	}
@@ -1085,7 +1085,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	    (ttank->x >= (centerX-width)) && (ttank->z >= (centerZ-width)) &&
 	    (ttank->y <= height) && (ttank->y >= bottom) && (!dead))
 	    {
-	    nearestMonster->energyRemaining -= 0.75;
+	    nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.75);
 
 	    ttank->damage -= 1;
 

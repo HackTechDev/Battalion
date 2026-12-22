@@ -109,6 +109,22 @@ int different(char * first,  char * second)
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* The slow monsters resist better, and the debris go through the Vapour, */
+/* which must touch what it burns. The values come from tests/balance.sh.  */
+
+float woundOf(struct monsterInfo * m, float energy)
+{
+    static const float weakness[NUMMONSTERS] = {
+	0.4,	/* Googelon */
+	0.18,	/* Vapour */
+	0.3,	/* Techs */
+	1.8,	/* Flutter */
+	0.3,	/* Mekagon */
+	1.3};	/* Arachna */
+
+    return(energy * weakness[m->monster]);
+}
+
 struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
     {
     register int i;
@@ -185,8 +201,8 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.regenRate  = 0.1;
 			break;
 			
-	case MEKAGON:	Googelon.speed	    = 0.06;
-			Googelon.xspeed	    = 25;
+	case MEKAGON:	Googelon.speed	    = 0.075;
+			Googelon.xspeed	    = 33;
 			Googelon.moveCost   = 0.1;
 			Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;

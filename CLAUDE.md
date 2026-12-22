@@ -38,7 +38,7 @@ Run from the repository root:
 
 Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). A `battalion_hiscore` in the current directory (ignored by git) is only read, to initialize the user's file on the first run.
 
-`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. There is no linter. `IMPROVEMENTS.md` tracks planned and completed work.
+`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the six monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` tracks planned and completed work.
 
 ## Architecture
 
@@ -85,6 +85,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 **Evolution (`evolution.c`)**: after each city the player chooses an improvement (`choicesLeft` stops the simulation until then). The player's energy is limited by `maxEnergy()`, not `MAXLIFE`; `resetUpgrades()` starts a game.
 
 **Alert (`alert.c`)**: `addScore()` calls `raiseAlert()`; the stars change the arrivals (`alertArrival()`) and which vehicles can come (`armyAge()`, instead of `danger()`, which still rules their accuracy and fire rate). Nothing changes in demo mode.
+
+**Damage**: what the army or a debris takes from a monster goes through `woundOf()` (`update.c`), which holds the resistance of each one.
 
 **Look of the evolution (`growth.c`)**: drawn only; a new monster needs a line in `places[]`.
 

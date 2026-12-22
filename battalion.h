@@ -936,6 +936,9 @@ int  stillUnhurt(void);
 void winMedal(void);
 int  medalPoints(void);
 
+/* energy lost by a monster for a hit of the army or of a debris, see update.c */
+float woundOf(struct monsterInfo * m, float energy);
+
 /* the alert of the army, see alert.c */
 #define MAXALERT 5
 

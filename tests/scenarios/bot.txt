@@ -1,0 +1,6 @@
+# Le joueur simulé de balance.sh rase des immeubles et marque des points
+3 press 9
+4 bot 1
+1000 check buildings < 57
+1000 check score > 100
+1001 end

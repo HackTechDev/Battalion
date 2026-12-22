@@ -198,7 +198,7 @@ void updateProjectiles()
 		    {
 		    if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &Googelon) && !friends(pproj->mine, &Googelon)))
 			{
-			Googelon.energyRemaining -= BLASTPOINTS;
+			Googelon.energyRemaining -= woundOf(&Googelon, BLASTPOINTS);
 			monsterHit = 1;
 			
     /*
@@ -226,7 +226,7 @@ void updateProjectiles()
 			if ((pproj->type != PROJTECHS) || ((pproj->type == PROJTECHS) && (pproj->mine != &(temptarget->monster)) &&
 			     !friends(pproj->mine, &(temptarget->monster))))
 			    {
-			    temptarget->monster.energyRemaining -= BLASTPOINTS;
+			    temptarget->monster.energyRemaining -= woundOf(&temptarget->monster, BLASTPOINTS);
 			    monsterHit = 1;
 
 			    if (pproj->mine == &Googelon)

@@ -84,5 +84,5 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [ ] **32. Installation facile** : paquet `.deb` ou AppImage. La licence demande l'accord de l'auteur pour distribuer une version modifiée.
 - [x] **49. Sauvegarde de la partie** : reprendre une campagne avec son score et son énergie.
 - [x] **50. Découper `main.c`** : il dépasse 6 000 lignes.
-- [ ] **69. Équilibrage mesuré** : des parties automatiques comparent le score et la survie des six monstres.
+- [x] **69. Équilibrage mesuré** : des parties automatiques comparent le score et la survie des six monstres.
 - [ ] **70. Tests plus rapides** : regrouper les scénarios courts.

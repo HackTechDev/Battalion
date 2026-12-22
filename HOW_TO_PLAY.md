@@ -145,6 +145,18 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Mekagon | +2,5 | 0 | −2 | −4,5 |
 | Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
 
+Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que leur retire un obus de char, ou un débris d'immeuble qui les touche :
+
+| Monstre | Énergie perdue |
+|---|---|
+| The Vapour | 0,5 |
+| Techs, Mekagon | 0,9 |
+| Googelon | 1,2 |
+| Arachna | 3,9 |
+| Flutter | 5,4 |
+
+Les deux plus fragiles sont aussi parmi les plus rapides : ils doivent éviter les tirs plutôt que les subir.
+
 ## Les monstres
 
 ### Googelon (`6`)
@@ -153,11 +165,11 @@ Lance un rayon d'énergie continu à moyenne portée. Il est puissant mais coût
 
 ### Techs (`7`)
 
-Tire des projectiles en ligne droite, avec la plus longue portée du jeu. C'est le plus lent avec Mekagon, mais il peut tirer sans s'épuiser tant qu'il reste immobile.
+Tire des projectiles en ligne droite, avec la plus longue portée du jeu. C'est le plus lent de tous, mais il est solide et il peut tirer sans s'épuiser tant qu'il reste immobile.
 
 ### The Vapour (`8`)
 
-Laisse une traînée de feu là où elle se trouve : il faut aller au contact de la cible. Rapide et économe, elle traverse les bâtiments, les arbres et les véhicules sans être bloquée.
+Laisse une traînée de feu là où elle se trouve : il faut aller au contact de la cible. Les obus et les débris la traversent presque sans dommage. Rapide et économe, elle traverse les bâtiments, les arbres et les véhicules sans être bloquée.
 
 ### Flutter (`9`)
 
@@ -165,7 +177,7 @@ Vole et tire le même type de rayon que Googelon. Rapide, elle survole les maiso
 
 ### Mekagon (`0`)
 
-Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré des yeux et des missiles lancés par les mains, qui portent plus loin que le rayon. C'est le monstre le mieux armé, mais il est lent, tourne lentement et son attaque est la plus coûteuse.
+Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré des yeux et des missiles lancés par les mains, qui portent plus loin que le rayon. C'est le monstre le mieux armé, et l'un des plus solides, mais il est lent et son attaque est la plus coûteuse.
 
 ### Arachna (`5`)
 

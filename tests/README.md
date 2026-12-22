@@ -28,6 +28,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `second énergie` | Change l'énergie du second joueur |
 | `hit forme force` | Frappe tous les bâtiments de cette forme, comme le joueur |
 | `item type x z` | Pose un bonus : 0 énergie, 1 vitesse, 2 bouclier |
+| `bot 1` | Confie le monstre à un joueur simulé, qui va d'un immeuble à l'autre et se défend ; rien n'est alors dessiné |
 | `fillpower` | Remplit la jauge de l'attaque spéciale |
 | `points type` | Compte des points, comme si le joueur venait de détruire une cible |
 | `boss x z`, `killboss` | Déplace le boss, ou le détruit |
@@ -38,3 +39,25 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `end` | Termine le scénario |
 
 Les variables sont déclarées au début de `bench.c` et dans `bench_extra.h`. Un dossier `<scénario>.d` est copié dans le dossier personnel du jeu avant de le lancer.
+
+## Mesurer l'équilibre des monstres
+
+```sh
+tests/balance.sh            # 12 parties par monstre, de 10 minutes de jeu au plus
+tests/balance.sh 30 600 201 # 30 parties, avec les tirages au sort 201 à 230
+```
+
+Le joueur simulé de `bot.h` joue la même campagne avec chaque monstre, et un tableau donne la moyenne des points, des immeubles et de la survie. La colonne `+/-` est l'erreur type sur les points : un écart plus petit ne veut rien dire. Il joue moins bien qu'une personne et suit la même tactique avec tous ; il sert à comparer les monstres entre eux, pas à juger la difficulté du jeu.
+
+Les résistances se règlent dans `woundOf()` et les vitesses dans `resetMonsterParameters()` (`update.c`). Après un réglage, vérifiez-le avec d'autres tirages que ceux qui ont servi à le trouver.
+
+Résultat du 22 décembre 2026 (30 parties, tirages 201 à 230), en points :
+
+| Monstre | Avant | Après |
+|---|---|---|
+| Googelon | 1290 | 5263 |
+| La Vapeur | 176 | 6941 |
+| Techs | 1166 | 4954 |
+| Flutter | 9528 | 7863 |
+| Mekagon | 658 | 6031 |
+| Arachna | 6106 | 5220 |

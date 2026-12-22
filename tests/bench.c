@@ -43,6 +43,8 @@ static char lines[500][120];
 static int lineCount, nextLine;
 static char picture[100];
 
+#include "bot.h"
+
 /*-----------------------------------------------------------------------*/
 /* what the scenarios can read or change                                 */
 
@@ -331,6 +333,7 @@ static int arrowCode(const char * s)
 
 static void finish(void)
 {
+    reportBot(step);
     printf("%s %d checks, %d failures, %d steps\n", failures ? "FAILED" : "PASSED",
 	   checks, failures, step);
     fflush(stdout);
@@ -444,6 +447,8 @@ static void run(char * line)
 	    if (tank->strength > 0)
 		tank->damage = -99;
 	}
+    else if (!strcmp(cmd, "bot"))	/* bot <0 or 1>: a simulated player, see bot.h */
+	bot = atoi(a);
     else if (!strcmp(cmd, "item"))	/* item <type> <x> <z> */
 	addItem(atof(b), atof(c), atoi(a));
     else if (!strcmp(cmd, "fillpower"))
@@ -495,7 +500,7 @@ static void benchIdle(void)
     while (nextLine < lineCount && atoi(lines[nextLine]) <= step)
 	run(lines[nextLine++]);
 
-    if (nextLine >= lineCount)
+    if ((nextLine >= lineCount) || botOver())
 	finish();
 
     /* do not jump over the next command */
