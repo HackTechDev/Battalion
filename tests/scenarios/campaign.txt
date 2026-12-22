@@ -5,23 +5,29 @@
 10 set energy 20
 11 raze
 13 check buildings = 0
-14 check score = 500
-14 check energy > 69
-14 speed 5
+13 check boss = 1
+14 check energy > 60
+14 check level = 0
+15 killboss
+18 check score = 1500
 100 check level = 1
 100 check buildings = 95
 101 raze
+105 killboss
 200 check level = 2
 201 raze
+205 killboss
 300 check level = 3
 300 check buildings = 99
 301 raze
+305 killboss
 400 check level = 4
 400 check buildings = 136
 401 raze
+405 killboss
 500 check victory > 0
 500 check mode = 0
-500 check score = 7500
+500 check score = 12500
 505 press 7
 510 check mode = 1
 510 check level = 0

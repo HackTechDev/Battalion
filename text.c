@@ -214,9 +214,10 @@ static float energyBar[4][3] = {
     /* draw energy bar for any target on the screen */
     /************************************************/
 
+    drop = -0.25;	/* under the gauge */
+
     if (targets->next != NULL)
 	{
-	drop = -0.25;	/* under the gauge */
 	for(temptarget = targets->next; temptarget != NULL; temptarget = temptarget->next)
 	    if ((fabs(temptarget->x) <= PLANESIZE) && (fabs(temptarget->z) <= PLANESIZE))
 	    {
@@ -277,6 +278,25 @@ static float energyBar[4][3] = {
 	    }	
 	}
 	
+    /***************************/
+    /* and the one of the boss */
+    /***************************/
+
+    if (bossHealth() >= 0)
+	{
+	drop -= 0.6;
+	glColor3fv(colorred);
+	glRectf(-4, 4.39 + drop, -4 + 3 * bossHealth(), 4.81 + drop);
+	glColor3fv(colorwhite);
+	glBegin(GL_LINE_LOOP);
+	    glVertex2f(-4, 4.39 + drop);
+	    glVertex2f(-1, 4.39 + drop);
+	    glVertex2f(-1, 4.81 + drop);
+	    glVertex2f(-4, 4.81 + drop);
+	glEnd();
+	drawTextAt(-3.8, 4.4 + drop, "MechaG");
+	}
+
     /*************************************/
     /* draw the gauge of special attacks */
     /*************************************/
@@ -751,6 +771,11 @@ void showWave(int wave, int starts, int detail)
 	else
 	    drawTextAt(-4.25, -5, line);
 	}
+}
+
+void showBossMessage(int detail)
+{
+    showMessage(str_boss, NULL, detail);
 }
 
 /* the effects of the items, with the seconds left */

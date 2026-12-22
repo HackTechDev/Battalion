@@ -29,5 +29,6 @@
 780 check items = 0
 781 raze
 783 check items > 2
+783 set energy 100
 784 picture ruins
 785 end

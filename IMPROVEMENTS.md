@@ -19,7 +19,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **17. Attaque spéciale** : une par monstre, avec une jauge qui se remplit en détruisant.
 - [x] **18. Bonus à ramasser** : énergie, vitesse ou bouclier temporaire, laissés par les bâtiments détruits.
 - [x] **19. Combos** : les destructions enchaînées multiplient les points.
-- [ ] **20. Boss de fin de ville** : un ennemi géant à battre une fois la ville rasée.
+- [x] **20. Boss de fin de ville** : un ennemi géant à battre une fois la ville rasée.
 - [x] **21. Mode survie** : une ville sans fin, des vagues de plus en plus dures et un classement à part.
 - [x] **22. Choix de la ville de départ** : parmi celles déjà atteintes.
 - [x] **23. The Vapour contre les rivaux** : son feu ne peut pas les blesser, donc elle ne gagne jamais ces points.

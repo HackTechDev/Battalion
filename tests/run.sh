@@ -92,7 +92,7 @@ play() {
         ! grep '^step' "$dir/log"
     else
         echo "ÉCHEC $variant $name (code $status)"
-        grep -E '^FAIL|^step|ERROR: Add|^    #[0-6] ' "$dir/log" | head -20
+        grep -E '^FAIL|^step|ERROR: Add|^    #[0-6] ' "$dir/log" | head -20 | grep . || tail -5 "$dir/log"
         touch "$work/failed"
     fi
 }

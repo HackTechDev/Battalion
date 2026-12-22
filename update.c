@@ -280,6 +280,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     float tankx,  tanky,  tankz;
     float beamx,  beamy,  beamz;
     float height;
+    float size;
     float R;
     int itsDead;
     int i;
@@ -392,6 +393,8 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
 	itsDead = 0;
 
+	size = (ttank->strength > 0) ? BOSSSCALE : 1;
+
 	switch(ttank->type){
 	    case TANK:
 	    case LAUNCHER:
@@ -418,7 +421,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 			    break;
 		    
 	    case MECHAG:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
-				(fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
+				(fabs(tankx) < 0.25 * size) && (fabs(tanky) < 0.55 * size))
 				itsDead = 1;
 			    break;
 
@@ -707,6 +710,11 @@ int tankHit(struct tank * ttank, float xloc, float yloc, float zloc)
 
 	case MECHAG:	    blastx = blastz = BLASTR;
 			    blasty = BLASTRX2;
+			    if (ttank->strength > 0)
+				{
+				blastx = blastz = BLASTR * 1.6;
+				blasty = BLASTRX2 * BOSSSCALE;
+				}
 			    break;
 
 	case HERO:	    blastx = blastz = BLASTRX04;

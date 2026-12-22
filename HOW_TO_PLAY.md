@@ -26,7 +26,8 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | Monstropolis | 136 |
 
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
-- Chaque ville rasée rend **50 points d'énergie** et rapporte un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 2500 pour la cinquième.
+- Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.
+- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 2500 pour la cinquième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
 - Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
@@ -149,6 +150,10 @@ De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plu
 
 - Chaque obus, roquette, missile ou bombe qui vous touche coûte **3 points d'énergie**. Les rayons vous drainent tant qu'ils durent.
 - Toucher un véhicule l'écrase, mais coûte 0,75 point d'énergie.
+
+### Le MechaG géant
+
+Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Il a les armes d'un MechaG, mais il porte plus loin, et rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 
 ### Monstres rivaux
 

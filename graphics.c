@@ -3178,6 +3178,16 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the boss is a giant, which stands on the ground                    */
+
+static void scaleBoss(void)
+    {
+    glTranslatef(0, PLANEY, 0);
+    glScalef(BOSSSCALE, BOSSSCALE, BOSSSCALE);
+    glTranslatef(0, -PLANEY, 0);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw all tanks currently dying                                */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -3234,6 +3244,8 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 
 		case MECHAG:	glTranslatef(ttank->x, 0, ttank->z);
 				glRotatef(angle2, 0, 1, 0);
+				if (ttank->strength > 0)
+				    scaleBoss();
 				drawMechaMonster(0, counter, detail);
 				break;
 				
@@ -3469,6 +3481,12 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 				
 		case MECHAG:	glTranslatef(cTank.x, 0, cTank.z);
   				glRotatef(angle2, 0, 1, 0);
+				if (cTank.strength > 0)
+				    {
+				    scaleBoss();
+				    /* it loses its pieces like the others */
+				    cTank.damage = cTank.damage * 50 / cTank.strength;
+				    }
 				drawMechaMonster(cTank.damage, counter, detail);
 				break;
 

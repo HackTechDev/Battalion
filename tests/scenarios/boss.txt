@@ -1,0 +1,21 @@
+# Googelon bat le boss avec son rayon
+5 press 6
+6 raze
+8 check boss = 1
+8 check level = 0
+9 boss 0 3
+80 boss 0 3
+80 picture boss
+81 press x
+81 set energy 100
+140 check boss < 0.8
+140 check boss > 0
+140 picture hurt
+# il attaque aussi
+140 check energy < 95
+141 killboss
+160 check boss = -1
+160 picture end
+250 check level = 1
+250 check boss = -1
+251 end

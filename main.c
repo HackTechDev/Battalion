@@ -103,6 +103,13 @@ int waveCount;	  /* for showing the number of the wave */
 #define WAVETIME    750	   /* steps between two waves */
 #define WAVEDANGER  1500   /* each wave ages the enemies by as many steps */
 
+int bossState;	  /* the boss of the city: 0 = not yet, 1 = here, 2 = gone */
+int bossBonus;	  /* points earned with the boss of this city */
+int bossCount;	  /* for announcing the boss */
+
+#define BOSSBONUS	1000
+#define BOSSSTRENGTH(level) (100 + 25 * (level))
+
 #define CITYENERGY  50     /* energy given back when a city is destroyed */
 #define CITYBONUS(level) (500 * ((level) + 1))
 
@@ -1255,6 +1262,7 @@ void loadLevel(int level)
     /* transition between levels */
     levelEndCount = 0;
 
+    bossState = bossBonus = bossCount = 0;
     forgetPlaces();
 
     /* do not blend with the previous city */
@@ -2153,11 +2161,13 @@ textLineWidth = 1.01;
 
             if(levelEndCount > 0)
                 showCityDestroyed(levelNames[currentLevel],
-                    survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel), lod);
+                    bossBonus + (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel)), lod);
             else if(levelStartCount > 0)
             {
                 showMessage(levelNames[currentLevel], NULL, lod);
             }
+            else if (bossCount > 0)
+                showBossMessage(lod);
             else if (waveCount > 0)
                 showWave(wave, 1, lod);
 
@@ -3254,6 +3264,7 @@ if ((!netUp) || (newtype == MASERTANK))
 	    temptank->count = firingDelay;
 	    temptank->maserCount = 0;
 	    temptank->walking = 0;
+	    temptank->strength = 0;
 
 	    temptank->number = currentTankNumber++;
 	    
@@ -4571,7 +4582,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	    /* check for obstacles            */
 	    /**********************************/
 
-	    if ((tanktype == AIRPLANE) || (tanktype == FIGHTER))
+	    if ((tanktype == AIRPLANE) || (tanktype == FIGHTER) || (ttank->strength > 0))
 		    blocked = 0;
 	    else
 		    blocked = checkForBlock(ttank, ttank->rad,  ttank->theta,  ttank->y);
@@ -5150,6 +5161,8 @@ void updateSlagTanks(struct tank * allSlags)
 	    switch(ttank->type){
 		case MECHAG:	addBoom(x + randy(0.15), y + (rand() % 1000) / 1000.0 - 0.4, 
 				z + randy(0.15), NULL);
+				for (i = 0; (i < 3) && (ttank->strength > 0); i++)
+				    addBoom(x + randy(0.5), y + randy(0.8), z + randy(0.5), NULL);
 				break;
 		case AIRPLANE:
 		case FIGHTER:
@@ -6544,6 +6557,86 @@ void playNoPauseKeys(int key)
 
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the boss: in a campaign, a giant MechaG comes when the last      */
+/* building falls, and the city ends when it is destroyed           */
+
+static struct tank * findBoss(void)
+{
+    struct tank * ttank;
+
+    for (ttank = tanklist->next; ttank != NULL; ttank = ttank->next)
+	if (ttank->strength > 0)
+	    return(ttank);
+    return(NULL);
+}
+
+/* from 0 to 1, or -1 without any boss */
+
+float bossHealth(void)
+{
+    struct tank * boss = findBoss();
+
+    if (boss == NULL)
+	return(-1);
+    return((boss->damage > 0) ? (float) boss->damage / boss->strength : 0);
+}
+
+static int addBoss(void)
+{
+    struct tank * boss, * before = tanklist->next;
+    float angle = randy(PI);
+
+    addNewTank(targets, sin(angle) * 10, cos(angle) * 10, MECHAG, tanklist, treelist,
+	       mainCounter, firingDelay, &Googelon);
+
+    boss = tanklist->next;
+    if (boss == before)
+	return(0);
+
+    boss->strength = boss->damage = BOSSSTRENGTH(currentLevel);
+    boss->y	   = PLANEY + 0.4 * BOSSSCALE;
+    boss->range	   = 6;
+    boss->finalR   = 2;
+    boss->speed	   *= 1.5;
+    setMotion(&boss->motion, boss->x, boss->y, boss->z);
+    return(1);
+}
+
+static void giveCityEnergy(void)
+{
+    Googelon.energyRemaining += CITYENERGY;
+    if (Googelon.energyRemaining > MAXLIFE)
+	Googelon.energyRemaining = MAXLIFE;
+}
+
+/* the city is destroyed: can the player leave it? */
+
+static int bossGone(void)
+{
+    if ((mode != PLAYMODE) || survivalGame)
+	return(1);
+
+    if (bossState == 0)
+	{
+	giveCityEnergy();	/* it will be needed */
+	if (addBoss())
+	    {
+	    bossState = 1;
+	    bossCount = 60;
+	    return(0);
+	    }
+	bossState = 2;
+	}
+    else if ((bossState == 1) && (findBoss() == NULL))
+	{
+	bossState = 2;
+	bossBonus = BOSSBONUS;
+	}
+
+    return(bossState == 2);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* id                                                            */
 /*                                                               */
 /* this is the idle function for the tk code. This is called if  */
@@ -6559,6 +6652,9 @@ static void stepGame(void)
 
     if ((mode == PLAYMODE) && (levelStartCount > 0))
         levelStartCount -= 1;
+
+    if (bossCount > 0)
+        bossCount -= 1;
 
         /* after last building destroyed only projectiles are updated */
         if(levelEndCount > 0)
@@ -6831,16 +6927,17 @@ static void stepGame(void)
           if( buildingsToDestroy <= 0 && 
               !Googelon.monsterIsDead &&
               !victory &&
-              levelEndCount == 0)
+              levelEndCount == 0 &&
+              bossGone())
           {
              levelEndCount = 80;
 
              if (mode == PLAYMODE)
              {
-                 Googelon.monsterScore += survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel);
-                 Googelon.energyRemaining += CITYENERGY;
-                 if (Googelon.energyRemaining > MAXLIFE)
-                     Googelon.energyRemaining = MAXLIFE;
+                 Googelon.monsterScore += bossBonus +
+                     (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel));
+                 if (survivalGame)
+                     giveCityEnergy();
              }
 
 #ifdef SOUND

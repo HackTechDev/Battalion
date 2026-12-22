@@ -36,7 +36,7 @@ void __real_srand(unsigned int);
 
 static void (*gameIdle)(void);
 static long fakeTime = 1000000;	/* milliseconds */
-static int step, stepsPerImage = 2;
+static int step, stepsPerImage = 4;
 static int failures, checks;
 static char lines[500][120];
 static int lineCount, nextLine;
@@ -80,6 +80,11 @@ static double rivalHit(void)
 static double moved(void)
 {
     return(fabs(globalxshift) + fabs(globalzshift));
+}
+
+static double bossNow(void)
+{
+    return(bossHealth());
 }
 
 static double itemsNow(void)
@@ -239,6 +244,7 @@ static void run(char * line)
 {
     char cmd[40] = "", a[40] = "", b[40] = "", c[40] = "";
     struct tree * t;
+    struct tank * tank;
     int i, at;
 
     sscanf(line, "%d %39s %39s %39s %39s", &at, cmd, a, b, c);
@@ -267,6 +273,21 @@ static void run(char * line)
 	for (t = treelist->next; t != NULL; t = t->next)
 	    if (t->type == 1)
 		t->intact = 0;
+	}
+    else if (!strcmp(cmd, "boss"))	/* boss <x> <z>: move it */
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if (tank->strength > 0)
+		{
+		tank->x = atof(a);
+		tank->z = atof(b);
+		}
+	}
+    else if (!strcmp(cmd, "killboss"))
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if (tank->strength > 0)
+		tank->damage = -99;
 	}
     else if (!strcmp(cmd, "item"))	/* item <type> <x> <z> */
 	addItem(atof(b), atof(c), atoi(a));

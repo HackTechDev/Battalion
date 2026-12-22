@@ -319,6 +319,7 @@
 /*limits              */
 /**********************/
 	    
+#define BOSSSCALE	    2	    /* size of a boss, compared to a MechaG */
 #define MAXTREESONPLANE	    800
 #define MAXFIRESONPLANE	    1200
 #define MAXTANKSONPLANE	    200
@@ -449,6 +450,7 @@ struct tank
 	int count; 
 	int maserCount;
 	int damage;		    /* amount of damage vehicle can take */
+	int strength;		    /* damage of a boss at first, 0 = no boss */
 	int walking;
 	int number;
 	char type;		    /* type of vehicle */
@@ -684,6 +686,7 @@ int checkForBlock(struct tank *, float rad, float theta, float y);
 
 void addScore(int, struct monsterInfo *);
 void addBoom(float x, float y, float z,struct monsterInfo *);
+float bossHealth(void);
 void addProjectile( float x, float y, float z, int type, 
 		    float xv, float yv, float zv, float accuracy,struct monsterInfo *);
 void updateProjectiles(void);
@@ -1000,6 +1003,7 @@ void showControlsScreen(int, int, int);
 void showWave(int, int, int);
 void showSurvivalTitle(void);
 void showEffects(void);
+void showBossMessage(int);
 void showMessage(char *, char *, int);
 void showCityDestroyed(char *, int, int);
 

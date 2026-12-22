@@ -5,7 +5,7 @@
 6 check startcity = 0
 10 press 6
 12 raze
-15 speed 5
+16 killboss
 100 check level = 1
 100 check reached = 1
 101 set energy 0
