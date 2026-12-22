@@ -62,7 +62,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `9` | Flutter |
 | `0` | Mekagon |
 
-Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. La touche `E` du menu règle la difficulté.
+Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Dans le menu, `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne ou survie) et `R` les touches.
 
 ### Commandes
 
@@ -71,10 +71,12 @@ Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se dépla
 | Flèches haut / bas | Avancer / reculer |
 | Flèches gauche / droite | Tourner |
 | `X` | Attaquer |
+| `C` | Attaque spéciale, quand sa jauge est pleine |
 | `A` / `Z` | Incliner la tête |
 | `1` / `2` / `3` / `4` | Vue monstre / aérienne / armée / carte |
 | `I` `J` `K` `L` | Faire pivoter la vue aérienne |
 | `Q` / `W` | Rapprocher / éloigner la carte |
+| `N` | Afficher ou enlever la mini-carte |
 | `D` | Changer le niveau de détail |
 | `S` / `M` | Activer ou couper le son / la musique |
 | `P` | Pause |
