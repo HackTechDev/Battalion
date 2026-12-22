@@ -1818,7 +1818,8 @@ textLineWidth = 1.01;
 	(long) (viewR-viewL), paused);   */   
 
 	showText(targets, Googelon.energyRemaining,  Googelon.monsterScore,
-	    showframes, paused, pointerGrab);
+	    showframes, paused, pointerGrab,
+	    (mode == PLAYMODE) ? buildingsToDestroy : -1);
 
 	if (mode == DEMOMODE)
     {

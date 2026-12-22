@@ -18,12 +18,6 @@
 #include "language.h"
 
 
-#ifdef DEBUG
-
-    extern int buildingsToDestroy;
-    
-#endif
-
     /*************/
     /* colours   */
     /*************/
@@ -110,7 +104,7 @@ void initFonts(void)
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void showText(struct targetInfo * targets, float energy, int score,
-	    long winX, int paused,  int grabbed)
+	    long winX, int paused,  int grabbed, int buildings)
     {
     float pixtoSpace;
     struct targetInfo * temptarget;
@@ -249,12 +243,26 @@ static float energyBar[4][3] = {
     glPopMatrix();
 
 
+    /*****************************************/
+    /* print out the buildings left (-1=none) */
+    /*****************************************/
+
+    if (buildings >= 0)
+	{
+	sprintf(textline, "%s:%1d", str_buildings, buildings);
+
+	glPushMatrix();
+	    glTranslatef(1.8,  3.8,  0);
+	    DrawStr(strokeBase, textline);
+	glPopMatrix();
+	}
+
     /****************************/
     /* print out the frame rate */
     /****************************/
 
 #ifdef DEBUG
-    sprintf(textline,  "%d, %d",  winX, buildingsToDestroy);
+    sprintf(textline,  "%ld",  winX);
 
     glPushMatrix();
 	glTranslatef(0,  4.4,  0);

@@ -899,7 +899,7 @@ GLuint makeRoundTreeShadow(void);
  *****************************************/
 
 void initFonts(void);
-void showText(struct targetInfo *, float,  int,  long, int, int);
+void showText(struct targetInfo *, float,  int,  long, int, int, int);
 void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
