@@ -38,7 +38,7 @@ GLIB =  -lGL -lGLU -lglut
 #         ELSE COMMENT THEM OUT
 #
 # ------------------------------------------------------------
-AUDIOLIB = -lopenal
+AUDIOLIB = -lopenal -lalut
 AUDIODEF = -I/usr/include/AL -DSOUND 
 
 # STEP 5: IF YOU WANT THE SPANISH VERSION UNCOMMENT NEXT LINE
@@ -48,7 +48,9 @@ AUDIODEF = -I/usr/include/AL -DSOUND
 
 # STEP 6: CHOOSE ANY OPTIMIZATIONS OR ADD ANY SPECIAL INCLUSIONS
 # ------------------------------------------------------------
-CFLAGS     = -g   -I/usr/local/X11/include  -I. $(AUDIODEF) $(LANGUAGEDEF)
+# -std=gnu89: the code relies on implicit function declarations
+# -D_GNU_SOURCE: declares cuserid(), whose pointer is truncated otherwise
+CFLAGS     = -g -std=gnu89 -D_GNU_SOURCE -I/usr/local/X11/include  -I. $(AUDIODEF) $(LANGUAGEDEF)
 
 
 # STEP 7: ADD ANY SPECIAL LIBRARY PATHS

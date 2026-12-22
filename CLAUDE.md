@@ -12,26 +12,22 @@ License (`README.txt`): non-commercial redistribution only, and modified version
 
 - `dev` starts from the original 2004 import (`993bf53`), with OpenAL sound enabled in the Makefile.
 - `master` has one more commit, "Remove sound": the `#ifdef SOUND` blocks are deleted from `main.c` for the most part, and OpenAL is commented out in the Makefile.
+- `master` lacks the fixes made on `dev`: there, build with `make CC="gcc -std=gnu89 -D_GNU_SOURCE"`, and `loadLevel()` still overflows `szLevelNumber[4]` (aborts with "stack smashing detected").
 
 ## Build and run
 
 Dependencies on Ubuntu: `freeglut3-dev`, `libglu1-mesa-dev`, and for sound `libopenal-dev` and `libalut-dev`.
 
-Plain `make` fails with recent GCC, because the code relies on implicit function declarations. Without modifying the sources, use:
-
 ```sh
-# with sound (dev); the Makefile omits -lalut
-make CC="gcc -std=gnu89 -D_GNU_SOURCE" AUDIOLIB="-lopenal -lalut"
-
-# without sound (master)
-make CC="gcc -std=gnu89 -D_GNU_SOURCE"
-
-make clean                # removes the .o files, not the binary
+make                          # with sound
+make AUDIOLIB= AUDIODEF=      # without sound
+make clean                    # removes the .o files, not the binary
 ```
 
+- `-std=gnu89` (in `CFLAGS`) is required: the code relies on implicit function declarations, which recent GCC rejects.
 - `-D_GNU_SOURCE` is required: without it `cuserid()` has no prototype, its pointer is truncated on 64-bit, and `initialization()` can segfault.
 - The Makefile has no header dependencies: run `make clean` after editing a `.h` or changing flags.
-- On `dev`, building without `SOUND` fails: `id()` in `main.c` calls `playMusic()` outside any `#ifdef SOUND`.
+- Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
 - Compile options: `-DSOUND`, `-DSPANISHLANG` (via `LANGUAGEDEF`), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
 - `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.
 
@@ -73,7 +69,3 @@ Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `mak
 `battalion.data/data/battalion.levels` holds the number of levels, then one name per line (no spaces: read with `%s`). `loadLevel(n)` reads `roadNN.data`, `treeNN.data` and `tankNN.data`, with `NN` starting at `00`. The versions without a number are not loaded.
 
 Each file is a list of numeric rows ended by a row of zeros; everything after that is ignored and documents the format and type codes. A level is won when every `type 1` entry (building) in the tree file is destroyed.
-
-## Known bug
-
-In `loadLevel()`, `szLevelNumber[4]` is too small for `"00.data"` (8 bytes). With GCC's stack protector, enabled by default on Ubuntu, this aborts with "stack smashing detected".

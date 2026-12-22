@@ -14,19 +14,19 @@ Sous Ubuntu ou Debian :
 sudo apt install build-essential libglu1-mesa-dev freeglut3-dev libopenal-dev libalut-dev
 ```
 
-Compilation avec le son (branche `dev`) :
+Compilation avec le son :
 
 ```sh
-make CC="gcc -std=gnu89 -D_GNU_SOURCE" AUDIOLIB="-lopenal -lalut"
+make
 ```
 
-Compilation sans le son (branche `master`) :
+Compilation sans le son :
 
 ```sh
-make CC="gcc -std=gnu89 -D_GNU_SOURCE"
+make AUDIOLIB= AUDIODEF=
 ```
 
-Ces options sont nécessaires avec les versions récentes de GCC : le code date d'avant les normes C actuelles et `make` seul échoue.
+Lancez `make clean` avant de passer d'une variante à l'autre.
 
 Pour la version espagnole, ajoutez `LANGUAGEDEF=-DSPANISHLANG`. Pour Windows, le dépôt contient les projets Dev-C++ d'origine (`battalion2004_en.dev` et `battalion2004_es.dev`).
 
@@ -38,8 +38,6 @@ Depuis la racine du dépôt :
 ./battalion
 ./battalion -f 1024x768:32    # plein écran
 ```
-
-> **Problème connu** : le jeu peut s'arrêter au démarrage avec le message « stack smashing detected », à cause d'un tampon trop petit dans `loadLevel()` (`main.c`). Ce bug n'est pas encore corrigé.
 
 ## Comment jouer
 

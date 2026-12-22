@@ -742,7 +742,7 @@ void loadLevel(int level)
     struct tree unitHill;
 
     /* appends the level number and extension to the name of file*/
-    char szLevelNumber[4];
+    char szLevelNumber[16];
     
     /*************************************************/
     /*clear previous trees, tanks, buidings and roads*/
@@ -786,7 +786,7 @@ void loadLevel(int level)
     unitHill.death2	    = -1;
     unitHill.intact	    = 1;	
     
-    sprintf(szLevelNumber,"%02u.data", level);
+    snprintf(szLevelNumber, sizeof(szLevelNumber), "%02u.data", level);
     
     /************************************/
     /* read in data file of roads       */
@@ -6157,7 +6157,9 @@ void id()
               levelEndCount == 0)
           {
              levelEndCount = 80;
+#ifdef SOUND
              playMusic(SUCCESS_MUSIC, AL_FALSE);
+#endif
              
              /* stops beam*/
              Googelon.beamOn = 0;
