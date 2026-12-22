@@ -68,6 +68,13 @@ static double rivalEnergy(void)
     return(targets->next ? targets->next->monster.energyRemaining : -1);
 }
 
+/* has the player already wounded the last rival? */
+
+static double rivalHit(void)
+{
+    return(targets->next ? targets->next->monster.hitByPlayer : -1);
+}
+
 static double moved(void)
 {
     return(fabs(globalxshift) + fabs(globalzshift));
@@ -97,6 +104,7 @@ static const struct
 	{"energy", NULL, &Googelon.energyRemaining},
 	{"tanks", NULL, NULL, tankCount}, {"rivals", NULL, NULL, rivalCount},
 	{"rivalenergy", NULL, NULL, rivalEnergy},
+	{"rivalhit", NULL, NULL, rivalHit},
 	{"moved", NULL, NULL, moved},
 #include "bench_extra.h"
 	{NULL}};

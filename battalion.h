@@ -209,6 +209,7 @@
 #define TANKV		    0.05
 #define MAXLIFE		    100
 #define BLASTPOINTS	    3
+#define FLAMEPOINTS	    0.05    /* at each step, for each flame */
 
 /**********************/
 /* stereo stuff       */

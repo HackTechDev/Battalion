@@ -1,0 +1,7 @@
+# Flutter vole au-dessus des flammes de The Vapour
+5 press 8
+10 rival 3 0 0.2
+11 press x
+90 check rivals = 1
+90 check rivalhit = 0
+91 end

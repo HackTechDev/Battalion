@@ -121,7 +121,7 @@ De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plu
 
 ### Monstres rivaux
 
-Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé par l'ordinateur peut apparaître. Il y en a trois au maximum à la fois. Leur barre d'énergie s'affiche sous la vôtre et ils commencent à 50. Chaque point d'énergie que vous leur retirez rapporte 1 point, et leur mort 200 points si vous les avez touchés. The Vapour ne peut pas les blesser : son feu n'agit que sur les véhicules et les constructions.
+Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé par l'ordinateur peut apparaître. Il y en a trois au maximum à la fois. Leur barre d'énergie s'affiche sous la vôtre et ils commencent à 50. Chaque point d'énergie que vous leur retirez rapporte 1 point, et leur mort 200 points si vous les avez touchés. Le feu de The Vapour les brûle aussi tant qu'ils restent dedans, sauf Flutter, qui vole trop haut.
 
 ## Score
 

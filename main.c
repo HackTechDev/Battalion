@@ -3288,6 +3288,35 @@ if ((!netUp) || (newtype == MASERTANK))
 
 
 
+/* a flame left by a monster burns the rivals which walk on it: the flying */
+/* ones are too high, and the player's monster was never sensitive to it   */
+
+static void burnTargets(struct projectile * flame)
+{
+    static float burnt;	    /* less than a point, not counted yet */
+    struct targetInfo * target;
+
+    for (target = targets->next; target != NULL; target = target->next)
+	if ((flame->mine != &(target->monster)) && (target->monster.energyRemaining > 0) &&
+	    (target->monster.bottom < PLANEY + 0.5) &&
+	    (fabs(flame->x - target->x) <= target->monster.width + 0.15) &&
+	    (fabs(flame->z - target->z) <= target->monster.width + 0.15))
+	    {
+	    target->monster.energyRemaining -= FLAMEPOINTS;
+
+	    if (flame->mine == &Googelon)
+		{
+		target->monster.hitByPlayer = 1;
+		burnt += FLAMEPOINTS;
+		if (burnt >= 1)
+		    {
+		    burnt -= 1;
+		    addScore(MONSTER, &Googelon);
+		    }
+		}
+	    }
+}
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* update all projectiles on the battlefield                     */
@@ -3450,6 +3479,13 @@ void updateProjectiles()
 	    
 	    if (pproj->y < PLANEY)
 		py = pproj->y = PLANEY;
+
+	    /**********************************************/
+	    /* the fire of the vapour burns other monsters */
+	    /**********************************************/
+
+	    if ((pproj->type == PROJFIRE) && (pproj->mine != NULL))
+		burnTargets(pproj);
 
 	    /*****************************/
 	    /* update all the flames     */
