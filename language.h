@@ -111,6 +111,7 @@
     TEXT(daily, "ciudad del d\355a", "ville du jour", "city of the day") \
     TEXT(challenges, "desaf\355os", "d\351fis", "challenges") \
     TEXT(defend, "defensa", "d\351fense", "defense") \
+    TEXT(ownmode, "mi ciudad", "ma ville", "my city") \
     TEXT(city, "Ciudad", "Ville", "City") \
     TEXT(wave, "oleada", "vague", "wave") \
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
@@ -220,6 +221,38 @@
     TEXT(florax, "Florax-3", "Florax-3", "Florax-3") \
     TEXT(floraxdest, "Florax destruyo", "Florax a d\351truit", "Florax destroyed") \
     TEXT(regrowth, "\241Florax rebrota!", "Florax repousse !", "Florax grows again!") \
+    TEXT(owncity, "Mi ciudad", "Ma ville", "My city") \
+    TEXT(edit, "editar", "modifier", "edit") \
+    TEXT(surenew, "Pulsa N otra vez para borrar todo", "Encore N pour tout effacer", "Press N again to clear everything") \
+    TEXT(cityfull, "La ciudad est\341 llena", "La ville est pleine", "The city is full") \
+    TEXT(usedroom, "Espacio", "Place", "Room") \
+    TEXT(editorhelp, "Clic, Intro: poner    Clic derecho, Z: borrar    Tab, B, V: elemento", "Clic, Entr\351e : poser    Clic droit, Z : effacer    Tab, B, V : \351l\351ment", "Click, Enter: place    Right click, Z: erase    Tab, B, V: item") \
+    TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom", "Fl\350ches, clic central : se d\351placer    + - : zoom", "Arrows, middle click: move    + -: zoom") \
+    TEXT(editorhelp3, "S: cielo    N: borrar todo    Esc: guardar y salir", "S : ciel    N : tout effacer    Echap : garder et sortir", "S: sky    N: clear all    Esc: save and leave") \
+    TEXT(item_road, "Carretera", "Route", "Road") \
+    TEXT(item_water, "Agua", "Eau", "Water") \
+    TEXT(item_tree, "\301rbol", "Arbre", "Tree") \
+    TEXT(item_palm, "Palmera", "Palmier", "Palm tree") \
+    TEXT(item_hill, "Colina", "Colline", "Hill") \
+    TEXT(item_volcano, "Volc\341n", "Volcan", "Volcano") \
+    TEXT(item_house, "Casa", "Maison", "House") \
+    TEXT(item_food, "Restaurante", "Restaurant", "Fast food") \
+    TEXT(item_office, "Oficinas", "Bureaux", "Offices") \
+    TEXT(item_block, "Edificio", "Immeuble", "Building") \
+    TEXT(item_tower, "Rascacielos", "Gratte-ciel", "Skyscraper") \
+    TEXT(item_factory, "F\341brica", "Usine", "Factory") \
+    TEXT(item_gas, "Gas", "Gaz", "Gas tank") \
+    TEXT(item_cooling, "Refrigeraci\363n", "R\351acteur", "Cooling tower") \
+    TEXT(item_watertower, "Dep\363sito", "Ch\342teau d'eau", "Water tower") \
+    TEXT(item_monument, "Monumento", "Monument", "Monument") \
+    TEXT(item_fountain, "Fuente", "Fontaine", "Fountain") \
+    TEXT(item_hut, "Caba\361a", "Hutte", "Hut") \
+    TEXT(item_temple, "Templo", "Temple", "Temple") \
+    TEXT(item_igloo, "Igl\372", "Igloo", "Igloo") \
+    TEXT(item_station, "Estaci\363n polar", "Base polaire", "Polar station") \
+    TEXT(item_neon, "Torre ne\363n", "Tour n\351on", "Neon tower") \
+    TEXT(item_spire, "Aguja", "Fl\350che", "Spire") \
+    TEXT(item_biodome, "Biodomo", "Biod\364me", "Biodome") \
     TEXT(choosefoe, "Contra qu\351 monstruo?", "Contre quel monstre ?", "Against which monster?") \
     TEXT(defendrule, "Salva 3 edificios de 4", "Sauvez 3 b\342timents sur 4", "Save 3 buildings out of 4") \
     TEXT(turret, "Torreta", "Tourelle", "Turret") \

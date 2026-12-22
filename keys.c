@@ -28,7 +28,9 @@ void demoKeys(int key)
 			    }
 			break;
 
-	case 'v':	if (showOptions)
+	case 'v':	if (showOptions && (gameMode == GAMEOWN))
+			    openEditor();
+			else if (showOptions)
 			    {
 			    if (gameMode == GAMECHALLENGE)
 				challenge = (challenge + 1) % NUMCHALLENGES;
@@ -133,6 +135,12 @@ void doMapView()
 
 void releaseSpKey(int key, int x, int y)
 {
+    if (editing)
+	{
+	editorRelease(key);
+	return;
+	}
+
     switch(key)
     {
                         	    
@@ -222,6 +230,12 @@ void releaseNormalKey(unsigned char key, int x, int y)
 
 void processSpKey(int key, int x, int y)
 {
+    if (editing)
+	{
+	editorArrow(key);
+	return;
+	}
+
     if (showTrophies)
 	{
 	trophiesKey(key);
@@ -314,6 +328,12 @@ void processSpKey(int key, int x, int y)
 }
 void processNormalKey(unsigned char key, int x, int y)
 {
+    if (editing)
+	{
+	editorKey(key);
+	return;
+	}
+
     if (showTrophies)
 	{
 	if ((trophiesPage() == PAGECOLORS) && ((key == 13) || (key == ' ')))

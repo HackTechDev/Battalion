@@ -53,6 +53,13 @@ void forgetChoice(void)
 
 void chooseMonster(int monster)
 {
+    /* nothing to destroy: it has to be built first */
+    if ((gameMode == GAMEOWN) && (ownBuildings() == 0))
+	{
+	openEditor();
+	return;
+	}
+
     if ((players != ONEPLAYER) && (firstMonster < 0))
 	{
 	firstMonster = monster;

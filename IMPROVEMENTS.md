@@ -59,7 +59,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **58. Évolution visible** : le monstre grandit, change de couleur, gagne des pointes ou des plaques.
 - [x] **59. Nouveau monstre** : un ver géant qui passe sous terre, ou un gorille qui grimpe aux tours.
 - [x] **61. Succès et statistiques** : bâtiments rasés, trains déraillés, monstre préféré.
-- [ ] **62. Éditeur de ville** : poser routes et bâtiments à la souris, dans le jeu.
+- [x] **62. Éditeur de ville** : poser routes et bâtiments à la souris, dans le jeu.
 - [x] **63. Trois nouvelles villes** : île volcanique, base polaire, ville futuriste.
 - [ ] **79. Catastrophes** : séisme, tornade ou éruption, qui frappent la ville, l'armée et le monstre.
 - [x] **80. Nouveau monstre** : une plante géante qui s'enracine, étend ses lianes et repousse.

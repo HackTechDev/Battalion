@@ -1,0 +1,688 @@
+/*
+ * editor.c
+ * the city of the player: it is drawn with the mouse or the keys on a grid,
+ * kept in the directory of the scores, and played like the other ones
+ */
+
+#include "game.h"
+#include "language.h"
+
+#define HALFGRID    15	    /* cells on each side of the middle */
+#define GRIDSIZE    (2 * HALFGRID + 1)
+#define MAXPARTS    650	    /* less than MAXTREESONPLANE: a base and turrets come later */
+#define MAXROADCELLS 320
+#define EMPTY	    -1
+#define LISTLINES   11	    /* items which are shown at once */
+#define LISTTOP	    2.1
+#define LISTSTEP    0.42
+#define HOLDDELAY   8	    /* steps before a held arrow repeats */
+#define NEARVIEW    -2
+#define FARVIEW	    14
+
+int editing;		    /* the editor is open */
+int ownGame;		    /* the current game is in the city of the player */
+char cityFullPath[MAXPATH];
+
+/* The letters are those of the file: do not change them. The radius is in */
+/* cells, and the parts are the pieces of scenery which addScenery() makes */
+
+enum brushes { BRUSHROAD, BRUSHWATER, BRUSHTREE, BRUSHPALM, BRUSHHILL, BRUSHVOLCANO };
+
+static const struct { char letter; int name, type, shape, radius, parts; } items[] = {
+    {'#', TEXT_item_road,	0, 0,		 0, 0},
+    {'~', TEXT_item_water,	2, 0,		 0, 4},
+    {'t', TEXT_item_tree,	0, 0,		 0, 1},
+    {'p', TEXT_item_palm,	0, PALMSHAPE,	 0, 1},
+    {'h', TEXT_item_hill,	3, 13,		 1, 9},
+    {'V', TEXT_item_volcano,	3, VOLCANOSHAPE, 2, 45},
+    {'a', TEXT_item_house,	1, 5,		 0, 1},
+    {'b', TEXT_item_food,	1, 6,		 0, 1},
+    {'c', TEXT_item_office,	1, 36,		 0, 1},
+    {'d', TEXT_item_block,	1, 1,		 0, 1},
+    {'e', TEXT_item_tower,	1, 37,		 0, 1},
+    {'f', TEXT_item_factory,	1, 12,		 0, 1},
+    {'g', TEXT_item_gas,	1, 35,		 0, 1},
+    {'i', TEXT_item_cooling,	1, 4,		 0, 1},
+    {'j', TEXT_item_watertower,	1, 9,		 0, 1},
+    {'k', TEXT_item_monument,	1, 7,		 0, 1},
+    {'l', TEXT_item_fountain,	1, 29,		 0, 1},
+    {'m', TEXT_item_hut,	1, HUTSHAPE,	 0, 1},
+    {'n', TEXT_item_temple,	1, TEMPLESHAPE,	 0, 1},
+    {'o', TEXT_item_igloo,	1, IGLOOSHAPE,	 0, 1},
+    {'q', TEXT_item_station,	1, STATIONSHAPE, 0, 1},
+    {'r', TEXT_item_neon,	1, NEONSHAPE,	 0, 1},
+    {'s', TEXT_item_spire,	1, SPIRESHAPE,	 0, 1},
+    {'u', TEXT_item_biodome,	1, BIODOMESHAPE, 0, 1}};
+
+#define NUMITEMS ((int) (sizeof(items) / sizeof(items[0])))
+
+static signed char cells[GRIDSIZE][GRIDSIZE];	/* [z][x] */
+static int ownSkyNumber, loaded;
+static int brush = 6;
+static int cursorI, cursorJ;	    /* the cell under the cursor, 0 = middle */
+static float cameraX, cameraZ, wantedX, wantedZ, zoom = 5;
+static int held, heldTime;
+static int stroke;		    /* the button of the mouse: 1 places, -1 erases */
+static int wantsNew;		    /* the key was pressed once */
+
+#define MESSAGETIME 50
+static char * message;
+static int messageTime;
+
+static void tell(char * text)
+{
+    message = text;
+    messageTime = MESSAGETIME;
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the grid                                                         */
+
+static int inGrid(int i, int j)
+{
+    return((abs(i) <= HALFGRID) && (abs(j) <= HALFGRID));
+}
+
+static int cellAt(int i, int j)
+{
+    return(inGrid(i, j) ? cells[j + HALFGRID][i + HALFGRID] : EMPTY);
+}
+
+static void setCell(int i, int j, int item)
+{
+    cells[j + HALFGRID][i + HALFGRID] = item;
+}
+
+static void clearGrid(void)
+{
+    memset(cells, EMPTY, sizeof(cells));
+}
+
+static int isRoad(int i, int j)
+{
+    return(cellAt(i, j) == BRUSHROAD);
+}
+
+static int countParts(void)
+{
+    int i, j, n = 0;
+
+    for (j = -HALFGRID; j <= HALFGRID; j++)
+	for (i = -HALFGRID; i <= HALFGRID; i++)
+	    if (cellAt(i, j) != EMPTY)
+		n += items[cellAt(i, j)].parts;
+    return(n);
+}
+
+static int countRoads(void)
+{
+    int i, j, n = 0;
+
+    for (j = -HALFGRID; j <= HALFGRID; j++)
+	for (i = -HALFGRID; i <= HALFGRID; i++)
+	    n += isRoad(i, j);
+    return(n);
+}
+
+int ownBuildings(void)
+{
+    int i, j, n = 0;
+
+    loadOwnCity();
+    for (j = -HALFGRID; j <= HALFGRID; j++)
+	for (i = -HALFGRID; i <= HALFGRID; i++)
+	    n += (cellAt(i, j) != EMPTY) && (items[cellAt(i, j)].type == 1) && (cellAt(i, j) != BRUSHROAD);
+    return(n);
+}
+
+/* the cell whose item covers this one, which may be a wide one beside it */
+
+static int coveredBy(int i, int j, int * ci, int * cj)
+{
+    int a, b, item;
+
+    for (b = -2; b <= 2; b++)
+	for (a = -2; a <= 2; a++)
+	    {
+	    item = cellAt(i + a, j + b);
+	    if ((item != EMPTY) && (abs(a) <= items[item].radius) && (abs(b) <= items[item].radius))
+		{
+		*ci = i + a;
+		*cj = j + b;
+		return(1);
+		}
+	    }
+    return(0);
+}
+
+/* the middle is kept for the monster, which can only be on a road */
+
+static int canPlace(int item, int i, int j)
+{
+    int a, b, ci, cj, r = items[item].radius;
+
+    if (!inGrid(i - r, j - r) || !inGrid(i + r, j + r))
+	return(0);
+    if ((item != BRUSHROAD) && (abs(i) <= r + 1) && (abs(j) <= r + 1))
+	return(0);
+    if (countParts() + items[item].parts > MAXPARTS)
+	return(0);
+    if ((item == BRUSHROAD) && (countRoads() >= MAXROADCELLS))
+	return(0);
+
+    /* a small item takes the place of another one */
+    for (b = -r; b <= r; b++)
+	for (a = -r; a <= r; a++)
+	    if (coveredBy(i + a, j + b, &ci, &cj) && ((r > 0) || (items[cellAt(ci, cj)].radius > 0)))
+		return(0);
+    return(1);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the file: the number of the sky, then one letter for each cell   */
+
+static void defaultCity(void)
+{
+    int i, j;
+
+    clearGrid();
+    ownSkyNumber = SKYDAY;
+    for (i = -10; i <= 10; i++)
+	{
+	setCell(i, 0, BRUSHROAD);
+	setCell(0, i, BRUSHROAD);
+	}
+    for (j = -6; j <= 6; j += 4)
+	for (i = -6; i <= 6; i += 4)
+	    setCell(i, j, (abs(i) + abs(j) == 4) ? 10 : (abs(i) + abs(j) == 12) ? 8 : (i * j > 0) ? 7 : 6);
+}
+
+void loadOwnCity(void)
+{
+    FILE * f;
+    char row[GRIDSIZE + 8];
+    int i, j, k, number;
+
+    if (loaded)
+	return;
+    loaded = 1;
+    defaultCity();
+    f = fopen(cityFullPath, "r");
+    if (f == NULL)
+	return;
+    if (fscanf(f, "%d", &number) == 1)
+	{
+	clearGrid();
+	ownSkyNumber = ((number >= 0) && (number <= SKYASH)) ? number : SKYDAY;
+	for (j = -HALFGRID; (j <= HALFGRID) && (fscanf(f, "%38s", row) == 1); j++)
+	    for (i = 0; (i < GRIDSIZE) && (row[i] != '\0'); i++)
+		for (k = 0; k < NUMITEMS; k++)
+		    if ((row[i] == items[k].letter) && canPlace(k, i - HALFGRID, j))
+			setCell(i - HALFGRID, j, k);
+	}
+    fclose(f);
+}
+
+static void saveOwnCity(void)
+{
+    FILE * f = fopen(cityFullPath, "w");
+    int i, j;
+
+    if (f == NULL)
+	{
+	showError("Could not save the city\n");
+	return;
+	}
+    fprintf(f, "%d\n", ownSkyNumber);
+    for (j = -HALFGRID; j <= HALFGRID; j++)
+	{
+	for (i = -HALFGRID; i <= HALFGRID; i++)
+	    putc((cellAt(i, j) == EMPTY) ? '.' : items[cellAt(i, j)].letter, f);
+	putc('\n', f);
+	}
+    fclose(f);
+}
+
+int ownSky(void)
+{
+    return(ownSkyNumber);
+}
+
+/* its boss, which also gives the turrets and the bonus: no battleship, as */
+/* there may be no sea                                                     */
+
+int ownLevel(void)
+{
+    int n = ownBuildings(), level = (n < 25) ? 0 : (n < 50) ? 2 : (n < 90) ? 1 : 4;
+
+    return((level < maxLevels) ? level : 0);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* building it                                                      */
+
+static int addRoad(int n, float x, float z, int type)
+{
+    if (n >= MAXROADSONPLANE - 1)
+	return(n);
+    roadSystem[n].x = x;
+    roadSystem[n].y = z;
+    roadSystem[n].type = type;
+    return(n + 1);
+}
+
+/* the roads and the scenery; the lists are empty */
+
+void buildOwnCity(void)
+{
+    int i, j, n = 0, item, alongX, alongZ;
+
+    loadOwnCity();
+    roadSystem = (struct road *) calloc(3 * countRoads() + 1, sizeof(struct road));
+    if (roadSystem == NULL)
+	{
+	showError("Could not allocate the roads of the city\n");
+	return;
+	}
+
+    for (j = -HALFGRID; j <= HALFGRID; j++)
+	for (i = -HALFGRID; i <= HALFGRID; i++)
+	    {
+	    item = cellAt(i, j);
+	    if (item == EMPTY)
+		continue;
+	    if (item == BRUSHROAD)
+		{
+		alongX = isRoad(i - 1, j) || isRoad(i + 1, j);
+		alongZ = isRoad(i, j - 1) || isRoad(i, j + 1);
+		n = addRoad(n, i, j, (alongX && alongZ) ? 2 : alongZ ? 1 : 0);
+		if (isRoad(i + 1, j))
+		    n = addRoad(n, i + 0.5, j, 0);
+		if (isRoad(i, j + 1))
+		    n = addRoad(n, i, j + 0.5, 1);
+		}
+	    else if (item == BRUSHWATER)
+		{
+		addScenery(i - 0.25, j - 0.25, 2, 0);
+		addScenery(i + 0.25, j - 0.25, 2, 0);
+		addScenery(i - 0.25, j + 0.25, 2, 0);
+		addScenery(i + 0.25, j + 0.25, 2, 0);
+		}
+	    else if (item == BRUSHTREE)
+		addScenery(i, j, 0, (i * 7 + j * 3) & 1);
+	    else
+		addScenery(i, j, items[item].type, items[item].shape);
+	    }
+    roadSystem[n].type = NULLROAD;
+}
+
+/* after each change */
+
+static void rebuild(void)
+{
+    struct tree * t;
+
+    while (treelist->next != NULL)
+	{
+	t = treelist->next;
+	treelist->next = t->next;
+	free(t);
+	}
+    clearRoads();
+    buildingsToDestroy = 0;
+    buildOwnCity();
+    isolateTrees();
+}
+
+static void place(void)
+{
+    if (cellAt(cursorI, cursorJ) == brush)
+	return;
+    if (!canPlace(brush, cursorI, cursorJ))
+	{
+	/* the mouse goes over many cells: only the keys say why */
+	if (stroke == 0)
+	    tell((countParts() + items[brush].parts > MAXPARTS) ? T(cityfull) : T(noroom));
+	return;
+	}
+    setCell(cursorI, cursorJ, brush);
+    rebuild();
+}
+
+static void erase(void)
+{
+    int i, j;
+
+    if (!coveredBy(cursorI, cursorJ, &i, &j))
+	return;
+    setCell(i, j, EMPTY);
+    rebuild();
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* opening and closing                                              */
+
+void openEditor(void)
+{
+    editing = 1;
+    mode = PLAYMODE;
+    showOptions = 0;
+    setPlayConditions();
+    cursorI = cursorJ = 0;
+    cameraX = cameraZ = wantedX = wantedZ = 0;
+    held = heldTime = stroke = wantsNew = messageTime = 0;
+    keycontrol = 0;
+    isolateTrees();
+}
+
+static void closeEditor(void)
+{
+    saveOwnCity();
+    editing = 0;
+    keycontrol = 0;
+    mode = DEMOMODE;
+    setPlayConditions();
+    showOptions = 1;
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the keys                                                         */
+
+static void moveCell(int bits)
+{
+    int i = cursorI + ((bits & KEY_RIGHT) != 0) - ((bits & KEY_LEFT) != 0);
+    int j = cursorJ + ((bits & KEY_BACK) != 0) - ((bits & KEY_FORW) != 0);
+
+    if (!inGrid(i, j))
+	return;
+    cursorI = i;
+    cursorJ = j;
+    wantedX = i;
+    wantedZ = j;
+}
+
+static int arrowBit(int key)
+{
+    switch (key)
+	{
+	case GLUT_KEY_LEFT:	return(KEY_LEFT);
+	case GLUT_KEY_RIGHT:	return(KEY_RIGHT);
+	case GLUT_KEY_UP:	return(KEY_FORW);
+	case GLUT_KEY_DOWN:	return(KEY_BACK);
+	}
+    return(0);
+}
+
+void editorArrow(int key)
+{
+    held |= arrowBit(key);
+    heldTime = 0;
+    moveCell(arrowBit(key));
+}
+
+void editorRelease(int key)
+{
+    held &= ~arrowBit(key);
+}
+
+static void changeBrush(int change)
+{
+    brush = (brush + change + NUMITEMS) % NUMITEMS;
+}
+
+static void changeZoom(float change)
+{
+    zoom += change;
+    zoom = (zoom < NEARVIEW) ? NEARVIEW : (zoom > FARVIEW) ? FARVIEW : zoom;
+}
+
+void editorKey(int key)
+{
+    int sure = wantsNew;
+
+    wantsNew = 0;
+    switch (key)
+	{
+	case 27:	closeEditor();
+			break;
+	case 13:
+	case ' ':
+	case 'x':	place();
+			break;
+	case 8:
+	case 127:
+	case 'z':	erase();
+			break;
+	case '\t':
+	case 'b':	changeBrush(1);
+			break;
+	case 'v':	changeBrush(-1);
+			break;
+	case '+':
+	case '=':	changeZoom(-1.5);
+			break;
+	case '-':	changeZoom(1.5);
+			break;
+	case 's':	ownSkyNumber = (ownSkyNumber + 1) % (SKYASH + 1);
+			loadSky(0);
+			break;
+	case 'n':	if (sure)
+			    {
+			    messageTime = 0;
+			    clearGrid();
+			    rebuild();
+			    }
+			else
+			    {
+			    wantsNew = 1;
+			    tell(T(surenew));
+			    }
+			break;
+	}
+}
+
+/* one step: the camera follows the cursor of the keys */
+
+void updateEditor(void)
+{
+    if (held)
+	{
+	heldTime += 1;
+	if ((heldTime > HOLDDELAY) && (heldTime % 2))
+	    moveCell(held);
+	}
+    if (messageTime > 0)
+	messageTime -= 1;
+    cameraX += 0.25 * (wantedX - cameraX);
+    cameraZ += 0.25 * (wantedZ - cameraZ);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the mouse; the middle button moves the camera                    */
+
+static int pointCell(int px, int py)
+{
+    float x, z;
+    int i, j;
+
+    if (!groundAt(px, py, &x, &z))
+	return(0);
+    i = floor(x + 0.5);
+    j = floor(z + 0.5);
+    if (!inGrid(i, j))
+	return(0);
+    cursorI = i;
+    cursorJ = j;
+    return(1);
+}
+
+static int firstLine(void)
+{
+    int first = brush - LISTLINES / 2;
+
+    if (first > NUMITEMS - LISTLINES)
+	first = NUMITEMS - LISTLINES;
+    return((first < 0) ? 0 : first);
+}
+
+void editorButton(int button, int down, int px, int py)
+{
+    float x, y;
+    int which;
+
+    stroke = 0;
+    if (!down)
+	return;
+    if (button == GLUT_LEFT_BUTTON)
+	{
+	textPlace(px, py, &x, &y);
+	which = floor((LISTTOP + 0.3 - y) / LISTSTEP);
+	if ((x < -3.35) && (which >= 0) && (which < LISTLINES))
+	    {
+	    brush = firstLine() + which;
+	    return;
+	    }
+	}
+    if ((button == 3) || (button == 4))
+	changeBrush((button == 3) ? -1 : 1);
+    else if (!pointCell(px, py))
+	return;
+    else if (button == GLUT_MIDDLE_BUTTON)
+	{
+	wantedX = cursorI;
+	wantedZ = cursorJ;
+	}
+    else
+	{
+	stroke = (button == GLUT_LEFT_BUTTON) ? 1 : -1;
+	editorDrag(px, py);
+	}
+}
+
+void editorDrag(int px, int py)
+{
+    int i, n, fromI = cursorI, fromJ = cursorJ, toI, toJ;
+
+    if ((stroke == 0) || !pointCell(px, py))
+	return;
+
+    /* a fast mouse jumps over cells: they are filled too */
+    toI = cursorI;
+    toJ = cursorJ;
+    n = (abs(toI - fromI) > abs(toJ - fromJ)) ? abs(toI - fromI) : abs(toJ - fromJ);
+    for (i = (n > 0); i <= n; i++)
+	{
+	if (n > 0)
+	    {
+	    cursorI = fromI + (int) floor((float) (toI - fromI) * i / n + 0.5);
+	    cursorJ = fromJ + (int) floor((float) (toJ - fromJ) * i / n + 0.5);
+	    }
+	if (stroke > 0)
+	    place();
+	else
+	    erase();
+	}
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* drawing                                                          */
+
+float editorDistance(void)
+{
+    return(editing ? zoom : 0);
+}
+
+void centerEditor(void)
+{
+    if (editing)
+	glTranslatef(-cameraX, 0, -cameraZ);
+}
+
+static void square(float x, float z, float r, float y)
+{
+    glBegin(GL_LINE_LOOP);
+	glVertex3f(x - r, y, z - r);
+	glVertex3f(x + r, y, z - r);
+	glVertex3f(x + r, y, z + r);
+	glVertex3f(x - r, y, z + r);
+    glEnd();
+}
+
+void drawEditor(void)
+{
+    float r = items[brush].radius + 0.5;
+    int i;
+
+    if (!editing)
+	return;
+    rememberCamera();
+
+    glPushAttrib(GL_ENABLE_BIT | GL_LINE_BIT | GL_LIGHTING_BIT | GL_DEPTH_BUFFER_BIT);
+    glShadeModel(GL_FLAT);
+    glDisable(GL_FOG);
+    glEnable(GL_BLEND);
+    glDepthMask(GL_FALSE);
+    glLineWidth(1.01);
+    glColor4f(1, 1, 1, 0.25);
+    glBegin(GL_LINES);
+    for (i = -HALFGRID; i <= HALFGRID + 1; i++)
+	{
+	glVertex3f(i - 0.5, PLANEY + 0.02, -HALFGRID - 0.5);
+	glVertex3f(i - 0.5, PLANEY + 0.02, HALFGRID + 0.5);
+	glVertex3f(-HALFGRID - 0.5, PLANEY + 0.02, i - 0.5);
+	glVertex3f(HALFGRID + 0.5, PLANEY + 0.02, i - 0.5);
+	}
+    glEnd();
+
+    /* where the monster arrives */
+    glLineWidth(2.51);
+    glColor4f(1, 0.6, 0.2, 0.9);
+    square(0, 0, 1.5, PLANEY + 0.03);
+
+    if (canPlace(brush, cursorI, cursorJ))
+	glColor4f(0.3, 1, 0.4, 1);
+    else
+	glColor4f(1, 0.25, 0.15, 1);
+    square(cursorI, cursorJ, r, PLANEY + 0.04);
+    square(cursorI, cursorJ, r, PLANEY + 0.6);
+    glPopAttrib();
+}
+
+void showEditor(void)
+{
+    char line[80];
+    int i, which;
+
+    glPushAttrib(GL_DEPTH_BUFFER_BIT | GL_ENABLE_BIT);
+    glDisable(GL_DEPTH_TEST);
+
+    showPanel(-6.7, -3.35, LISTTOP - LISTSTEP * LISTLINES + 0.05, LISTTOP + 0.95, lod);
+    glColor3f(1, 0.9, 0.1);
+    snprintf(line, sizeof(line), "%s: %d", T(buildings), buildingsToDestroy);
+    showSmall(-6.5, LISTTOP + 0.5, line);
+    for (i = 0; i < LISTLINES; i++)
+	{
+	which = firstLine() + i;
+	if (which == brush)
+	    glColor3f(1, 0.9, 0.1);
+	else
+	    glColor3f(1, 1, 1);
+	showSmall(-6.5, LISTTOP - LISTSTEP * i, texts[items[which].name][language]);
+	}
+
+    glColor3f(1, 1, 1);
+    showTitle(4.4, T(owncity));
+    snprintf(line, sizeof(line), "%s: %d %%", T(usedroom), countParts() * 100 / MAXPARTS);
+    showSmall(3.2, 4.4, line);
+    showPanel(-6.7, 6.7, -5.15, -3.65, lod);
+    glColor3f(1, 1, 1);
+    showSmall(-6.5, -4.05, T(editorhelp));
+    showSmall(-6.5, -4.48, T(editorhelp2));
+    showSmall(-6.5, -4.91, T(editorhelp3));
+    if (messageTime > 0)
+	{
+	glColor3f(1, 0.7, 0.1);
+	showTitle(3.6, message);
+	}
+    glPopAttrib();
+}

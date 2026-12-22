@@ -82,7 +82,7 @@ void saveStats(void)
 
 static int counted(void)
 {
-    return((mode == PLAYMODE) && !defendGame);
+    return((mode == PLAYMODE) && !defendGame && !ownGame && !editing);
 }
 
 void countStat(int stat, int amount)

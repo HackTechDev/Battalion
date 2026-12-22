@@ -269,6 +269,13 @@ void loadLevel(int level)
 	buildDailyCity();
 	addDailyTanks();
 	}
+    else if (ownGame)
+	{
+	treeID = buildingsToDestroy = 0;
+	buildOwnCity();
+	if (!editing)
+	    addDailyTanks();
+	}
     else
 	readCity(level);
 
@@ -297,8 +304,11 @@ void loadLevel(int level)
     resetSwim();
     forgetCraters();
     startTraffic(level);
-    placeBase();
-    placeDefenses(level);
+    if (!editing)
+	{
+	placeBase();
+	placeDefenses(level);
+	}
     forgetThrow();
     startObjectives(buildingsToDestroy);
     loadSky(level);
@@ -411,6 +421,9 @@ void setPlayConditions()
 	prepareDaily();
 	currentLevel = dailyChoice(3, (maxLevels < NUMBOSSES) ? maxLevels : NUMBOSSES);	/* its boss and the bonus */
 	}
+    ownGame = (gameMode == GAMEOWN) && (mode == PLAYMODE);
+    if (ownGame)
+	currentLevel = ownLevel();
     loadLevel(currentLevel);
     
     /*********************************/
@@ -447,7 +460,7 @@ void setPlayConditions()
 	Googelon.energyRemaining = weakEnergy();
 
 #ifdef SOUND
-    if (mode == PLAYMODE)
+    if ((mode == PLAYMODE) && !editing)
 	doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);
 #endif
 

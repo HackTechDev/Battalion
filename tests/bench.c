@@ -509,6 +509,10 @@ static int keyCode(const char * s)
 	return(13);
     if (strcmp(s, "escape") == 0)
 	return(27);
+    if (strcmp(s, "tab") == 0)
+	return('\t');
+    if (strcmp(s, "backspace") == 0)
+	return(8);
     return((unsigned char) s[0]);
 }
 

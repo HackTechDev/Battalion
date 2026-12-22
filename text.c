@@ -1738,7 +1738,9 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
 	     TDIFFICULTY(difficulty));
     drawTextAt(-4.4, -3.45, textline);
-    if (gameMode == GAMECHALLENGE)
+    if (gameMode == GAMEOWN)
+	snprintf(textline, sizeof(textline), "v-%s: %s", T(owncity), T(edit));
+    else if (gameMode == GAMECHALLENGE)
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
     else
 	snprintf(textline, sizeof(textline), "v-%s: %s", (gameMode == GAMEDAILY) ? T(city) : T(startcity),

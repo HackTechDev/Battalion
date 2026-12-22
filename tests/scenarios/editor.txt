@@ -1,0 +1,76 @@
+# L'éditeur de ville : dessiner, garder, puis jouer sa ville
+2 set tutorial 0
+2 set gamemode 5
+4 press space
+6 picture menu
+7 press v
+9 check editing = 1
+# la ville de départ
+9 check buildings = 16
+30 picture start
+# une maison sur la route est posée à sa place, mais pas au milieu
+31 press enter
+32 check buildings = 16
+33 press right
+33 release right
+34 press right
+34 release right
+35 press down
+35 release down
+36 press enter
+37 check buildings = 17
+38 press z
+39 check buildings = 16
+# tout effacer, en deux fois
+40 press n
+41 check buildings = 16
+42 press n
+43 check buildings = 0
+44 press enter
+45 check buildings = 1
+46 press s
+47 check sky = 1
+# à la souris : choisir dans la liste, puis poser d'un trait
+50 click 0 60 340
+50 up 0
+52 click 0 600 300
+53 up 0
+54 check buildings > 0
+55 picture mouse
+# un lac d'un trait, un volcan et sa route
+56 press n
+56 press n
+56 press v
+57 click 0 500 640
+57 mouse 180 90
+57 up 0
+57 press v
+57 click 0 500 500
+57 mouse 0 -80
+57 up 0
+58 press tab
+58 press tab
+58 press tab
+58 press tab
+58 press tab
+58 click 0 700 400
+58 up 0
+58 press tab
+58 click 0 400 640
+58 up 0
+58 check buildings = 1
+59 picture lake
+60 press escape
+62 check editing = 0
+62 check mode = 0
+63 press 6
+65 check mode = 1
+65 check sky = 1
+65 check buildings > 0
+90 picture play
+100 raze
+104 killboss
+# une seule ville, sans score ni médaille
+200 check victory > 0
+200 check medal = 0
+201 end

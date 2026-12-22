@@ -32,7 +32,7 @@ void startObjectives(int buildings)
 
 static int watched(void)
 {
-    return((mode == PLAYMODE) && !survivalGame && !challengeGame && !defendGame && !duoGame);
+    return((mode == PLAYMODE) && !survivalGame && !challengeGame && !defendGame && !ownGame && !duoGame);
 }
 
 /* one step; the boss does not count */
@@ -74,7 +74,7 @@ void winMedal(void)
 
     cityMedal = BRONZE + (spent < limit) + unhurt;
 
-    if (!dailyGame && (currentLevel < MAXMEDALS) && (cityMedal > medals[currentLevel]))
+    if (!dailyGame && !ownGame && (currentLevel < MAXMEDALS) && (cityMedal > medals[currentLevel]))
 	{
 	medals[currentLevel] = cityMedal;
 	saveSettings();

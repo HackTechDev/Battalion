@@ -75,7 +75,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `4` | Vermis |
 | `3` | Florax |
 
-Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne, survie, ville du jour, défis ou défense) et `R` les touches.
+Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne, survie, ville du jour, défis, défense ou ma ville, avec son éditeur) et `R` les touches.
 
 ### Commandes
 
@@ -104,7 +104,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 |---|---|
 | `BATTALIONDATADIR` | Dossier des données (par défaut `./battalion.data/`) ; les sons sont toujours lus dans `./battalion.data/` |
 | `BATTALIONDATE` | Date de la ville du jour, par exemple `20261222` (par défaut, aujourd'hui) |
-| `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, et de la partie sauvegardée `battalion_save` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
+| `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, de la partie sauvegardée `battalion_save`, des statistiques `battalion_stats` et de votre ville `battalion_city` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
 | `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
 
 Cinq villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, Monstropolis, une métropole en damier, Volcania, une île volcanique, Base-Polaire, une station dans la neige, et Neopolis, une ville de néon.

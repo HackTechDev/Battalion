@@ -668,7 +668,7 @@ float x=0.0f, y=20.0f, z=30.0f;
 /* draw everything                                               */
 char * cityName(void)
 {
-    return(dailyGame ? dailyName() : levelNames[currentLevel]);
+    return(dailyGame ? dailyName() : ownGame ? T(owncity) : levelNames[currentLevel]);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -743,7 +743,7 @@ void doDrawing (int eyeball)
 	shakeCamera(blend);
 
     if (view == OMNISCIENTVIEW)
-	glTranslatef(0, 0, -duoDistance() - defendDistance());
+	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance());
 
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
@@ -755,6 +755,7 @@ void doDrawing (int eyeball)
 	{
 	centerDuo();
 	centerDefend();
+	centerEditor();
 	}
 
     aimMiniMap();
@@ -816,7 +817,8 @@ void doDrawing (int eyeball)
 
 
 
-    drawTraffic(still);
+    if (!editing)
+	drawTraffic(still);
     drawWeb(still);
 
     /**********************************/   
@@ -855,6 +857,7 @@ void doDrawing (int eyeball)
     drawShields(still);
     drawWeak();
     drawCursor();
+    drawEditor();
     if (view != MONSTERVIEW)
 	drawRage(still);
 
@@ -1002,11 +1005,16 @@ textLineWidth = 1.01;
 	/* showText(Googelon.energyRemaining,  Googelon.monsterScore,
 	(long) (viewR-viewL), paused);   */   
 
-	showText(targets, Googelon.energyRemaining,  Googelon.monsterScore,
+	if (editing)
+	    showEditor();
+	else
+	    showText(targets, Googelon.energyRemaining,  Googelon.monsterScore,
 	    showframes, paused, pointerGrab,
 	    (mode == PLAYMODE) ? buildingsToDestroy : -1);
 
-	if (showTrophies)
+	if (editing)
+	    ;
+	else if (showTrophies)
 	    showTrophiesScreen();
 	else if (showSettings)
 	    showSettingsScreen(settingsLine, lod);
@@ -1024,7 +1032,7 @@ textLineWidth = 1.01;
 		if (Googelon.moveCount < 150)
 		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
-		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND))
+		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (gameMode != GAMEOWN))
 			showModeTitle();
 		    }
 		else
@@ -1068,7 +1076,7 @@ textLineWidth = 1.01;
             else if (waveCount > 0)
                 showWave(wave, 1, lod);
 
-	if (mode == PLAYMODE)
+	if ((mode == PLAYMODE) && !editing)
 	    {
 	    if (duoHelp())
 		showDuoHelp(lod);

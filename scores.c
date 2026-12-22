@@ -163,7 +163,7 @@ void recordScore(void)
     saveStats();
 
     /* the score of two players cannot be compared with those of one */
-    if (duoGame || challengeGame || defendGame)
+    if (duoGame || challengeGame || defendGame || ownGame)
 	{
 	loadModeScores();
 	return;

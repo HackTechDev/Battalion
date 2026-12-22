@@ -76,6 +76,7 @@
 {"achievements", &achievements},
 {"trophies", &showTrophies},
 {"color", &monsterColor},
+{"editing", &editing},
 {"razed", NULL, NULL, razedNow},
 {"playedgames", NULL, NULL, gamesNow},
 {"money", NULL, NULL, moneyNow},

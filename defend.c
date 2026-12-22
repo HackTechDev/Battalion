@@ -260,20 +260,40 @@ int defendKey(int key)
     return(1);
 }
 
-/* the point of the ground which is under this pixel */
+/* called while the image is drawn, for groundAt() */
 
-void clickGround(int px, int py)
+void rememberCamera(void)
+{
+    glGetDoublev(GL_MODELVIEW_MATRIX, modelview);
+    glGetDoublev(GL_PROJECTION_MATRIX, projection);
+    glGetIntegerv(GL_VIEWPORT, viewport);
+}
+
+/* the point of the ground which is under this pixel; returns 0 for the sky */
+
+int groundAt(int px, int py, float * x, float * z)
 {
     GLdouble x1, y1, z1, x2, y2, z2, t;
 
     if (viewport[2] == 0)
-	return;
+	return(0);
     gluUnProject(px, viewport[3] - py, 0, modelview, projection, viewport, &x1, &y1, &z1);
     gluUnProject(px, viewport[3] - py, 1, modelview, projection, viewport, &x2, &y2, &z2);
     if (y2 >= y1)
-	return;			/* the sky */
+	return(0);
     t = (PLANEY - y1) / (y2 - y1);
-    setCursor(x1 + t * (x2 - x1), z1 + t * (z2 - z1));
+    *x = x1 + t * (x2 - x1);
+    *z = z1 + t * (z2 - z1);
+    return(1);
+}
+
+void clickGround(int px, int py)
+{
+    float x, z;
+
+    if (!groundAt(px, py, &x, &z))
+	return;
+    setCursor(x, z);
     placeUnit();
 }
 
@@ -378,10 +398,7 @@ void drawCursor(void)
     if (!shown())
 	return;
 
-    glGetDoublev(GL_MODELVIEW_MATRIX, modelview);
-    glGetDoublev(GL_PROJECTION_MATRIX, projection);
-    glGetIntegerv(GL_VIEWPORT, viewport);
-
+    rememberCamera();
     cursorPlace(&x, &z);
     x += scrollX;
     z += scrollZ;

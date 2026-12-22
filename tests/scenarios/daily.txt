@@ -27,5 +27,6 @@
 181 press b
 182 press b
 182 press b
+182 press b
 182 check gamemode = 0
 183 end

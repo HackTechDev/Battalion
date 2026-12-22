@@ -69,7 +69,7 @@ static int hidden;	    /* the pointer is hidden, and kept in the middle */
 
 static int driving(void)
 {
-    return((mode == PLAYMODE) && !paused && !onHold() && !showSettings && !showControls && !showTrophies);
+    return((mode == PLAYMODE) && !editing && !paused && !onHold() && !showSettings && !showControls && !showTrophies);
 }
 
 static void hidePointer(int hide)
@@ -84,6 +84,11 @@ static void hidePointer(int hide)
 
 void mouseMoved(int x, int y)
 {
+    if (editing)
+	{
+	editorDrag(x, y);
+	return;
+	}
     if (!hidden)
 	return;
     x -= viewW / 2;
@@ -97,7 +102,7 @@ void mouseMoved(int x, int y)
 
 /* from the pixels to the units of text.c */
 
-static void textPlace(int px, int py, float * x, float * y)
+void textPlace(int px, int py, float * x, float * y)
 {
     float half = 9 * tan(30 * DEG_TO_RAD), aspect = (float) viewW / viewH;
 
@@ -181,6 +186,11 @@ void mouseButton(int button, int state, int x, int y)
 {
     int bit = (button == GLUT_LEFT_BUTTON) ? KEY_FIRE : (button == GLUT_RIGHT_BUTTON) ? KEY_FORW : 0;
 
+    if (editing)
+	{
+	editorButton(button, state == GLUT_DOWN, x, y);
+	return;
+	}
     if (state == GLUT_UP)
 	{
 	keycontrol &= ~bit;
@@ -317,6 +327,12 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	return;			/* the keyboard can be used too */
 
     pressed = buttons & ~padButtons;
+    if (editing)
+	{
+	padStick = stick;
+	padButtons = buttons;
+	return;
+	}
     if (driving())
 	{
 	bits = stick | ((buttons & (1 << PADA)) ? KEY_FIRE : 0) |

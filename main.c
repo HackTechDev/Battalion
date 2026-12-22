@@ -725,6 +725,7 @@ void initialization()
     loadSave();
     snprintf(statsFullPath, sizeof(statsFullPath), "%s/%s", scoredataPath, STATSFILE);
     loadStats();
+    snprintf(cityFullPath, sizeof(cityFullPath), "%s/%s", scoredataPath, CITYFILE);
     snprintf(dailyFullPath, sizeof(dailyFullPath), "%s/%s", scoredataPath, DAILYFILE);
     loadScores(scorefullPath);
 
@@ -809,6 +810,13 @@ static void stepGame(void)
 
     rememberStep();
 
+    if (editing)
+	{
+	mainCounter += 1;
+	updateEditor();
+	return;
+	}
+
     if (!paused)
 	updateEffects();
 
@@ -840,7 +848,7 @@ static void stepGame(void)
                         loadLevel(currentLevel);	/* the city is rebuilt */
                         earnUpgrade();
                         }
-                    else if (!dailyGame && (currentLevel < maxLevels-1))
+                    else if (!dailyGame && !ownGame && (currentLevel < maxLevels-1))
                     {
                         if (mode == PLAYMODE)
                             askRoad();

@@ -384,6 +384,12 @@ void loadSky(int level)
 	return;
 	}
 
+    if (ownGame)
+	{
+	sky = ownSky();
+	return;
+	}
+
     snprintf(path, sizeof(path), "%s%s", dataPath, SKYFILE);
     f = fopen(path, "r");
     if (f == NULL)

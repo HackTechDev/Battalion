@@ -707,6 +707,36 @@ void scrollWorld(float xv, float zv)
     globalxshift -= xv;
     globalzshift -= zv;
 }
+
+/* what is near the monster, for the drawing and the weapons */
+
+void isolateTrees(void)
+    {
+    struct tree * temptree;
+
+    numTreesOnPlane = 0;
+    numTreesEverywhere = 0;
+    
+    for(temptree = treelist->next; temptree != NULL; temptree = temptree->next)
+	{
+	allTreesEverywhere[numTreesEverywhere]	    = *temptree;
+	allTreesEverywherePtrs[numTreesEverywhere]  = temptree;
+	numTreesEverywhere += 1;
+	
+	if ((fabs(temptree->x) <= PLANESIZE) &&  (fabs(temptree->z) <= PLANESIZE))
+	    {
+	    allTreesOnPlane[numTreesOnPlane]	    = *temptree;
+	    allTreesOnPlanePtrs[numTreesOnPlane]    = temptree;
+	    numTreesOnPlane += 1;
+	    
+	    if (numTreesOnPlane >= MAXTREESONPLANE)
+		{
+		showError("Too many trees on the plane");
+		numTreesOnPlane -= 1;
+		}
+	    }
+	}
+    }
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* update everything                                             */
@@ -902,28 +932,7 @@ void doUpdate()
     /*  must come after update trees  */
     /**********************************/
     
-    numTreesOnPlane = 0;
-    numTreesEverywhere = 0;
-    
-    for(temptree = treelist->next; temptree != NULL; temptree = temptree->next)
-	{
-	allTreesEverywhere[numTreesEverywhere]	    = *temptree;
-	allTreesEverywherePtrs[numTreesEverywhere]  = temptree;
-	numTreesEverywhere += 1;
-	
-	if ((fabs(temptree->x) <= PLANESIZE) &&  (fabs(temptree->z) <= PLANESIZE))
-	    {
-	    allTreesOnPlane[numTreesOnPlane]	    = *temptree;
-	    allTreesOnPlanePtrs[numTreesOnPlane]    = temptree;
-	    numTreesOnPlane += 1;
-	    
-	    if (numTreesOnPlane >= MAXTREESONPLANE)
-		{
-		showError("Too many trees on the plane");
-		numTreesOnPlane -= 1;
-		}
-	    }
-	}
+    isolateTrees();
 
     /****************************/
     /* update all the targets   */

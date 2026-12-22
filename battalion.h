@@ -856,7 +856,7 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
-enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, NUMGAMEMODES };
+enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, NUMGAMEMODES };
 
 /* short missions, see challenge.c */
 #define NUMCHALLENGES	6
@@ -911,6 +911,29 @@ int   trophiesPage(void);
 char * monsterName(int monster);
 void  showTrophiesScreen(void);
 void  showTitle(float y, char * line);
+
+/* the city of the player, see editor.c */
+extern int editing, ownGame;
+void  loadOwnCity(void);
+int   ownBuildings(void);
+int   ownSky(void);
+int   ownLevel(void);
+void  buildOwnCity(void);
+void  openEditor(void);
+void  editorArrow(int key);
+void  editorRelease(int key);
+void  editorKey(int key);
+void  updateEditor(void);
+void  editorButton(int button, int down, int px, int py);
+void  editorDrag(int px, int py);
+float editorDistance(void);
+void  centerEditor(void);
+void  drawEditor(void);
+void  showEditor(void);
+void  isolateTrees(void);
+void  textPlace(int px, int py, float * x, float * y);
+void  rememberCamera(void);
+int   groundAt(int px, int py, float * x, float * z);
 
 /* the giant plant, see plant.c */
 int   isRooted(struct monsterInfo * m);
