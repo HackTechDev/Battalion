@@ -47,3 +47,4 @@
 {"tankinterest", NULL, NULL, tankInterest},
 {"helointerest", NULL, NULL, heloInterest},
 {"news", NULL, NULL, newsNow},
+{"bestspider", &S[0].number},

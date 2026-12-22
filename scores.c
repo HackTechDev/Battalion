@@ -268,7 +268,7 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
     char thaName[MAXSTRING];
     FILE * hiScoreFile;
     struct score * currentOne;
-    int c;
+    int i, c;
     int position = -1;    /* -1 = not a high score */
     int current;
 
@@ -423,17 +423,10 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 	    return;
 	    }
     
-	for(c=0;c<3;c++)
-	    fprintf(hiScoreFile, "%d%c%s\n", G[c].number, ' ', G[c].name);    
-	for(c=0;c<3;c++)
-	    fprintf(hiScoreFile, "%d%c%s\n", V[c].number, ' ', V[c].name);    
-	for(c=0;c<3;c++)
-	    fprintf(hiScoreFile, "%d%c%s\n", F[c].number, ' ', F[c].name);    
-	for(c=0;c<3;c++)
-	    fprintf(hiScoreFile, "%d%c%s\n", T[c].number, ' ', T[c].name);    
-	for(c=0;c<3;c++)
-	    fprintf(hiScoreFile, "%d%c%s\n", M[c].number, ' ', M[c].name);    
-	
+	for (i = 0; scoreTables[i] != NULL; i++)
+	    for (c = 0; c < 3; c++)
+		fprintf(hiScoreFile, "%d %s\n", scoreTables[i][c].number, scoreTables[i][c].name);
+
 	fclose(hiScoreFile);
 	}
 }

@@ -1,0 +1,18 @@
+# Le score d'Arachna est écrit, puis relu dans le fichier
+3 press 5
+5 set score 700
+6 set energy 0
+120 press space
+122 check bestspider = 700
+123 press b
+125 check bestspider < 700
+126 press b
+127 press b
+129 check bestspider = 700
+# Une autre partie, d'un autre monstre, ne l'efface pas
+131 press 6
+133 set score 900
+134 set energy 0
+250 press space
+252 check bestspider = 700
+253 end
