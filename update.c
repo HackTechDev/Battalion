@@ -123,7 +123,7 @@ float woundOf(struct monsterInfo * m, float energy)
 	1.1,	/* Arachna */
 	0.25};	/* Vermis */
 
-    return(energy * weakness[m->monster]);
+    return(energy * weakness[m->monster] * rageWound(m));
 }
 
 /* a shot of a boss: the resistance does not help */

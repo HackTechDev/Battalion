@@ -1,0 +1,26 @@
+# Sous 15 d'énergie, le monstre enrage 8 secondes, une fois par ville
+2 set tutorial 0
+3 press 6
+64 press up
+70 check rage = 0
+80 release up
+81 set energy 12
+83 check rage > 190
+90 picture rage
+90 press right
+110 release right
+288 check rage = 0
+289 set energy 12
+291 check rage = 0
+292 set energy 100
+293 raze
+297 killboss
+390 check level = 1
+390 press 1
+460 check rage = 0
+461 set energy 12
+463 check rage > 190
+470 set energy 0
+480 check dead = 1
+480 check rage = 0
+481 end

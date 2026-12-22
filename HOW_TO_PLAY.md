@@ -249,6 +249,10 @@ Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'u
 
 `G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.
 
+### Rage
+
+Quand il ne reste que 15 d'énergie, le monstre enrage pendant 8 secondes : il marche 40 % plus vite, frappe plus fort et souffre deux fois moins des tirs. Cela n'arrive qu'une fois par ville : profitez-en pour finir un quartier ou pour fuir.
+
 ### Duel de rayons
 
 Un rival que vous touchez se retourne et vous répond. Si son rayon rencontre le vôtre, les deux se bloquent : martelez votre touche d'attaque (`Entrée`, `X`, bouton de la souris ou de la manette) pour repousser le sien. Le perdant recule ; le rival y laisse 25 d'énergie, vous 20. Il pousse plus fort quand la difficulté monte. À deux en duel, chacun martèle sa touche.

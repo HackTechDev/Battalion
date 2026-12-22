@@ -274,6 +274,8 @@ void hitTank(struct tank * t, int damage, struct monsterInfo * m)
 			t->damage = -99;
 			return;
 	}
+    if (rageForce(m))
+	damage *= 2;
 
     for (; (damage > 0) && (t->damage > 0); damage--)
 	{
@@ -466,7 +468,7 @@ int itemEffect(int type)
 
 float speedFactor(void)
 {
-    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed();
+    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed() * rageSpeed();
 }
 
 /* called before testing whether the monster dies */

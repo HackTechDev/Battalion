@@ -878,6 +878,15 @@ int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
 
+/* the last strength of the player's monster, see rage.c */
+void  resetRage(void);
+void  updateRage(void);
+int   rageTime(void);
+float rageSpeed(void);
+float rageWound(struct monsterInfo * m);
+int   rageForce(struct monsterInfo * m);
+void  drawRage(float still);
+
 /* the beams which meet, see clash.c */
 void  resetClash(void);
 void  updateClash(void);

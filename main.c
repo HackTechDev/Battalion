@@ -1041,6 +1041,7 @@ static void stepGame(void)
 #endif
              if (!paused)
              {
+	             updateRage();
 	             updateClash();
 	             doUpdate();
 	             updatePowers();

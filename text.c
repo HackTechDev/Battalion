@@ -1008,6 +1008,14 @@ static void showPlayerEffects(void)
 	drawTextAt(1.8, 1.6, line);
 	}
 
+    seconds = (rageTime() + 24) / 25;
+    if (seconds > 0)
+	{
+	snprintf(line, sizeof(line), "%s %d", T(rage), seconds);
+	glColor3f(1, 0.3, 0.1);
+	drawTextAt(1.8, 1.05, line);
+	}
+
     glColor3fv(colorwhite);
 }
 

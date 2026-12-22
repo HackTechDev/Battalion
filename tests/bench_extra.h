@@ -64,6 +64,7 @@
 {"spent", &challengeSpent},
 {"killtanks", &killtanks},
 {"mouse", &mouse},
+{"rage", NULL, NULL, rageNow},
 {"clash", NULL, NULL, clashNow},
 {"menu", &showOptions},
 {"settings", &showSettings},

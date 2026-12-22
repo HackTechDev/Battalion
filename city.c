@@ -143,7 +143,7 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	    return;
 
 	leaveBuilding(t->x, t->z);
-	t->wounds += force;
+	t->wounds += force + rageForce(m);
 	t->lastHit = cityStep;
 
 	if (t->wounds < buildingStrength(t->treeshape))

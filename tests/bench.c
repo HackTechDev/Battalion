@@ -270,6 +270,11 @@ static double maxEnergyNow(void)
     return maxEnergy();
 }
 
+static double rageNow(void)
+{
+    return rageTime();
+}
+
 static double clashNow(void)
 {
     return clashing() ? clashBalance() : -2;
