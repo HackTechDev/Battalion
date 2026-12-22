@@ -92,6 +92,7 @@ extern GLuint launchertank;
 
 extern int difficulty, startCity, survival, mode;
 extern int upgrades[], upgradeLine;
+extern int currentLevel;
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -307,7 +308,7 @@ static float energyBar[4][3] = {
 	    glVertex2f(-1, 4.81 + drop);
 	    glVertex2f(-4, 4.81 + drop);
 	glEnd();
-	drawTextAt(-3.8, 4.4 + drop, "MechaG");
+	drawTextAt(-3.8, 4.4 + drop, texts[TEXT_bossname + bossOfCity(currentLevel)][language]);
 	}
 
     /*************************************/
@@ -786,9 +787,9 @@ void showWave(int wave, int starts, int detail)
 	}
 }
 
-void showBossMessage(int detail)
+void showBossMessage(int boss, int detail)
 {
-    showMessage(T(boss), NULL, detail);
+    showMessage(texts[TEXT_boss + boss][language], NULL, detail);
 }
 
 /* the effects of the items, with the seconds left */

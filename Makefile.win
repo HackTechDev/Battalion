@@ -90,3 +90,6 @@ lights.o: lights.c
 
 evolution.o: evolution.c
 	$(CC) -c evolution.c -o evolution.o $(CFLAGS)
+
+bosses.o: bosses.c
+	$(CC) -c bosses.c -o bosses.o $(CFLAGS)

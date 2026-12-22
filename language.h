@@ -83,6 +83,15 @@
     TEXT(speed, "velocidad", "vitesse", "speed") \
     TEXT(shield, "escudo", "bouclier", "shield") \
     TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \
+    TEXT(boss_train, "Tren blindado!", "Train blind\351!", "Armoured train!") \
+    TEXT(boss_hero, "Heroe gigante!", "H\351ros g\351ant!", "Giant hero!") \
+    TEXT(boss_ship, "Acorazado!", "Cuirass\351!", "Battleship!") \
+    TEXT(boss_ufo, "Platillo volante!", "Soucoupe volante!", "Flying saucer!") \
+    TEXT(bossname, "MechaG", "MechaG", "MechaG") \
+    TEXT(bossname_train, "Tren", "Train", "Train") \
+    TEXT(bossname_hero, "Heroe", "H\351ros", "Hero") \
+    TEXT(bossname_ship, "Acorazado", "Cuirass\351", "Battleship") \
+    TEXT(bossname_ufo, "Platillo", "Soucoupe", "Saucer") \
     TEXT(choosekeys, "Elige las teclas", "Choix des touches", "Choose the keys") \
     TEXT(evolution, "Tu monstruo evoluciona", "Votre monstre \351volue", "Your monster evolves") \
     TEXT(evolutionhelp, "Flechas y Intro, o 1 a 4", "Fl\350ches et Entr\351e, ou 1 \340 4", "Arrows and Enter, or 1 to 4") \

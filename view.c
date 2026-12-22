@@ -957,7 +957,7 @@ textLineWidth = 1.01;
                 showMessage(levelNames[currentLevel], NULL, lod);
             }
             else if (bossCount > 0)
-                showBossMessage(lod);
+                showBossMessage(bossOfCity(currentLevel), lod);
             else if (waveCount > 0)
                 showWave(wave, 1, lod);
 

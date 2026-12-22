@@ -302,7 +302,8 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     float tankx,  tanky,  tankz;
     float beamx,  beamy,  beamz;
     float height;
-    float size;
+    float wide, high;
+    float aimX, aimZ;
     float R;
     int itsDead;
     int i;
@@ -377,14 +378,18 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     while(temptank->next != NULL)
 	{
 	ttank = temptank->next;
+	aimX = ttank->x;
+	aimZ = ttank->z;
+	if (ttank->strength > 0)
+	    aimBoss(ttank, loc1[0], loc1[2], sin(horz * BIG_DEG_TO_RAD), cos(horz * BIG_DEG_TO_RAD), &aimX, &aimZ);
 
-	if ((ttank->z - loc1[2]) == 0)
+	if ((aimZ - loc1[2]) == 0)
 	    loc1[2] += NEARZERO; 
 
-	rtankhorz = fabs(sqrt((pow(ttank->x - loc1[0], 2) + pow(ttank->z - loc1[2], 2))));
-	atankhorz = atan( (ttank->x - loc1[0]) / (ttank->z - loc1[2]));
+	rtankhorz = fabs(sqrt((pow(aimX - loc1[0], 2) + pow(aimZ - loc1[2], 2))));
+	atankhorz = atan( (aimX - loc1[0]) / (aimZ - loc1[2]));
 
-	if ((ttank->z - loc1[2]) < 0)
+	if ((aimZ - loc1[2]) < 0)
 	    atankhorz += PI;
     
 	tankx = rtankhorz * sin(atankhorz + hdiff);
@@ -412,7 +417,10 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
 	itsDead = 0;
 
-	size = (ttank->strength > 0) ? BOSSSCALE : 1;
+	wide = 0.25;
+	high = 0.55;
+	if (ttank->strength > 0)
+	    bossSize(ttank, &wide, &high);
 
 	switch(ttank->type){
 	    case TANK:
@@ -440,7 +448,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 			    break;
 		    
 	    case MECHAG:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
-				(fabs(tankx) < 0.25 * size) && (fabs(tanky) < 0.55 * size))
+				(fabs(tankx) < wide) && (fabs(tanky) < high))
 				itsDead = 1;
 			    break;
 
@@ -700,6 +708,9 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 int tankHit(struct tank * ttank, float xloc, float yloc, float zloc)
     {
     float blastx, blasty, blastz;
+
+    if (ttank->strength > 0)
+	return(bossHit(ttank, xloc, yloc, zloc));
     
      switch(ttank->type){
 	case TANK:
@@ -725,11 +736,6 @@ int tankHit(struct tank * ttank, float xloc, float yloc, float zloc)
 
 	case MECHAG:	    blastx = blastz = BLASTR;
 			    blasty = BLASTRX2;
-			    if (ttank->strength > 0)
-				{
-				blastx = blastz = BLASTR * 1.6;
-				blasty = BLASTRX2 * BOSSSCALE;
-				}
 			    break;
 
 	case HERO:	    blastx = blastz = BLASTRX04;

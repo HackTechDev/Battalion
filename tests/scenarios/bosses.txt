@@ -1,0 +1,28 @@
+# Le boss de chaque ville : train, héros géant, cuirassé et soucoupe volante
+3 press 6
+4 press 2
+5 city 1
+6 raze
+8 check boss = 1
+70 picture train
+121 killboss
+126 picture wreck
+128 city 2
+129 set energy 100
+130 raze
+132 check boss = 1
+190 picture hero
+195 killboss
+200 city 3
+201 set energy 100
+202 raze
+204 check boss = 1
+270 picture ship
+271 killboss
+276 city 4
+277 set energy 100
+278 raze
+280 check boss = 1
+360 picture saucer
+361 check energy < 100
+362 end

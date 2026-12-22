@@ -173,7 +173,17 @@ De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plu
 
 ### Le MechaG géant
 
-Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Il a les armes d'un MechaG, mais il porte plus loin, et rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
+Chaque ville a le sien :
+
+| Ville | Boss | Comment il se bat |
+|---|---|---|
+| Kasperville | MechaG géant | Marche vers vous et tire son rayon |
+| Andyville | Train blindé | Tourne autour de la ville ; ses wagons tirent des obus. Toutes ses voitures sont vulnérables |
+| Garden-City | Héros géant | Court vers vous et lance des rafales |
+| Port-Vapeur | Cuirassé | Reste dans le port et bombarde de loin : il faut aller le chercher |
+| Monstropolis | Soucoupe volante | Tourne au-dessus de vous, et descend par moments : visez-la avec `A`, ou attendez qu'elle descende |
+
+Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 
 ### Monstres rivaux
 

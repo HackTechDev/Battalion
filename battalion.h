@@ -468,6 +468,8 @@ struct tank
 	int maserCount;
 	int damage;		    /* amount of damage vehicle can take */
 	int strength;		    /* damage of a boss at first, 0 = no boss */
+	int boss;		    /* which boss, see bosses.c */
+	float path;		    /* distance covered by a boss */
 	int walking;
 	int number;
 	char type;		    /* type of vehicle */
@@ -823,6 +825,17 @@ int  buildingStrength(int shape);
 void hitTree(struct tree * t, struct monsterInfo * m, int force);
 void updateCity(void);
 
+enum boss { BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSSHIP, BOSSUFO, NUMBOSSES };
+
+int  bossOfCity(int city);
+void startBoss(struct tank * t, int kind);
+int  moveBoss(struct tank * t);
+int  bossFires(struct tank * t, float centerX, float centerZ);
+void bossSize(struct tank * t, float * wide, float * high);
+int  bossHit(struct tank * t, float x, float y, float z);
+void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
+int  drawBoss(struct tank * t, int counter, float back, int wreck);
+
 /* improvements of the player's monster, see evolution.c */
 enum upgrade { UPENERGY, UPSPEED, UPRANGE, UPGAUGE, NUMUPGRADES };
 
@@ -1082,7 +1095,7 @@ void showSettingsScreen(int, int);
 void showWave(int, int, int);
 void showSurvivalTitle(void);
 void showEffects(void);
-void showBossMessage(int);
+void showBossMessage(int, int);
 void showMessage(char *, char *, int);
 void showCityDestroyed(char *, int, int);
 

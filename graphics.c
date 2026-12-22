@@ -17,6 +17,8 @@
 /***********************************************************************/
 #include "battalion.h"
 
+extern float blend;
+
 #include "GL/gl.h"
 #include "GL/glu.h"
 #include "tgaload.h"
@@ -3330,10 +3332,17 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 				makeCHH(0);
 				break;
 
-		case MECHAG:	glTranslatef(ttank->x, 0, ttank->z);
+		case MECHAG:	if ((ttank->strength > 0) && drawBoss(ttank, 0, 0, 1))
+				    break;
+				glTranslatef(ttank->x, 0, ttank->z);
 				glRotatef(angle2, 0, 1, 0);
 				if (ttank->strength > 0)
 				    scaleBoss();
+				if ((ttank->strength > 0) && (ttank->boss == BOSSHERO))
+				    {
+				    drawHeroDude(0, ttank->walking, 0, c, detail);
+				    break;
+				    }
 				drawMechaMonster(0, counter, detail);
 				break;
 				
@@ -3567,13 +3576,20 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 				makeCHH(cTank.damage);
 				break;
 				
-		case MECHAG:	glTranslatef(cTank.x, 0, cTank.z);
+		case MECHAG:	if ((cTank.strength > 0) && drawBoss(&cTank, counter, 1 - blend, 0))
+				    break;
+				glTranslatef(cTank.x, 0, cTank.z);
   				glRotatef(angle2, 0, 1, 0);
 				if (cTank.strength > 0)
 				    {
 				    scaleBoss();
 				    /* it loses its pieces like the others */
 				    cTank.damage = cTank.damage * 50 / cTank.strength;
+				    if (cTank.boss == BOSSHERO)
+					{
+					drawHeroDude(cTank.damage / 2, cTank.walking, 0, 0, detail);
+					break;
+					}
 				    }
 				drawMechaMonster(cTank.damage, counter, detail);
 				break;

@@ -404,6 +404,7 @@ if ((!netUp) || (newtype == MASERTANK))
 	    temptank->maserCount = 0;
 	    temptank->walking = 0;
 	    temptank->strength = 0;
+	    temptank->boss = temptank->path = 0;
 
 	    temptank->number = currentTankNumber++;
 	    
@@ -681,7 +682,9 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	/* move vehicle                   */
 	/**********************************/
 
-	if ((ttank->rad > ttank->finalR) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
+	if ((ttank->strength > 0) && moveBoss(ttank))
+	    ;
+	else if ((ttank->rad > ttank->finalR) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
     {
 
 	    /**********************************/
@@ -755,7 +758,9 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	/* mechaGoogelon firing           */
 	/**********************************/
 
-	if ((tanktype == MECHAG))
+	if ((ttank->strength > 0) && bossFires(ttank, centerX, centerZ))
+	    ;
+	else if ((tanktype == MECHAG))
 	    {
 	    if ((ttank->count <= 0) && ((rand() % 5) == 0) )
 		{	    	    

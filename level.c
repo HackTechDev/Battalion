@@ -556,10 +556,7 @@ static int addBoss(void)
 	return(0);
 
     boss->strength = boss->damage = BOSSSTRENGTH(currentLevel);
-    boss->y	   = PLANEY + 0.4 * BOSSSCALE;
-    boss->range	   = 6;
-    boss->finalR   = 2;
-    boss->speed	   *= 1.5;
+    startBoss(boss, bossOfCity(currentLevel));
     setMotion(&boss->motion, boss->x, boss->y, boss->z);
 #ifdef SOUND
     doSoundAt(getFreeSource(), BOSSSOUND, AL_FALSE, boss->x, boss->y, boss->z);
