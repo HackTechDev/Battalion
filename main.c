@@ -89,7 +89,7 @@ char** levelNames;
 
 int frames;
 int moreThanOne;
-int viewW,  viewH;
+int viewW = 640,  viewH = 480;
 int alone;
 int oldview,  view;
 int showOptions;
@@ -351,6 +351,19 @@ void clearAll()
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* perspective with the proportions of the window. The angle given is the    */
+/* one of the smallest side, so what fits in a square window always fits.   */
+
+static void setPerspective(float angle)
+{
+    float aspect = (float) viewW / viewH;
+
+    if (aspect < 1)
+	angle = 2 * atan(tan(angle * 0.5 * DEG_TO_RAD) / aspect) / DEG_TO_RAD;
+
+    gluPerspective(angle,  aspect,   0.1,   PLANESIZE);
+}
+
 void goToHighDetail()
 {
     glPolygonMode(GL_FRONT_AND_BACK,GL_FILL);
@@ -378,7 +391,7 @@ void goToMonsterView(int eyeball)
     
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
-    gluPerspective(70,  1,   0.1,   PLANESIZE);
+    setPerspective(70);
     glMatrixMode(GL_MODELVIEW);
     
     switch(eyeball){
@@ -482,7 +495,7 @@ void goToArmyView(int eyeball)
 
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
-    gluPerspective(65,  1,   0.1,   PLANESIZE);
+    setPerspective(65);
     glMatrixMode(GL_MODELVIEW);
 	    
     switch(eyeball){
@@ -621,7 +634,7 @@ void goToOverView(int eyeball)
 
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
-    gluPerspective(65,  1,   0.1,   PLANESIZE);
+    setPerspective(65);
     glMatrixMode(GL_MODELVIEW);
 	    
     switch(eyeball){
@@ -1684,7 +1697,7 @@ void doDrawing (int eyeball)
     
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	gluPerspective(60,  1,   0.1,   PLANESIZE);
+	setPerspective(60);
 	glMatrixMode(GL_MODELVIEW);
 
 	switch(eyeball){
@@ -6189,6 +6202,11 @@ void id()
 //cambia el tamaño de la ventana...hay que hacer algunos ajustes
 void reshape( int width, int height )
 {
+    if (height < 1)
+	height = 1;
+    if (width < 1)
+	width = 1;
+
     viewW = width;
     viewH = height;
     glViewport(0, 0, width, height);
