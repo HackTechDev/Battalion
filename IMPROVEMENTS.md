@@ -1,6 +1,6 @@
 # Améliorations
 
-Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 101.
+Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 113.
 
 ## Contenu
 
@@ -15,6 +15,11 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 - **96. Partager une ville** : un menu pour importer le fichier d'une ville dessinée par quelqu'un d'autre.
 - **97. Éditeur plus complet** : annuler, ponts, tourelles, générateurs et choix du boss.
 - **98. Boss des nouvelles villes** : un golem de lave, un brise-glace et un robot de néon.
+- **107. Repas du monstre** : dévorer un véhicule ou du bétail attrapé rend de l'énergie, au lieu de seulement le lancer.
+- **108. Ville qui se reconstruit** : en survie, des grues relèvent les immeubles si on les laisse travailler.
+- **109. Cri du monstre** : une touche fait fuir les passants et immobilise un instant les véhicules proches, puis se recharge.
+- **110. Modificateurs de partie** : gravité faible, armée géante ou monstre minuscule, à débloquer avec les succès et sans classement.
+- **111. Fantôme de la ville du jour** : la position de la meilleure partie s'affiche pendant que l'on rejoue la même ville.
 
 ## Image et confort
 
@@ -27,6 +32,16 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 - **84. Musique qui suit l'action** : plus calme quand le monstre se cache, plus tendue avec l'alerte et les boss.
 - **85. Immeubles qui basculent** : ils tombent du côté opposé au coup et écrasent ce qui s'y trouve.
 - **99. Fiche des monstres** : dans le menu, vitesse, résistance, portée et attaques du monstre choisi.
+- **112. Difficulté adaptée** : après plusieurs échecs dans une même ville, un coup de pouce est proposé, que l'on peut refuser.
+
+## Version web
+
+- **101. Commandes tactiles** : un stick et des boutons à l'écran, pour jouer sur téléphone ou tablette.
+- **102. Jouer hors connexion** : la page s'installe comme une application et marche sans Internet.
+- **103. Ville par un lien** : une ville dessinée tient dans une adresse à envoyer à un ami (voir aussi le point 96).
+- **104. Exporter et importer ses sauvegardes** : pour passer d'un navigateur à l'autre, ou du navigateur à l'ordinateur.
+- **105. Page plus légère** : compresser la musique, qui pèse 3,8 Mo sur les 6,4 Mo de la page.
+- **106. Tests de la version web** : vérifier dans un navigateur l'affichage, le son, les sauvegardes et la manette.
 
 ## Technique
 
