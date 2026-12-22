@@ -1,6 +1,6 @@
 # Préparer une version web
 
-Ce didacticiel installe de quoi compiler du C et de l'OpenGL pour le navigateur, le vérifie avec un petit programme, puis compile le jeu. **La version web se joue, mais sans le son et sans garder les scores** : ce qui manque est à la fin.
+Ce didacticiel installe de quoi compiler du C et de l'OpenGL pour le navigateur, le vérifie avec un petit programme, puis compile le jeu, avec le son, les sauvegardes et la manette.
 
 | Outil | Rôle |
 |---|---|
@@ -186,14 +186,17 @@ Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour l
 | « must use array buffers… » | La ligne `setenv("LIBGL_USEVBO", "0", 1)` manque, ou vient après `initialize_gl4es()` |
 | Le cube n'apparaît pas | Ouvrez la console du navigateur (`F12`) et vérifiez que WebGL est activé |
 
-## Ce qui manque encore
+## Particularités et limites
 
-| Manque | Solution envisagée |
+| Sujet | Ce qu'il faut savoir |
 |---|---|
-| Le son et la musique | Remplacer ALUT par un petit lecteur de fichiers WAV, Emscripten fournissant OpenAL |
-| Les scores, les réglages, la campagne et la ville dessinée, perdus quand on ferme la page | Les garder dans le stockage du navigateur |
-| La manette | Lire celles du navigateur |
-| Le plein écran | Un bouton dans la page ; en attendant, `F11` |
+| Son | Il ne commence qu'à la première touche ou au premier clic, comme l'exigent les navigateurs, et s'arrête quand la page est cachée |
+| Sauvegardes | Elles sont dans le stockage du navigateur (IndexedDB), pour l'adresse de la page : un autre navigateur, un autre port ou une fenêtre privée ont les leurs. Effacer les données du site les supprime |
+| Partie en cours | Son score n'est pas enregistré si vous fermez la page avant la fin ; la campagne, elle, se reprend au début de la ville |
+| Manette | Le navigateur ne la voit qu'après l'appui sur un de ses boutons |
+| Plein écran | Le bouton en haut à gauche, ou `F11` ; `Échap` en sort |
+
+La manette n'a été essayée que simulée, et la page que dans Chromium.
 
 Au démarrage, la console affiche une fois `OpenGL error 0x502`, qui vient de gl4es, et quelques `INVALID_ENUM` : aucun effet n'a été constaté sur l'image.
 

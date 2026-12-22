@@ -16,7 +16,7 @@ La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Gar
 | ![Arachna au centre de sa toile](captures/toile.jpg)<br>La toile d'Arachna immobilise les véhicules | ![Googelon face au héros géant](captures/boss.jpg)<br>Chaque ville a son boss |
 | ![Googelon et Flutter dans la même ville](captures/deux-joueurs.jpg)<br>À deux sur le même clavier | |
 
-Le jeu existe en deux versions : pour ordinateur, ci-dessous, et [pour le navigateur](#version-web), encore sans le son.
+Le jeu existe en deux versions : pour ordinateur, ci-dessous, et [pour le navigateur](#version-web).
 
 ## Installation
 
@@ -106,10 +106,11 @@ Ouvrez <http://127.0.0.1:8000/>, et non le fichier `web/index.html` directement.
 
 Le menu et les commandes sont ceux de la section suivante, avec ces différences :
 
-- il n'y a ni son, ni musique, ni manette ;
-- les scores, les réglages, la campagne et votre ville sont perdus quand la page est fermée ou rechargée ;
+- le son commence à la première touche ou au premier clic ;
+- les scores, les réglages, la campagne et votre ville sont gardés par le navigateur, à part de ceux de la version pour ordinateur ;
+- le score d'une partie en cours est perdu si vous fermez la page ;
 - `Échap` ne quitte pas le jeu : fermez l'onglet ;
-- `F11` met le navigateur en plein écran.
+- le bouton en haut à gauche, ou `F11`, passe en plein écran.
 
 La licence interdit de mettre cette version en ligne sans l'accord de l'auteur : voir [Licence](#licence).
 

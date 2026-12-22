@@ -29,7 +29,7 @@ make clean                    # removes the .o files, not the binary
 - Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`: first language, instead of the one of the system), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
 - `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.
 
-`make web` builds the version for the browser in `web/`, with Emscripten and gl4es (see `INSTALL_WEB.md`), without sound.
+`make web` builds the version for the browser in `web/`, with Emscripten and gl4es (see `INSTALL_WEB.md`).
 
 Run from the repository root:
 
@@ -142,7 +142,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Mouse and gamepad (`input.c`)**: they set the same bits of `keycontrol` and call the same functions as the keys. `clickMenu()` knows the places of the texts of `doOptions()`: change both together.
 
-**Browser (`web.c`)**: compiled only by `make web`. It holds the functions of GLU and GLUT which Emscripten lacks: a new one used by the game must be added there. The main loop is `id()` called by the browser, so nothing may wait or call `exit()`; guard what differs with `#ifdef __EMSCRIPTEN__`. The page is `tools/web.html`.
+**Browser (`web.c`)**: compiled only by `make web`. It holds the functions of GLU, GLUT and ALUT which Emscripten lacks (ALUT is declared in `tools/web/AL/alut.h`): a new one used by the game must be added there. The main loop is `id()` called by the browser, so nothing may wait or call `exit()`; guard what differs with `#ifdef __EMSCRIPTEN__`. The page is `tools/web.html`; `tools/web.js` keeps the home directory in IndexedDB, by itself, whenever a file is written. No comma outside parentheses in `EM_ASM`.
 
 **Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`, after the cries (`CRY` + monster). The files are listed in `soundFiles[]`; `tools/makeSounds.py` synthesizes those which are not from the original game.
 
