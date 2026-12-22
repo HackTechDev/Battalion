@@ -1,0 +1,499 @@
+/*
+ * effects.c
+ * what is only drawn to help or please the player: the mini-map,
+ * the smoke, the trembling of the ground and the weather
+ */
+
+#include "battalion.h"
+
+extern struct tank * tanklist;
+extern struct tree * treelist;
+extern struct targetInfo * targets;
+extern struct monsterInfo Googelon;
+extern float globalxshift, globalzshift;
+extern int lod, viewW, viewH;
+extern char dataPath[];
+extern float colorwhite[], coloryellow[];
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* mini-map: what remains of the city and the enemies, turned like  */
+/* the view. What is too far is drawn on the edge                   */
+
+#define MAPX	    3.9
+#define MAPY	    -3.9
+#define MAPSIZE	    1.1
+#define MAPRANGE    20	    /* size of the area, in the units of the world */
+
+int miniMap = 1;	    /* chosen by the player */
+
+static float mapSin, mapCos;	/* direction of the right of the screen */
+
+/* called when the camera is ready to draw the world */
+
+void aimMiniMap(void)
+{
+    GLfloat m[16];
+    float length;
+
+    glGetFloatv(GL_MODELVIEW_MATRIX, m);
+
+    length = sqrt(m[0] * m[0] + m[8] * m[8]);
+    if (length > 0)
+	{
+	mapCos = m[0] / length;
+	mapSin = m[8] / length;
+	}
+}
+
+static void mapPoint(float x, float z, float size)
+{
+    float mapx = (x * mapCos + z * mapSin) * MAPSIZE / MAPRANGE;
+    float mapy = (x * mapSin - z * mapCos) * MAPSIZE / MAPRANGE;
+    float radius = sqrt(mapx * mapx + mapy * mapy);
+
+    if (radius > MAPSIZE)
+	{
+	mapx *= MAPSIZE / radius;
+	mapy *= MAPSIZE / radius;
+	}
+
+    glVertex2f(MAPX + mapx - size, MAPY + mapy - size);
+    glVertex2f(MAPX + mapx + size, MAPY + mapy - size);
+    glVertex2f(MAPX + mapx + size, MAPY + mapy + size);
+    glVertex2f(MAPX + mapx - size, MAPY + mapy + size);
+}
+
+void showMiniMap(void)
+{
+    struct tank * tank;
+    struct tree * tree;
+    struct targetInfo * target;
+    float x, z, angle;
+    int i, type, time;
+
+    glPushAttrib(GL_ENABLE_BIT | GL_POLYGON_BIT | GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+    glEnable(GL_BLEND);
+
+    glColor4f(0, 0.1, 0, 0.55);
+    glBegin(GL_POLYGON);
+    for (i = 0; i < 32; i++)
+	glVertex2f(MAPX + cos(i * TWOPI / 32) * (MAPSIZE + 0.08), MAPY + sin(i * TWOPI / 32) * (MAPSIZE + 0.08));
+    glEnd();
+    glDisable(GL_BLEND);
+
+    glColor3fv(colorwhite);
+    glBegin(GL_LINE_LOOP);
+    for (i = 0; i < 32; i++)
+	glVertex2f(MAPX + cos(i * TWOPI / 32) * (MAPSIZE + 0.08), MAPY + sin(i * TWOPI / 32) * (MAPSIZE + 0.08));
+    glEnd();
+
+    glBegin(GL_QUADS);
+
+    glColor3f(0.8, 0.8, 0.8);
+    for (tree = treelist->next; tree != NULL; tree = tree->next)
+	if ((tree->type == 1) && (tree->treeshape != 33) && tree->intact)
+	    mapPoint(tree->x, tree->z, 0.022);
+
+    for (i = 0; getItem(i, &x, &z, &type, &time); i++)
+	if (time > 0)
+	    {
+	    glColor3f(0.2, 1, 0.3);
+	    mapPoint(x, z, 0.035);
+	    }
+
+    for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	{
+	glColor3f(1, 0.25, 0.1);
+	mapPoint(tank->x, tank->z, (tank->strength > 0) ? 0.08 : 0.03);
+	}
+
+    glColor3f(1, 0.3, 1);
+    for (target = targets->next; target != NULL; target = target->next)
+	{
+	if (target->monster.human)
+	    glColor3f(0.2, 0.7, 1);
+	else
+	    glColor3f(1, 0.3, 1);
+	mapPoint(target->x, target->z, target->monster.human ? 0.08 : 0.055);
+	}
+
+    glEnd();
+
+    /* the player's monster, pointed at where it looks */
+
+    angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
+    x = sin(angle) * mapCos + cos(angle) * mapSin;
+    z = sin(angle) * mapSin - cos(angle) * mapCos;
+    glColor3fv(coloryellow);
+    glBegin(GL_TRIANGLES);
+	glVertex2f(MAPX + x * 0.18, MAPY + z * 0.18);
+	glVertex2f(MAPX - x * 0.08 - z * 0.08, MAPY - z * 0.08 + x * 0.08);
+	glVertex2f(MAPX - x * 0.08 + z * 0.08, MAPY - z * 0.08 - x * 0.08);
+    glEnd();
+
+    glColor3fv(colorwhite);
+    glPopAttrib();
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* smoke and dust of what is destroyed                              */
+
+#define MAXPUFFS    400
+
+/* the places are relative to the ground */
+static struct
+    {
+    float x, y, z;
+    float xv, yv, zv;
+    float size, growth, grey;
+    int age, life;		/* steps; life 0 = free */
+    } puffs[MAXPUFFS];
+
+static int nextPuff;
+static int weatherTime;		/* in steps: the rain stops with the game */
+
+static void addPuff(float x, float y, float z, float spread, float rise, float size, float grey, int life)
+{
+    /* when there are too many, the oldest one disappears */
+    int i = nextPuff;
+
+    nextPuff = (nextPuff + 1) % MAXPUFFS;
+
+    puffs[i].x = x - globalxshift + randy(0.2);
+    puffs[i].y = y;
+    puffs[i].z = z - globalzshift + randy(0.2);
+    puffs[i].xv = randy(spread);
+    puffs[i].yv = rise * (0.6 + 0.4 * randy(1.0));
+    puffs[i].zv = randy(spread);
+    puffs[i].size = size;
+    puffs[i].growth = size * 0.025;
+    puffs[i].grey = grey + randy(0.08);
+    puffs[i].age = 0;
+    puffs[i].life = life + rand() % 20;
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the ground trembles when something big falls near the monster     */
+
+#define SHAKETIME   15
+
+static float shake;		/* from 0 to 1 */
+static int shakeAge;
+
+static void addShake(float x, float z, float strength)
+{
+    strength *= 1 - sqrt(x * x + z * z) / 10;
+
+    if (strength > shake)
+	shake = (strength > 1) ? 1 : strength;
+}
+
+/* moves the camera for the image between two steps */
+
+void shakeCamera(float blend)
+{
+    float time = shakeAge + blend;
+
+    if (shake > 0)
+	glTranslatef(sin(time * 2.6) * shake * 0.07, sin(time * 3.7) * shake * 0.05, 0);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* a building falls: dust on the ground and smoke above it           */
+
+void smokeBuilding(float x, float z, float height)
+{
+    int i;
+
+    for (i = 0; i < 5; i++)
+	addPuff(x, PLANEY + 0.1, z, 0.035, 0.005, 0.32, 0.75, 35);
+    for (i = 0; i < 6; i++)
+	addPuff(x, PLANEY + 0.3 + i * 0.18, z, 0.008, 0.022, 0.3, 0.2, 90);
+
+    addShake(x, z, 0.5 + 0.4 * (height - PLANEY));
+}
+
+/* a vehicle burns */
+
+/* a damaged building smokes, always from the same place */
+
+void smokeWound(float x, float z, int number)
+{
+    addPuff(x + 0.15 * sin(number), PLANEY + 0.5, z + 0.15 * cos(number), 0.004, 0.02, 0.16, 0.2, 40);
+}
+
+void smokeTank(float x, float y, float z, int big)
+{
+    int i;
+
+    for (i = 0; i < (big ? 15 : 3); i++)
+	addPuff(x, y + (big ? randy(0.8) : 0), z, big ? 0.03 : 0.006, 0.02, big ? 0.5 : 0.2, 0.15, 60);
+
+    if (big)
+	addShake(x, z, 1.5);
+}
+
+/* another city is loaded */
+
+void forgetEffects(void)
+{
+    memset(puffs, 0, sizeof(puffs));
+    shake = 0;
+}
+
+/* called at each step of the simulation */
+
+void updateEffects(void)
+{
+    int i;
+
+    for (i = 0; i < MAXPUFFS; i++)
+	if (puffs[i].life > 0)
+	    {
+	    puffs[i].x += puffs[i].xv;
+	    puffs[i].y += puffs[i].yv;
+	    puffs[i].z += puffs[i].zv;
+	    puffs[i].xv *= 0.95;
+	    puffs[i].zv *= 0.95;
+	    puffs[i].size += puffs[i].growth;
+	    puffs[i].age += 1;
+	    if (puffs[i].age >= puffs[i].life)
+		puffs[i].life = 0;
+	    }
+
+    weatherTime += 1;
+    shakeAge += 1;
+    shake -= 1.0 / SHAKETIME;
+    if (shake < 0)
+	shake = 0;
+}
+
+/* each puff is a disc facing the camera, transparent at its edge */
+
+void drawSmoke(float scrollX, float scrollZ, float blend)
+{
+    GLfloat m[16];
+    float x, y, z, size, right, up, back = 1 - blend;
+    int i, j;
+
+    glGetFloatv(GL_MODELVIEW_MATRIX, m);
+
+    glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_LIGHTING_BIT);
+    glEnable(GL_BLEND);
+    glDisable(GL_CULL_FACE);
+    glDepthMask(GL_FALSE);
+    glShadeModel(GL_SMOOTH);
+
+    for (i = 0; i < MAXPUFFS; i++)
+	{
+	if (puffs[i].life == 0)
+	    continue;
+
+	x = puffs[i].x + globalxshift + scrollX - puffs[i].xv * back;
+	y = puffs[i].y - puffs[i].yv * back;
+	z = puffs[i].z + globalzshift + scrollZ - puffs[i].zv * back;
+	if ((fabs(x) > PLANESIZE) || (fabs(z) > PLANESIZE))
+	    continue;
+
+	size = puffs[i].size - puffs[i].growth * back;
+
+	glBegin(GL_TRIANGLE_FAN);
+	glColor4f(puffs[i].grey, puffs[i].grey, puffs[i].grey,
+		  0.85 * (1 - (puffs[i].age - back) / puffs[i].life));
+	glVertex3f(x, y, z);
+	glColor4f(puffs[i].grey, puffs[i].grey, puffs[i].grey, 0);
+	for (j = 0; j <= 10; j++)
+	    {
+	    right = cos(j * TWOPI / 10) * size;
+	    up = sin(j * TWOPI / 10) * size;
+	    glVertex3f(x + m[0] * right + m[1] * up, y + m[4] * right + m[5] * up,
+		       z + m[8] * right + m[9] * up);
+	    }
+	glEnd();
+	}
+
+    glPopAttrib();
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* hour and weather of the city                                     */
+
+enum weather { WEATHERNONE, WEATHERRAIN, WEATHERSNOW };
+
+static const struct
+    {
+    const char * name;
+    float sky[4];		/* also the color of the fog */
+    float light[4];		/* laid over the image */
+    int weather;
+    } skies[] = {
+	{"day",	    {0.8,  0.8,  1.0,  1}, {0,	 0,   0,    0},	   WEATHERNONE},
+	{"sunset",  {0.98, 0.6,  0.42, 1}, {1.0, 0.35, 0.1, 0.17}, WEATHERNONE},
+	{"night",   {0.1,  0.12, 0.28, 1}, {0,	 0,   0.15, 0.45}, WEATHERNONE},
+	{"rain",    {0.5,  0.54, 0.6,  1}, {0.2, 0.25, 0.35, 0.25}, WEATHERRAIN},
+	{"snow",    {0.84, 0.86, 0.9,  1}, {0.9, 0.92, 1,   0.1},  WEATHERSNOW},
+	{NULL}};
+
+static int sky;
+
+int currentSky(void)
+{
+    return(sky);
+}
+
+/* find the sky of a city, the first one being 0 */
+
+void loadSky(int level)
+{
+    char path[MAXPATH + 32], word[32];
+    FILE * f;
+    int i;
+
+    sky = 0;
+    if (dailyGame)
+	{
+	sky = dailyChoice(4, sizeof(skies) / sizeof(skies[0]) - 1);
+	return;
+	}
+
+    snprintf(path, sizeof(path), "%s%s", dataPath, SKYFILE);
+    f = fopen(path, "r");
+    if (f == NULL)
+	return;
+
+    for (i = 0; i <= level; i++)
+	if (fscanf(f, "%31s", word) != 1)
+	    word[0] = '\0';
+    fclose(f);
+
+    for (i = 0; skies[i].name != NULL; i++)
+	if (strcmp(word, skies[i].name) == 0)
+	    sky = i;
+}
+
+/* called before clearing the image; the vector mode always has day */
+
+void paintSky(void)
+{
+    const float * color = skies[(lod == -1) ? 0 : sky].sky;
+
+    glClearColor(color[0], color[1], color[2], 1);
+    glFogfv(GL_FOG_COLOR, color);
+}
+
+int groundIsWhite(void)
+{
+    return((lod != -1) && (skies[sky].weather == WEATHERSNOW));
+}
+
+/* a number from 0 to 1, always the same for a given drop */
+
+static float dropValue(int i, int which)
+{
+    float v = sin(i * 12.9898 + which * 78.233) * 43758.5453;
+
+    return(v - floor(v));
+}
+
+int isNight(void)
+{
+    return((lod != -1) && (strcmp(skies[sky].name, "night") == 0));
+}
+
+/* the darkness covers the world before its lights are drawn */
+
+void darkenWorld(void)
+{
+    glPushAttrib(GL_ENABLE_BIT | GL_TRANSFORM_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_FOG);
+    glEnable(GL_BLEND);
+
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    glColor4fv(skies[sky].light);
+    glRectf(-1, -1, 1, 1);
+
+    glPopMatrix();
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glPopAttrib();
+    glColor3f(1, 1, 1);
+}
+
+/* light and weather, in front of the world and behind the texts */
+
+void drawWeather(float blend)
+{
+    float time = weatherTime + blend;
+    float aspect = (float) viewW / viewH;
+    float width = 5.4 * ((aspect > 1) ? aspect : 1);
+    float height = 5.4 * ((aspect < 1) ? 1 / aspect : 1);
+    float x, y, speed;
+    int i, drops, weather = skies[sky].weather;
+
+    if ((lod == -1) || (sky == 0))
+	return;
+
+    glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_LINE_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glEnable(GL_BLEND);
+
+    glColor4fv(skies[sky].light);
+    if (!isNight())
+	glRectf(-width, -height, width, height);
+
+    drops = (lod == 0) ? 80 : 220;
+
+    if (weather == WEATHERRAIN)
+	{
+	glLineWidth(1.01);
+	glColor4f(0.8, 0.85, 1, 0.4);
+	glBegin(GL_LINES);
+	for (i = 0; i < drops; i++)
+	    {
+	    speed = 0.05 + 0.03 * dropValue(i, 1);
+	    y = dropValue(i, 2) - fmod(time * speed, 1);
+	    if (y < 0)
+		y += 1;
+	    x = (dropValue(i, 3) * 2.2 - 1.1) * width + y * 0.6;
+	    y = (y * 2.2 - 1.1) * height;
+	    glVertex2f(x, y);
+	    glVertex2f(x + 0.04, y + 0.45);
+	    }
+	glEnd();
+	}
+    else if (weather == WEATHERSNOW)
+	{
+	glColor4f(1, 1, 1, 0.8);
+	glBegin(GL_QUADS);
+	for (i = 0; i < drops; i++)
+	    {
+	    speed = 0.005 + 0.004 * dropValue(i, 1);
+	    y = dropValue(i, 2) - fmod(time * speed, 1);
+	    if (y < 0)
+		y += 1;
+	    x = (dropValue(i, 3) * 2.2 - 1.1) * width + sin(time * 0.05 + i) * 0.2;
+	    y = (y * 2.2 - 1.1) * height;
+	    speed = 0.02 + 0.025 * dropValue(i, 4);
+	    glVertex2f(x - speed, y);
+	    glVertex2f(x, y - speed);
+	    glVertex2f(x + speed, y);
+	    glVertex2f(x, y + speed);
+	    }
+	glEnd();
+	}
+
+    glPopAttrib();
+    glColor3f(1, 1, 1);
+}

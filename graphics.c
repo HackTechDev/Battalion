@@ -17,8 +17,11 @@
 /***********************************************************************/
 #include "battalion.h"
 
+extern float blend;
+
 #include "GL/gl.h"
 #include "GL/glu.h"
+#include "tgaload.h"
 
     /*************/ 
     /*  Textures */
@@ -101,6 +104,10 @@
 
 	techsBody, techsHead, techsShadow, 
 	techsSimpleBody, techsSimpleHead, 
+
+	mekagonHead, mekagonBody, mekagonLeg, mekagonTail,
+	mekagonArm[2], monsterArm[2],
+	spiderHead, spiderBody, spiderLeg,
 	
 	watershellObj, heroshellObj,  
 
@@ -275,7 +282,7 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     
     strcpy(fullPath, dataPath);
     strcat(fullPath, "textures/road.tga");
-    textures[TEX_ROAD] = tgaLoadAndBind(fullPath, 64, 0);
+    textures[TEX_ROAD] = tgaLoadAndBind(fullPath, 0);
     
     strcpy(fullPath, dataPath);
     strcat(fullPath, "textures/logo.tga");
@@ -305,12 +312,23 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     monsterSimpleTail	= makeSimpleTail();
     monsterTail		= makeTail();
     monsterBody		= makeBody();
+    monsterArm[0]	= makeArm(-1);
+    monsterArm[1]	= makeArm(1);
     flutterHead		= makeFlutterHead();
     techsBody		= makeTechsBody();
     techsHead		= makeTechsHead();
     techsSimpleBody	= makeTechsSimpleBody();
     techsSimpleHead	= makeTechsSimpleHead();
     techsShadow		= makeTechsShadow();
+    mekagonHead		= makeMekagonHead();
+    mekagonBody		= makeMekagonBody();
+    mekagonLeg		= makeMekagonLeg();
+    mekagonArm[0]	= makeMekagonArm(-1);
+    mekagonArm[1]	= makeMekagonArm(1);
+    mekagonTail		= makeMekagonTail();
+    spiderHead		= makeSpiderHead();
+    spiderBody		= makeSpiderBody();
+    spiderLeg		= makeSpiderLeg();
 
     tankShadow		= makeTankShadow();
     planeShadow		= makePlaneShadow();
@@ -536,6 +554,51 @@ void drawFighter(void)
 
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw an arm turned around its shoulder: a negative angle raises  */
+/* it, and recoil moves it backward                                 */
+
+static void placeArm(GLuint arm, float height, float angle, float recoil)
+    {
+    glPushMatrix();
+	glTranslatef(0, height, -recoil);
+	glRotatef(angle, 1, 0, 0);
+	glTranslatef(0, -height, 0);
+	glCallList(arm);
+    glPopMatrix();
+    }
+
+/* Googelon swings its arms when it walks, and shakes its claws in  */
+/* the air when it attacks                                          */
+
+static void drawArms(struct monsterInfo monster, int counter)
+    {
+    float raised = 0, swing = monster.rot2 * 400;
+
+    if (monster.beamOn && !monster.monsterIsDead)
+	{
+	raised = -45;
+	swing = sin(counter * 0.8) * 10;
+	}
+
+    placeArm(monsterArm[0], PLANEY+0.9, raised + swing, 0);
+    placeArm(monsterArm[1], PLANEY+0.9, raised - swing, 0);
+    }
+
+/* Mekagon aims with its arms, which recoil when a missile leaves   */
+
+static void drawMekagonArms(struct monsterInfo monster, int counter)
+    {
+    int i, attacks = monster.beamOn && !monster.monsterIsDead;
+
+    for (i = 0; i < 2; i++)
+	if (attacks)
+	    placeArm(mekagonArm[i], PLANEY+0.8, monster.headVertRotate * 0.06 - 12,
+		     (((counter + i * 8) % 16) < 4) ? 0.06 : 0);
+	else
+	    placeArm(mekagonArm[i], PLANEY+0.8, monster.rot2 * (i ? -300 : 300), 0);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw Googelon                                                 */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -605,6 +668,7 @@ static    float googShadow3[3] = {-0.1, SHADOWS, -0.5};
 	/********/
 
 	glCallList(monsterBody);
+	drawArms(monster, counter);
     
 	/***********************/
 	/* legs, feet and toes */
@@ -737,6 +801,7 @@ void drawSimpleMonster(struct monsterInfo monster, int counter,
 
 	makercubeTopBack(0.0, PLANEY+0.5, 0.0,  0.2,  0.3, 0.2,  colorred);
 	makercubeTopBack(0.0, PLANEY+0.9, 0.0,  0.15, 0.2, 0.15, colorred);
+	drawArms(monster, counter);
     
 	/***********************/
 	/* legs, feet and toes */
@@ -965,6 +1030,103 @@ void drawTechs(struct monsterInfo monster, int detail)
 	}
     }
 
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw Mekagon                                                  */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+void drawMekagon(struct monsterInfo monster, int counter, int detail)
+    {
+    float swing;
+
+    /* the tail of a machine is stiffer than Googelon's */
+    swing = sin(counter * 0.15915) * 5;
+
+    glPushMatrix();
+
+    glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
+
+    glPushMatrix();
+	glRotatef(0.1 * monster.headVertRotate, 1, 0, 0);
+	glCallList(mekagonHead);
+    glPopMatrix();
+
+    glCallList(mekagonBody);
+    drawMekagonArms(monster, counter);
+
+    glPushMatrix();
+	glTranslatef(0.18,  monster.rot1,  monster.rot2);
+	glCallList(mekagonLeg);
+	glTranslatef(-0.36,  -2*monster.rot1,  -2*monster.rot2);
+	glCallList(mekagonLeg);
+    glPopMatrix();
+
+    if ((!monster.monsterIsDead) && (detail > 0))
+	{
+	glColor4fv(colorblack);
+
+	drawShadow (0.0,   0.0,           0.3,  0.2);
+	drawShadow (0.18,  monster.rot2,  0.12, 0.25);
+	drawShadow (-0.18, -monster.rot2, 0.12, 0.25);
+	}
+
+    glRotatef(swing, 0, 1, 0);
+
+    glCallList(mekagonTail);
+
+    if ((!monster.monsterIsDead) && (detail > 0))
+	{
+	glColor4fv(colorblack);
+	drawShadow (0.0,  -0.5,  0.08,  0.35);
+	}
+
+    glPopMatrix();
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw the giant spider: its legs move in two groups of four    */
+
+void drawArachna(struct monsterInfo monster, int detail)
+    {
+    int i, side, group;
+    float dead = monster.monsterIsDead ? monster.deadCount * 0.7 : 0;
+
+    glPushMatrix();
+
+    glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
+
+    glPushMatrix();
+	glRotatef(0.05 * monster.headVertRotate, 1, 0, 0);
+	glCallList(spiderHead);
+    glPopMatrix();
+
+    glCallList(spiderBody);
+
+    for (side = -1; side < 2; side += 2)
+	for (i = 0; i < 4; i++)
+	    {
+	    group = ((i + (side > 0)) % 2) ? 1 : -1;
+	    glPushMatrix();
+		glTranslatef(0, group * monster.rot1, 0);
+		glRotatef(((side > 0) ? 0 : 180) + side * (i - 1.5) * 32 + group * monster.rot2 * 130, 0, 1, 0);
+		/* the legs of a dead spider fold up */
+		glTranslatef(0.1, PLANEY + 0.95, 0);
+		glRotatef((dead > 35) ? -35 : -dead, 0, 0, 1);
+		glTranslatef(-0.1, -PLANEY - 0.95, 0);
+		glCallList(spiderLeg);
+	    glPopMatrix();
+	    }
+
+    if ((!monster.monsterIsDead) && (detail > 0))
+	{
+	glColor4fv(colorblack);
+	drawShadow (0.0,  0.0,  0.3,  0.25);
+	drawShadow (0.0,  -0.45,  0.25,  0.3);
+	}
+
+    glPopMatrix();
+    }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -1879,6 +2041,26 @@ void drawBuilding36(float * color)
 /* draw office building with sign                                */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* gas tank: a sphere on four legs, with a red stripe */
+
+void drawBuilding35(int detail)
+    {
+    float sphere[4] = {0, 0.48, 0, 0.32};
+    int i;
+
+    if (detail > 0)
+	drawShadow(0, 0, 0.35, 0.35);
+
+    for (i = 0; i < 4; i++)
+	makercubenobtm((i & 1) ? 0.24 : -0.24, 0.2, (i & 2) ? 0.24 : -0.24, 0.03, 0.2, 0.03, colorgrey2);
+
+    glColor3fv(colorwhite);
+    andysphdraw(sphere, (detail > 1) ? 5 : (detail == 1) ? 4 : 3);
+    makercube(0, 0.48, 0, 0.325, 0.03, 0.05, colorred);
+    makercube(0, 0.48, 0, 0.05, 0.03, 0.325, colorred);
+    makercube(0, 0.82, 0, 0.05, 0.04, 0.05, colorred);
+    }
+
 void drawBuilding37(float * color, int detail)
     {
     static float tv1[2] = {0,1};
@@ -2761,6 +2943,59 @@ static    float insidecorner[4][3] =	{-0.3, 0.6, -0.3,
 /* draw all structures on plane (buildings,trees,hills,lakes)    */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* a damaged building is blackened: a fog which does not depend on the */
+/* distance darkens it, whatever its colors and textures                */
+
+static void blacken(int wounds)
+    {
+    static GLfloat soot[4] = {0.07, 0.06, 0.05, 1};
+    float dark = 0.2 + 0.2 * wounds;
+
+    glPushAttrib(GL_FOG_BIT | GL_ENABLE_BIT);
+    glEnable(GL_FOG);
+    glFogi(GL_FOG_MODE, GL_LINEAR);
+    glFogfv(GL_FOG_COLOR, soot);
+    glFogf(GL_FOG_START, -10000 * dark);
+    glFogf(GL_FOG_END, 10000 * (1 - dark));
+    }
+
+/* it leans and sinks a little more at each hit */
+
+void leanBuilding(struct tree * t)
+    {
+    if (t->intact && (t->wounds > 0))
+	{
+	glRotatef(4 * t->wounds, sin(t->number), 0, cos(t->number));
+	glScalef(1, 1 - 0.1 * t->wounds, 1);
+	}
+    }
+
+/* flames on its walls; the counter of the images makes them move */
+
+static void drawWounds(float x, float y, float z, int wounds, int number, int counter)
+    {
+    int i;
+    float a, h, up;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    glBegin(GL_TRIANGLES);
+    for (i = 0; i < 6 * wounds; i++)
+	{
+	a  = number * 1.7 + i * 2.4;
+	h  = 0.25 + 0.08 * sin(counter * 0.9 + i * 2.1);
+	up = 0.05 + 0.13 * (i % 4);
+
+	glColor3f(1, 0.35 + 0.15 * (i % 3), 0);
+	glVertex3f(x + 0.36 * sin(a) - 0.1 * cos(a), y + up, z + 0.36 * cos(a) + 0.1 * sin(a));
+	glVertex3f(x + 0.36 * sin(a) + 0.1 * cos(a), y + up, z + 0.36 * cos(a) - 0.1 * sin(a));
+	glColor3f(1, 0.9, 0.2);
+	glVertex3f(x + 0.34 * sin(a), y + up + h, z + 0.34 * cos(a));
+	}
+    glEnd();
+    glPopAttrib();
+    }
+
 void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter, 
 		int detail, int itsChristmas, int view)
     {
@@ -2768,6 +3003,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
     float spheredat[4];
     float x, y, z;
     register int treeCounter;
+    int wounds;
     int sph;
     GLfloat lineWidthNow;
     GLint shadeNow;
@@ -2877,9 +3113,15 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 	    	    
 	    if (allTreesOnPlane[treeCounter].type == 1)
 		{
+		wounds = allTreesOnPlane[treeCounter].intact ? allTreesOnPlane[treeCounter].wounds : 0;
+		if (wounds > 0)
+		    blacken(wounds);
+
 		glPushMatrix();
 
 		    glTranslatef(x,  y,  z);
+
+		    leanBuilding(&allTreesOnPlane[treeCounter]);
 		    
 		    if (allTreesOnPlane[treeCounter].treeshape <= 17)
 			switch(allTreesOnPlane[treeCounter].treeshape){
@@ -3023,6 +3265,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case 34:    drawBuilding34(colorblue2); /* smallest office building */
 					break;
+			    case GASTANK: drawBuilding35(detail);
+					break;
 			    case 36:    drawBuilding36(colorblue2); /* small office building */
 					break;
 			    case 37:    drawBuilding37(colorblue2, detail);
@@ -3032,6 +3276,12 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 			}
 
 		glPopMatrix();	
+
+		if (wounds > 0)
+		    {
+		    glPopAttrib();
+		    drawWounds(x, y, z, wounds, allTreesOnPlane[treeCounter].number, counter);
+		    }
 		}
 
 	    /**********************************/
@@ -3064,6 +3314,16 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 	glShadeModel(shadeNow);
     }
 
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the boss is a giant, which stands on the ground                    */
+
+static void scaleBoss(void)
+    {
+    glTranslatef(0, PLANEY, 0);
+    glScalef(BOSSSCALE, BOSSSCALE, BOSSSCALE);
+    glTranslatef(0, -PLANEY, 0);
+    }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -3120,8 +3380,17 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 				makeCHH(0);
 				break;
 
-		case MECHAG:	glTranslatef(ttank->x, 0, ttank->z);
+		case MECHAG:	if ((ttank->strength > 0) && drawBoss(ttank, 0, 0, 1))
+				    break;
+				glTranslatef(ttank->x, 0, ttank->z);
 				glRotatef(angle2, 0, 1, 0);
+				if (ttank->strength > 0)
+				    scaleBoss();
+				if ((ttank->strength > 0) && (ttank->boss == BOSSHERO))
+				    {
+				    drawHeroDude(0, ttank->walking, 0, c, detail);
+				    break;
+				    }
 				drawMechaMonster(0, counter, detail);
 				break;
 				
@@ -3234,6 +3503,24 @@ void drawMaser(float sourceX, float sourceY, float sourceZ,
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw all tanks on the battlefield                             */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+/* a vehicle of the ground, without its shadow */
+
+void drawVehicle(int type)
+    {
+    glPushMatrix();
+    glTranslatef(0, PLANEY, 0);
+    if (type == LAUNCHER)
+	glCallList(launchertank);
+    else if (type == MASERTANK)
+	{
+	glScalef(0.15, 0.15, 0.15);
+	glCallList(masertank);
+	}
+    else
+	glCallList(plaintank);
+    glPopMatrix();
+    }
 
 void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 		struct targetInfo * targs, int detail, int view, int wid)
@@ -3355,8 +3642,21 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 				makeCHH(cTank.damage);
 				break;
 				
-		case MECHAG:	glTranslatef(cTank.x, 0, cTank.z);
+		case MECHAG:	if ((cTank.strength > 0) && drawBoss(&cTank, counter, 1 - blend, 0))
+				    break;
+				glTranslatef(cTank.x, 0, cTank.z);
   				glRotatef(angle2, 0, 1, 0);
+				if (cTank.strength > 0)
+				    {
+				    scaleBoss();
+				    /* it loses its pieces like the others */
+				    cTank.damage = cTank.damage * 50 / cTank.strength;
+				    if (cTank.boss == BOSSHERO)
+					{
+					drawHeroDude(cTank.damage / 2, cTank.walking, 0, 0, detail);
+					break;
+					}
+				    }
 				drawMechaMonster(cTank.damage, counter, detail);
 				break;
 
@@ -3638,6 +3938,123 @@ void makeBooms()
 
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw the items: a spinning cube in a beam of light. They blink    */
+/* before they disappear                                             */
+
+void drawItems(float scrollX, float scrollZ, int counter, int detail)
+    {
+static float itemColors[NUMITEMS][4] = {
+	{0.1, 0.9, 0.2, 1},	/* energy */
+	{1.0, 0.9, 0.0, 1},	/* speed  */
+	{0.2, 0.6, 1.0, 1}};	/* shield */
+    float x, z, * color;
+    int i, side, type, time;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+
+    for (i = 0; getItem(i, &x, &z, &type, &time); i++)
+	{
+	if ((time == 0) || ((time < 125) && ((time / 5) % 2)) ||
+	    (fabs(x) > PLANESIZE) || (fabs(z) > PLANESIZE))
+	    continue;
+
+	color = itemColors[type];
+
+	glPushMatrix();
+	    glTranslatef(x + scrollX, 0, z + scrollZ);
+	    glRotatef((counter * 6) % 360, 0, 1, 0);
+
+	    makercube(0, PLANEY + 0.35 + sin(counter * 0.1) * 0.06, 0,  0.13, 0.13, 0.13, color);
+
+	    if (detail > 0)
+		{
+		glEnable(GL_BLEND);
+		glBegin(GL_QUADS);
+		for (side = 0; side < 2; side++)
+		    {
+		    glColor4f(color[0], color[1], color[2], 0.5);
+		    glVertex3f(side ? 0 : -0.1, PLANEY, side ? -0.1 : 0);
+		    glVertex3f(side ? 0 : 0.1, PLANEY, side ? 0.1 : 0);
+		    glColor4f(color[0], color[1], color[2], 0);
+		    glVertex3f(side ? 0 : 0.1, PLANEY + 2.5, side ? 0.1 : 0);
+		    glVertex3f(side ? 0 : -0.1, PLANEY + 2.5, side ? -0.1 : 0);
+		    }
+		glEnd();
+		glDisable(GL_BLEND);
+		}
+	glPopMatrix();
+	}
+
+    glPopAttrib();
+    }
+
+/* draw the shield around the player's monster; it blinks at the end */
+
+void drawShield(float height, int time, int detail)
+    {
+    int i, j;
+    float middle = (height + PLANEY) / 2, radius = (height - PLANEY) * 0.6, up, angle;
+
+    if ((time < 60) && ((time / 5) % 2))
+	return;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    if (detail > 0)
+	{
+	glEnable(GL_BLEND);
+	glDepthMask(GL_FALSE);
+	}
+
+    for (i = 0; i < 6; i++)
+	{
+	glBegin(GL_QUAD_STRIP);
+	for (j = 0; j <= 16; j++)
+	    {
+	    angle = j * TWOPI / 16;
+	    up = PI * (i / 6.0 - 0.5);
+	    glColor4f(0.3, 0.7, 1, 0.12 + 0.03 * i);
+	    glVertex3f(sin(angle) * cos(up) * radius, middle + sin(up) * radius, cos(angle) * cos(up) * radius);
+	    up = PI * ((i + 1) / 6.0 - 0.5);
+	    glColor4f(0.5, 0.9, 1, 0.15 + 0.03 * i);
+	    glVertex3f(sin(angle) * cos(up) * radius, middle + sin(up) * radius, cos(angle) * cos(up) * radius);
+	    }
+	glEnd();
+	}
+
+    glDepthMask(GL_TRUE);
+    glPopAttrib();
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw the front of a wave: a wall of light, fading as it spreads  */
+
+void drawWave(float x, float z, float radius, float direction, float halfAngle, int detail)
+    {
+    int i, steps = 40;
+    float angle, fade = 1 - radius / 10;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    if (detail > 0)
+	glEnable(GL_BLEND);
+
+    glBegin(GL_QUAD_STRIP);
+    for (i = 0; i <= steps; i++)
+	{
+	angle = direction + halfAngle * (2.0 * i / steps - 1);
+	glColor4f(1, 0.9, 0.4, 0.8 * fade);
+	glVertex3f(x + sin(angle) * radius, PLANEY + 0.02, z + cos(angle) * radius);
+	glColor4f(1, 0.5, 0.1, 0.15 * fade);
+	glVertex3f(x + sin(angle) * (radius - 0.25), PLANEY + 0.7, z + cos(angle) * (radius - 0.25));
+	}
+    glEnd();
+
+    glPopAttrib();
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw explosions                                               */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -3719,12 +4136,11 @@ void drawBooms(struct boom * boomers, int detail)
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void drawBeam(float x, float z, int horz, int vert, int monsterName,
-	int detail)
+	int detail, float R)
     {
     float loc1[3],  loc2[3],  loc3[3];
     float c[4] = {0, 0, 0, 0};
     float * col;
-    float R;
     register int i, nlines;
     GLfloat lineWidthNow;
 
@@ -3734,8 +4150,10 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
 
     glGetFloatv(GL_LINE_WIDTH, &lineWidthNow);
     
-    if (monsterName == FLUTTER)
+    if ((monsterName == FLUTTER) || (monsterName == MEKAGON))
 	col = colororange;
+    else if (monsterName == ARACHNA)
+	col = colorwhite;
     else
 	col = colorblue;
 
@@ -3746,16 +4164,6 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
 
     /* if line widths are integral Mesa chokes in a large window */
     glLineWidth(5.01);
-
-    if (vert < 175)
-	R = 4;
-    else
-	R = 1.2 / (cos((900 - vert) * BIG_DEG_TO_RAD));
-
-    if (R < 0)
-	R = 0;
-    if (R > 4)
-	R = 4;
 
     if (vert < 0)
 	loc3[1] = PLANEY + 1.2 + R * sin(fabs(vert * BIG_DEG_TO_RAD));
@@ -3804,6 +4212,17 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
 	loc2[2] = loc3[2] + randy(0.04);
 
 	c[1] = 0.5 + randy(0.5);
+
+	/* Arachna throws threads of silk */
+	if (monsterName == ARACHNA)
+	    c[0] = c[1] = c[2] = 0.7 + randy(0.3);
+
+	/* Mekagon's beam has all the colors of the rainbow */
+	if (monsterName == MEKAGON)
+	    {
+	    c[0] = 0.5 + randy(0.5);
+	    c[2] = 0.5 + randy(0.5);
+	    }
 	
 	glBegin(GL_LINES);
 	    glColor3fv(c);

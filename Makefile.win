@@ -5,8 +5,8 @@ CPP  = g++.exe
 CC   = gcc.exe
 WINDRES = windres.exe
 RES  = 
-OBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o $(RES)
-LINKOBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o $(RES)
+OBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o settings.o $(RES)
+LINKOBJ  = main.o objects.o graphics.o gprim.o update.o text.o font.o audio.o tgaload.o settings.o $(RES)
 LIBS =  -L"D:/DEV-CPP/lib" -lglut32 -lopengl32 -lglu32 -lwinmm -ldsound -lalut -lopenal32 
 INCS =  -I"D:/DEV-CPP/include" 
 CXXINCS =  -I"D:/DEV-CPP/include/c++"  -I"D:/DEV-CPP/include/c++/mingw32"  -I"D:/DEV-CPP/include/c++/backward"  -I"D:/DEV-CPP/include" 
@@ -51,3 +51,66 @@ audio.o: audio.c
 
 tgaload.o: tgaload.c
 	$(CC) -c tgaload.c -o tgaload.o $(CFLAGS)
+
+settings.o: settings.c
+	$(CC) -c settings.c -o settings.o $(CFLAGS)
+
+powers.o: powers.c
+	$(CC) -c powers.c -o powers.o $(CFLAGS)
+
+effects.o: effects.c
+	$(CC) -c effects.c -o effects.o $(CFLAGS)
+
+view.o: view.c
+	$(CC) -c view.c -o view.o $(CFLAGS)
+
+level.o: level.c
+	$(CC) -c level.c -o level.o $(CFLAGS)
+
+scores.o: scores.c
+	$(CC) -c scores.c -o scores.o $(CFLAGS)
+
+tanks.o: tanks.c
+	$(CC) -c tanks.c -o tanks.o $(CFLAGS)
+
+world.o: world.c
+	$(CC) -c world.c -o world.o $(CFLAGS)
+
+monsters.o: monsters.c
+	$(CC) -c monsters.c -o monsters.o $(CFLAGS)
+
+keys.o: keys.c
+	$(CC) -c keys.c -o keys.o $(CFLAGS)
+
+city.o: city.c
+	$(CC) -c city.c -o city.o $(CFLAGS)
+
+lights.o: lights.c
+	$(CC) -c lights.c -o lights.o $(CFLAGS)
+
+evolution.o: evolution.c
+	$(CC) -c evolution.c -o evolution.o $(CFLAGS)
+
+bosses.o: bosses.c
+	$(CC) -c bosses.c -o bosses.o $(CFLAGS)
+
+objectives.o: objectives.c
+	$(CC) -c objectives.c -o objectives.o $(CFLAGS)
+
+melee.o: melee.c
+	$(CC) -c melee.c -o melee.o $(CFLAGS)
+
+traffic.o: traffic.c
+	$(CC) -c traffic.c -o traffic.o $(CFLAGS)
+
+daily.o: daily.c
+	$(CC) -c daily.c -o daily.o $(CFLAGS)
+
+savegame.o: savegame.c
+	$(CC) -c savegame.c -o savegame.o $(CFLAGS)
+
+tutorial.o: tutorial.c
+	$(CC) -c tutorial.c -o tutorial.o $(CFLAGS)
+
+duo.o: duo.c
+	$(CC) -c duo.c -o duo.o $(CFLAGS)

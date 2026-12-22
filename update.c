@@ -15,6 +15,9 @@
 
 #include "battalion.h"
 
+extern int upgrades[];
+extern struct monsterInfo Googelon;
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* output an error message                                       */
@@ -118,6 +121,7 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
     Googelon.monsterIsDead	= 0;
     Googelon.deadCount		= 0;
     Googelon.timeDead		= 0;
+    Googelon.hitByPlayer	= 0;
 
     Googelon.energyRemaining	= MAXLIFE;
 
@@ -181,6 +185,24 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.regenRate  = 0.1;
 			break;
 			
+	case MEKAGON:	Googelon.speed	    = 0.06;
+			Googelon.xspeed	    = 25;
+			Googelon.moveCost   = 0.1;
+			Googelon.height	    = PLANEY + 1.3;
+			Googelon.width	    = 0.3;
+			Googelon.bottom	    = PLANEY;
+			Googelon.regenRate  = 0.1;
+			break;
+			
+	case ARACHNA:	Googelon.speed	    = 0.1;
+			Googelon.xspeed	    = 45;
+			Googelon.moveCost   = 0.07;
+			Googelon.height	    = PLANEY + 1.4;
+			Googelon.width	    = 0.35;
+			Googelon.bottom	    = PLANEY;
+			Googelon.regenRate  = 0.1;
+			break;
+			
 	default:	showError("Bogus Monster! (setPlayConditions)");
 			break;
     }
@@ -203,8 +225,46 @@ void updateGun(float xhead, float zhead, int horz, int vert, int counter, struct
 	y = 0.2*  cos((900+vert) * BIG_DEG_TO_RAD);
 	z = 0.2*  sin((900+horz) * BIG_DEG_TO_RAD);
 
+	/* a faster shell goes farther before it falls */
+	if (m == &Googelon)
+	    {
+	    x *= upgradeRange();
+	    z *= upgradeRange();
+	    }
+
 	addProjectile(xhead, PLANEY+1.2, zhead, PROJTECHS, x, y, z, 1000, m);
 	}
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* mekagon is launching a missile, from each hand in turn        */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+void updateMissiles(float x, float z, int horz, int vert, int counter, struct monsterInfo *m)
+    {
+    float xdir, zdir, side;
+
+    if (counter % 8)
+	return;
+
+    side = (counter % 16) ? 0.3 : -0.3;
+    xdir = sin(horz * BIG_DEG_TO_RAD);
+    zdir = cos(horz * BIG_DEG_TO_RAD);
+
+    /* the hands are lower than the eyes: the missiles go down slower than */
+    /* the beam, to reach the same place                                   */
+
+    addProjectile(x + xdir * 0.3 + zdir * side,  PLANEY + 0.7,  z + zdir * 0.3 - xdir * side,
+		  PROJTECHS, 0.2 * xdir,  -0.12 * sin(vert * BIG_DEG_TO_RAD),  0.2 * zdir, 1000, m);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* does this kind of monster fire an energy beam?                */
+
+int hasBeam(int monster)
+    {
+    return((monster == GOOGELON) || (monster == FLUTTER) || (monster == MEKAGON) || (monster == ARACHNA));
     }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -214,8 +274,20 @@ void updateGun(float xhead, float zhead, int horz, int vert, int counter, struct
 
 void updateVap(float x,  float z, int counter, struct monsterInfo *m)
     {
+    int i, extra = (m == &Googelon) ? upgrades[UPRANGE] : 0;
+    float angle;
+
     if (counter % 2)
 	addProjectile( x, PLANEY+0.12, z, PROJFIRE, 0, -0.0005, 0, 10000, m);
+
+    /* the range of the vapour: other flames around it */
+    else
+	for (i = 0; i < extra; i++)
+	    {
+	    angle = counter * 0.7 + i * TWOPI / extra;
+	    addProjectile( x + 0.45 * sin(angle), PLANEY+0.12, z + 0.45 * cos(angle),
+			   PROJFIRE, 0, -0.0005, 0, 10000, m);
+	    }
     }
 
 
@@ -239,6 +311,8 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     float tankx,  tanky,  tankz;
     float beamx,  beamy,  beamz;
     float height;
+    float wide, high;
+    float aimX, aimZ;
     float R;
     int itsDead;
     int i;
@@ -248,10 +322,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     horz = m->headHorzRotate;
     vert = m->headVertRotate;
 
-    if (vert < 175)
-	R = 4;
-    else
-	R = 1.2 / (cos((900 - vert) * BIG_DEG_TO_RAD));
+    R = beamLength(vert, m == g);
 	
     loc3[0] = x + R * -cos((900 + horz) * BIG_DEG_TO_RAD);
     loc3[2] = z + R * sin((900 + horz) * BIG_DEG_TO_RAD);
@@ -316,14 +387,18 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     while(temptank->next != NULL)
 	{
 	ttank = temptank->next;
+	aimX = ttank->x;
+	aimZ = ttank->z;
+	if (ttank->strength > 0)
+	    aimBoss(ttank, loc1[0], loc1[2], sin(horz * BIG_DEG_TO_RAD), cos(horz * BIG_DEG_TO_RAD), &aimX, &aimZ);
 
-	if ((ttank->z - loc1[2]) == 0)
+	if ((aimZ - loc1[2]) == 0)
 	    loc1[2] += NEARZERO; 
 
-	rtankhorz = fabs(sqrt((pow(ttank->x - loc1[0], 2) + pow(ttank->z - loc1[2], 2))));
-	atankhorz = atan( (ttank->x - loc1[0]) / (ttank->z - loc1[2]));
+	rtankhorz = fabs(sqrt((pow(aimX - loc1[0], 2) + pow(aimZ - loc1[2], 2))));
+	atankhorz = atan( (aimX - loc1[0]) / (aimZ - loc1[2]));
 
-	if ((ttank->z - loc1[2]) < 0)
+	if ((aimZ - loc1[2]) < 0)
 	    atankhorz += PI;
     
 	tankx = rtankhorz * sin(atankhorz + hdiff);
@@ -351,6 +426,11 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
 	itsDead = 0;
 
+	wide = 0.25;
+	high = 0.55;
+	if (ttank->strength > 0)
+	    bossSize(ttank, &wide, &high);
+
 	switch(ttank->type){
 	    case TANK:
 	    case LAUNCHER:
@@ -377,7 +457,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 			    break;
 		    
 	    case MECHAG:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
-				(fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
+				(fabs(tankx) < wide) && (fabs(tanky) < high))
 				itsDead = 1;
 			    break;
 
@@ -436,7 +516,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
     while(temptarget != NULL)
 	{
-	if (temptarget->monster.monsterID != m->monsterID)
+	if ((temptarget->monster.monsterID != m->monsterID) && !friends(m, &temptarget->monster))
 	    {
 	    if ((temptarget->z - loc1[2]) == 0)
 		loc1[2] += NEARZERO; 
@@ -475,6 +555,8 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 			
 		case GOOGELON:
 		case VAPOUR:
+		case MEKAGON:
+		case ARACHNA:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;
@@ -486,7 +568,11 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     
 	    if (itsDead)
 		{
-/* 		addScore(MONSTER, m); */
+		if ((m == g) && (temptarget->monster.energyRemaining > 0))
+		    {
+		    addScore(MONSTER, m);
+		    temptarget->monster.hitByPlayer = 1;
+		    }
 		temptarget->monster.energyRemaining -= 1;
 		}
 		
@@ -499,7 +585,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 /* check player's monster */
 /**************************/
 
-	if (g != m)
+	if ((g != m) && !friends(g, m))
 	    {
 	    if ((0 - loc1[2]) == 0)
 		loc1[2] += NEARZERO; 
@@ -538,6 +624,8 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 			
 		case GOOGELON:
 		case VAPOUR:
+		case MEKAGON:
+		case ARACHNA:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;
@@ -618,11 +706,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
 	if ((tankz >= 0) && (tankz <= (beamz + 0.2)) &&
 	    (fabs(tankx) < 0.4) && (fabs(tanky) < height))
-		{
-		if ((ttree->intact) && (ttree->type == 1))
-		    addScore(BUILDING, m);
-		ttree->intact = 0;
-		}
+		hitTree(ttree, m, 1);
 	}
     }
 
@@ -635,6 +719,9 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 int tankHit(struct tank * ttank, float xloc, float yloc, float zloc)
     {
     float blastx, blasty, blastz;
+
+    if (ttank->strength > 0)
+	return(bossHit(ttank, xloc, yloc, zloc));
     
      switch(ttank->type){
 	case TANK:

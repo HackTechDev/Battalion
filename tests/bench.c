@@ -1,0 +1,546 @@
+/*
+ * Test bench: plays a scenario in the real game, and checks its state.
+ *
+ * It is linked with the game (see run.sh), whose clock, random seed and main
+ * loop it replaces, so that a scenario always gives the same result and does
+ * not have to be played in real time.
+ *
+ * The file named by BENCH_SCENARIO has one command per line, preceded by the
+ * step of the simulation (40 ms) at which it is run. See tests/README.md.
+ */
+
+#include "battalion.h"
+#include <GL/glut.h>
+#include <ctype.h>
+
+extern int mainCounter, mode, view, buildingsToDestroy, currentLevel, maxLevels;
+extern int levelEndCount, paused, lod, difficulty, arrivalTime, victory;
+extern int keycontrol, numTanksOnPlane;
+extern int startCity, reachedCity, gameMode, survivalGame, wave, miniMap, language, soundVolume, musicVolume;
+extern int choicesLeft, cityMedal, firingDelay;
+extern struct monsterInfo Googelon;
+extern struct score G[3];
+extern struct tree * treelist;
+extern struct targetInfo * targets;
+extern struct tank * tanklist;
+extern float globalxshift, globalzshift;
+
+void loadLevel(int);
+void releaseNormalKey(unsigned char, int, int);
+void releaseSpKey(int, int, int);
+void processSpKey(int, int, int);
+void __real_glutSwapBuffers(void);
+void __real_glutIdleFunc(void (*)(void));
+void __real_srand(unsigned int);
+
+#define STEP 40
+
+static void (*gameIdle)(void);
+static long fakeTime = 1000000;	/* milliseconds */
+static int step, stepsPerImage = 4;
+static int failures, checks;
+static char lines[500][120];
+static int lineCount, nextLine;
+static char picture[100];
+
+/*-----------------------------------------------------------------------*/
+/* what the scenarios can read or change                                 */
+
+static double tankCount(void)
+{
+    struct tank * t;
+    int n = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	n++;
+    return(n);
+}
+
+static double rivalCount(void)
+{
+    struct targetInfo * t;
+    int n = 0;
+
+    for (t = targets->next; t != NULL; t = t->next)
+	n++;
+    return(n);
+}
+
+static double rivalEnergy(void)
+{
+    return(targets->next ? targets->next->monster.energyRemaining : -1);
+}
+
+/* has the player already wounded the last rival? */
+
+static double rivalHit(void)
+{
+    return(targets->next ? targets->next->monster.hitByPlayer : -1);
+}
+
+static double moved(void)
+{
+    return(fabs(globalxshift) + fabs(globalzshift));
+}
+
+static double p2(int what)
+{
+    struct targetInfo * t = secondPlayer();
+
+    if (t == NULL)
+	return -1;
+    return (what == 0) ? t->monster.energyRemaining : (what == 1) ? hypot(t->x, t->z) :
+	   (what == 2) ? t->monster.headHorzRotate : t->monster.beamOn;
+}
+
+static double energy2Now(void)
+{
+    return p2(0);
+}
+
+static double distance2Now(void)
+{
+    return p2(1);
+}
+
+static double heading2Now(void)
+{
+    return p2(2);
+}
+
+static double beam2Now(void)
+{
+    return p2(3);
+}
+
+static double hintNow(void)
+{
+    return currentHint();
+}
+
+static double savedNow(void)
+{
+    return canContinue() ? savedScore() : -1;
+}
+
+static double stuckNow(void)
+{
+    struct tank * t;
+    int count = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	count += (t->stuck > 0);
+    return count;
+}
+
+static double carsNow(void)
+{
+    float x, z;
+
+    return trafficCount(0, &x, &z);
+}
+
+static double peopleNow(void)
+{
+    float x, z;
+
+    return trafficCount(1, &x, &z);
+}
+
+static double trainNow(void)
+{
+    float x, z;
+
+    return trafficCount(2, &x, &z);
+}
+
+static double holdingNow(void)
+{
+    return holding();
+}
+
+static double timeLeftNow(void)
+{
+    return timeLeft();
+}
+
+static double maxEnergyNow(void)
+{
+    return maxEnergy();
+}
+
+static double skyNow(void)
+{
+    return(currentSky());
+}
+
+static double bossNow(void)
+{
+    return(bossHealth());
+}
+
+static double itemsNow(void)
+{
+    float x, z;
+    int i, type, time, n = 0;
+
+    for (i = 0; getItem(i, &x, &z, &type, &time); i++)
+	n += (time > 0);
+    return(n);
+}
+
+static double shieldNow(void)
+{
+    return(itemEffect(ITEMSHIELD));
+}
+
+static double speedNow(void)
+{
+    return(itemEffect(ITEMSPEED));
+}
+
+static double powerNow(void)
+{
+    return(powerGauge());
+}
+
+static double comboNow(void)
+{
+    return(comboFactor());
+}
+
+static const struct
+    {
+    const char * name;
+    int * i;
+    float * f;
+    double (*get)(void);
+    } variables[] = {
+	{"mode", &mode},		{"view", &view},
+	{"buildings", &buildingsToDestroy}, {"level", &currentLevel},
+	{"levels", &maxLevels},		{"leveldone", &levelEndCount},
+	{"paused", &paused},		{"detail", &lod},
+	{"difficulty", &difficulty},	{"arrival", &arrivalTime},
+	{"victory", &victory},		{"counter", &mainCounter},
+	{"score", &Googelon.monsterScore}, {"dead", &Googelon.monsterIsDead},
+	{"monster", &Googelon.monster},	{"beam", &Googelon.beamOn},
+	{"heading", &Googelon.headHorzRotate}, {"tilt", &Googelon.headVertRotate},
+	{"energy", NULL, &Googelon.energyRemaining},
+	{"tanks", NULL, NULL, tankCount}, {"rivals", NULL, NULL, rivalCount},
+	{"rivalenergy", NULL, NULL, rivalEnergy},
+	{"rivalhit", NULL, NULL, rivalHit},
+	{"moved", NULL, NULL, moved},
+#include "bench_extra.h"
+	{NULL}};
+
+static int find(const char * name)
+{
+    int i;
+
+    for (i = 0; variables[i].name != NULL; i++)
+	if (strcmp(name, variables[i].name) == 0)
+	    return(i);
+
+    printf("FAIL unknown variable %s\n", name);
+    failures++;
+    return(-1);
+}
+
+static double value(int i)
+{
+    if (variables[i].i != NULL)
+	return(*variables[i].i);
+    if (variables[i].f != NULL)
+	return(*variables[i].f);
+    return(variables[i].get());
+}
+
+/*-----------------------------------------------------------------------*/
+
+static void check(const char * name, const char * op, double expected)
+{
+    int i = find(name), ok = 0;
+    double v;
+
+    if (i < 0)
+	return;
+
+    v = value(i);
+    if (!strcmp(op, "="))	ok = fabs(v - expected) < 0.01;
+    else if (!strcmp(op, "!="))	ok = fabs(v - expected) >= 0.01;
+    else if (!strcmp(op, "<"))	ok = v < expected;
+    else if (!strcmp(op, ">"))	ok = v > expected;
+
+    checks++;
+    if (!ok)
+	{
+	failures++;
+	printf("FAIL step %d: %s %s %g, but it is %g\n", step, name, op, expected, v);
+	}
+}
+
+/* save the image which is about to be shown */
+
+static void savePicture(void)
+{
+    char path[300];
+    unsigned char * pixels;
+    int size[4], y;
+    FILE * f;
+
+    glGetIntegerv(GL_VIEWPORT, size);
+    pixels = malloc(size[2] * size[3] * 3);
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    glReadBuffer(GL_BACK);
+    glReadPixels(0, 0, size[2], size[3], GL_RGB, GL_UNSIGNED_BYTE, pixels);
+
+    snprintf(path, sizeof(path), "%s.ppm", picture);
+    f = fopen(path, "wb");
+    if (f != NULL)
+	{
+	fprintf(f, "P6 %d %d 255\n", size[2], size[3]);
+	for (y = size[3] - 1; y >= 0; y--)
+	    fwrite(pixels + y * size[2] * 3, 3, size[2], f);
+	fclose(f);
+	}
+    free(pixels);
+    picture[0] = '\0';
+}
+
+static int keyCode(const char * s)
+{
+    if (strcmp(s, "space") == 0)
+	return(' ');
+    if (strcmp(s, "enter") == 0)
+	return(13);
+    if (strcmp(s, "escape") == 0)
+	return(27);
+    return((unsigned char) s[0]);
+}
+
+static int arrowCode(const char * s)
+{
+    return(!strcmp(s, "left") ? GLUT_KEY_LEFT : !strcmp(s, "right") ? GLUT_KEY_RIGHT :
+	   !strcmp(s, "up") ? GLUT_KEY_UP : !strcmp(s, "down") ? GLUT_KEY_DOWN : 0);
+}
+
+static void finish(void)
+{
+    printf("%s %d checks, %d failures, %d steps\n", failures ? "FAILED" : "PASSED",
+	   checks, failures, step);
+    fflush(stdout);
+    exit(failures ? 1 : 0);
+}
+
+static void run(char * line)
+{
+    char cmd[40] = "", a[40] = "", b[40] = "", c[40] = "";
+    struct tree * t;
+    struct tank * tank;
+    int i, at;
+
+    sscanf(line, "%d %39s %39s %39s %39s", &at, cmd, a, b, c);
+
+    if (!strcmp(cmd, "check"))
+	check(a, b, atof(c));
+    else if (!strcmp(cmd, "set"))
+	{
+	i = find(a);
+	if (i >= 0 && variables[i].i != NULL)
+	    *variables[i].i = atoi(b);
+	else if (i >= 0 && variables[i].f != NULL)
+	    *variables[i].f = atof(b);
+	}
+    else if (!strcmp(cmd, "press"))
+	arrowCode(a) ? processSpKey(arrowCode(a), 0, 0) : processNormalKey(keyCode(a), 0, 0);
+    else if (!strcmp(cmd, "release"))
+	arrowCode(a) ? releaseSpKey(arrowCode(a), 0, 0) : releaseNormalKey(keyCode(a), 0, 0);
+    else if (!strcmp(cmd, "city"))
+	{
+	currentLevel = atoi(a);
+	loadLevel(currentLevel);
+	}
+    else if (!strcmp(cmd, "raze"))
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if (t->type == 1)
+		t->intact = 0;
+	}
+    else if (!strcmp(cmd, "build"))	/* build <shape> <x> <z>: a building near the player */
+	{
+	t = (struct tree *) calloc(1, sizeof(struct tree));
+	t->type = 1;
+	t->treeshape = atoi(a);
+	t->x = atof(b);
+	t->z = atof(c);
+	t->y = PLANEY;
+	t->height = buildingHeight(t->type, t->treeshape);
+	t->intact = 1;
+	t->death2 = -1;
+	t->next = treelist->next;
+	treelist->next = t;
+	buildingsToDestroy += 1;
+	}
+    else if (!strcmp(cmd, "tank"))	/* tank <type> <x> <z>: a vehicle which does not move */
+	{
+	addNewTank(targets, atof(b), atof(c), atoi(a), tanklist, treelist, mainCounter, firingDelay, &Googelon);
+	if (tanklist->next != NULL)
+	    {
+	    tanklist->next->x = atof(b);
+	    tanklist->next->z = atof(c);
+	    tanklist->next->speed = 0;
+	    tanklist->next->range = 0;
+	    }
+	}
+    else if (!strcmp(cmd, "bomb"))	/* bomb <0 car | 1 passer-by | 2 train> */
+	{
+	float x = 99, z = 99;
+
+	trafficCount(atoi(a), &x, &z);
+	if (x < 99)
+	    addBoom(x, PLANEY + 0.1, z, NULL);
+	else
+	    printf("FAIL step %d: nothing to bomb\n", step), failures++;
+	}
+    else if (!strcmp(cmd, "second"))	/* second <energy>: that of the second player */
+	{
+	if (secondPlayer() != NULL)
+	    secondPlayer()->monster.energyRemaining = atof(a);
+	}
+    else if (!strcmp(cmd, "tree"))	/* tree <x> <z> */
+	{
+	t = (struct tree *) calloc(1, sizeof(struct tree));
+	t->x = atof(a);
+	t->z = atof(b);
+	t->y = PLANEY;
+	t->height = buildingHeight(0, 0);
+	t->intact = 1;
+	t->next = treelist->next;
+	treelist->next = t;
+	}
+    else if (!strcmp(cmd, "hit"))	/* hit <shape> <force>: every building of this shape */
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if ((t->type == 1) && (t->treeshape == atoi(a)))
+		hitTree(t, &Googelon, atoi(b));
+	}
+    else if (!strcmp(cmd, "boss"))	/* boss <x> <z>: move it */
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if (tank->strength > 0)
+		{
+		tank->x = atof(a);
+		tank->z = atof(b);
+		}
+	}
+    else if (!strcmp(cmd, "killboss"))
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if (tank->strength > 0)
+		tank->damage = -99;
+	}
+    else if (!strcmp(cmd, "item"))	/* item <type> <x> <z> */
+	addItem(atof(b), atof(c), atoi(a));
+    else if (!strcmp(cmd, "fillpower"))
+	{
+	for (i = 0; i < 20; i++)
+	    fillPower(1);
+	}
+    else if (!strcmp(cmd, "points"))	/* as if the player had destroyed this */
+	addScore(atoi(a), &Googelon);
+    else if (!strcmp(cmd, "rival"))	/* rival <monster> <x> <z> */
+	{
+	addRandomTarget();
+	targets->next->monster.monster = atoi(a);
+	targets->next->monster = resetMonsterParameters(targets->next->monster);
+	targets->next->monster.energyRemaining = MAXLIFE / 2;
+	targets->next->monster.speed = targets->next->monster.xspeed = 0;
+	targets->next->x = atof(b);
+	targets->next->z = atof(c);
+	}
+    else if (!strcmp(cmd, "window"))
+	glutReshapeWindow(atoi(a), atoi(b));
+    else if (!strcmp(cmd, "picture"))
+	snprintf(picture, sizeof(picture), "%s", a);
+    else if (!strcmp(cmd, "speed"))	/* steps between two images, 1 to 5 */
+	stepsPerImage = atoi(a);
+    else if (!strcmp(cmd, "show"))
+	{
+	i = find(a);
+	if (i >= 0)
+	    printf("step %d: %s = %g\n", step, a, value(i));
+	}
+    else if (!strcmp(cmd, "end"))
+	finish();
+    else
+	{
+	printf("FAIL unknown command: %s\n", line);
+	failures++;
+	}
+    fflush(stdout);
+}
+
+/*-----------------------------------------------------------------------*/
+/* replacements of the functions called by the game                      */
+
+static void benchIdle(void)
+{
+    int n;
+
+    while (nextLine < lineCount && atoi(lines[nextLine]) <= step)
+	run(lines[nextLine++]);
+
+    if (nextLine >= lineCount)
+	finish();
+
+    /* do not jump over the next command */
+    n = atoi(lines[nextLine]) - step;
+    if (n > stepsPerImage)
+	n = stepsPerImage;
+    if (n < 1)
+	n = 1;
+
+    step += n;
+    fakeTime += n * STEP;
+    gameIdle();
+}
+
+void __wrap_glutIdleFunc(void (*f)(void))
+{
+    FILE * file = fopen(getenv("BENCH_SCENARIO") ? getenv("BENCH_SCENARIO") : "", "r");
+
+    if (file == NULL)
+	{
+	printf("FAILED no scenario\n");
+	exit(1);
+	}
+    while (lineCount < 500 && fgets(lines[lineCount], sizeof(lines[0]), file))
+	if (isdigit((unsigned char) lines[lineCount][0]))
+	    {
+	    lines[lineCount][strcspn(lines[lineCount], "\n")] = 0;
+	    lineCount++;
+	    }
+    fclose(file);
+
+    gameIdle = f;
+    __real_glutIdleFunc(benchIdle);
+}
+
+int __wrap_clock_gettime(clockid_t id, struct timespec * t)
+{
+    t->tv_sec = fakeTime / 1000;
+    t->tv_nsec = (fakeTime % 1000) * 1000000;
+    return(0);
+}
+
+void __wrap_srand(unsigned int seed)
+{
+    __real_srand(getenv("BENCH_SEED") ? atoi(getenv("BENCH_SEED")) : 1);
+}
+
+void __wrap_glutSwapBuffers(void)
+{
+    if (picture[0] != '\0')
+	savePicture();
+    __real_glutSwapBuffers();
+}

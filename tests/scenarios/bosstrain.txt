@@ -1,0 +1,14 @@
+# Le rayon blesse le train quand il passe devant le monstre
+3 press 6
+4 press 2
+5 city 1
+6 raze
+60 press up
+92 release up
+230 press x
+270 picture beam
+270 check energy < 95
+290 release x
+290 check boss < 0.95
+290 check boss > 0
+292 end

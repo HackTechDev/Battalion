@@ -1,0 +1,15 @@
+# Le coup de queue frappe ce qui est tout près, sans coûter d'énergie
+3 press 6
+4 press 2
+4 build 5 0 -1
+4 build 1 1 0
+4 build 5 0 -1.8
+6 check buildings = 60
+70 press f
+74 picture strike
+# la maison et l'écran du drive-in tombent, la tour est abîmée, la maison trop loin est intacte
+80 check buildings = 58
+80 check energy > 90
+100 press f
+110 check buildings = 57
+111 end

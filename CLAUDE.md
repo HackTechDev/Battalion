@@ -1,0 +1,104 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Battalion 2004: a C / OpenGL (fixed pipeline) / GLUT game where the player is a giant monster destroying cities. Originally by Andrew Johnson (1994-96); the 2004 release by J. Alemany added GLUT, OpenAL, levels and TGA textures. Comments mix English and Spanish.
+
+License (`README.txt`): non-commercial redistribution only, and modified versions may not be distributed without the author's consent.
+
+## Branches
+
+- `dev` starts from the original 2004 import (`993bf53`), with OpenAL sound enabled in the Makefile.
+- `master` has one more commit, "Remove sound": the `#ifdef SOUND` blocks are deleted from `main.c` for the most part, and OpenAL is commented out in the Makefile.
+- `master` lacks the fixes made on `dev`: there, build with `make CC="gcc -std=gnu89 -D_GNU_SOURCE"`, and `loadLevel()` still overflows `szLevelNumber[4]` (aborts with "stack smashing detected").
+
+## Build and run
+
+Dependencies on Ubuntu: `freeglut3-dev`, `libglu1-mesa-dev`, and for sound `libopenal-dev` and `libalut-dev`.
+
+```sh
+make                          # with sound
+make AUDIOLIB= AUDIODEF=      # without sound
+make clean                    # removes the .o files, not the binary
+```
+
+- The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
+- The Makefile has no header dependencies: run `make clean` after editing a `.h` or changing flags.
+- Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
+- Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`: first language, instead of the one of the system), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
+- `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.
+
+Run from the repository root:
+
+```sh
+./battalion
+./battalion -f 1024x768:32    # full screen, GLUT game mode string
+```
+
+Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). A `battalion_hiscore` in the current directory (ignored by git) is only read, to initialize the user's file on the first run.
+
+`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. There is no linter. `IMPROVEMENTS.md` tracks planned and completed work.
+
+## Architecture
+
+**Source files**: the state of the game is made of globals, defined in `main.c` and declared in `game.h`, which every file that plays the game includes. `main.c` starts the program and runs the main loop; `level.c` loads cities and starts games (difficulty, waves, boss); `world.c` runs one step (`doUpdate()`), projectiles, explosions and scenery; `tanks.c` the vehicles; `monsters.c` the computer's monsters; `scores.c`, `keys.c` and `view.c` (camera, interpolation, `doDrawing()`) the rest.
+
+**Main loop (`main.c`)**: `id()`, the GLUT idle callback, runs `stepGame()` every 40 ms (`STEPTIME`) and draws with `doDisplay()` as often as the display allows. A step applies `keycontrol` (bitmask of held keys, set and cleared by the key callbacks), runs `autopilot()` for computer monsters, then `doUpdate()`. Speeds and timers are expressed in steps, so never change game state in drawing code.
+
+**Interpolation**: `doDisplay()` calls `blendStep()`, which temporarily moves entities and view angles between the previous and the current step, then `restoreStep()`. `rememberStep()` saves the previous step. An entity created elsewhere must call `setMotion()`, and anything that teleports the world (new level, new game) must call `rememberStep()`. Counters such as `moveCount` are not interpolated.
+
+**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 6-9 and 0 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
+
+**Coordinates**: the player's monster (`Googelon`, whichever type is chosen) always stays at the origin and the world scrolls around it (`globalxshift` / `globalzshift`). Rival monsters are in the `targets` list. Monster and view angles are in tenths of a degree (0-3600); use `BIG_DEG_TO_RAD`.
+
+**State**: almost entirely globals at the top of `main.c`, declared in `game.h`. Entities are linked lists with a dummy head node (`tanklist`, `slaglist` for wrecks, `treelist`, `projectFlight`, `projectboom`, `targets`), so iterate from `->next`. Each frame, nearby or active entities are copied into fixed-size arrays (`allTanksOnPlane`, `allTreesOnPlane`) for drawing and collisions.
+
+**"Tree" means any scenery**: `struct tree` covers trees, buildings, lakes and hills, distinguished by `type` and `treeshape`.
+
+**Update code is split**: despite its name, `update.c` only holds beam/gun handling, monster parameters and helpers. Tanks, projectiles, explosions, trees and targets are updated in `tanks.c`, `world.c` and `monsters.c`.
+
+**Rendering layers**: `gprim.c` (primitives) → `objects.c` (`make*()` functions returning display lists) → `graphics.c` (`makeObjects()` builds all the lists and loads textures once at startup; `draw*()` functions use them). `text.c` draws the HUD, menus and scores with the stroke font in `font.c`. Many objects have several variants by level of detail (`lod`, from -1 to 2).
+
+Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, `buildingStrength()` in `city.c`, and the level files.
+
+Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, the menus, scores and summary in `text.c`, and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
+
+**Campaign, survival and city of the day**: `gameMode` and `startCity` are the choices of the menu, `survivalGame` and `dailyGame` tell the mode of the current game. `daily.c` builds the city of the day from the date with its own random numbers: changing the order of the draws changes every city. Show the name of the city with `cityName()`. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
+
+**Player's powers (`powers.c`)**: combos, special attacks, items. Their places are stored relative to the ground (local position minus `globalxshift`/`globalzshift`), so they do not have to be scrolled. `addScore()` feeds the combo and the gauge.
+
+**Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles.
+
+**Two players (`duo.c`)**: the second player is an entry of `targets` whose `monster.human` is set; `driveSecond()` replaces its autopilot. Get it with `secondPlayer()`, which may be NULL. Every weapon must check `friends()` before it hurts a monster. `duoKey()` shares the keyboard; `players` is the choice of the menu, `duoGame` the mode of the current game.
+
+**Tutorial (`tutorial.c`)**: `enum hint` gives the order of the advice, which are the `hint_` texts (`%s` is the key, `|` a new line); `followed()` tells when the player has done what it says.
+
+**Saved campaign (`savegame.c`)**: `saveGame()` is called at the beginning of each new city, `forgetSave()` when the game ends, `continueGame()` from the menu. What must survive from one city to the next goes in the structure `saved`; change `SAVEVERSION` when its format changes.
+
+**Traffic (`traffic.c`)**: cars, passers-by and the train of the railway, which is placed by `findRailway()` where nothing is built. They use their own random numbers, so that they do not change the course of a game.
+
+**Attacks of the body (`melee.c`)**: the strike turns the drawing of the monster (`strikeAngle()`), not its head. What is grabbed is removed from its list; `forgetTank()` must be called before freeing a vehicle.
+
+**Objectives (`objectives.c`)**: `startObjectives()` starts a city, `updateObjectives()` watches the time and the energy, `winMedal()` ends it. The best medals are kept with the settings.
+
+**Evolution (`evolution.c`)**: after each city the player chooses an improvement (`choicesLeft` stops the simulation until then). The player's energy is limited by `maxEnergy()`, not `MAXLIFE`; `resetUpgrades()` starts a game.
+
+**Buildings (`city.c`)**: every weapon that hits a tree or a building must call `hitTree()`, never clear `intact` itself: big buildings need several hits (`buildingStrength()`), and show their `wounds`. Those of `explodes()` damage what is around, a few steps later.
+
+**Effects (`effects.c`)**: mini-map, smoke, camera shake, sky and weather. At night, `lights.c` draws the windows, headlights and fires over the darkness; a new building shape needs a line in its `windows[]`. Drawn only: they never change the game. They use the same ground-relative places.
+
+**Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and the `action_` lines of `language.h`, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes; to put it on the options screen, add it to `enum option`, `options[]`, the `option_` texts and `optionText()`.
+
+**Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`, after the cries (`CRY` + monster). The files are listed in `soundFiles[]`; `tools/makeSounds.py` synthesizes those which are not from the original game.
+
+**Text**: user-visible strings live in `language.h`, one line per text with its Spanish, French and English versions; `T(name)` gives the one of the current `language`. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.
+
+## Levels
+
+`battalion.data/data/battalion.levels` holds the number of levels, then one name per line (no spaces: read with `%s`). `loadLevel(n)` reads `roadNN.data`, `treeNN.data` and `tankNN.data`, with `NN` starting at `00`. The versions without a number are not loaded.
+
+Each file is a list of numeric rows ended by a row of zeros; everything after that is ignored and documents the format and type codes. `battalion.skies` gives the hour and weather of each city. `tools/makeCity.py` generates city files.
+
+A level is won when every `type 1` entry (building) in the tree file is destroyed (then the boss, in a campaign).

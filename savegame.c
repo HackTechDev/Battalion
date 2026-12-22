@@ -1,0 +1,149 @@
+/*
+ * savegame.c
+ * the campaign is saved at the beginning of each city, so that it can be
+ * continued after the program is closed
+ */
+
+#include "game.h"
+
+char saveFullPath[MAXPATH];
+
+/* what is written in the file, one line each; the improvements follow */
+
+static struct
+    {
+    int city, monster, difficulty, score, energy, choices;
+    int upgrades[NUMUPGRADES];
+    } saved;
+
+static int available;	    /* there is a game to continue */
+static int current;	    /* and it is the one which is played */
+
+#define SAVEVERSION 1
+
+/* a file which was changed or cut is ignored */
+
+void loadSave(void)
+{
+    FILE * f = fopen(saveFullPath, "r");
+    int i, version = 0, count;
+
+    available = 0;
+    if (f == NULL)
+	return;
+
+    count = fscanf(f, "%d %d %d %d %d %d %d", &version, &saved.city, &saved.monster,
+		   &saved.difficulty, &saved.score, &saved.energy, &saved.choices);
+    for (i = 0; i < NUMUPGRADES; i++)
+	count += fscanf(f, "%d", &saved.upgrades[i]);
+    fclose(f);
+
+    if ((count != 7 + NUMUPGRADES) || (version != SAVEVERSION) ||
+	(saved.city < 0) || (saved.city >= maxLevels) ||
+	(saved.monster < 0) || (saved.monster >= NUMMONSTERS) ||
+	(saved.difficulty < 0) || (saved.difficulty > MAXDIFFICULTY) ||
+	(saved.score < 0) || (saved.energy < 1) || (saved.energy > 1000) ||
+	(saved.choices < 0) || (saved.choices > 100))
+	return;
+    for (i = 0; i < NUMUPGRADES; i++)
+	if ((saved.upgrades[i] < 0) || (saved.upgrades[i] > MAXUPGRADE))
+	    return;
+
+    available = 1;
+}
+
+/* called at the beginning of the second city and of the next ones */
+
+void saveGame(void)
+{
+    FILE * f;
+    int i;
+
+    if ((mode != PLAYMODE) || survivalGame || dailyGame || duoGame || Googelon.monsterIsDead)
+	return;
+
+    saved.city = currentLevel;
+    saved.monster = Googelon.monster;
+    saved.difficulty = difficulty;
+    saved.score = Googelon.monsterScore;
+    saved.energy = (Googelon.energyRemaining < 1) ? 1 : (int) Googelon.energyRemaining;
+    saved.choices = choicesLeft;
+    memcpy(saved.upgrades, upgrades, sizeof(saved.upgrades));
+    available = current = 1;
+
+    f = fopen(saveFullPath, "w");
+    if (f == NULL)
+	return;
+    fprintf(f, "%d %d %d %d %d %d %d\n", SAVEVERSION, saved.city, saved.monster,
+	    saved.difficulty, saved.score, saved.energy, saved.choices);
+    for (i = 0; i < NUMUPGRADES; i++)
+	fprintf(f, "%d ", saved.upgrades[i]);
+    fprintf(f, "\n");
+    fclose(f);
+}
+
+/* a new game starts: the saved one stays until this one is saved too */
+
+void leaveSave(void)
+{
+    current = 0;
+}
+
+/* the game is won or lost: it cannot be continued */
+
+void forgetSave(void)
+{
+    if (!current)
+	return;
+
+    remove(saveFullPath);
+    available = current = 0;
+}
+
+int canContinue(void)
+{
+    return(available);
+}
+
+char * savedCity(void)
+{
+    return(levelNames[saved.city]);
+}
+
+int savedScore(void)
+{
+    return(saved.score);
+}
+
+void continueGame(void)
+{
+    int chosenMode = gameMode, chosenCity = startCity, chosenPlayers = players;
+
+    if (!available)
+	return;
+
+    /* the choices of the menu stay as they were */
+    gameMode = GAMECAMPAIGN;
+    players = ONEPLAYER;
+    startCity = saved.city;
+    if (reachedCity < saved.city)
+	reachedCity = saved.city;
+    difficulty = saved.difficulty;
+    Googelon.monster = saved.monster;
+    mode = PLAYMODE;
+    showOptions = 0;
+
+    setPlayConditions();
+
+    gameMode = chosenMode;
+    startCity = chosenCity;
+    players = chosenPlayers;
+
+    Googelon.monsterScore = saved.score;
+    memcpy(upgrades, saved.upgrades, sizeof(saved.upgrades));
+    choicesLeft = saved.choices;
+    Googelon.energyRemaining = saved.energy;
+    if (Googelon.energyRemaining > maxEnergy())
+	Googelon.energyRemaining = maxEnergy();
+    current = 1;
+}

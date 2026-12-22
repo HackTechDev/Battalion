@@ -1,0 +1,51 @@
+# Deux joueurs ensemble : Googelon (flèches) et Mekagon (t f g h)
+4 press space
+5 press t
+5 check players = 1
+6 press 6
+7 check mode = 0
+7 picture choice
+8 press 0
+10 check mode = 1
+10 check duo = 1
+10 check monster = 0
+10 check energy2 = 100
+10 check distance2 < 1.6
+20 picture help
+# chacun ses touches
+20 press h
+40 release h
+41 check heading2 != 0
+41 check heading = 0
+42 press t
+42 press x
+70 picture apart
+70 check beam2 = 1
+70 check beam = 0
+70 check distance2 > 1.6
+120 release t
+120 release x
+121 press enter
+124 check beam = 1
+124 check beam2 = 0
+126 release enter
+128 check beam = 0
+# l'écran est partagé : pas plus de 8 pas entre les deux
+129 press t
+400 release t
+402 check distance2 < 8.1
+403 picture far
+# celui qui a de l'énergie en donne à l'autre
+404 set energy 100
+404 second 0
+408 check energy2 > 40
+408 check energy < 60
+410 raze
+414 killboss
+510 check level = 1
+510 press 1
+512 check distance2 < 1.6
+513 set energy 0
+513 second 10
+530 check dead = 1
+535 end

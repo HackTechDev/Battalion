@@ -13,7 +13,7 @@
 # (the program should compile with no warning messages - if you
 #  see a warning message please let me know about it)
 # ------------------------------------------------------------
-CC = gcc
+CC = cc
 
 
 
@@ -38,17 +38,18 @@ GLIB =  -lGL -lGLU -lglut
 #         ELSE COMMENT THEM OUT
 #
 # ------------------------------------------------------------
-#AUDIOLIB = -lopenal
-#AUDIODEF = -I/usr/include/AL -DSOUND 
+AUDIOLIB = -lopenal -lalut
+AUDIODEF = -I/usr/include/AL -DSOUND 
 
-# STEP 5: IF YOU WANT THE SPANISH VERSION UNCOMMENT NEXT LINE
-#         IF NO LANGUAGE DEFINED ENGLISH VERSION IS COMPILED
+# STEP 5: IF YOU WANT THE SPANISH OR FRENCH VERSION UNCOMMENT ONE LINE
+#         IF NO LANGUAGE IS DEFINED, THE GAME STARTS IN THE ONE OF THE SYSTEM
 # ------------------------------------------------------------
 #LANGUAGEDEF = -DSPANISHLANG
+#LANGUAGEDEF = -DFRENCHLANG
 
 # STEP 6: CHOOSE ANY OPTIMIZATIONS OR ADD ANY SPECIAL INCLUSIONS
 # ------------------------------------------------------------
-CFLAGS     = -g   -I/usr/local/X11/include  -I. $(AUDIODEF) $(LANGUAGEDEF)
+CFLAGS     = -g -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -I/usr/local/X11/include  -I. $(AUDIODEF) $(LANGUAGEDEF)
 
 
 # STEP 7: ADD ANY SPECIAL LIBRARY PATHS
@@ -62,7 +63,10 @@ LIBFLAGS     =
 
 TARGET 	= battalion
 
-OBJ 	= main.o audio.o gprim.o graphics.o objects.o text.o update.o  font.o tgaload.o 
+OBJ 	= main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o  font.o tgaload.o 
+# more objects to link, used by the tests
+EXTRAOBJ =
+
 LIBS    = -L/usr/X11R6/lib -lm  
 
 all:	$(TARGET)
@@ -70,8 +74,8 @@ all:	$(TARGET)
 #$(OBJ): $(?:.o=.c)
 #	$(CC) $(CFLAGS) $(LIBFLAG) $(OS) $(WHICHLIB) $(AUDIOLIB) -c $?
 
-$(TARGET): $(OBJ)
-	$(CC) -o $(TARGET) $(OBJ) $(LIBFLAGS) $(GLIB) $(LIBS) $(AUDIODEF) $(AUDIOLIB)
+$(TARGET): $(OBJ) $(EXTRAOBJ)
+	$(CC) -o $(TARGET) $(OBJ) $(EXTRAOBJ) $(LIBFLAGS) $(GLIB) $(LIBS) $(AUDIODEF) $(AUDIOLIB)
 
 clean:
 	rm -f $(OBJ)

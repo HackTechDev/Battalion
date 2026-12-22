@@ -1,0 +1,31 @@
+# Changer les touches : attaquer avec espace, avancer avec z
+3 press space
+4 press r
+5 press down
+5 press down
+5 press down
+5 press down
+6 picture keys
+7 press enter
+8 press space
+9 press up
+9 press up
+9 press up
+9 press up
+10 press enter
+11 press z
+12 picture keys2
+13 press escape
+14 picture menu
+15 press 6
+16 press space
+17 press z
+25 check beam = 1
+25 check moved > 0.3
+26 release space
+26 release z
+28 check beam = 0
+# l'ancienne touche d'attaque ne fait plus rien
+29 press x
+31 check beam = 0
+32 end

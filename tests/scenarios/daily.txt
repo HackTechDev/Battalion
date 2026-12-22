@@ -1,0 +1,29 @@
+# La ville du jour (le 22 décembre 2026, voir run.sh) : la même pour tous
+4 press space
+5 press b
+5 check gamemode = 1
+5 press b
+5 check gamemode = 2
+5 check daily = 20261222
+6 picture menu
+9 press 6
+12 show buildings
+12 show sky
+14 press 1
+14 press 2
+14 press 1
+14 press 2
+70 picture city
+71 press 4
+75 picture map
+76 press 2
+80 raze
+84 killboss
+100 picture medal
+# une seule ville : la partie est gagnée
+175 check score > 1000
+176 picture won
+180 press space
+182 press b
+182 check gamemode = 0
+183 end

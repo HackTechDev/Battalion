@@ -1,0 +1,16 @@
+# Le volume des sons et de la musique, réglé puis mémorisé
+4 press space
+5 press o
+6 press down
+6 press down
+6 press down
+7 press left
+7 press left
+7 press left
+8 press down
+9 press left
+10 picture options
+11 check soundvolume = 7
+11 check musicvolume = 9
+11 press escape
+14 end

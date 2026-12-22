@@ -150,6 +150,9 @@
 #define VAPOUR		    1
 #define	TECHS		    2
 #define FLUTTER		    3
+#define MEKAGON		    4
+#define ARACHNA		    5
+#define NUMMONSTERS	    6
 
 /**********************/
 /* misc stuff         */
@@ -188,6 +191,7 @@
 #define ARRIVALRATE	    62
 #define STARTACCURACY	    300
 #define STARTFIRINGDELAY    40
+#define MAXDIFFICULTY	    2
 
 #define GRAVITY		    0.01
 #define BEAMKILL	    0.31
@@ -206,6 +210,7 @@
 #define TANKV		    0.05
 #define MAXLIFE		    100
 #define BLASTPOINTS	    3
+#define FLAMEPOINTS	    0.05    /* at each step, for each flame */
 
 /**********************/
 /* stereo stuff       */
@@ -268,6 +273,12 @@
 #define NOTANKONPLANE	    -9999
 
 /**********************/
+/* shape of a building */
+/**********************/
+
+#define GASTANK		    35
+
+/**********************/
 /* modes              */
 /**********************/
 
@@ -288,13 +299,22 @@
 #define TECHSHOOT	    7
 #define ELECTRIC        8
 #define TELEPORTER      9
+#define HEAVYSTEP           10
+#define METALSTEP      11
+#define FLAP           12
+#define POWERSOUND     13
+#define ITEMSOUND      14
+#define BOSSSOUND      15
+#define SWIPE	       16
+#define CLAWSTEP       17
+#define CRY            18	/* + number of the monster */
 
 /************************/
 /*   music              */
 /************************/ 
 #define ID_MUSIC        1
 
-#define MUSIC_OFFSET   10
+#define MUSIC_OFFSET   (CRY + NUMMONSTERS)
 
 #define PLAY_MUSIC      0
 #define DEMO_MUSIC      1
@@ -311,12 +331,15 @@
 
 #define MAXSOUNDS 25
 
+#define MAXVOLUME 10
+
 /**********************/
 /*limits              */
 /**********************/
 	    
+#define BOSSSCALE	    2	    /* size of a boss, compared to a MechaG */
 #define MAXTREESONPLANE	    800
-#define MAXFIRESONPLANE	    150
+#define MAXFIRESONPLANE	    1200
 #define MAXTANKSONPLANE	    200
 
 #define ARENASIZE	    100000
@@ -366,6 +389,7 @@
 
 #define BUILDING    99
 #define MONSTER     75
+#define DEADMONSTER 76
 
 /**********************/
 /* projectiles        */
@@ -384,8 +408,17 @@
 #define  randy(x) (((rand() % 2001) - 1000) * x * 0.001)
 
 
+/* Positions at the previous step of the simulation, to draw the images in  */
+/* between, and at the current one, to restore it once the image is drawn   */
+struct motion
+	{
+	float oldx, oldy, oldz;
+	float curx, cury, curz;
+	};
+
 struct projectile
 	{
+	struct motion motion;
 	struct projectile * next;   /* pointer to next projectile */
 	struct monsterInfo * mine;  /* pointer to ownder of projectile */
 	float x, y, z;		    /* location of projectile */
@@ -396,6 +429,7 @@ struct projectile
 
 struct boom
 	{
+	struct motion motion;
 	struct boom * next;	    /* pointer to next explosion */
 	struct monsterInfo * mine;  /* pointer to ownder of boom */
 	float x, y, z;		    /* location of explosion */
@@ -414,10 +448,15 @@ struct tree
 	char type; 
 	char treeshape; 
 	char intact;		    /* is structure intact? */
+	char wounds;		    /* hits received by a building */
+	int  lastHit;		    /* step of the last one, see city.c */
 	};
 
 struct tank
 	{
+	struct motion motion;
+	float oldtheta, curtheta;
+	float oldrad, currad;
 	struct tank * next;
 	struct monsterInfo* goforit;
 	float x, y, z;		    /* location of vehicle */
@@ -431,6 +470,11 @@ struct tank
 	int count; 
 	int maserCount;
 	int damage;		    /* amount of damage vehicle can take */
+	int strength;		    /* damage of a boss at first, 0 = no boss */
+	int boss;		    /* which boss, see bosses.c */
+	float path;		    /* distance covered by a boss */
+	int stuck;		    /* steps before it gets out of a web */
+	float stuckx, stuckz;	    /* where, relative to the ground */
 	int walking;
 	int number;
 	char type;		    /* type of vehicle */
@@ -473,6 +517,8 @@ struct monsterInfo
 	int monsterGo;		    /* is the monster going forward? */
 	int monsterBack;	    /* is the monster going backward? */
 	int monsterMoving;	    /* is the monster moving? */
+	int hitByPlayer;	    /* has the player hit this rival? */
+	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
 #ifdef SOUND
     ALuint source;
 #endif
@@ -480,6 +526,9 @@ struct monsterInfo
 
 struct targetInfo
 	{
+	struct motion motion;	    /* y is not used */
+	int oldHorz, curHorz;	    /* head angles */
+	int oldVert, curVert;
 	struct monsterInfo monster;
 	struct targetInfo * next;
 	float x,z;
@@ -557,8 +606,8 @@ void tkSwapBuffers(void);
 */
 
 
-void unGrabPointer();
-void grabPointer();
+void unGrabPointer(void);
+void grabPointer(void);
 
 #else
 void updateMonsterMenu(int);
@@ -573,8 +622,8 @@ void disableViewMenu(void);
  * holds the font routines
  ***************************/
 
-extern GLenum tkCreateStrokeFont(GLuint);
-extern void tkDrawStr(GLuint, char *);
+GLenum CreateStrokeFont(GLuint);
+void DrawStr(GLuint, char *);
 
 /***************************
  * update.c
@@ -593,6 +642,8 @@ float centerText(char *,  float);
 
 void updateGun(float, float, int, int, int,struct monsterInfo *);
 void updateVap(float, float, int,struct monsterInfo *);
+void updateMissiles(float, float, int, int, int,struct monsterInfo *);
+int hasBeam(int);
 void updatetrees(struct tree *, int);
 void updateBeam(struct monsterInfo *, struct targetInfo *, float, float, struct tank *, struct tree **, int, struct monsterInfo *);
 void updateTanks(struct tank *, float, float, float, int, int, struct tank *, 
@@ -609,29 +660,32 @@ void addNewTank(struct targetInfo *, float,  float,  int, struct tank *, struct 
  ****************************************************/
 
 
-void turnSoundOff();
-void turnSoundOn();
-void toggleSound();
-int  getSoundOn();
-void turnMusicOff();
-void turnMusicOn();
-void toggleMusic();
-int  getMusicOn();
+void turnSoundOff(void);
+void turnSoundOn(void);
+void toggleSound(void);
+int  getSoundOn(void);
+void setVolumes(void);
+int  doStepSound(int monster);
+void turnMusicOff(void);
+void turnMusicOn(void);
+void toggleMusic(void);
+int  getMusicOn(void);
 
 
-int initSound();
-void exitSound();
+int initSound(void);
+void exitSound(void);
  
 #ifdef SOUND
 int doSound(ALuint nsource, int nbuffer, ALboolean loop);
 int doSoundAt(ALuint nsource, int nbuffer, ALboolean loop,
                float x, float y, float z);
 int stopSound(ALuint source);
-int stopAllSounds();
-ALuint getPlayersSource();
-ALuint getFreeSource();
+int stopAllSounds(void);
+ALuint getPlayersSource(void);
+ALuint getFreeSource(void);
 
 int playMusic(int source, ALboolean loop);
+int stopMusic(void);
 #endif
 
 /****************************************************
@@ -648,8 +702,8 @@ void doOmniscientView(void);
 void doArmyView(void);
 void doMapView(void);
 	
-void goToHighDetail();
-void goToLowDetail();
+void goToHighDetail(void);
+void goToLowDetail(void);
 
 void updateScores(char *, int, int, int, char *);
 
@@ -659,6 +713,7 @@ int checkForBlock(struct tank *, float rad, float theta, float y);
 
 void addScore(int, struct monsterInfo *);
 void addBoom(float x, float y, float z,struct monsterInfo *);
+float bossHealth(void);
 void addProjectile( float x, float y, float z, int type, 
 		    float xv, float yv, float zv, float accuracy,struct monsterInfo *);
 void updateProjectiles(void);
@@ -711,10 +766,234 @@ void doDrawing (int);
 struct monsterInfo autopilot(float, float, struct monsterInfo);
 
 void reshape( int, int);
-static void doDisplay(void);
+void doDisplay(void);
 void id(void);
 
 void showCommands(char *);
+
+/****************************************************
+ * settings.c
+ * remembers the choices of the player
+ ****************************************************/
+
+int makeDirectories(char *);
+void loadSettings(void);
+
+/* what the player can do with a key of their choice; same order as */
+/* bindings in settings.c and str_actions in language.h             */
+enum action
+	{
+	ACTFORWARD, ACTBACK, ACTLEFT, ACTRIGHT,
+	ACTFIRE, ACTSPECIAL, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
+	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
+	ACTZOOMIN, ACTZOOMOUT,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP,
+	NUMACTIONS
+	};
+
+/* internal codes of the keys which act like the arrows */
+#define CODEFORWARD	1
+#define CODEBACK	2
+#define CODELEFT	3
+#define CODERIGHT	4
+
+/* keys of the menus, which cannot be changed */
+#define MENUKEYS	" ervboct"
+
+int  translateKey(int key, int menu);
+int  actionKey(int action);
+void controlsKey(int key);
+void controlsMove(int change);
+void saveSettings(void);
+
+/* lines of the screen of the options, see settings.c and text.c */
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTLANGUAGE, NUMOPTIONS };
+
+int  optionValue(int option);
+void settingsMove(int change);
+void settingsChange(int change);
+
+/****************************************************
+ * powers.c
+ * what makes the player's monster stronger
+ ****************************************************/
+
+#define FULLPOWER   100
+#define WAVEDAMAGE  15	    /* energy lost by a rival or a big vehicle */
+
+float powerGauge(void);
+void fillPower(int building);
+int  startPower(void);
+int  getWave(float, float *, float *, float *, float *, float *);
+void forgetPlaces(void);
+
+int  buildingStrength(int shape);
+void hitTree(struct tree * t, struct monsterInfo * m, int force);
+void updateCity(void);
+
+enum boss { BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSSHIP, BOSSUFO, NUMBOSSES };
+
+int  bossOfCity(int city);
+void startBoss(struct tank * t, int kind);
+int  moveBoss(struct tank * t);
+int  bossFires(struct tank * t, float centerX, float centerZ);
+void bossSize(struct tank * t, float * wide, float * high);
+int  bossHit(struct tank * t, float x, float y, float z);
+void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
+int  drawBoss(struct tank * t, int counter, float back, int wreck);
+
+enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, NUMGAMEMODES };
+
+/* the city of the day, see daily.c */
+extern int dailyDate, dailyGame;
+void prepareDaily(void);
+char * dailyName(void);
+int  dailyChoice(int use, int n);
+void buildDailyCity(void);
+void addDailyTanks(void);
+
+/* two players, see duo.c */
+enum duo { ONEPLAYER, COOPERATION, DUEL, NUMDUOS };
+extern int players, duoGame, winner;
+void changePlayers(void);
+int  secondChooses(void);
+void forgetChoice(void);
+void chooseMonster(int monster);
+struct targetInfo * secondPlayer(void);
+int  friends(struct monsterInfo * a, struct monsterInfo * b);
+void startDuo(void);
+void placeSecond(void);
+void driveSecond(struct monsterInfo * m);
+void lendEnergy(struct monsterInfo * poor, struct monsterInfo * rich);
+void updateDuo(void);
+void endOfDuo(void);
+int  secondScore(void);
+int  duoHelp(void);
+int  duoKey(int key, int down);
+float duoDistance(void);
+void centerDuo(void);
+void drawMarks(void);
+void showDuoHelp(int detail);
+
+/* advice for the first games, see tutorial.c; same order as the hint_ texts */
+enum hint { HINTMOVE, HINTTURN, HINTFIRE, HINTBUILDINGS, HINTVEHICLES, HINTENERGY,
+	    HINTSTRIKE, HINTGRAB, HINTITEMS, HINTPOWER, NUMHINTS };
+extern int tutorial;
+void startTutorial(void);
+void updateTutorial(void);
+int  currentHint(void);
+void showHint(int hint, int detail);
+
+/* the saved campaign, see savegame.c */
+void loadSave(void);
+void saveGame(void);
+void leaveSave(void);
+void forgetSave(void);
+int  canContinue(void);
+char * savedCity(void);
+int  savedScore(void);
+void continueGame(void);
+
+/* the web of Arachna, see powers.c */
+void updateGlue(void);
+void drawWeb(float still);
+
+/* cars, passers-by and trains, see traffic.c */
+void startTraffic(int city);
+void updateTraffic(void);
+int  trafficCount(int kind, float * x, float * z);
+void drawTraffic(float still);
+void lightTraffic(float still);
+void leaveBuilding(float x, float z);
+void drawTrainPart(int part, int civil);
+void groundLight(float x, float z, float radius, float r, float g, float b);
+void halo(float x, float y, float z, float radius, float r, float g, float b);
+
+/* attacks of the body, see melee.c */
+void  forgetMelee(void);
+void  startStrike(int who);
+void  updateMelee(void);
+float strikeAngle(int who, float still);
+void  drawStrike(int who, float x, float z, int heading, float still);
+void  forgetThrow(void);
+int   holding(void);
+void  grabOrThrow(void);
+void  updateThrow(void);
+void  drawThrow(float still);
+void  drawVehicle(int type);
+void  forgetTank(struct tank * t);
+
+/* secondary objectives, see objectives.c */
+enum medal { NOMEDAL, BRONZE, SILVER, GOLD };
+
+#define MAXMEDALS 99
+
+void startObjectives(int buildings);
+void updateObjectives(void);
+int  timeLeft(void);
+int  stillUnhurt(void);
+void winMedal(void);
+int  medalPoints(void);
+
+/* improvements of the player's monster, see evolution.c */
+enum upgrade { UPENERGY, UPSPEED, UPRANGE, UPGAUGE, NUMUPGRADES };
+
+#define MAXUPGRADE	3
+#define UPGRADEENERGY	25
+
+void  resetUpgrades(int choices);
+void  earnUpgrade(void);
+void  moveUpgrade(int change);
+void  chooseUpgrade(int which);
+float maxEnergy(void);
+float upgradeSpeed(void);
+float upgradeRange(void);
+float upgradeGauge(void);
+float beamLength(int vert, int player);
+void forgetBlasts(void);
+void hitTank(struct tank * t, int damage, struct monsterInfo * m);
+int  weaponForce(struct monsterInfo * m);
+
+
+enum item { ITEMENERGIZER, ITEMSPEED, ITEMSHIELD, NUMITEMS };
+
+void  addItem(float x, float z, int type);
+void  dropItem(float x, float z);
+int   getItem(int, float *, float *, int *, int *);
+int   itemEffect(int type);
+float speedFactor(void);
+float shieldEnergy(float energy);
+int  comboFactor(void);
+int  comboPoints(int points);
+void resetPowers(void);
+void updatePowers(void);
+
+/****************************************************
+ * effects.c
+ * what is only drawn to help or please the player
+ ****************************************************/
+
+void aimMiniMap(void);
+void showMiniMap(void);
+void smokeBuilding(float x, float z, float height);
+void smokeTank(float x, float y, float z, int big);
+void shakeCamera(float blend);
+void forgetEffects(void);
+int  isNight(void);
+void darkenWorld(void);
+void drawLights(float scrollX, float scrollZ);
+void leanBuilding(struct tree * t);
+void smokeWound(float x, float z, int number);
+void updateEffects(void);
+void drawSmoke(float scrollX, float scrollZ, float blend);
+
+#define SKYFILE "data/battalion.skies"
+
+int  currentSky(void);
+void loadSky(int level);
+void paintSky(void);
+int  groundIsWhite(void);
+void drawWeather(float blend);
 
 /*******************************
  * net.c
@@ -760,11 +1039,11 @@ void drawClosedCone(float *, float *,  int);
 
 void maker(float tail2[8][3], float,  float,  float,
 		float,  float,  float, 
-		float *,  float,  float,  float,  float);
+		float c[4],  float,  float,  float,  float);
 
 void makerVapour(float, float, float, float, float, float);
 
-void makerP(float tail2[8][3], float *, float,  float,  float,
+void makerP(float tail2[8][3], float c[4], float,  float,  float,
 		float,  float,  float);
 
 void makerFire(float c[4], float, float, float, float, float, float);
@@ -850,6 +1129,7 @@ GLuint makeTail(void);
 GLuint makeSimpleHead(void);
 GLuint makeSimpleTail(void);
 GLuint makeBody(void);
+GLuint makeArm(int side);
 
 GLuint makeFlutterHead(void);
 GLuint makeFlutterShadow(void);
@@ -863,6 +1143,15 @@ GLuint makeTechsHead(void);
 GLuint makeTechsSimpleBody(void);
 GLuint makeTechsSimpleHead(void);
 GLuint makeTechsShadow(void);
+
+GLuint makeMekagonHead(void);
+GLuint makeMekagonBody(void);
+GLuint makeMekagonLeg(void);
+GLuint makeMekagonArm(int side);
+GLuint makeMekagonTail(void);
+GLuint makeSpiderBody(void);
+GLuint makeSpiderHead(void);
+GLuint makeSpiderLeg(void);
 
 GLuint makePowerTower(void);
 GLuint makeGenericWindows(void);
@@ -898,17 +1187,26 @@ GLuint makeRoundTreeShadow(void);
  *****************************************/
 
 void initFonts(void);
-void showText(struct targetInfo *, float,  int,  long, int, int);
+void showText(struct targetInfo *, float,  int,  long, int, int, int);
 void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
+void showControlsScreen(int, int, int);
+void showUpgrades(int);
+void showSettingsScreen(int, int);
+void showWave(int, int, int);
+void showModeTitle(void);
+void showEffects(void);
+void showBossMessage(int, int);
+void showMessage(char *, char *, int);
+void showCityDestroyed(char *, int, int);
 
 void doOptions(struct monsterInfo, long, int, int, float, int);
 void doSummary(int,  int, long, int,
 		int, int, int,
-		int, int, int, int, int, int, int,int);
+		int, int, int, int, int, int, int,int, int, int);
 
-void showScores(int, struct score*, struct score*, struct score*, struct score*, struct monsterInfo, int,float, int);
+void showScores(int, struct score*, struct score*, struct score*, struct score*, struct score*, struct monsterInfo, int,float, int);
 
 /*****************************************
  * graphics.c
@@ -924,7 +1222,7 @@ void drawShadow (float, float, float, float);
 void makeCHH(int);
 void drawHelo(float, int);
 void drawAirplane(int);
-void drawFighter();
+void drawFighter(void);
 
 void drawMonster(struct monsterInfo, int, int, int);
 void drawSimpleMonster(struct monsterInfo, int, int, int);
@@ -933,6 +1231,8 @@ void drawVapour(struct monsterInfo, int, int);
 
 void drawFlutter(struct monsterInfo, int, int, float, int, int);
 void drawTechs(struct monsterInfo, int);
+void drawMekagon(struct monsterInfo, int, int);
+void drawArachna(struct monsterInfo, int);
 void drawSimpleTechs(struct monsterInfo, int);
 void drawHeroDude(int, int,  int, int, int);
 void drawHeroDude2(int, int,  int, int, int);
@@ -957,6 +1257,7 @@ void drawBuilding26(int, int);
 void drawBuilding29(int,int);
 void drawBuilding33(int, int);
 void drawBuilding34(float *);
+void drawBuilding35(int);
 void drawBuilding36(float *);
 void drawBuilding37(float *, int);
 
@@ -985,7 +1286,10 @@ void drawMaser(float, float, float, int, float, float, float, float, float, floa
 void drawHeroWeapon(float, float, float, float, float, float *, float, float);
 
 void drawBooms(struct boom *, int);
-void drawBeam(float, float, int,  int, int, int);
+void drawWave(float, float, float, float, float, int);
+void drawItems(float, float, int, int);
+void drawShield(float height, int time, int detail);
+void drawBeam(float, float, int,  int, int, int, float);
 
 void drawRoads(struct road *,  float,  float, int, int, int);
 void drawProjectiles(struct projectile *, int, struct fireType*, int, int, int);

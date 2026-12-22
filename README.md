@@ -1,0 +1,109 @@
+# Battalion 2004
+
+*Des monstres, des explosions, de la destruction. Vous avez vu les films, vous savez quoi faire.*
+
+Battalion est un jeu 3D en C et OpenGL dans lequel vous incarnez un monstre géant qui rase des villes pendant que l'armée tente de l'arrêter. Le jeu original a été écrit par Andrew Johnson (1994-1996) ; cette version 2004 est l'œuvre de Jaime Alemany.
+
+La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Garden-City), le son 3D avec OpenAL, la gestion de la fenêtre et du clavier avec GLUT et des textures au format TGA. Le contrôle à la souris et le jeu en réseau de la version d'origine n'y sont plus disponibles.
+
+## Installation
+
+Sous Ubuntu ou Debian :
+
+```sh
+sudo apt install build-essential libglu1-mesa-dev freeglut3-dev libopenal-dev libalut-dev
+```
+
+Compilation avec le script fourni :
+
+```sh
+./buildBattalion.sh
+```
+
+| Option | Effet |
+|---|---|
+| `--no-sound` | Compile sans le son (OpenAL et ALUT inutiles) |
+| `--spanish` | Démarre en espagnol |
+| `--french` | Démarre en français |
+| `--run` | Lance le jeu après la compilation |
+| `--clean` | Supprime les fichiers compilés, sans compiler |
+| `--help` | Affiche l'aide |
+
+Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-sound --run`. Le script recompile tout à chaque fois et signale les bibliothèques manquantes.
+
+Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans le son). Dans ce cas, lancez `make clean` avant de changer d'options.
+
+`tests/run.sh` vérifie le jeu en jouant des scénarios : voir [tests/README.md](tests/README.md).
+
+Les évolutions prévues et réalisées sont dans [IMPROVEMENTS.md](IMPROVEMENTS.md).
+
+Pour Windows, le dépôt contient les projets Dev-C++ d'origine (`battalion2004_en.dev` et `battalion2004_es.dev`).
+
+## Lancement
+
+Depuis la racine du dépôt :
+
+```sh
+./battalion
+./battalion -f 1024x768:32    # plein écran
+```
+
+## Comment jouer
+
+Le guide complet (monstres, ennemis, score, conseils) se trouve dans [HOW_TO_PLAY.md](HOW_TO_PLAY.md).
+
+Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le menu, puis choisissez votre monstre :
+
+| Touche | Monstre |
+|---|---|
+| `6` | Googelon |
+| `7` | Techs |
+| `8` | The Vapour |
+| `9` | Flutter |
+| `0` | Mekagon |
+| `5` | Arachna |
+
+Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne ou survie) et `R` les touches.
+
+### Commandes
+
+| Touche | Action |
+|---|---|
+| Flèches haut / bas | Avancer / reculer |
+| Flèches gauche / droite | Tourner |
+| `X` | Attaquer |
+| `C` | Attaque spéciale, quand sa jauge est pleine |
+| `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
+| `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
+| `A` / `Z` | Incliner la tête |
+| `1` / `2` / `3` / `4` | Vue monstre / aérienne / armée / carte |
+| `I` `J` `K` `L` | Faire pivoter la vue aérienne |
+| `Q` / `W` | Rapprocher / éloigner la carte |
+| `N` | Afficher ou enlever la mini-carte |
+| `D` | Changer le niveau de détail |
+| `S` / `M` | Activer ou couper le son / la musique |
+| `P` | Pause |
+| `Échap` | Quitter |
+
+## Configuration
+
+| Variable d'environnement | Rôle |
+|---|---|
+| `BATTALIONDATADIR` | Dossier des données (par défaut `./battalion.data/`) ; les sons sont toujours lus dans `./battalion.data/` |
+| `BATTALIONDATE` | Date de la ville du jour, par exemple `20261222` (par défaut, aujourd'hui) |
+| `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, et de la partie sauvegardée `battalion_save` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
+| `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
+
+Deux villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, et Monstropolis, une métropole en damier.
+
+Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
+
+Les réglages (son, musique, détail, difficulté, ville de départ, mode, mini-carte, langue et touches) sont enregistrés dans `~/.config/battalion/settings`, ou dans `$XDG_CONFIG_HOME/battalion/`.
+
+Les villes sont décrites par des fichiers texte dans `battalion.data/data/`. Leur format est expliqué à la fin de chaque fichier.
+
+## Licence
+
+Battalion est Copyright © 1994-1996 Andrew Johnson, tous droits réservés. Le jeu est gratuit et peut être redistribué en entier à des fins non commerciales, avec sa notice de copyright. **Les versions modifiées ne peuvent pas être distribuées sans l'accord préalable de l'auteur.**
+
+Le texte complet se trouve dans [README.txt](README.txt) ; les notes de la version 2004 sont dans [README_2004.txt](README_2004.txt).

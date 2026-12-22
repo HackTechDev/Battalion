@@ -1,0 +1,15 @@
+# Fumée et débris dans tous les niveaux de détail
+5 press 6
+6 city 4
+61 fillpower
+62 press c
+86 picture wave
+100 picture smoke
+101 raze
+104 killboss
+106 picture fall
+120 picture after
+121 press d
+150 press d
+180 press d
+181 end

@@ -1,0 +1,22 @@
+# Les grands bâtiments sont abîmés avant de s'effondrer, les maisons tombent du premier coup
+3 press 6
+4 city 4
+6 check buildings = 138
+8 hit 1 1
+9 hit 22 1
+9 hit 24 1
+9 hit 37 1
+12 check buildings = 138
+60 picture first
+64 hit 1 1
+65 hit 22 1
+65 hit 24 1
+65 hit 37 1
+66 hit 1 1
+70 check buildings = 138
+74 picture second
+76 hit 1 1
+80 check buildings = 131
+82 hit 5 1
+86 check buildings = 123
+88 end

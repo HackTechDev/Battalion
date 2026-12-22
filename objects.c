@@ -923,6 +923,31 @@ GLuint makeSimpleTail()
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create object for one of Googelon's small arms, stretched     */
+/* forward, and its claws: side is -1 or 1                       */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+GLuint makeArm(int side)
+    {
+    GLuint O;
+    int claw;
+    float x = side * 0.215;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(x, PLANEY+0.90, 0.03,  0.065, 0.08, 0.07, colorred);
+    makercube(x, PLANEY+0.80, 0.15,  0.05,  0.045, 0.15, colorred);
+
+    for (claw = -1; claw <= 1; claw++)
+	makercube(x + claw * 0.033, PLANEY+0.79, 0.33,  0.012, 0.018, 0.035, colorwhite);
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create object for an Googelon's body                          */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
@@ -1246,6 +1271,240 @@ GLuint makeTechsShadow()
     glEndList();
     return(O);
     }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create object for Mekagon's head                              */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+GLuint makeMekagonHead()
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    /* skull, snout and jaw */
+
+    makercube(0.0, PLANEY+1.17, 0.0,  0.15, 0.12, 0.12, colorgrey2);
+    makercube(0.0, PLANEY+1.13, 0.19,  0.1, 0.05, 0.09, colorgrey2);
+    makercube(0.0, PLANEY+1.075, 0.17,  0.08, 0.012, 0.09, colorwhite);
+    makercube(0.0, PLANEY+1.035, 0.15,  0.09, 0.03, 0.1, colorgrey1);
+
+    /* eyes under a dark brow */
+
+    makercube(0.0, PLANEY+1.245, 0.11,  0.15, 0.025, 0.04, colorblack);
+    makercube(0.085, PLANEY+1.2, 0.115,  0.05, 0.025, 0.02, colororange);
+    makercube(-0.085, PLANEY+1.2, 0.115,  0.05, 0.025, 0.02, colororange);
+
+    /* crest and ears */
+
+    makeitPyr(1, colorwhite, 0.0, PLANEY+1.36, -0.03,  0.04, 0.08, 0.1);
+    makercube(0.17, PLANEY+1.18, -0.02,  0.025, 0.05, 0.06, colorgrey1);
+    makercube(-0.17, PLANEY+1.18, -0.02,  0.025, 0.05, 0.06, colorgrey1);
+    makeitPyr(1, colorwhite, 0.17, PLANEY+1.29, -0.02,  0.025, 0.07, 0.05);
+    makeitPyr(1, colorwhite, -0.17, PLANEY+1.29, -0.02,  0.025, 0.07, 0.05);
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create object for Mekagon's body and arms                     */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+GLuint makeMekagonBody()
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    /* hips, chest, neck and shoulders */
+
+    makercube(0.0, PLANEY+0.5, 0.0,  0.2, 0.17, 0.17, colorgrey2);
+    makercube(0.0, PLANEY+0.82, 0.0,  0.23, 0.17, 0.17, colorgrey2);
+    makercube(0.0, PLANEY+1.02, 0.0,  0.1, 0.06, 0.1, colorgrey1);
+    makercube(0.29, PLANEY+0.91, 0.0,  0.07, 0.08, 0.11, colorgrey1);
+    makercube(-0.29, PLANEY+0.91, 0.0,  0.07, 0.08, 0.11, colorgrey1);
+
+    /* plates of the belly, chest reactor */
+
+    makercube(0.0, PLANEY+0.42, 0.17,  0.13, 0.035, 0.02, colorgrey1);
+    makercube(0.0, PLANEY+0.52, 0.17,  0.13, 0.035, 0.02, colorgrey1);
+    makercube(0.0, PLANEY+0.62, 0.17,  0.13, 0.035, 0.02, colorgrey1);
+    makercube(0.0, PLANEY+0.83, 0.17,  0.09, 0.09, 0.02, colorred);
+    makercube(0.0, PLANEY+0.83, 0.185,  0.045, 0.045, 0.02, coloryellow);
+
+    /* plates of the back */
+
+    makeitPyr(4, colorwhite, 0.0, PLANEY+1.02, -0.2,  0.07, 0.1, 0.02);
+    makeitPyr(4, colorwhite, 0.0, PLANEY+0.83, -0.21,  0.09, 0.12, 0.02);
+    makeitPyr(4, colorwhite, 0.0, PLANEY+0.6, -0.21,  0.09, 0.12, 0.02);
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create object for one of Mekagon's arms, stretched forward,   */
+/* with missiles for fingers: side is -1 or 1                    */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+GLuint makeMekagonArm(int side)
+    {
+    GLuint O;
+    int finger;
+    float x = side * 0.3;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(x, PLANEY+0.77, 0.02,  0.045, 0.09, 0.055, colorgrey2);
+    makercube(x, PLANEY+0.69, 0.15,  0.06, 0.055, 0.13, colorgrey1);
+
+    for (finger = -1; finger <= 1; finger++)
+	makercube(x + finger * 0.035, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create the objects of Arachna, the giant spider               */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+static float spiderSkin[4]  = {0.33, 0.2, 0.42, 1};
+static float spiderDark[4]  = {0.2, 0.11, 0.27, 1};
+static float spiderMark[4]  = {0.95, 0.45, 0.05, 1};
+static float spiderEye[4]   = {0.95, 0.1, 0.1, 1};
+static float spiderFang[4]  = {0.9, 0.9, 0.8, 1};
+
+GLuint makeSpiderHead(void)
+    {
+    GLuint O;
+    int side;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(0.0, PLANEY+1.05, 0.3,  0.14, 0.11, 0.12, spiderSkin);
+    makercube(0.0, PLANEY+1.05, 0.43,  0.1, 0.08, 0.03, spiderDark);
+
+    for (side = -1; side < 2; side += 2)
+	{
+	makercube(side * 0.05, PLANEY+1.11, 0.46,  0.025, 0.025, 0.015, spiderEye);
+	makercube(side * 0.1, PLANEY+1.13, 0.41,  0.025, 0.025, 0.02, spiderEye);
+	makercube(side * 0.035, PLANEY+1.05, 0.46,  0.015, 0.015, 0.01, spiderEye);
+	makercube(side * 0.05, PLANEY+0.92, 0.42,  0.025, 0.08, 0.025, spiderFang);
+	}
+
+    glEndList();
+    return(O);
+    }
+
+GLuint makeSpiderBody(void)
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    /* thorax and waist */
+    makercube(0.0, PLANEY+0.98, 0.05,  0.17, 0.11, 0.17, spiderSkin);
+    makercube(0.0, PLANEY+0.98, -0.16,  0.07, 0.07, 0.06, spiderDark);
+
+    /* round abdomen, with a mark on its back */
+    makercube(0.0, PLANEY+1.05, -0.52,  0.2, 0.25, 0.33, spiderDark);
+    makercube(0.0, PLANEY+1.05, -0.52,  0.28, 0.17, 0.25, spiderDark);
+    makercube(0.0, PLANEY+1.05, -0.52,  0.24, 0.21, 0.29, spiderSkin);
+    makercube(0.0, PLANEY+1.31, -0.42,  0.09, 0.012, 0.09, spiderMark);
+    makercube(0.0, PLANEY+1.31, -0.56,  0.04, 0.012, 0.05, spiderMark);
+    makercube(0.0, PLANEY+1.31, -0.7,  0.09, 0.012, 0.09, spiderMark);
+    makercube(0.0, PLANEY+1.0, -0.88,  0.05, 0.05, 0.05, spiderMark);
+
+    glEndList();
+    return(O);
+    }
+
+/* a leg stretched to the right: up to the knee, then down to the ground */
+
+GLuint makeSpiderLeg(void)
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    glPushMatrix();
+	glTranslatef(0.31, PLANEY+1.15, 0);
+	glRotatef(43, 0, 0, 1);
+	makercube(0, 0, 0,  0.27, 0.045, 0.045, spiderSkin);
+    glPopMatrix();
+
+    makercube(0.5, PLANEY+1.33, 0,  0.055, 0.055, 0.055, spiderMark);
+
+    glPushMatrix();
+	glTranslatef(0.65, PLANEY+0.68, 0);
+	glRotatef(-77, 0, 0, 1);
+	makercube(-0.3, 0, 0,  0.36, 0.04, 0.04, spiderSkin);
+	makercube(0.34, 0, 0,  0.33, 0.025, 0.025, spiderDark);
+    glPopMatrix();
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create object for Mekagon's leg                               */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+GLuint makeMekagonLeg()
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(0.0, PLANEY+0.2, 0.0,  0.11, 0.2, 0.12, colorgrey2);
+    makercube(0.0, PLANEY+0.27, 0.12,  0.06, 0.06, 0.03, colorgrey1);
+    makercube(0.0, PLANEY+0.05, 0.08,  0.115, 0.05, 0.18, colorgrey1);
+    makercube(-0.07, PLANEY+0.035, 0.28,  0.025, 0.03, 0.04, colorwhite);
+    makercube(0.0, PLANEY+0.035, 0.28,  0.025, 0.03, 0.04, colorwhite);
+    makercube(0.07, PLANEY+0.035, 0.28,  0.025, 0.03, 0.04, colorwhite);
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create object for Mekagon's tail                              */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+GLuint makeMekagonTail()
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(0.0, PLANEY+0.27, -0.26,  0.12, 0.13, 0.12, colorgrey2);
+    makercube(0.0, PLANEY+0.2, -0.46,  0.09, 0.11, 0.1, colorgrey1);
+    makercube(0.0, PLANEY+0.15, -0.63,  0.07, 0.08, 0.09, colorgrey2);
+    makeitPyr(2, colorgrey1, 0.0, PLANEY+0.12, -0.81,  0.06, 0.06, 0.1);
+
+    makeitPyr(1, colorwhite, 0.0, PLANEY+0.44, -0.28,  0.03, 0.07, 0.06);
+    makeitPyr(1, colorwhite, 0.0, PLANEY+0.35, -0.47,  0.03, 0.06, 0.05);
+    makeitPyr(1, colorwhite, 0.0, PLANEY+0.27, -0.64,  0.02, 0.05, 0.04);
+
+    glEndList();
+    return(O);
+    }
+
 
 
 

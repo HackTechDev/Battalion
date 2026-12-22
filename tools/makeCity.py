@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Crée les fichiers d'une ville de Battalion : routes, bâtiments et véhicules.
+
+Exemples, depuis la racine du dépôt :
+    tools/makeCity.py random --seed 7 --number 5
+    tools/makeCity.py port --number 3        (la ville Port-Vapeur)
+    tools/makeCity.py metropolis --number 4  (la ville Monstropolis)
+
+Il reste ensuite à ajouter le nom de la ville, sans espace, dans
+battalion.data/data/battalion.levels, et à augmenter le nombre au début. L'heure et la météo se choisissent dans
+battalion.data/data/battalion.skies.
+"""
+import argparse
+import math
+import os
+import random
+import sys
+
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'battalion.data', 'data')
+MAX_ROADS = 1000        # MAXROADSONPLANE dans battalion.h
+MAX_TREES = 700         # MAXTREESONPLANE vaut 800, mais une colline compte pour 9
+
+
+def read_help(name, start, end=None):
+    """L'aide sur le format, à la fin d'un fichier existant."""
+    with open(os.path.join(DATA, name), encoding='latin-1', newline='') as f:
+        text = f.read().replace('\r', '')
+    text = text[text.index(start):]
+    return (text[:text.index(end)] if end else text).rstrip()
+
+
+TREE_HELP = read_help('tree02.data', 'line of all 0s', 'nother possible') + (
+    '\n				34  small office building'
+    '\n				35  gas tank'
+    '\n				36  medium office building'
+    '\n				37  large office building\n')
+ROAD_HELP = 'row of 0s ends the actual data\n\nhorz line	0\nvert line	1\nno line		2\ngrey		3\n'
+TANK_HELP = read_help('tank02.data', 'line of all 0s') + '\nlauncher	7\nfighter		8\n'
+
+
+class City:
+    def __init__(s,seed): s.r={};s.t=[];s.k=[];s.sec=None;s.rnd=random.Random(seed);s.lost=0
+    def road(s,x,z,ty):
+        """Case de route : 0 horizontale, 1 verticale, 2 croisement, 3 grise."""
+        k=(round(x*2)/2,round(z*2)/2)
+        if ty==3: s.r.setdefault(k,3)
+        elif k in s.r and s.r[k] in (0,1) and s.r[k]!=ty: s.r[k]=2
+        else: s.r[k]=ty if s.r.get(k)!=2 else 2
+    def h(s,z,a,b,ty=0):
+        """Route horizontale, de x=a à x=b."""
+        for i in range(round((b-a)*2)+1): s.road(a+i/2,z,ty)
+    def v(s,x,a,b,ty=1):
+        """Route verticale, de z=a à z=b."""
+        for i in range(round((b-a)*2)+1): s.road(x,a+i/2,ty)
+    def grey(s,x0,x1,z0,z1):
+        """Surface goudronnée."""
+        for i in range(round((z1-z0)*2)+1): s.h(z0+i/2,x0,x1,3)
+    def section(s,n):
+        """Saute une ligne dans le fichier."""
+        s.t.append(n)
+    def free(s,x,z,d):
+        """La place est-elle libre ? Le centre est réservé au monstre du joueur."""
+        if math.hypot(x,z)<1.6: return False
+        for e in s.t:
+            if isinstance(e,str): continue
+            m=1.3 if e[2]==3 else d
+            if abs(e[0]-x)<m-1e-6 and abs(e[1]-z)<m-1e-6: return False
+        return not any(ty!=3 and abs(k[0]-x)<.55 and abs(k[1]-z)<.55 for k,ty in s.r.items())
+    def put(s,x,z,ty,sh,d=.75,force=False):
+        """Pose un élément : type 0 arbre, 1 bâtiment, 2 eau, 3 colline."""
+        x,z=round(x,2),round(z,2)
+        if not force and not s.free(x,z,1.3 if ty==3 else d):
+            if ty==1: print(f'Pas de place en {x}, {z} pour le bâtiment {sh}', file=sys.stderr)
+            s.lost+=1; return
+        s.t.append((x,z,ty,sh))
+    def lake(s,x0,z0,nx,nz,skip=()):
+        """Lac de nx sur nz cases, avec des colonnes laissées vides pour les jetées."""
+        for i in range(nx):
+            if i in skip: continue
+            for j in range(nz):
+                L=i==0 or i-1 in skip; R=i==nx-1 or i+1 in skip
+                c=3 if L and j==0 else 2 if L and j==nz-1 else 4 if R and j==0 else 1 if R and j==nz-1 else 0
+                s.put(x0+.6*i,z0+.6*j,2,c,force=True)
+    def trees(s,n,x0,x1,z0,z1):
+        """Au plus n arbres au hasard dans un rectangle."""
+        for _ in range(n): s.put(s.rnd.uniform(x0,x1),s.rnd.uniform(z0,z1),0,s.rnd.randint(0,1),.6)
+    def write(s, out, n):
+        """Écrit les trois fichiers de la ville numéro n dans le dossier out."""
+        def line(*a):
+            return '\t'.join(f'{v:g}' for v in a) + '\n'
+        trees = [t for t in s.t if not isinstance(t, str)]
+        for what, count, limit in (('routes', len(s.r), MAX_ROADS), ('éléments', len(trees), MAX_TREES)):
+            if count >= limit:
+                raise SystemExit(f'Trop de {what} : {count}, la limite du jeu est {limit}')
+        roads = sorted(s.r.items(), key=lambda e: (e[0][1], e[0][0]))
+        with open(f'{out}/road{n:02}.data', 'w') as f:
+            f.writelines(line(x, z, kind) for (x, z), kind in roads)
+            f.write('\n0	0	0\n\n' + ROAD_HELP)
+        with open(f'{out}/tree{n:02}.data', 'w') as f:
+            f.writelines('\n' if isinstance(t, str) else line(*t) for t in s.t)
+            f.write('\n0	0	0	0\n\n' + TREE_HELP)
+        with open(f'{out}/tank{n:02}.data', 'w') as f:
+            f.writelines(line(*k) for k in s.k)
+            f.write('\n0	0	0\n\n' + TANK_HELP)
+        print(f'Ville {n:02} : {sum(t[2] == 1 for t in trees)} bâtiments, '
+              f'{len(trees)} éléments, {len(s.r)} routes, {len(s.k)} véhicules')
+
+
+def port(seed):
+    """Port-Vapeur : bassins, entrepôts, centre-ville et maisons."""
+    c = City(seed)
+    c.h(0,-18,18);c.v(0,-10,12);c.h(-10,-18,18);c.h(8,-18,18);c.v(-10,-10,8);c.v(10,-10,8)
+    c.grey(-18,18,-12.5,-11)
+    c.lake(-12,-17,41,7,skip=(10,20,30))           # bassins séparés par trois jetées
+    for x in(-6,0,6): c.grey(x,x,-17,-13)
+    c.section('')
+    for x in(-6,6): c.put(x,-16.8,1,10,.5)            # grues au bout des jetées
+    c.put(0,-16.8,1,14,.5)                            # phare
+    for i,x in enumerate((-16,-14,-12,-8,-4,-2,2,4,8,12,14,16)): c.put(x,-11.7,1,30 if i%3 else 8)
+    c.section('')
+    for x,z,sh in((-16,-8,11),(-14.5,-8,11),(-16,-6,12),(-14.5,-6,12),(-13,-7,12),(-12,-5,9),(-16,-3.5,30),(-14,-3.5,30)): c.put(x,z,1,sh)
+    for x,z,sh in((13,-7,4),(15,-7,4),(14,-5,4),(16.5,-5,12),(12,-3,31),(-12,-1.5,31),(5,-7,32)): c.put(x,z,1,sh)
+    c.section('')                                   # centre-ville
+    for i,x in enumerate((-8,-6.5,-5,-3.5,-2,2,3.5,5,6.5,8)):
+        c.put(x,-1.2,1,(22,1,36,23,2,24,37,1,34,22)[i]); c.put(x,1.3,1,(2,0,24,18,37,36,0,23,18,1)[i])
+    for x,z,sh in((-7,-5,15),(-7,-4.25,16),(-7,-3.5,17),(-3,-6,6),(3,-5,7),(3.5,5,29)): c.put(x,z,1,sh)
+    c.section('')                                   # quartier d'habitation
+    for x in(-17,-15.5,-14,-12.5,-8,-6.5,-5,-3.5,-2,2,5,6.5,8,12.5,14,15.5,17):
+        c.put(x,6.9,1,5); c.put(x,9.1,1,13)
+    for x in range(-17,18,4): c.put(x+.01,12.5,1,3)   # ligne électrique
+    c.section('')
+    for x,z in((-5,4),(14,3),(-15,3)): c.put(x,z,3,13)
+    c.trees(45,-18,18,2.3,5.8);c.trees(25,-18,18,10,15)
+    for x,z in((-14.75,-4.7),(-13,-8.6),(14.5,-3.4),(7.5,-6.5)): c.put(x,z,1,35)   # réservoirs de gaz
+    c.k=[(x,24,0) for x in(-6,-3,0,3,6)]+[(x,30,7) for x in(-4,0,4)]+[(26,-4,1),(26,0,1),(-26,4,1),(-14,-26,2),(-8,-28,2),(8,-28,2),(14,-26,2),(20,20,4)]
+    return c
+
+
+def metropolis(seed):
+    """Monstropolis : un damier de tours, avec un thème pour certains quartiers."""
+    c = City(seed); A=(-12,-6,0,6,12)
+    for a in A: c.h(a,-12,12);c.v(a,-12,12)
+    c.h(0,12,20);c.h(0,-20,-12)
+    c.grey(-8,8,-18,-17)                             # piste de l'aéroport
+    tall=[1,22,23,24,37]; low=[2,0,18,34,36,24]
+    special={(-12,-12):'centrale',(6,6):'parc',(-6,0):'mairie',(6,-12):'usines',(-12,6):'maisons'}
+    for bx in A[:-1]:
+        for bz in A[:-1]:
+            c.section(''); sp=special.get((bx,bz)); O=(1,3,5)
+            P=[(bx+i,bz+j) for i in O for j in O if (i,j)!=(3,3)]
+            if sp=='parc':
+                c.lake(bx+2.1,bz+2.4,4,3); c.put(bx+5,bz+1,1,29);c.put(bx+1,bz+5,1,7); c.trees(26,bx+.8,bx+5.2,bz+.8,bz+5.2)
+            elif sp=='mairie':
+                for x,z,h in((2.4,2.4,19),(2.4,3,20),(2.4,3.6,19),(3,3,21)): c.put(bx+x,bz+z,1,h,force=True)
+                for i,(x,z) in enumerate(P): 
+                    if i in(0,2,5,7): c.put(x,z,1,(24,29,29,24)[(0,2,5,7).index(i)])
+                c.trees(8,bx+3.8,bx+5.2,bz+1.7,bz+4.3)
+            else:
+                K={'centrale':(4,4,4,12,3,3,9,31),'usines':(11,12,11,30,8,12,30,31),'maisons':(5,)*8}.get(sp)
+                for i,(x,z) in enumerate(P):
+                    near=max(abs(bx+3),abs(bz+3))<4
+                    c.put(x,z,1,K[i] if K else c.rnd.choice(tall if near or c.rnd.random()<.3 else low))
+                if not K: 
+                    if c.rnd.random()<.6: c.put(bx+3,bz+3,1,c.rnd.choice((6,9,10,25,28)))
+                    else: c.trees(3,bx+2.3,bx+3.7,bz+2.3,bz+3.7)
+                elif sp=='maisons': c.trees(6,bx+1.8,bx+4.2,bz+1.8,bz+4.2)
+    c.section('')
+    for x,z,h in((-6,-15,14),(-4,-15,8),(-2,-15,8),(0,-15,30),(2,-15,8),(4.5,-15,32),(-15,-3,31),(15,3,31),(15,-3,32),(-15,3,32)): c.put(x,z,1,h)
+    for x,z in((-17,-9),(17,-9),(-17,10),(17,10)): c.put(x,z,3,13)
+    c.trees(20,-19,-14,-14,14);c.trees(20,14,19,-14,14);c.trees(20,-12,12,13.5,17)
+    for x,z in((-9,-9),(9,-9)): c.put(x,z,1,35)                                     # réservoirs de gaz
+    c.k=[(x,26,0) for x in(-8,-4,0,4,8)]+[(x,-26,7) for x in(-6,-2,2,6)]+[(26,z,1) for z in(-6,0,6)]+[(-26,z,1) for z in(-6,0,6)]+[(-20,-24,2),(20,-24,2),(-20,24,2),(20,24,2),(24,14,4),(-24,-14,4),(0,30,3),(-28,0,3),(17,17,5)]
+    return c
+
+
+def random_city(seed):
+    """Un damier irrégulier, avec un thème tiré au sort pour chaque quartier."""
+    c = City(seed)
+    r = c.rnd
+
+    def streets():
+        lines = [0]
+        for sign in (-1, 1):
+            at = 0
+            for _ in range(r.randint(1, 2)):
+                at += sign * r.choice((6, 7, 8))
+                lines.append(at)
+        return sorted(lines)
+
+    xs, zs = streets(), streets()
+    for x in xs:
+        c.v(x, zs[0], zs[-1])
+    for z in zs:
+        c.h(z, xs[0], xs[-1])
+
+    themes = {
+        'tours': (1, 22, 23, 24, 37), 'bureaux': (0, 2, 18, 34, 36, 25), 'maisons': (5, 5, 13),
+        'usines': (4, 11, 12, 30, 8, 9, 35), 'commerces': (6, 7, 10, 28, 29, 34)}
+    names = ['tours', 'bureaux', 'maisons', 'usines', 'commerces', 'parc']
+    for x0, x1 in zip(xs, xs[1:]):
+        for z0, z1 in zip(zs, zs[1:]):
+            c.section('')
+            theme = r.choice(names)
+            if theme == 'parc':
+                c.lake(x0 + 2.1, z0 + 2.1, r.randint(3, 5), r.randint(3, 5))
+                c.trees(25, x0 + .8, x1 - .8, z0 + .8, z1 - .8)
+                continue
+            for i in range(int((x1 - x0) / 2)):
+                for j in range(int((z1 - z0) / 2)):
+                    if r.random() < .85 and math.hypot(x0 + 1 + 2 * i, z0 + 1 + 2 * j) >= 1.6:
+                        c.put(x0 + 1 + 2 * i, z0 + 1 + 2 * j, 1, r.choice(themes[theme]))
+            c.trees(6, x0 + .8, x1 - .8, z0 + .8, z1 - .8)
+
+    c.section('')
+    west, east, north, south = xs[0], xs[-1], zs[0], zs[-1]
+    for x in range(west, east + 1, 4):
+        c.put(x, south + 2.5, 1, 3)             # ligne électrique
+    c.put(west - 3, 0, 1, 31)                   # batterie de masers
+    c.put(east + 3, 0, 1, 32)                   # hélistation
+    c.put(west - 4, north - 3, 3, 13)
+    c.put(east + 4, south + 5, 3, 13)
+    c.trees(40, west - 5, east + 5, north - 6, north - 1)
+    c.trees(20, west - 5, east + 5, south + 4, south + 8)
+
+    for _ in range(r.randint(8, 16)):
+        c.k.append((r.randint(-15, 15), r.choice((-1, 1)) * r.randint(24, 32), r.choice((0, 0, 0, 7, 1, 2))))
+    return c
+
+
+CITIES = {'port': (port, 3), 'metropolis': (metropolis, 4), 'random': (random_city, None)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('city', choices=CITIES)
+    parser.add_argument('--number', type=int, required=True, help='numéro de la ville, la première étant 0')
+    parser.add_argument('--seed', type=int, help='tirage au sort : le même nombre redonne la même ville')
+    parser.add_argument('--output', default=DATA, help='dossier des fichiers (par défaut celui du jeu)')
+    parser.add_argument('--force', action='store_true', help='remplace une ville existante')
+    args = parser.parse_args()
+
+    if os.path.exists(f'{args.output}/tree{args.number:02}.data') and not args.force:
+        raise SystemExit(f'La ville {args.number:02} existe déjà : ajoutez --force pour la remplacer.')
+
+    build, seed = CITIES[args.city]
+    if args.seed is not None:
+        seed = args.seed
+    elif seed is None:
+        seed = random.randrange(10000)
+        print(f'Tirage : --seed {seed}')
+    build(seed).write(args.output, args.number)
+
+
+if __name__ == '__main__':
+    main()

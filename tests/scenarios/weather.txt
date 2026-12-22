@@ -1,0 +1,24 @@
+# L'heure et la météo de chaque ville : jour, coucher de soleil, pluie, neige, nuit
+5 press 6
+6 check sky = 0
+70 city 1
+71 check sky = 1
+71 press x
+140 picture sunset
+141 city 2
+142 check sky = 3
+210 picture rain
+211 city 3
+212 check sky = 4
+280 picture snow
+281 city 4
+282 check sky = 2
+350 picture night
+351 window 900 300
+352 city 2
+380 press p
+390 press d
+391 check detail = -1
+420 press d
+421 check detail = 0
+430 end

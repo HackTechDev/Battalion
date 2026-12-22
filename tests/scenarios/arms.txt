@@ -1,0 +1,23 @@
+# Les bras de Googelon et de Mekagon, en marchant et en attaquant
+2 window 1200 780
+5 press 6
+6 press right
+6 press up
+86 picture walk
+87 release up
+95 release right
+100 press x
+106 check beam = 1
+106 picture attack
+107 release x
+108 set energy 0
+125 press 0
+126 press right
+126 press up
+206 picture mekwalk
+207 release up
+215 release right
+220 press x
+226 check beam = 1
+226 picture mekattack
+227 end

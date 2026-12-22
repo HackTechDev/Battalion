@@ -31,6 +31,8 @@ extern int noSound;
 int soundOn = 1;
 int musicOn = 1;
 
+extern int soundVolume, musicVolume;
+
 int maxSources = 0;
 
 
@@ -40,7 +42,16 @@ struct audioSource
     ALint state;
 };
 
-#define NUM_BUFFERS  15
+/* same order as the sounds of battalion.h, then the music */
+static const char * soundFiles[] = {
+    "sounds/beam", "sounds/boom", "sounds/crash", "sounds/monsterbeam", "sounds/rocket",
+    "sounds/slag", "sounds/tank", "sounds/tech", "sounds/electrical", "sounds/teleporter",
+    "sounds/step", "sounds/metalstep", "sounds/flap", "sounds/power", "sounds/item", "sounds/boss",
+    "sounds/swipe", "sounds/clawstep",
+    "sounds/googelon", "sounds/vapour", "sounds/techs", "sounds/flutter", "sounds/mekagon", "sounds/arachna",
+    "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4"};
+
+#define NUM_BUFFERS  ((int) (sizeof(soundFiles) / sizeof(soundFiles[0])))
 #define NUM_SOURCES  30
 
 
@@ -51,7 +62,7 @@ ALfloat listenerPos[] = {0.0,0.0,1.0};
 ALfloat listenerVel[] = {0.0,0.0,0.0};
 ALfloat	listenerOri[] = {0.0,0.0,-1.0, 0.0,1.0,0.0};
 
-ALuint	buffers[NUM_BUFFERS];
+ALuint	buffers[sizeof(soundFiles) / sizeof(soundFiles[0])];
 ALuint  sources[NUM_SOURCES];
 
 /****************************************************************/
@@ -68,6 +79,7 @@ int initSound()
     ALenum     format;
     ALvoid     *data;
     ALboolean  al_bool;
+    char       path[64];
     
     register int i;
     
@@ -83,63 +95,21 @@ int initSound()
 		return -1;
 	}
 
-	/* load of samples in wav format*/
-	alutLoadWAVFile("battalion.data/sounds/beam.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[0],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/sounds/boom.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[1],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
+    /* load of samples in wav format*/
+    for (i = 0; i < NUM_BUFFERS; i++)
+	{
+	snprintf(path, sizeof(path), "battalion.data/%s.wav", soundFiles[i]);
+	data = NULL;
+	alutLoadWAVFile(path, &format, &data, &size, &freq, &al_bool);
+	if (data == NULL)
+	    {
+	    printf("- Error loading %s\n", path);
+	    continue;
+	    }
+	alBufferData(buffers[i], format, data, size, freq);
+	alutUnloadWAV(format, data, size, freq);
+	}
 
-	alutLoadWAVFile("battalion.data/sounds/crash.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[2],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/sounds/monsterbeam.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[3],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/sounds/rocket.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[4],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-    alutLoadWAVFile("battalion.data/sounds/slag.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[5],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-    alutLoadWAVFile("battalion.data/sounds/tank.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[6],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/sounds/tech.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[7],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/sounds/electrical.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[8],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/sounds/teleporter.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[9],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/music/mbatt1.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[10],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/music/mbatt2.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[11],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-	alutLoadWAVFile("battalion.data/music/mbatt3.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[12],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
-    alutLoadWAVFile("battalion.data/music/mbatt4.wav",&format,&data,&size,&freq, &al_bool);
-	alBufferData(buffers[13],format,data,size,freq);
-	alutUnloadWAV(format,data,size,freq);
-	
 	alGetError();
 
 	/* Source generation */
@@ -162,7 +132,6 @@ int initSound()
 	/*  source[0] is the monster source, source[1] is music source */
    for(i=2; i<maxSources; i++)
    {
-        alSourcef(sources[i],AL_GAIN,1.0f);
         alSourcef(sources[i],AL_PITCH,1.0f);
         alSource3f(sources[i],AL_POSITION,0,0,0);
         alSource3f(sources[i],AL_VELOCITY,0,0,0);
@@ -173,6 +142,8 @@ int initSound()
         alSourcef(sources[i],AL_REFERENCE_DISTANCE,20.0f);
     }
 	
+    setVolumes();
+
     alListenerfv(AL_POSITION, listenerPos);
     alListenerfv(AL_VELOCITY, listenerVel);
     alListenerfv(AL_ORIENTATION,listenerOri);
@@ -250,6 +221,17 @@ void exitSound()
     return;
 }
 
+/* apply the volumes; the ear is more sensitive to low ones */
+void setVolumes()
+{
+    float sound = (float) soundVolume / MAXVOLUME;
+    float music = (float) musicVolume / MAXVOLUME;
+    int i;
+
+    for (i = 0; i < maxSources; i++)
+	alSourcef(sources[i], AL_GAIN, (i == ID_MUSIC) ? music * music : sound * sound);
+}
+
 /* adds a sound */
 int doSound(ALuint nsource, int nbuffer, ALboolean loop)
 {
@@ -304,6 +286,16 @@ int stopMusic()
     alSourceStop(sources[ID_MUSIC]);
     
     return 0;
+}
+
+/* the noise of the player's monster when it moves */
+int doStepSound(int monster)
+{
+    static const int steps[NUMMONSTERS] = {HEAVYSTEP, -1, -1, FLAP, METALSTEP, CLAWSTEP};
+
+    if (steps[monster] == -1)
+	return -1;
+    return doSoundAt(getFreeSource(), steps[monster], AL_FALSE, 0, 0, 0);
 }
 
 /*--------------------------------------------------------------*/

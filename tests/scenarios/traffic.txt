@@ -1,0 +1,22 @@
+# Les voitures, les passants et le train ; ils fuient, et comptent peu de points
+3 window 1200 900
+3 press 6
+4 press 2
+5 city 3
+7 check cars > 15
+7 check train = 0
+90 check train = 1
+90 hit 5 1
+92 check people > 3
+110 picture street
+110 bomb 0
+113 check score > 0
+130 show score
+170 bomb 2
+172 check train = 0
+172 check score > 100
+175 picture wreck
+180 city 4
+250 check cars > 15
+250 picture night
+251 end

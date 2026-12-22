@@ -1,0 +1,21 @@
+# La mini-carte tourne avec la vue et s'enlève avec n
+2 window 800 800
+5 press 6
+6 city 3
+7 rival 2 0 -5
+8 item 0 6 0
+9 press right
+30 release right
+90 picture map
+91 press l
+130 release l
+131 picture turned
+132 press 1
+134 picture eyes
+135 press 3
+139 picture army
+140 press n
+141 check minimap = 0
+141 press 2
+142 picture off
+145 end

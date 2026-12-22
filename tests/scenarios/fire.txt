@@ -1,0 +1,9 @@
+# The Vapour brûle un rival au sol
+5 press 8
+10 rival 2 0 0.2
+10 check rivalhit = 0
+11 press x
+90 check rivalhit = 1
+90 check rivalenergy < 45
+90 check score > 5
+91 end

@@ -1,0 +1,261 @@
+# Comment jouer à Battalion 2004
+
+Vous êtes un monstre géant. Rasez la ville, survivez à l'armée et faites le meilleur score possible.
+
+Pour compiler et lancer le jeu, voir [README.md](README.md).
+
+## Commencer une partie
+
+1. Le jeu démarre en mode démonstration : l'ordinateur joue tout seul.
+2. Appuyez sur `Espace` pour afficher le choix du monstre.
+3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
+4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
+5. Choisissez avec `B` la campagne, le mode survie ou la ville du jour.
+6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
+7. Ou choisissez votre monstre avec `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
+
+Pendant les premières parties, des conseils s'affichent en bas à gauche. Chacun disparaît quand vous l'avez suivi, ou au bout de 12 secondes. Pour les couper ou les revoir : `Espace`, `O`, puis la ligne « Conseils ».
+
+## But du jeu
+
+Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
+
+| Ville | Bâtiments | Heure et météo |
+|---|---|---|
+| Kasperville | 57 | Jour |
+| Andyville | 95 | Coucher de soleil |
+| Garden-City | 63 | Pluie |
+| Port-Vapeur | 103 | Neige |
+| Monstropolis | 138 | Nuit |
+
+- Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
+- Une maison tombe du premier coup, un petit immeuble au deuxième et une tour au troisième. Un bâtiment touché noircit, penche et brûle. Les attaques spéciales détruisent tout d'un coup.
+- Les réservoirs de gaz (boules blanches), les usines et les tours de refroidissement explosent en tombant. L'explosion touche les bâtiments, les véhicules et les monstres voisins, et peut en déclencher d'autres. Elle vous coûte 4 d'énergie si vous êtes trop près.
+- Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.
+- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 2500 pour la cinquième.
+- Votre score et votre énergie sont conservés d'une ville à l'autre.
+- Monstropolis est la dernière ville : une fois rasée, vous avez gagné.
+- Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
+
+### Mode survie
+
+La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, avec le même bonus de 500 points et les 50 points d'énergie. Toutes les 30 secondes, une vague de renforts arrive. Chacune est plus grosse que la précédente, et les ennemis tirent plus vite et plus juste. Les scores ont leur propre classement.
+
+### Ville du jour
+
+Une ville tirée au sort d'après la date : elle est la même pour tous les joueurs, avec la même météo et le même boss, et change chaque jour. La partie s'arrête quand elle est détruite. Le classement est celui du jour : il est effacé le lendemain.
+
+### À deux joueurs
+
+Dans le menu, `T` choisit entre **1 joueur**, **équipe** et **duel**. Le premier joueur prend son monstre, puis le second. La vue recule quand les monstres s'éloignent, jusqu'à 8 pas.
+
+| Action | Joueur 1 (marque jaune) | Joueur 2 (marque bleue) |
+|---|---|---|
+| Avancer, reculer, tourner | Flèches | `T` `G` `F` `H` |
+| Attaquer | `Entrée` | `X` |
+| Coup de queue | `L` | `C` |
+| Viser plus haut, plus bas | `I` `K` | `E` `D` |
+| Attraper et lancer | `J` | |
+| Attaque spéciale | `O` | |
+
+- **Équipe** : les monstres ne se blessent pas et le score est commun. Quand l'un n'a plus d'énergie, l'autre lui donne la moitié de la sienne, s'il lui en reste au moins 20. Si le second meurt, il revient dans la ville suivante ; la mort du premier termine la partie.
+- **Duel** : tous les coups sont permis. Le dernier debout gagne ; après la dernière ville, c'est le meilleur score.
+
+Les améliorations choisies entre deux villes profitent aux deux pour l'énergie et la vitesse. Il n'y a ni médaille, ni classement, ni sauvegarde à deux.
+
+## Commandes
+
+### Monstre
+
+| Touche | Action |
+|---|---|
+| `↑` / `↓` | Avancer / reculer |
+| `←` / `→` | Tourner |
+| `X` (maintenir) | Attaquer |
+| `C` | Attaque spéciale, quand sa jauge est pleine |
+| `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
+| `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
+| `A` / `Z` | Lever / baisser la tête, pour viser |
+
+### Vues
+
+| Touche | Action |
+|---|---|
+| `1` | Vue du monstre |
+| `2` | Vue aérienne (par défaut) |
+| `3` | Vue de l'armée, depuis un véhicule ennemi |
+| `4` | Carte vue de dessus |
+| `I` `J` `K` `L` | Faire pivoter la vue aérienne |
+| `Q` / `W` | Rapprocher / éloigner la carte |
+| `N` | Mini-carte |
+
+La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments restants (gris), les véhicules (rouge), le MechaG géant (gros carré rouge), les monstres rivaux (violet), les bonus (vert) et votre monstre (jaune). Ce qui est trop loin s'affiche sur son bord.
+
+### Options
+
+| Touche | Action |
+|---|---|
+| `P` | Pause |
+| `D` | Niveau de détail (vectoriel, bas, moyen, haut) ; la fumée n'apparaît qu'en moyen et en haut |
+| `S` / `M` | Son / musique |
+| `Échap` | Quitter le jeu (le score est enregistré) |
+
+La souris n'est pas utilisée.
+
+Sauf les chiffres et `Échap`, toutes ces touches se changent : dans le menu, appuyez sur `R`, choisissez une action avec les flèches, validez avec `Entrée`, puis appuyez sur la nouvelle touche. Vous pouvez aussi donner des touches à l'avance, au recul et à la rotation, en plus des flèches. Les tableaux ci-dessus donnent les touches d'origine.
+
+Les options (`O` dans le menu) se choisissent avec `↑` / `↓` et se changent avec `←` / `→` : difficulté, détail, mini-carte, volume des sons, volume de la musique et langue (français, anglais ou espagnol).
+
+## Médailles
+
+En campagne, chaque ville a deux objectifs secondaires, qui s'arrêtent à la chute du dernier bâtiment :
+
+- la raser avant la fin du compte à rebours, à droite de la barre d'énergie : 2 secondes par bâtiment, et au moins 2 minutes ;
+- ne jamais descendre sous la moitié de l'énergie : un trait jaune, au milieu de la barre, disparaît quand c'est perdu.
+
+Les deux donnent la médaille d'or (**1 000 points**), un seul celle d'argent (**500 points**), aucun celle de bronze. La meilleure médaille de chaque ville s'affiche à côté de son nom, dans le menu.
+
+## Évolution du monstre
+
+Après chaque ville, choisissez une amélioration avec `↑` / `↓` et `Entrée`, ou avec les touches `1` à `4`. Chacune a trois niveaux :
+
+| Amélioration | Effet d'un niveau |
+|---|---|
+| Énergie maximale | +25 |
+| Vitesse | +12 % |
+| Portée d'attaque | Rayon plus long de 20 %, obus plus rapides pour Techs, flammes plus larges pour La Vapeur |
+| Jauge plus rapide | La jauge de l'attaque spéciale se remplit 35 % plus vite |
+
+Si vous commencez dans une ville plus lointaine, vous choisissez d'abord les améliorations des villes précédentes. En mode survie, vous en gagnez une chaque fois que la ville est rasée.
+
+## Énergie
+
+La barre en haut à gauche va de 0 à 100. Elle est verte, passe au marron sous un tiers et au rouge sous 10.
+
+L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment. Tourner est gratuit. Voici ce que chaque monstre gagne ou perd par seconde, environ :
+
+| Monstre | Immobile | En marche | Attaque immobile | Attaque en marche |
+|---|---|---|---|---|
+| Googelon | +2,5 | 0 | −1,25 | −3,75 |
+| Techs | +2,5 | 0 | +0,25 | −2,25 |
+| The Vapour | +3,5 | +2,25 | +1 | −0,25 |
+| Flutter | +2,5 | +1 | −1,25 | −2,75 |
+| Mekagon | +2,5 | 0 | −2 | −4,5 |
+| Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
+
+## Les monstres
+
+### Googelon (`6`)
+
+Lance un rayon d'énergie continu à moyenne portée. Il est puissant mais coûteux : tirez par rafales courtes.
+
+### Techs (`7`)
+
+Tire des projectiles en ligne droite, avec la plus longue portée du jeu. C'est le plus lent avec Mekagon, mais il peut tirer sans s'épuiser tant qu'il reste immobile.
+
+### The Vapour (`8`)
+
+Laisse une traînée de feu là où elle se trouve : il faut aller au contact de la cible. Rapide et économe, elle traverse les bâtiments, les arbres et les véhicules sans être bloquée.
+
+### Flutter (`9`)
+
+Vole et tire le même type de rayon que Googelon. Rapide, elle survole les maisons, les lacs et les collines, mais les arbres et les hauts bâtiments l'arrêtent. Elle ne peut pas écraser les véhicules au sol.
+
+### Mekagon (`0`)
+
+Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré des yeux et des missiles lancés par les mains, qui portent plus loin que le rayon. C'est le monstre le mieux armé, mais il est lent, tourne lentement et son attaque est la plus coûteuse.
+
+### Arachna (`5`)
+
+Araignée géante, rapide au sol et la plus agile pour tourner. Elle lance un fil de soie de même portée que le rayon de Googelon, un peu moins coûteux.
+
+### Coup de queue
+
+Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
+
+### Attraper et lancer
+
+`G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.
+
+### Attaques spéciales
+
+La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 % par bâtiment, 4 % par véhicule. Pleine, elle devient jaune : appuyez sur `C`. L'attaque ne coûte pas d'énergie. La jauge recommence à se remplir 4 secondes plus tard.
+
+| Monstre | Attaque spéciale |
+|---|---|
+| Googelon | Onde de choc : rase tout autour de lui |
+| Techs | Tir tournant : des projectiles dans toutes les directions |
+| The Vapour | Tornade : une spirale de feu qui s'élargit |
+| Flutter | Bourrasque : un coup d'ailes qui rase tout devant elle, très loin |
+| Mekagon | Salve : cinq volées de missiles en éventail |
+| Arachna | Toile : elle immobilise pendant 8 secondes les véhicules au sol et les hélicoptères, et abat ce qui est près de son centre |
+
+L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros.
+
+## Bonus
+
+Un bâtiment détruit sur huit environ laisse un cube lumineux. Marchez dessus pour le prendre avant qu'il ne disparaisse, au bout de 30 secondes :
+
+| Cube | Effet |
+|---|---|
+| Vert | +25 points d'énergie |
+| Jaune | Vitesse augmentée de 60 % pendant 10 secondes |
+| Bleu | Bouclier : l'énergie ne baisse plus pendant 10 secondes, même en attaquant |
+
+## Les civils
+
+Des voitures circulent sur les routes, des passants sortent des bâtiments et un train traverse certaines villes. Tous s'enfuient à votre approche. Ils ne sont pas nécessaires pour gagner : une voiture vaut **5 points**, le train **100 points**, et les passants courent trop vite pour être touchés.
+
+## Les ennemis
+
+De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plus vite. Les plus dangereux n'arrivent en renfort qu'après un certain temps, mais certaines villes en contiennent dès le départ.
+
+| Ennemi | Attaque | Résistance | Renforts à partir de | Points |
+|---|---|---|---|---|
+| Char (*Tank*) | Obus | 1 | Début | 5 |
+| Hélicoptère (*Helo*) | Roquettes | 1 | Début | 8 |
+| Lance-roquettes (*Launcher*) | Roquettes à cadence rapide | 1 | Début | 10 |
+| Char maser (*Maser*) | Rayon | 1 | 30 s | 15 |
+| Chasseur (*Fighter*) | Salve de 4 missiles | 1 | 30 s | 20 |
+| Bombardier (*Bomber*) | Chapelet de bombes | 1 | 40 s | 25 |
+| MechaG | Roquettes et rayon | 50 | 50 s | 4 par coup |
+| Hunter | Roquettes et rayon | 20 | 1 min 20 | 3 par coup |
+| Héros (*Hero*) | Rayon ou rafale de projectiles | 100 | 2 min | 5 par coup |
+
+- Chaque obus, roquette, missile ou bombe qui vous touche coûte **3 points d'énergie**. Les rayons vous drainent tant qu'ils durent.
+- Toucher un véhicule l'écrase, mais coûte 0,75 point d'énergie.
+
+### Le MechaG géant
+
+Chaque ville a le sien :
+
+| Ville | Boss | Comment il se bat |
+|---|---|---|
+| Kasperville | MechaG géant | Marche vers vous et tire son rayon |
+| Andyville | Train blindé | Tourne autour de la ville ; ses wagons tirent des obus. Toutes ses voitures sont vulnérables |
+| Garden-City | Héros géant | Court vers vous et lance des rafales |
+| Port-Vapeur | Cuirassé | Reste dans le port et bombarde de loin : il faut aller le chercher |
+| Monstropolis | Soucoupe volante | Tourne au-dessus de vous, et descend par moments : visez-la avec `A`, ou attendez qu'elle descende |
+
+Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
+
+### Monstres rivaux
+
+Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé par l'ordinateur peut apparaître. Il y en a trois au maximum à la fois. Leur barre d'énergie s'affiche sous la vôtre et ils commencent à 50. Chaque point d'énergie que vous leur retirez rapporte 1 point, et leur mort 200 points si vous les avez touchés. Le feu de The Vapour les brûle aussi tant qu'ils restent dedans, sauf Flutter, qui vole trop haut.
+
+## Score
+
+Un bâtiment détruit rapporte **50 points**, bien plus qu'un véhicule.
+
+Enchaînez les destructions sans laisser passer plus de 2 secondes : toutes les 4 cibles détruites, les suivantes valent double, triple, puis jusqu'à **5 fois** leurs points. Le multiplicateur s'affiche en jaune sous le nombre de bâtiments.
+
+Les trois meilleurs scores de chaque monstre sont enregistrés à la fin de la partie : mort de votre monstre, victoire ou sortie du jeu.
+
+## Conseils
+
+- **Donnez la priorité aux bâtiments** : ils rapportent le plus et font avancer la partie.
+- **Alternez attaque et repos** : ne marchez pas en attaquant si votre énergie est basse.
+- **Réglez la hauteur du tir** avec Googelon, Flutter et Mekagon : baissez la tête pour les cibles proches au sol, relevez-la pour les cibles lointaines et les avions.
+- **Ne traînez pas** : plus la partie dure, plus les ennemis arrivent vite et visent juste.
+- **Finissez une ville quand votre énergie est basse** : la ville rasée vous rend 50 points d'énergie, sans dépasser 100.
+- **Utilisez la carte** (`4`) pour retrouver les derniers bâtiments.

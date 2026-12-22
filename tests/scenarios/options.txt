@@ -1,0 +1,19 @@
+# L'écran des options : passer en français puis en espagnol, et changer la difficulté
+3 check language = 2
+4 press space
+5 press o
+6 press up
+7 press right
+8 check language = 0
+9 picture spanish
+10 press right
+11 check language = 1
+12 picture french
+13 press down
+14 press right
+15 check difficulty = 2
+16 press escape
+17 picture menu
+20 press 6
+21 check mode = 1
+22 end

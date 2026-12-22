@@ -1,0 +1,22 @@
+# Attraper un arbre et le lancer sur une tour, puis un char
+3 press 6
+4 press 2
+4 tree 0.8 0
+4 build 22 0 5
+6 check buildings = 58
+8 press g
+9 check holding = 1
+60 picture tree
+61 press g
+63 check holding = 0
+70 picture fly
+90 check buildings = 58
+91 picture damaged
+92 tank 0 0.9 0.4
+96 press g
+97 check holding = 1
+104 picture tank
+105 press g
+125 check buildings = 57
+126 check score > 50
+127 end

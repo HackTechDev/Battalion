@@ -1,0 +1,35 @@
+# Chaque monstre avance, tourne, attaque puis meurt
+5 press 6
+10 press up
+10 press x
+30 check moved > 1
+30 check beam = 1
+31 release up
+31 release x
+32 set energy 0
+40 check dead = 1
+40 check mode = 0
+45 press 7
+46 press left
+46 press x
+70 check heading != 0
+71 set energy 0
+80 press 8
+81 press up
+81 press x
+110 check moved > 2
+111 set energy 0
+120 press 9
+121 press up
+121 press x
+150 check moved > 2
+151 set energy 0
+160 press 0
+161 press up
+161 press x
+200 check monster = 4
+200 check moved > 1
+201 set energy 0
+202 speed 5
+300 check dead = 1
+300 end
