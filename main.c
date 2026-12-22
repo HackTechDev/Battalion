@@ -85,6 +85,9 @@ int levelEndCount;
 int buildingsToDestroy;   /* number of targets to destroy for accessing next level */
 int currentLevel; /* current level number */
 int maxLevels;    /* number of existing levels */
+int victory;      /* frames since the last city was destroyed, 0 = not won */
+
+#define VICTORYTIME 1500   /* frames before going back to the demo */
 char** levelNames;
 
 int frames;
@@ -1730,7 +1733,7 @@ textLineWidth = 1.01;
 
 	if (mode == DEMOMODE)
     {
-	    if (!(Googelon.timeDead > 100) && !showOptions)
+	    if (!(Googelon.timeDead > 100) && !victory && !showOptions)
 		if (Googelon.moveCount < 150)
 		    showScores(itsChristmas, G, V, T, F, Googelon, mainCounter, offsetX, lod);
 		else
@@ -1749,12 +1752,13 @@ textLineWidth = 1.01;
 	    else
             showText4();	    
     
-        if ((Googelon.timeDead > 100) && !showOptions)
-		    doSummary(Googelon.monster,  Googelon.timeDead,
+        if (((Googelon.timeDead > 100) || victory) && !showOptions)
+		    doSummary(Googelon.monster,  victory ? victory : Googelon.timeDead,
 		        (long) (viewR-viewL), killtanks, killmtanks, 
 		        killhelos, killCHHs, killmechags, killheros,
 		        killplanes, killlaunchers, killfighters,
-		        mainCounter, lod, moreThanOne);	
+		        mainCounter, lod, moreThanOne, victory != 0,
+		        Googelon.monsterScore);	
         }
         else
 
@@ -1919,6 +1923,8 @@ void setPlayConditions()
     setUnconnected();
 #endif   
 
+
+    victory = 0;
 
     /*********************************/
     /* load the first level        */
@@ -2194,7 +2200,7 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
     char garbage;
     struct score * currentOne;
     int c;
-    int position;
+    int position = -1;    /* -1 = not a high score */
     int current;
 
     if (mode == DEMOMODE)
@@ -5930,10 +5936,39 @@ void id()
                 /* and next level is loaded */
                 if(levelEndCount == 0)
                 {
-                    currentLevel +=1;
-                    loadLevel(currentLevel);
+                    if (currentLevel < maxLevels-1)
+                    {
+                        currentLevel +=1;
+                        loadLevel(currentLevel);
+                    }
+                    else if (mode == DEMOMODE)
+                        setPlayConditions();
+                    else
+                    {
+                        /* that was the last city: the player wins */
+                        victory = 1;
+                        updateScores(scorefullPath, Googelon.monster, Googelon.monsterScore, mode, playerName);
+                        mode = DEMOMODE;
+                        view = OMNISCIENTVIEW;
+                    }
                 }
 
+        }
+        else if (victory)
+        {
+            /* turn around the ruins until a new game is started */
+            updateProjectiles();
+            updateBooms(projectboom, tanklist);
+
+            xrot = 300;
+            yrot += 10;
+            if (yrot >= 3600)
+                yrot -= 3600;
+
+            mainCounter += 1;
+            victory += 1;
+            if (victory > VICTORYTIME)
+                setPlayConditions();
         }
         else
         {
@@ -6172,8 +6207,9 @@ void id()
           doDisplay();
           
           /* is the city destroyed? */
-          if( buildingsToDestroy == 0 && 
-              currentLevel < (maxLevels-1) &&
+          if( buildingsToDestroy <= 0 && 
+              !Googelon.monsterIsDead &&
+              !victory &&
               levelEndCount == 0)
           {
              levelEndCount = 80;

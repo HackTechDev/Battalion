@@ -1115,7 +1115,8 @@ void doSummary(int monster,  int deadTime, long winX, int killtanks,
 		int killCHHs, int killmechags,
 		int killheros, int killplanes, int killlaunchers,
 		int killfighters,
-		int counter, int detail, int moreThanOne)
+		int counter, int detail, int moreThanOne,
+		int victory, int score)
     {    
     int angle;
     float pixtoSpace;
@@ -1172,7 +1173,11 @@ static    float summaryBox[4][3] = {
     else
 	    strcpy(resultString, str_nothing);
 
-    if (moreThanOne)    
+    if (victory)
+	{
+	 snprintf(monsterString, sizeof(monsterString), "%s %d", str_victory, score);
+	}
+    else if (moreThanOne)    
 	{
 	 sprintf(monsterString, "%s %s", str_monstersdestroyed, resultString);
 	}

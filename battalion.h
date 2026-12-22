@@ -908,7 +908,7 @@ void showCityName(char *, int);
 void doOptions(struct monsterInfo, long, int, int, float, int);
 void doSummary(int,  int, long, int,
 		int, int, int,
-		int, int, int, int, int, int, int,int);
+		int, int, int, int, int, int, int,int, int, int);
 
 void showScores(int, struct score*, struct score*, struct score*, struct score*, struct monsterInfo, int,float, int);
 
