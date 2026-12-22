@@ -1,0 +1,13 @@
+# La nuit : fenêtres, phares, incendies et explosions
+3 press 6
+4 city 4
+6 press 2
+60 picture city
+62 hit 22 1
+62 hit 35 1
+80 picture fires
+82 press 1
+90 picture eyes
+92 press 4
+98 picture map
+100 end

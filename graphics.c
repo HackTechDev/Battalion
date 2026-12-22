@@ -2909,6 +2909,17 @@ static void blacken(int wounds)
     glFogf(GL_FOG_END, 10000 * (1 - dark));
     }
 
+/* it leans and sinks a little more at each hit */
+
+void leanBuilding(struct tree * t)
+    {
+    if (t->intact && (t->wounds > 0))
+	{
+	glRotatef(4 * t->wounds, sin(t->number), 0, cos(t->number));
+	glScalef(1, 1 - 0.1 * t->wounds, 1);
+	}
+    }
+
 /* flames on its walls; the counter of the images makes them move */
 
 static void drawWounds(float x, float y, float z, int wounds, int number, int counter)
@@ -3060,13 +3071,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 
 		    glTranslatef(x,  y,  z);
 
-		    /* it leans and sinks a little more at each hit */
-		    if (wounds > 0)
-			{
-			glRotatef(4 * wounds, sin(allTreesOnPlane[treeCounter].number), 0,
-				  cos(allTreesOnPlane[treeCounter].number));
-			glScalef(1, 1 - 0.1 * wounds, 1);
-			}
+		    leanBuilding(&allTreesOnPlane[treeCounter]);
 		    
 		    if (allTreesOnPlane[treeCounter].treeshape <= 17)
 			switch(allTreesOnPlane[treeCounter].treeshape){

@@ -387,6 +387,38 @@ static float dropValue(int i, int which)
     return(v - floor(v));
 }
 
+int isNight(void)
+{
+    return((lod != -1) && (strcmp(skies[sky].name, "night") == 0));
+}
+
+/* the darkness covers the world before its lights are drawn */
+
+void darkenWorld(void)
+{
+    glPushAttrib(GL_ENABLE_BIT | GL_TRANSFORM_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_FOG);
+    glEnable(GL_BLEND);
+
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    glColor4fv(skies[sky].light);
+    glRectf(-1, -1, 1, 1);
+
+    glPopMatrix();
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glPopAttrib();
+    glColor3f(1, 1, 1);
+}
+
 /* light and weather, in front of the world and behind the texts */
 
 void drawWeather(float blend)
@@ -407,7 +439,8 @@ void drawWeather(float blend)
     glEnable(GL_BLEND);
 
     glColor4fv(skies[sky].light);
-    glRectf(-width, -height, width, height);
+    if (!isNight())
+	glRectf(-width, -height, width, height);
 
     drops = (lod == 0) ? 80 : 220;
 

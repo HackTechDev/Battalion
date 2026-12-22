@@ -84,3 +84,6 @@ keys.o: keys.c
 
 city.o: city.c
 	$(CC) -c city.c -o city.o $(CFLAGS)
+
+lights.o: lights.c
+	$(CC) -c lights.c -o lights.o $(CFLAGS)

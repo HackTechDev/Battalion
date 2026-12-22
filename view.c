@@ -849,6 +849,12 @@ void doDrawing (int eyeball)
     if (lod >= 1)
 	drawSmoke(scrollX, scrollZ, still);
 
+    if (isNight())
+	{
+	darkenWorld();
+	drawLights(scrollX, scrollZ);
+	}
+
     glDisable(GL_FOG);
 
     glPopMatrix();
