@@ -16,6 +16,7 @@
 #define CANVAS "#canvas"
 
 void initialize_gl4es(void);
+static void readPad(void);
 
 /* after the creation of the window, and before any function of OpenGL */
 
@@ -73,7 +74,15 @@ static EM_BOOL lostFocus(int type, const EmscriptenFocusEvent * event, void * da
     return(EM_FALSE);
 }
 
-/* the browser calls id() before each image; this never returns */
+/* the browser calls this before each image */
+
+static void nextImage(void)
+{
+    readPad();
+    id();
+}
+
+/* this never returns */
 
 void runWeb(void)
 {
@@ -81,7 +90,7 @@ void runWeb(void)
     emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, NULL, EM_FALSE, resized);
     emscripten_set_visibilitychange_callback(NULL, EM_FALSE, hiddenOrShown);
     emscripten_set_blur_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, NULL, EM_FALSE, lostFocus);
-    emscripten_set_main_loop(id, 0, 1);
+    emscripten_set_main_loop(nextImage, 0, 1);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -109,7 +118,7 @@ void glutWarpPointer(int x, int y)
     EM_ASM({ Browser.mouseX = $0; Browser.mouseY = $1; }, x, y);
 }
 
-/* the browser has its own full screen, and the gamepad comes later */
+/* the browser has its own full screen, with the button of the page */
 
 void glutGameModeString(const char * mode)
 {
@@ -125,13 +134,54 @@ int glutEnterGameMode(void)
     return(0);
 }
 
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the gamepad: it may be plugged at any time                       */
+
+static void (* padFunction)(unsigned int, int, int, int);
+
 int glutDeviceGet(GLenum what)
 {
-    return(0);
+    return(what == GLUT_HAS_JOYSTICK);
 }
 
 void glutJoystickFunc(void (* function)(unsigned int, int, int, int), int interval)
 {
+    padFunction = function;
+}
+
+static void readPad(void)
+{
+    /* the buttons of the browser, in the order of enum pad (input.c) */
+    static const int order[] = {0, 1, 2, 3, 4, 5, 8, 9, 10};
+    static int plugged;
+    EmscriptenGamepadEvent pad;
+    int i, j, x, y, buttons = 0;
+
+    if ((padFunction == NULL) || (emscripten_sample_gamepad_data() != EMSCRIPTEN_RESULT_SUCCESS))
+	return;
+    for (i = 0; i < emscripten_get_num_gamepads(); i++)
+	{
+	if ((emscripten_get_gamepad_status(i, &pad) != EMSCRIPTEN_RESULT_SUCCESS) || !pad.connected || (pad.numAxes < 2))
+	    continue;
+	for (j = 0; j < (int) (sizeof(order) / sizeof(order[0])); j++)
+	    if ((order[j] < pad.numButtons) && pad.digitalButton[order[j]])
+		buttons |= 1 << j;
+	x = pad.axis[0] * 1000;
+	y = pad.axis[1] * 1000;
+	/* the cross does the same as the stick */
+	if (!strcmp(pad.mapping, "standard") && (pad.numButtons > 15))
+	    {
+	    x = pad.digitalButton[14] ? -1000 : pad.digitalButton[15] ? 1000 : x;
+	    y = pad.digitalButton[12] ? -1000 : pad.digitalButton[13] ? 1000 : y;
+	    }
+	plugged = 1;
+	padFunction(buttons, x, y, 0);
+	return;
+	}
+    /* nothing stays held when it is unplugged */
+    if (plugged)
+	padFunction(0, 0, 0, 0);
+    plugged = 0;
 }
 
 /* already done by the GLUT of Emscripten */

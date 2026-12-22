@@ -9,13 +9,35 @@ html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 16px 
 canvas { display: block; width: 100vw; height: 100vh; outline: none; }
 #status { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1em; background: #111; }
 #status:empty { display: none; }
+#full { position: fixed; top: 8px; left: 8px; width: 40px; height: 40px; padding: 8px; border: 0; border-radius: 6px; background: #0006; color: #fff; opacity: .6; cursor: pointer; }
+#full:hover, #full:focus-visible { opacity: 1; }
+#full svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; }
+:fullscreen #full, #full[hidden] { display: none; }
 </style>
 </head>
 <body>
 <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+<button id="full" type="button" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
 <div id="status" role="status">Chargement…</div>
 <script>
 var statusBox = document.getElementById('status'), canvas = document.getElementById('canvas');
+var full = document.getElementById('full');
+
+// the whole page, so that the image follows its size
+full.hidden = !document.fullscreenEnabled;
+full.onclick = function () {
+    document.documentElement.requestFullscreen().catch(function () {});
+    canvas.focus();
+};
+
+// GLUT would keep the function keys (F5, F11...), and the keys of the button
+['keydown', 'keyup'].forEach(function (type) {
+    window.addEventListener(type, function (event) {
+        if (/^F\d+$/.test(event.key) || (event.target === full && (event.key === 'Enter' || event.key === ' ')))
+            event.stopImmediatePropagation();
+    }, true);
+});
+
 var Module = {
     canvas: canvas,
     setStatus: function (text) { if (text) statusBox.textContent = 'Chargement…'; },
