@@ -40,3 +40,4 @@
 {"upspeed", &upgrades[UPSPEED]},
 {"uprange", &upgrades[UPRANGE]},
 {"upgauge", &upgrades[UPGAUGE]},
+{"alert", NULL, NULL, alertNow},

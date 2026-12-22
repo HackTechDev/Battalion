@@ -204,6 +204,21 @@ Un bâtiment détruit sur huit environ laisse un cube lumineux. Marchez dessus p
 | Jaune | Vitesse augmentée de 60 % pendant 10 secondes |
 | Bleu | Bouclier : l'énergie ne baisse plus pendant 10 secondes, même en attaquant |
 
+## Niveau d'alerte
+
+Les étoiles, en haut au milieu, montrent à quel point l'armée vous prend au sérieux. Une étoile vient tous les 5 bâtiments ou tous les 13 véhicules environ. Chacune fait arriver les renforts plus vite et permet à l'armée d'en envoyer de plus lourds :
+
+| Étoiles | Nouveaux ennemis |
+|---|---|
+| 0 | Chars, lance-missiles, hélicoptères |
+| 1 | Masers, chasseurs |
+| 2 | Bombardiers |
+| 3 | MechaG |
+| 4 | Hunters |
+| 5 | Héros |
+
+Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile toutes les 10 secondes, et deux fois plus vite si aucun véhicule n'est à moins de 8 pas. Elle repart de zéro dans chaque ville.
+
 ## Les civils
 
 Des voitures circulent sur les routes, des passants sortent des bâtiments et un train traverse certaines villes. Tous s'enfuient à votre approche. Ils ne sont pas nécessaires pour gagner : une voiture vaut **5 points**, le train **100 points**, et les passants courent trop vite pour être touchés.

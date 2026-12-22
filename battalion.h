@@ -307,7 +307,8 @@
 #define BOSSSOUND      15
 #define SWIPE	       16
 #define CLAWSTEP       17
-#define CRY            18	/* + number of the monster */
+#define SIREN	       18
+#define CRY            19	/* + number of the monster */
 
 /************************/
 /*   music              */
@@ -934,6 +935,16 @@ int  timeLeft(void);
 int  stillUnhurt(void);
 void winMedal(void);
 int  medalPoints(void);
+
+/* the alert of the army, see alert.c */
+#define MAXALERT 5
+
+void  resetAlert(void);
+int   alertLevel(void);
+void  raiseAlert(int building);
+void  updateAlert(void);
+float alertArrival(void);
+int   armyAge(void);
 
 /* what they change in the look of the monster, see growth.c */
 int  hasUpgrades(struct monsterInfo * m, int isTarget);

@@ -96,6 +96,12 @@ def mekagon():
     return shape(mix((metal, 0.6), (tone(1.4, lambda t: pitch(t) / 2, SQUARE), 0.5)), 0.03, 0.6)
 
 
+def siren():
+    """sirène d'alerte qui monte et descend"""
+    pitch = lambda t: 620 + 260 * math.sin(math.pi * t / 0.7) ** 2
+    return shape(tone(1.4, pitch, [(1, 1), (2, 0.4), (3, 0.25)]), 0.08, 0.7)
+
+
 def arachna():
     """sifflement et claquements d'araignée"""
     hiss = lowpass(noise(1.2, 8), lambda t: 7000 - 2500 * t)
@@ -155,8 +161,8 @@ def swipe():
     return shape(lowpass(n, lambda t: 300 + 5000 * math.sin(math.pi * t / 0.35)), 0.08, 0.6)
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep]
-VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6}
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren]
+VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4}
 
 
 def main():

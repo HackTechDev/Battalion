@@ -701,7 +701,7 @@ void doUpdate()
 	{  
 	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead)
 	    {
-	    addNewTank(targets, 0, 0, -1, tanklist, treelist, danger(), firingDelay, &Googelon);
+	    addNewTank(targets, 0, 0, -1, tanklist, treelist, armyAge(), firingDelay, &Googelon);
 	    
 	    if ((mode == DEMOMODE) && !(rand() % 4) && (Googelon.moveCount >= 150))
 		view = (view + 1) % 3;

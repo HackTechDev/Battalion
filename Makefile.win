@@ -117,3 +117,6 @@ duo.o: duo.c
 
 growth.o: growth.c
 	$(CC) -c growth.c -o growth.o $(CFLAGS)
+
+alert.o: alert.c
+	$(CC) -c alert.c -o alert.o $(CFLAGS)

@@ -276,6 +276,7 @@ void loadLevel(int level)
     forgetEffects();
     forgetBlasts();
     forgetMelee();
+    resetAlert();
     startTraffic(level);
     forgetThrow();
     startObjectives(buildingsToDestroy);
@@ -346,7 +347,7 @@ void updateDifficulty(void)
     if (firingDelay < 43)
 	firingDelay = 43;
 
-    arrivalTime *= difficulties[difficulty].arrival;
+    arrivalTime *= difficulties[difficulty].arrival * alertArrival();
     accuracy    *= difficulties[difficulty].accuracy;
     firingDelay *= difficulties[difficulty].firing;
 }

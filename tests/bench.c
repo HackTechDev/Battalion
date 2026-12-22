@@ -113,6 +113,11 @@ static double beam2Now(void)
     return p2(3);
 }
 
+static double alertNow(void)
+{
+    return alertLevel();
+}
+
 static double hintNow(void)
 {
     return currentHint();

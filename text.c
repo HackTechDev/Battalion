@@ -870,6 +870,34 @@ void showBossMessage(int boss, int detail)
 
 /* the effects of the items, with the seconds left */
 
+/* one star for each level of the alert, under the time */
+
+static void showAlert(void)
+{
+    float x, r;
+    int i, j;
+
+    for (i = 0; i < MAXALERT; i++)
+	{
+	x = -0.5 + 0.42 * i;
+	if (i < alertLevel())
+	    glColor3f(1, 0.75, 0);
+	else
+	    glColor3f(0.45, 0.45, 0.5);
+
+	glBegin((i < alertLevel()) ? GL_TRIANGLE_FAN : GL_LINE_LOOP);
+	if (i < alertLevel())
+	    glVertex2f(x, 4.0);
+	for (j = 0; j <= 10; j++)
+	    {
+	    r = (j % 2) ? 0.075 : 0.18;
+	    glVertex2f(x + r * sin(j * PI / 5), 4.0 + r * cos(j * PI / 5));
+	    }
+	glEnd();
+	}
+    glColor3fv(colorwhite);
+}
+
 static void showPlayerEffects(void);
 
 void showEffects(void)
@@ -893,6 +921,10 @@ void showEffects(void)
 	}
     glColor3fv(colorwhite);
 
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    showAlert();
+    glPopAttrib();
     showPlayerEffects();
 }
 

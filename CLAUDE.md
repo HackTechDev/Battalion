@@ -84,6 +84,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Evolution (`evolution.c`)**: after each city the player chooses an improvement (`choicesLeft` stops the simulation until then). The player's energy is limited by `maxEnergy()`, not `MAXLIFE`; `resetUpgrades()` starts a game.
 
+**Alert (`alert.c`)**: `addScore()` calls `raiseAlert()`; the stars change the arrivals (`alertArrival()`) and which vehicles can come (`armyAge()`, instead of `danger()`, which still rules their accuracy and fire rate). Nothing changes in demo mode.
+
 **Look of the evolution (`growth.c`)**: drawn only; a new monster needs a line in `places[]`.
 
 **Buildings (`city.c`)**: every weapon that hits a tree or a building must call `hitTree()`, never clear `intact` itself: big buildings need several hits (`buildingStrength()`), and show their `wounds`. Those of `explodes()` damage what is around, a few steps later.

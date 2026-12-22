@@ -1,0 +1,24 @@
+# Les étoiles montent avec les destructions, et descendent au calme
+3 press 6
+5 check alert = 0
+70 points 99
+70 points 99
+70 points 99
+70 points 99
+72 check alert = 0
+73 points 99
+75 check alert = 1
+76 hit 5 3
+80 check alert > 3
+82 picture stars
+150 set energy 100
+190 set energy 100
+250 set energy 100
+350 set energy 100
+450 set energy 100
+600 check alert < 5
+600 check alert > 0
+# une autre ville : l'alerte repart de zéro
+601 city 1
+603 check alert = 0
+604 end
