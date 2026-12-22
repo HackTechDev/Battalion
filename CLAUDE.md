@@ -71,6 +71,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles.
 
+**Objectives (`objectives.c`)**: `startObjectives()` starts a city, `updateObjectives()` watches the time and the energy, `winMedal()` ends it. The best medals are kept with the settings.
+
 **Evolution (`evolution.c`)**: after each city the player chooses an improvement (`choicesLeft` stops the simulation until then). The player's energy is limited by `maxEnergy()`, not `MAXLIFE`; `resetUpgrades()` starts a game.
 
 **Buildings (`city.c`)**: every weapon that hits a tree or a building must call `hitTree()`, never clear `intact` itself: big buildings need several hits (`buildingStrength()`), and show their `wounds`. Those of `explodes()` damage what is around, a few steps later.

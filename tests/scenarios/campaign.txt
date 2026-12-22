@@ -9,7 +9,8 @@
 14 check energy > 60
 14 check level = 0
 15 killboss
-18 check score = 1500
+18 check score = 2000
+18 check medal = 2
 100 check level = 1
 100 check buildings = 95
 100 check choices = 1
@@ -36,7 +37,8 @@
 405 killboss
 500 check victory > 0
 500 check mode = 0
-500 check score = 12500
+500 check medal = 3
+500 check score = 17000
 505 press 7
 510 check mode = 1
 510 check level = 0

@@ -1,0 +1,17 @@
+# Une médaille d'or, puis une de bronze après un long moment et des blessures
+3 check timeleft = 0
+4 press 6
+6 check timeleft = 120
+50 picture hud
+60 raze
+64 check timeleft = 0
+64 killboss
+68 check medal = 3
+76 picture gold
+170 press 1
+172 check timeleft > 180
+173 speed 5
+180 set energy 40
+190 set energy 100
+200 picture hurt
+201 end

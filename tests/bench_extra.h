@@ -18,3 +18,5 @@
 {"musicvolume", &musicVolume},
 {"choices", &choicesLeft},
 {"maxenergy", NULL, NULL, maxEnergyNow},
+{"medal", &cityMedal},
+{"timeleft", NULL, NULL, timeLeftNow},

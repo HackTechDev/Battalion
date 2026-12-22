@@ -79,6 +79,15 @@ Sauf les chiffres et `Échap`, toutes ces touches se changent : dans le menu, ap
 
 Les options (`O` dans le menu) se choisissent avec `↑` / `↓` et se changent avec `←` / `→` : difficulté, détail, mini-carte, volume des sons, volume de la musique et langue (français, anglais ou espagnol).
 
+## Médailles
+
+En campagne, chaque ville a deux objectifs secondaires, qui s'arrêtent à la chute du dernier bâtiment :
+
+- la raser avant la fin du compte à rebours, à droite de la barre d'énergie : 2 secondes par bâtiment, et au moins 2 minutes ;
+- ne jamais descendre sous la moitié de l'énergie : un trait jaune, au milieu de la barre, disparaît quand c'est perdu.
+
+Les deux donnent la médaille d'or (**1 000 points**), un seul celle d'argent (**500 points**), aucun celle de bronze. La meilleure médaille de chaque ville s'affiche à côté de son nom, dans le menu.
+
 ## Évolution du monstre
 
 Après chaque ville, choisissez une amélioration avec `↑` / `↓` et `Entrée`, ou avec les touches `1` à `4`. Chacune a trois niveaux :

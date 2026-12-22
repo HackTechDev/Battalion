@@ -54,6 +54,8 @@ extern int survival;	  /* survival mode chosen in the menu */
 extern int survivalGame; /* survival mode of the current game */
 extern int wave;	  /* waves of vehicles since the start of a survival game */
 extern int waveCount;	  /* for showing the number of the wave */
+#define STEPTIME	40   /* milliseconds between two steps of the simulation */
+
 #define WAVETIME    750	   /* steps between two waves */
 #define WAVEDANGER  1500   /* each wave ages the enemies by as many steps */
 extern int bossState;	  /* the boss of the city: 0 = not yet, 1 = here, 2 = gone */
@@ -168,6 +170,7 @@ extern int biggestTankNumberSent;
 
 /* in settings.c and effects.c */
 extern int miniMap;
+extern int medals[], cityMedal;
 extern int upgrades[], choicesLeft, upgradeLine;
 extern int showSettings, settingsLine;
 extern int showControls, controlsLine, controlsWaiting;

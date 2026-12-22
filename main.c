@@ -12,7 +12,6 @@
 
 #include "game.h"
 
-#define STEPTIME	40   /* milliseconds between two steps of the simulation */
 #define MAXSTEPS	5    /* beyond, the game slows down instead of catching up */
 #define MINFRAMETIME	4    /* milliseconds between two images */
 
@@ -1076,6 +1075,7 @@ static void stepGame(void)
 	             doUpdate();
 	             updatePowers();
 	             updateCity();
+	             updateObjectives();
              }
              
              /*************************************************/
@@ -1147,7 +1147,8 @@ static void stepGame(void)
 
              if (mode == PLAYMODE)
              {
-                 Googelon.monsterScore += bossBonus +
+                 winMedal();
+                 Googelon.monsterScore += bossBonus + medalPoints() +
                      (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel));
                  if (survivalGame)
                      giveCityEnergy();

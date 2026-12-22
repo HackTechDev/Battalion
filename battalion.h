@@ -836,6 +836,18 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
+/* secondary objectives, see objectives.c */
+enum medal { NOMEDAL, BRONZE, SILVER, GOLD };
+
+#define MAXMEDALS 99
+
+void startObjectives(int buildings);
+void updateObjectives(void);
+int  timeLeft(void);
+int  stillUnhurt(void);
+void winMedal(void);
+int  medalPoints(void);
+
 /* improvements of the player's monster, see evolution.c */
 enum upgrade { UPENERGY, UPSPEED, UPRANGE, UPGAUGE, NUMUPGRADES };
 

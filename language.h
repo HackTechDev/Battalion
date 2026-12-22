@@ -68,6 +68,9 @@
     TEXT(monstersdestroyed, "los monstruos destruyeron", "Les monstres ont d\351truit", "Monsters destroyed") \
     TEXT(victory, "Victoria!  Puntos:", "Victoire!  Points:", "Victory!  Score:") \
     TEXT(citydestroyed, "destruida!", "est d\351truite!", "destroyed!") \
+    TEXT(medal_bronze, "Medalla de bronce", "M\351daille de bronze", "Bronze medal") \
+    TEXT(medal_silver, "Medalla de plata", "M\351daille d'argent", "Silver medal") \
+    TEXT(medal_gold, "Medalla de oro", "M\351daille d'or", "Gold medal") \
     TEXT(bonus, "Bonus:", "Bonus:", "Bonus:") \
     TEXT(buildings, "edificios", "b\342timents", "buildings") \
     TEXT(difficulty, "Dificultad", "Difficult\351", "Difficulty") \

@@ -15,6 +15,7 @@
 
 extern char playerHome[256];
 extern int lod, difficulty, startCity, reachedCity, survival, miniMap;
+extern int medals[];
 
 /* the screen of the options */
 int showSettings;	/* is it on the screen? */
@@ -170,6 +171,9 @@ void loadSettings(void)
 		if (same(name, (char *) settings[i].name) &&
 		    (value >= settings[i].min) && (value <= settings[i].max))
 		    *settings[i].value = value;
+	    if ((sscanf(name, "medal_%d", &i) == 1) && (i >= 0) && (i < MAXMEDALS) &&
+		(value >= NOMEDAL) && (value <= GOLD))
+		medals[i] = value;
 	    for (i = 0; i < NUMACTIONS; i++)
 		if (same(name, (char *) bindings[i].name) && ((value == 0) || validKey(value)))
 		    bindings[i].key = value;
@@ -210,6 +214,9 @@ void saveSettings(void)
 
     for (i = 0; settings[i].name != NULL; i++)
 	fprintf(f, "%s %d\n", settings[i].name, *settings[i].value);
+    for (i = 0; i < MAXMEDALS; i++)
+	if (medals[i] != NOMEDAL)
+	    fprintf(f, "medal_%d %d\n", i, medals[i]);
     for (i = 0; i < NUMACTIONS; i++)
 	fprintf(f, "%s %d\n", bindings[i].name, bindings[i].key);
     fclose(f);

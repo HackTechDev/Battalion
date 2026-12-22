@@ -93,6 +93,7 @@ extern GLuint launchertank;
 extern int difficulty, startCity, survival, mode;
 extern int upgrades[], upgradeLine;
 extern int currentLevel;
+extern int medals[], cityMedal;
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -718,19 +719,14 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 
 /* draw one or two centered lines of text in a box; line2 may be NULL */
 
-void showMessage(char * line1, char * line2, int detail)
+static void showLines(char ** lines, int count, int detail)
 {
-    char * lines[2];
     float width, height;
-    int i, count, longest;
+    int i, longest = 0;
 
-    lines[0] = line1;
-    lines[1] = line2;
-    count = (line2 != NULL) ? 2 : 1;
-
-    longest = strlen(line1);
-    if ((line2 != NULL) && ((int) strlen(line2) > longest))
-	longest = strlen(line2);
+    for (i = 0; i < count; i++)
+	if ((int) strlen(lines[i]) > longest)
+	    longest = strlen(lines[i]);
 
     width  = longest * CHARWIDTH * 0.5 + 0.7;
     height = count * 0.4 + 0.5;
@@ -755,16 +751,68 @@ void showMessage(char * line1, char * line2, int detail)
     glPopAttrib();
 }
 
+void showMessage(char * line1, char * line2, int detail)
+{
+    char * lines[2];
+
+    lines[0] = line1;
+    lines[1] = line2;
+    showLines(lines, (line2 != NULL) ? 2 : 1, detail);
+}
+
+/* a medal as big as a letter */
+
+static void drawMedal(int medal, float x, float y)
+{
+    static const float colors[][3] = {{0, 0, 0}, {0.75, 0.42, 0.15}, {0.8, 0.82, 0.86}, {1, 0.82, 0.1}};
+    int i;
+
+    if (medal == NOMEDAL)
+	return;
+
+    glColor3f(0.8, 0.1, 0.1);
+    glBegin(GL_TRIANGLES);
+	glVertex2f(x - 0.15, y + 0.42);
+	glVertex2f(x, y + 0.12);
+	glVertex2f(x + 0.15, y + 0.42);
+    glEnd();
+
+    glColor3fv(colors[medal]);
+    glBegin(GL_TRIANGLE_FAN);
+	glVertex2f(x, y + 0.08);
+	for (i = 0; i <= 12; i++)
+	    glVertex2f(x + 0.17 * cos(i * TWOPI / 12), y + 0.08 + 0.17 * sin(i * TWOPI / 12));
+    glEnd();
+}
+
 /* the city has just been destroyed */
 
 void showCityDestroyed(char * name, int bonus, int detail)
 {
-    char line1[80], line2[40];
+    char line1[80], line2[40], line3[60];
+    char * lines[3];
 
     snprintf(line1, sizeof(line1), "%s %s", name, T(citydestroyed));
     snprintf(line2, sizeof(line2), "%s +%d", T(bonus), bonus);
 
-    showMessage(line1, line2, detail);
+    if (cityMedal == NOMEDAL)
+	{
+	showMessage(line1, line2, detail);
+	return;
+	}
+
+    snprintf(line3, sizeof(line3), (medalPoints() > 0) ? "%s +%d" : "%s",
+	     texts[TEXT_medal_bronze + cityMedal - BRONZE][language], medalPoints());
+    lines[0] = line1;
+    lines[1] = line2;
+    lines[2] = line3;
+    showLines(lines, 3, detail);
+
+    glPushAttrib(GL_DEPTH_BUFFER_BIT | GL_ENABLE_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    drawMedal(cityMedal, strlen(line3) * CHARWIDTH * -0.5 - 0.35, -0.96);
+    glPopAttrib();
 }
 
 /* the number of the wave, in a box when it starts or below the score */
@@ -794,7 +842,33 @@ void showBossMessage(int boss, int detail)
 
 /* the effects of the items, with the seconds left */
 
+static void showPlayerEffects(void);
+
 void showEffects(void)
+{
+    char line[40];
+
+    /* what is left for the secondary objectives of the city */
+    if (timeLeft() > 0)
+	{
+	snprintf(line, sizeof(line), "%d:%02d", timeLeft() / 60, timeLeft() % 60);
+	glColor3fv(colorwhite);
+	drawTextAt(-0.7, 4.4, line);
+	}
+    if (stillUnhurt())
+	{
+	glColor3fv(coloryellow);
+	glBegin(GL_LINES);
+	    glVertex2f(-2.5, 4.39);
+	    glVertex2f(-2.5, 4.81);
+	glEnd();
+	}
+    glColor3fv(colorwhite);
+
+    showPlayerEffects();
+}
+
+static void showPlayerEffects(void)
 {
     char line[40];
     int seconds = (itemEffect(ITEMSPEED) + 24) / 25;
@@ -1387,6 +1461,8 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     drawTextAt(-4.4, -3.45, textline);
     snprintf(textline, sizeof(textline), "v-%s: %s", T(startcity), levelNames[startCity]);
     drawTextAt(-4.4, -3.9, textline);
+    if (!survival)
+	drawMedal(medals[startCity], -4.1 + strlen(textline) * CHARWIDTH, -3.9);
     snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), survival ? T(survival) : T(campaign));
     drawTextAt(-4.4, -4.35, textline);
 

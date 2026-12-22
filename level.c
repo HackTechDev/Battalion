@@ -261,6 +261,7 @@ void loadLevel(int level)
     forgetPlaces();
     forgetEffects();
     forgetBlasts();
+    startObjectives(buildingsToDestroy);
     loadSky(level);
 
     /* do not blend with the previous city */

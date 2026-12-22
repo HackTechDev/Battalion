@@ -93,3 +93,6 @@ evolution.o: evolution.c
 
 bosses.o: bosses.c
 	$(CC) -c bosses.c -o bosses.o $(CFLAGS)
+
+objectives.o: objectives.c
+	$(CC) -c objectives.c -o objectives.o $(CFLAGS)
