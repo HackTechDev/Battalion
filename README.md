@@ -14,21 +14,25 @@ Sous Ubuntu ou Debian :
 sudo apt install build-essential libglu1-mesa-dev freeglut3-dev libopenal-dev libalut-dev
 ```
 
-Compilation avec le son :
+Compilation avec le script fourni :
 
 ```sh
-make
+./buildBattalion.sh
 ```
 
-Compilation sans le son :
+| Option | Effet |
+|---|---|
+| `--no-sound` | Compile sans le son (OpenAL et ALUT inutiles) |
+| `--spanish` | Compile la version espagnole |
+| `--run` | Lance le jeu après la compilation |
+| `--clean` | Supprime les fichiers compilés, sans compiler |
+| `--help` | Affiche l'aide |
 
-```sh
-make AUDIOLIB= AUDIODEF=
-```
+Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-sound --run`. Le script recompile tout à chaque fois et signale les bibliothèques manquantes.
 
-Lancez `make clean` avant de passer d'une variante à l'autre.
+Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans le son). Dans ce cas, lancez `make clean` avant de changer d'options.
 
-Pour la version espagnole, ajoutez `LANGUAGEDEF=-DSPANISHLANG`. Pour Windows, le dépôt contient les projets Dev-C++ d'origine (`battalion2004_en.dev` et `battalion2004_es.dev`).
+Pour Windows, le dépôt contient les projets Dev-C++ d'origine (`battalion2004_en.dev` et `battalion2004_es.dev`).
 
 ## Lancement
 
