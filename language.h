@@ -116,6 +116,57 @@
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
     TEXT(air, "aire", "air", "air") \
+    TEXT(trophies, "Logros", "Succ\350s", "Trophies") \
+    TEXT(achievement, "Logro", "Succ\350s", "Achievement") \
+    TEXT(achievementspage, "Logros", "Succ\350s", "Achievements") \
+    TEXT(statspage, "Estad\355sticas", "Statistiques", "Statistics") \
+    TEXT(trophieshelp, "Flechas: p\341gina  Esc: volver", "Fl\350ches: page  Echap: retour", "Arrows: page   Esc: back") \
+    TEXT(stat_games, "Partidas", "Parties", "Games") \
+    TEXT(stat_time, "Tiempo de juego", "Temps de jeu", "Time played") \
+    TEXT(stat_buildings, "Edificios derribados", "B\342timents ras\351s", "Buildings razed") \
+    TEXT(stat_vehicles, "Veh\355culos destruidos", "V\351hicules d\351truits", "Vehicles destroyed") \
+    TEXT(stat_trains, "Trenes descarrilados", "Trains d\351raill\351s", "Trains derailed") \
+    TEXT(stat_cars, "Coches aplastados", "Voitures \351cras\351es", "Cars crushed") \
+    TEXT(stat_bosses, "Jefes vencidos", "Boss vaincus", "Bosses beaten") \
+    TEXT(stat_rivals, "Rivales vencidos", "Rivaux vaincus", "Rivals beaten") \
+    TEXT(stat_cities, "Ciudades arrasadas", "Villes ras\351es", "Cities razed") \
+    TEXT(stat_combo, "Mejor combo", "Meilleur combo", "Best combo") \
+    TEXT(stat_best, "Mejor puntuaci\363n", "Meilleur score", "Best score") \
+    TEXT(stat_favorite, "Monstruo preferido", "Monstre pr\351f\351r\351", "Favourite monster") \
+    TEXT(ach_buildings, "Demoledor", "D\351molisseur", "Wrecker") \
+    TEXT(ach_buildings2, "Derribar 100 edificios", "Raser 100 b\342timents", "Raze 100 buildings") \
+    TEXT(ach_planner, "Urbanista", "Urbaniste", "Town planner") \
+    TEXT(ach_planner2, "Derribar 1000 edificios", "Raser 1000 b\342timents", "Raze 1000 buildings") \
+    TEXT(ach_scrap, "Chatarrero", "Ferrailleur", "Scrap dealer") \
+    TEXT(ach_scrap2, "Destruir 200 veh\355culos", "D\351truire 200 v\351hicules", "Destroy 200 vehicles") \
+    TEXT(ach_train, "Fin de trayecto", "Terminus", "End of the line") \
+    TEXT(ach_train2, "Descarrilar un tren", "Faire d\351railler un train", "Derail a train") \
+    TEXT(ach_bosses, "Cazagigantes", "Tueur de g\351ants", "Giant killer") \
+    TEXT(ach_bosses2, "Vencer a 5 jefes", "Battre 5 boss", "Beat 5 bosses") \
+    TEXT(ach_weak, "Tal\363n de Aquiles", "Talon d'Achille", "Achilles' heel") \
+    TEXT(ach_weak2, "Romper el punto d\351bil de un jefe", "Casser le point faible d'un boss", "Break the weak point of a boss") \
+    TEXT(ach_rivals, "Rey de los monstruos", "Roi des monstres", "King of monsters") \
+    TEXT(ach_rivals2, "Vencer a 3 monstruos rivales", "Battre 3 monstres rivaux", "Beat 3 rival monsters") \
+    TEXT(ach_duel, "Brazo de hierro", "Bras de fer", "Arm wrestling") \
+    TEXT(ach_duel2, "Ganar un duelo de rayos", "Gagner un duel de rayons", "Win a duel of beams") \
+    TEXT(ach_combo, "Efecto domin\363", "Effet domino", "Domino effect") \
+    TEXT(ach_combo2, "Alcanzar el combo x5", "Atteindre le combo x5", "Reach combo x5") \
+    TEXT(ach_rage, "Furioso", "Enrag\351", "Furious") \
+    TEXT(ach_rage2, "Entrar en furia", "Entrer en rage", "Fly into a rage") \
+    TEXT(ach_climb, "Bella vista", "Belle vue", "Nice view") \
+    TEXT(ach_climb2, "Subir a lo alto de una torre", "Grimper en haut d'une tour", "Climb to the top of a tower") \
+    TEXT(ach_gold, "Trabajo limpio", "Travail soign\351", "Neat job") \
+    TEXT(ach_gold2, "Ganar una medalla de oro", "Gagner une m\351daille d'or", "Win a gold medal") \
+    TEXT(ach_road, "Camino dif\355cil", "Chemin difficile", "The hard way") \
+    TEXT(ach_road2, "Arrasar una ciudad vigilada", "Raser une ville gard\351e", "Raze a guarded city") \
+    TEXT(ach_waves, "Superviviente", "Survivant", "Survivor") \
+    TEXT(ach_waves2, "Llegar a la oleada 10", "Atteindre la vague 10", "Reach wave 10") \
+    TEXT(ach_defense, "General", "G\351n\351ral", "General") \
+    TEXT(ach_defense2, "Salvar una ciudad", "Sauver une ville", "Save a city") \
+    TEXT(ach_score, "Leyenda", "L\351gende", "Legend") \
+    TEXT(ach_score2, "25000 puntos en una partida", "25000 points en une partie", "25000 points in one game") \
+    TEXT(ach_monsters, "Coleccionista", "Collectionneur", "Collector") \
+    TEXT(ach_monsters2, "Jugar con cada monstruo", "Jouer chaque monstre", "Play every monster") \
     TEXT(choosefoe, "Contra qu\351 monstruo?", "Contre quel monstre ?", "Against which monster?") \
     TEXT(defendrule, "Salva 3 edificios de 4", "Sauvez 3 b\342timents sur 4", "Save 3 buildings out of 4") \
     TEXT(turret, "Torreta", "Tourelle", "Turret") \

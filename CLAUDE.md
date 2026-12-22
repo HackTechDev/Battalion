@@ -116,6 +116,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Defense of the city (`defend.c`)**: in the mode `GAMEDEFEND`, `defendGame` is set: `autopilot()` drives `Googelon` in `PLAYMODE`, the keys move the cursor, and only `placeUnit()` brings vehicles. Test `defendGame && (mode == PLAYMODE)` in what is offered to the player who drives a monster. The wounds use `weakness[]` of this file, and the difficulty of the army is reversed. Check its balance with the bench command `commander`.
 
+**Statistics and achievements (`stats.c`)**: `countStat()` adds to the totals of the player and to those of the current city (`cityStat()`), `achieve()` gives an achievement; both do nothing in demo mode. A new achievement goes in `enum achievement` before `NUMACHIEVEMENTS`, at the end because the file keeps one bit for each, with its two `ach_` texts in the same order. The file `battalion_stats` is next to the scores.
+
 **Map of the campaign (`campaign.c`)**: after a city, `askRoad()` stops the simulation (`onHold()`) until `takeRoad()` loads the chosen one; `hardRoad` keeps the alert at two stars and doubles the points of the city. The scenarios take the easy road by themselves, unless they say `roads 1`.
 
 **Turrets and shields (`defense.c`)**: `defenses[]` gives their number for each city. They are buildings (`TURRETSHAPE`, `GENERATORSHAPE`) not counted in `buildingsToDestroy`; `isDefense()` tells them apart. `hitTree()` asks `shieldStops()`, and what looks for a building to attack must skip those which are `isShielded()`.

@@ -1170,6 +1170,13 @@ void showPanel(float left, float right, float bottom, float top, int detail)
     drawBox(left, right, bottom, top, detail);
 }
 
+/* in the middle of the screen */
+
+void showTitle(float y, char * line)
+{
+    drawTextAt(strlen(line) * CHARWIDTH * -0.5, y, line);
+}
+
 /* smaller than the other texts */
 
 void showSmall(float x, float y, char * line)
@@ -1736,6 +1743,8 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     drawTextAt(2.0, -3.45, textline);
     snprintf(textline, sizeof(textline), "o-%s", T(settings));
     drawTextAt(2.0, -3.9, textline);
+    snprintf(textline, sizeof(textline), "a-%s", T(trophies));
+    drawTextAt(2.0, -4.8, textline);
 
 
     /*****************/

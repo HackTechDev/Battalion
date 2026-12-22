@@ -172,6 +172,7 @@ static void endClash(struct targetInfo * t, int won)
 	{
 	t->monster.energyRemaining -= WINENERGY;
 	t->monster.hitByPlayer = 1;
+	achieve(ACHDUEL);
 	for (i = 0; i < WINENERGY; i++)
 	    addScore(MONSTER, &Googelon);
 	}

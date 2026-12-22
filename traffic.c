@@ -192,7 +192,10 @@ static void updateCars(void)
 	    addBoom(cars[i].x + globalxshift, PLANEY + 0.1, cars[i].z + globalzshift, NULL);
 	    smokeTank(cars[i].x + globalxshift, PLANEY + 0.1, cars[i].z + globalzshift, 0);
 	    if (mode == PLAYMODE)
+		{
 		Googelon.monsterScore += CARSCORE;
+		countStat(STATCARS, 1);
+		}
 #ifdef SOUND
 	    doSoundAt(getFreeSource(), EXPLOSION, AL_FALSE,
 		      cars[i].x + globalxshift, 0, cars[i].z + globalzshift);
@@ -380,7 +383,10 @@ static void updateTrain(void)
     doSoundAt(getFreeSource(), CRASH, AL_FALSE, x, 0, railZ + globalzshift);
 #endif
     if (mode == PLAYMODE)
+	{
 	Googelon.monsterScore += TRAINSCORE;
+	countStat(STATTRAINS, 1);
+	}
     trainWait = RAILDELAY * 2;
 }
 

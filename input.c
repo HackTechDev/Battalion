@@ -69,7 +69,7 @@ static int hidden;	    /* the pointer is hidden, and kept in the middle */
 
 static int driving(void)
 {
-    return((mode == PLAYMODE) && !paused && !onHold() && !showSettings && !showControls);
+    return((mode == PLAYMODE) && !paused && !onHold() && !showSettings && !showControls && !showTrophies);
 }
 
 static void hidePointer(int hide)
@@ -126,8 +126,8 @@ static void clickMenu(float x, float y)
 	demoKeys((x < 1.9) ? 'v' : 'o');
     else if ((y > -4.4) && (y <= -3.95))
 	demoKeys((x < 1.9) ? 'b' : 't');
-    else if ((y > -4.9) && (y <= -4.4) && (x < 1.9))
-	demoKeys('c');
+    else if ((y > -4.9) && (y <= -4.4))
+	demoKeys((x < 1.9) ? 'c' : 'a');
 }
 
 static void clickScreen(int px, int py)
@@ -136,7 +136,14 @@ static void clickScreen(int px, int py)
     int line;
 
     textPlace(px, py, &x, &y);
-    if (showControls)
+    if (showTrophies)
+	{
+	if ((fabs(x) > 5) || (y > 3) || (y < -4.6))
+	    showTrophies = 0;
+	else
+	    trophiesKey((x < 0) ? GLUT_KEY_LEFT : GLUT_KEY_RIGHT);
+	}
+    else if (showControls)
 	{
 	/* out of the box */
 	if ((fabs(x) > 5) || (y > 3) || (y < -4.6))
@@ -259,11 +266,13 @@ static void padMenu(int pressed, int stick)
 	    controlsKey(27);
 	else if (showSettings)
 	    showSettings = 0;
+	else if (showTrophies)
+	    showTrophies = 0;
 	else if (mode == DEMOMODE)
 	    showOptions = 0;
 	return;
 	}
-    if ((mode == PLAYMODE) || showControls || showSettings)
+    if ((mode == PLAYMODE) || showControls || showSettings || showTrophies)
 	{
 	if ((pressed & (1 << PADSTART)) && (mode == PLAYMODE) && !onHold())
 	    paused = !paused;

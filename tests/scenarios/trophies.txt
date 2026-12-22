@@ -1,0 +1,29 @@
+# Succès et statistiques
+2 set tutorial 0
+3 check playedgames = 0
+4 press space
+5 press a
+6 check trophies = 1
+8 press 6
+9 check mode = 0
+10 press escape
+11 check trophies = 0
+12 press 6
+14 check mode = 1
+14 check playedgames = 1
+20 build 0 1.5 1.5
+21 hit 0 9
+60 check razed > 0
+# 100 bâtiments : le premier succès
+61 points 99
+61 set score 26000
+120 check achievements > 32767
+125 picture won
+130 set energy 0
+260 press space
+262 press a
+264 picture stats
+266 press right
+268 picture list
+270 press escape
+272 end

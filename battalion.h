@@ -807,7 +807,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervboct"
+#define MENUKEYS	" ervbocta"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -879,6 +879,33 @@ char * dailyName(void);
 int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
+
+/* what the player has done, see stats.c */
+enum statistic { STATGAMES, STATTIME, STATBUILDINGS, STATVEHICLES, STATTRAINS, STATCARS, STATBOSSES,
+	    STATRIVALS, STATCITIES, STATCOMBO, STATBEST, NUMSTATS };
+/* same order as the texts ach_ */
+enum achievement { ACH100BUILDINGS, ACH1000BUILDINGS, ACHVEHICLES, ACHTRAIN, ACHBOSSES, ACHWEAK,
+		   ACHRIVALS, ACHDUEL, ACHCOMBO, ACHRAGE, ACHCLIMB, ACHGOLD, ACHROAD, ACHWAVES,
+		   ACHDEFENSE, ACHSCORE, ACHMONSTERS, NUMACHIEVEMENTS };
+enum trophypage { PAGESTATS, PAGEACHIEVEMENTS, NUMPAGES };
+extern char statsFullPath[MAXPATH];
+extern int showTrophies, achievements;
+void  loadStats(void);
+void  saveStats(void);
+void  countStat(int stat, int amount);
+long  totalStat(int stat);
+long  cityStat(int stat);
+void  startCityStats(void);
+void  countGame(void);
+void  countCity(int boss);
+void  achieve(int which);
+void  updateStats(void);
+void  openTrophies(void);
+void  trophiesKey(int key);
+int   trophiesPage(void);
+char * monsterName(int monster);
+void  showTrophiesScreen(void);
+void  showTitle(float y, char * line);
 
 /* the player commands the army, see defend.c */
 extern int defendGame;

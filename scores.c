@@ -15,6 +15,7 @@ void saveScoreAtExit(void)
 {
     if ((mode == PLAYMODE) && !Googelon.monsterIsDead && (Googelon.monsterScore > 0))
 	recordScore();
+    saveStats();
 }
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -159,6 +160,8 @@ void loadModeScores(void)
 
 void recordScore(void)
 {
+    saveStats();
+
     /* the score of two players cannot be compared with those of one */
     if (duoGame || challengeGame || defendGame)
 	{
@@ -254,11 +257,15 @@ void addScore(int tank, struct monsterInfo * m)
 	noteLoss(tank);
 	}
 
+    if ((m == &Googelon) && (tank == DEADMONSTER))
+	countStat(STATRIVALS, 1);
+
     /* wounds are not enough for a combo */
     if ((m == &Googelon) && ((tank == BUILDING) || (tank < MONSTER)))
 	{
 	m->monsterScore += comboPoints(m->monsterScore - before);
 	fillPower(tank == BUILDING);
+	countStat((tank == BUILDING) ? STATBUILDINGS : STATVEHICLES, 1);
 	}
  }	    
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

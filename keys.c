@@ -64,6 +64,10 @@ void demoKeys(int key)
 			    showSettings = 1;
 			break;
 
+	case 'a':	if (showOptions)
+			    openTrophies();
+			break;
+
 	case 'r':	if (showOptions)
 			    {
 			    showControls = 1;
@@ -215,6 +219,12 @@ void releaseNormalKey(unsigned char key, int x, int y)
 
 void processSpKey(int key, int x, int y)
 {
+    if (showTrophies)
+	{
+	trophiesKey(key);
+	return;
+	}
+
     if (showControls)
 	{
 	if (key == GLUT_KEY_UP)
@@ -298,6 +308,13 @@ void processSpKey(int key, int x, int y)
 }
 void processNormalKey(unsigned char key, int x, int y)
 {
+    if (showTrophies)
+	{
+	if ((key == 27) || (key == 13) || (key == 'a'))
+	    showTrophies = 0;
+	return;
+	}
+
     if (showControls)
 	{
 	controlsKey(key);

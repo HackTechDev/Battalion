@@ -270,6 +270,16 @@ static double maxEnergyNow(void)
     return maxEnergy();
 }
 
+static double razedNow(void)
+{
+    return totalStat(STATBUILDINGS);
+}
+
+static double gamesNow(void)
+{
+    return totalStat(STATGAMES);
+}
+
 static double moneyNow(void)
 {
     return defendMoney();

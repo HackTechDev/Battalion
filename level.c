@@ -274,6 +274,7 @@ void loadLevel(int level)
 
     bossState = bossBonus = bossCount = 0;
     forgetPlaces();
+    startCityStats();
     forgetEffects();
     forgetBlasts();
     forgetMelee();
@@ -390,6 +391,7 @@ void setPlayConditions()
 
     startChallenge();
     startDefend();
+    countGame();
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
     startDuo();
     dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);

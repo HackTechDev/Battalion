@@ -54,6 +54,7 @@ void updateRage(void)
     used = 1;
     rage = RAGETIME;
     announce(T(rage));
+    achieve(ACHRAGE);
 #ifdef SOUND
     doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);
 #endif

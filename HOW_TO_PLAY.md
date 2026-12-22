@@ -208,6 +208,12 @@ En campagne, chaque ville a deux objectifs secondaires, qui s'arrêtent à la ch
 
 Les deux donnent la médaille d'or (**1 000 points**), un seul celle d'argent (**500 points**), aucun celle de bronze. La meilleure médaille de chaque ville s'affiche à côté de son nom, dans le menu.
 
+## Succès et statistiques
+
+Dans le menu, `A` montre ce que vous avez fait depuis votre première partie : bâtiments rasés, trains déraillés, monstre préféré… Les flèches passent à la page des 17 succès, dont certains demandent de la patience et d'autres un exploit. Un succès gagné est annoncé pendant la partie.
+
+Les parties du mode défense ne comptent pas dans les statistiques, puisque l'ordinateur y dirige le monstre ; sauver une ville y donne tout de même un succès.
+
 ## Évolution du monstre
 
 Après chaque ville, choisissez une amélioration avec `↑` / `↓` et `Entrée`, ou avec les touches `1` à `4`. Chacune a trois niveaux :

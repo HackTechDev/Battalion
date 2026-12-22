@@ -69,6 +69,7 @@ extern int bossCount;	  /* for announcing the boss */
 #define SURVIVALFILE "battalion_survival"
 #define DAILYFILE    "battalion_daily"
 #define SAVEFILE     "battalion_save"
+#define STATSFILE    "battalion_stats"
 
 #define VICTORYTIME 1500   /* frames before going back to the demo */
 extern char** levelNames;

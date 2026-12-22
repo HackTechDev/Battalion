@@ -281,6 +281,8 @@ void clickGround(int px, int py)
 static void endDefend(int won)
 {
     result = won ? 1 : -1;
+    if (won)
+	achieve(ACHDEFENSE);
 
     /* the monster which dies already ends the game */
     if (Googelon.monsterIsDead)

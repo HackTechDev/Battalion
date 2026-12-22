@@ -166,6 +166,7 @@ void updateChallenge(void)
 	    if (bossWait < 0)
 		{
 		beaten += 1;
+		countStat(STATBOSSES, 1);
 		bossWait = RUSHTIME;
 		giveCityEnergy();
 		}

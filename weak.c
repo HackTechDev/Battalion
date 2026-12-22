@@ -50,6 +50,7 @@ int hitWeak(struct tank * t, float x, float y, float z)
 	return(1);
 
     t->broken = 1;
+    achieve(ACHWEAK);
     announce(texts[TEXT_weakdone + t->boss][language]);
     weakPlace(t, &x, &y, &z);
     for (i = 0; i < 8; i++)

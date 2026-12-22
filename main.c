@@ -722,6 +722,8 @@ void initialization()
     snprintf(survivalFullPath, sizeof(survivalFullPath), "%s/%s", scoredataPath, SURVIVALFILE);
     snprintf(saveFullPath, sizeof(saveFullPath), "%s/%s", scoredataPath, SAVEFILE);
     loadSave();
+    snprintf(statsFullPath, sizeof(statsFullPath), "%s/%s", scoredataPath, STATSFILE);
+    loadStats();
     snprintf(dailyFullPath, sizeof(dailyFullPath), "%s/%s", scoredataPath, DAILYFILE);
     loadScores(scorefullPath);
 
@@ -1073,6 +1075,7 @@ static void stepGame(void)
 	             updateCity();
 	             updateTraffic();
 	             updateObjectives();
+	             updateStats();
              }
              
              /*************************************************/
@@ -1148,6 +1151,7 @@ static void stepGame(void)
              if (mode == PLAYMODE)
              {
                  winMedal();
+                 countCity(bossBonus > 0);
                  Googelon.monsterScore += bossBonus + medalPoints() +
                      (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel));
                  Googelon.monsterScore += winRoad();
