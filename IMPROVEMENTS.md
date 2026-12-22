@@ -37,7 +37,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [ ] **26. Destruction plus spectaculaire** : fumée, débris et tremblement de l'écran.
 - [ ] **27. Animation des bras** : Googelon et Mekagon les bougent en marchant et en attaquant.
 - [x] **28. Réglages mémorisés** : son, musique, détail et difficulté.
-- [ ] **29. Touches configurables** : les touches actuelles ont été pensées pour un clavier QWERTY.
+- [x] **29. Touches configurables** : les touches actuelles ont été pensées pour un clavier QWERTY.
 
 ## Technique
 

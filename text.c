@@ -595,6 +595,38 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
     
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* draw the background of a box, in the units of the text */
+
+static void drawBox(float left, float right, float bottom, float top, int detail)
+{
+    glPushAttrib(GL_POLYGON_BIT);
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+
+    glColor4fv(colorbrown);
+
+    if (detail > 0)
+	glEnable(GL_BLEND);
+
+    /* the box is nearer than the text: it needs smaller coordinates */
+    glBegin(GL_QUADS);
+	glVertex3f(left  * BOXSCALE, top    * BOXSCALE, BOXDEPTH);
+	glVertex3f(left  * BOXSCALE, bottom * BOXSCALE, BOXDEPTH);
+	glVertex3f(right * BOXSCALE, bottom * BOXSCALE, BOXDEPTH);
+	glVertex3f(right * BOXSCALE, top    * BOXSCALE, BOXDEPTH);
+    glEnd();
+
+    glDisable(GL_BLEND);
+    glPopAttrib();
+}
+
+static void drawTextAt(float x, float y, char * text)
+{
+    glPushMatrix();
+	glTranslatef(x, y, 0);
+	DrawStr(strokeBase, text);
+    glPopMatrix();
+}
+
 /* draw one or two centered lines of text in a box; line2 may be NULL */
 
 void showMessage(char * line1, char * line2, int detail)
@@ -611,28 +643,14 @@ void showMessage(char * line1, char * line2, int detail)
     if ((line2 != NULL) && ((int) strlen(line2) > longest))
 	longest = strlen(line2);
 
-    /* the box is nearer than the text: it needs smaller coordinates */
-    width  = (longest * CHARWIDTH * 0.5 + 0.7) * BOXSCALE;
-    height = (count * 0.4 + 0.5) * BOXSCALE;
+    width  = longest * CHARWIDTH * 0.5 + 0.7;
+    height = count * 0.4 + 0.5;
 
-    glPushAttrib(GL_DEPTH_BUFFER_BIT | GL_POLYGON_BIT);
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
 
     glDisable(GL_DEPTH_TEST);
-    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
-    glColor4fv(colorbrown);
-
-    if (detail > 0)
-	glEnable(GL_BLEND);
-
-    glBegin(GL_QUADS);
-	glVertex3f(-width,  height, BOXDEPTH);
-	glVertex3f(-width, -height, BOXDEPTH);
-	glVertex3f( width, -height, BOXDEPTH);
-	glVertex3f( width,  height, BOXDEPTH);
-    glEnd();
-
-    glDisable(GL_BLEND);
+    drawBox(-width, width, -height, height, detail);
 
     glColor3fv(colorwhite);
 
@@ -658,6 +676,52 @@ void showCityDestroyed(char * name, int bonus, int detail)
     snprintf(line2, sizeof(line2), "%s +%d", str_bonus, bonus);
 
     showMessage(line1, line2, detail);
+}
+
+/* the name of the key chosen by the player for an action */
+
+static char * keyName(int action)
+{
+    static char name[2];
+    int key = actionKey(action);
+
+    if (key == ' ')
+	return(str_spacekey);
+    if (key == 0)
+	return((action <= ACTRIGHT) ? str_arrows : "-");
+
+    name[0] = key;
+    return(name);
+}
+
+/* the screen where the player chooses the keys */
+
+void showControlsScreen(int selected, int waiting, int detail)
+{
+    char line[80];
+    int i, rows = (NUMACTIONS + 1) / 2;
+
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+
+    drawBox(-5, 5, -4.6, 3, detail);
+
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(str_choosekeys) * CHARWIDTH * -0.5, 2.3, str_choosekeys);
+
+    for (i = 0; i < NUMACTIONS; i++)
+	{
+	snprintf(line, sizeof(line), "%s: %s", str_actions[i],
+		 (waiting && (i == selected)) ? "?" : keyName(i));
+	glColor3fv((i == selected) ? coloryellow : colorwhite);
+	drawTextAt((i < rows) ? -4.7 : 0.4, 1.4 - 0.55 * (i % rows), line);
+	}
+
+    glColor3fv(colorwhite);
+    drawTextAt(strlen(str_keyshelp1) * CHARWIDTH * -0.5, -3.7, str_keyshelp1);
+    drawTextAt(strlen(str_keyshelp2) * CHARWIDTH * -0.5, -4.25, str_keyshelp2);
+
+    glPopAttrib();
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -749,7 +813,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(right + 0.5,  -3,  0);
-	DrawStr(strokeBase, str_shoot);
+	DrawStr(strokeBase, keyName(ACTFIRE));
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(right + 4.1,  -3,  0);
@@ -759,7 +823,9 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(right+0.5,  -3.5,  0);
-	DrawStr(strokeBase,  str_az);
+	snprintf(textline, sizeof(textline), "%s ", keyName(ACTLOOKUP));
+	strcat(textline, keyName(ACTLOOKDOWN));
+	DrawStr(strokeBase, textline);
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(right + 3.25,  -3.5,  0);
@@ -769,7 +835,9 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(right+0.5,  -4,  0);
-	DrawStr(strokeBase,  str_ijkl);
+	for (garbage = ACTVIEWUP, textline[0] = 0; garbage <= ACTVIEWRIGHT; garbage++)
+	    strcat(textline, keyName(garbage));
+	DrawStr(strokeBase, textline);
     glPopMatrix();
     glPushMatrix();
 	glTranslatef(right+1.5,  -4,  0);
@@ -790,7 +858,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(-4.8,  -2.5,  0);
-	DrawStr(strokeBase, "d");
+	DrawStr(strokeBase, keyName(ACTDETAIL));
 
 	glTranslatef(0.2,  0,  0);
 	DrawStr(strokeBase,  str_detail);
@@ -818,7 +886,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(-4.8,  -3,  0);
-	DrawStr(strokeBase, "s");
+	DrawStr(strokeBase, keyName(ACTSOUND));
 
 	glTranslatef(0.2,  0,  0);
 	DrawStr(strokeBase,  str_sound);
@@ -836,7 +904,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 
     glPushMatrix();
 	glTranslatef(-4.8,  -3.5,  0);
-	DrawStr(strokeBase, "m");
+	DrawStr(strokeBase, keyName(ACTMUSIC));
 
 	glTranslatef(0.2,  0,  0);
 	DrawStr(strokeBase,  str_music);
@@ -854,7 +922,7 @@ void showText2(long winX, int soundOn, int noSound, int musicOn,
 	
     glPushMatrix();
 	glTranslatef(-4.8,  -4,  0);
-	DrawStr(strokeBase, "p");
+	DrawStr(strokeBase, keyName(ACTPAUSE));
 
 	glTranslatef(0.2,  0,  0);
 	DrawStr(strokeBase,  str_pause);
@@ -1014,10 +1082,10 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
 
     static float optionsBox[4][3] = {
-	-0.85,  0.5, 7.1,
-	-0.85, -1.0, 7.1,
-	 0.85, -1.0, 7.1, 
-	 0.85,  0.5, 7.1};
+	-0.97,  0.5,  7.1,
+	-0.97, -1.09, 7.1,
+	 0.97, -1.09, 7.1, 
+	 0.97,  0.5,  7.1};
 
     glPushAttrib(GL_DEPTH_BUFFER_BIT);
  
@@ -1075,37 +1143,17 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	DrawStr(strokeBase, str_choosemonster);
     glPopMatrix();
 
-    glPushMatrix();
-	glTranslatef(-3.72,  -.6,  0);
-	DrawStr(strokeBase,  str_googelon);
-    glPopMatrix();
-
-    glPushMatrix();
-	glTranslatef(1.2,  -.6,  0);
-	DrawStr(strokeBase,  str_techs);
-    glPopMatrix();
-
-    glPushMatrix();
-	glTranslatef(-4,  -4,  0);
-	DrawStr(strokeBase,  str_vapour);
-    glPopMatrix();
-
-    glPushMatrix();
-	glTranslatef(1.1,  -4,  0);
-	DrawStr(strokeBase,  str_flutter);
-    glPopMatrix();
-
-    glPushMatrix();
-	glTranslatef(strlen(str_mekagon) * CHARWIDTH * -0.5,  -2.3,  0);
-	DrawStr(strokeBase,  str_mekagon);
-    glPopMatrix();
+    drawTextAt(-4.4, -0.5,  str_googelon);
+    drawTextAt(strlen(str_mekagon) * CHARWIDTH * -0.5, -0.5,  str_mekagon);
+    drawTextAt(2.0,  -0.5,  str_techs);
+    drawTextAt(-3.6, -2.85, str_vapour);
+    drawTextAt(0.8,  -2.85, str_flutter);
 
     snprintf(textline, sizeof(textline), "e-%s: %s", str_difficulty,
 	     str_difficulties[difficulty]);
-    glPushMatrix();
-	glTranslatef(strlen(textline) * CHARWIDTH * -0.5,  -4.6,  0);
-	DrawStr(strokeBase,  textline);
-    glPopMatrix();
+    drawTextAt(-4.4, -3.5, textline);
+    snprintf(textline, sizeof(textline), "r-%s", str_choosekeys);
+    drawTextAt(-4.4, -4.0, textline);
 
 
     /*****************/
@@ -1119,31 +1167,31 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glLineWidth(2.01);
 	    
     glPushMatrix();
-	glTranslatef(-.5,  0.25,  7.2);
+	glTranslatef(-.61,  0.27,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawMonster(tempMonster, counter, itsChristmas, detail);
     glPopMatrix();
 	
     glPushMatrix();
-	glTranslatef(+.5,  0.25,  7.2);
+	glTranslatef(+.52,  0.27,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawTechs(tempMonster, detail);
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(-.5,  -0.4,  7.2);
+	glTranslatef(-.38,  -0.23,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawVapour(tempMonster, itsChristmas, detail);
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(+.5,  -0.4,  7.2);
+	glTranslatef(+.4,  -0.23,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawFlutter(tempMonster, counter, itsChristmas, offsetX, OMNISCIENTVIEW, detail);
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(0,  -0.08,  7.2);
+	glTranslatef(0,  0.27,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawMekagon(tempMonster, counter, detail);
     glPopMatrix();

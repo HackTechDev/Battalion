@@ -95,6 +95,15 @@ static char str_bonus[] = "Bonus:";
 static char str_buildings[] = "edificios";
 static char str_difficulty[] = "Dificultad";
 static char * str_difficulties[] = {"facil", "normal", "dificil"};
+static char str_choosekeys[] = "Elige las teclas";
+static char str_spacekey[] = "espacio";
+static char str_arrows[] = "flechas";
+static char str_keyshelp1[] = "Intro: cambiar  Esc: volver";
+static char str_keyshelp2[] = "Retroceso: teclas originales";
+static char * str_actions[NUMACTIONS] = {"Avanzar", "Retroceder", "Izquierda", "Derecha",
+	"Atacar", "Mirar arriba", "Mirar abajo", "Vista arriba", "Vista abajo",
+	"Vista izq.", "Vista der.", "Mapa +", "Mapa -",
+	"Pausa", "Detalle", "Sonido", "Musica"};
 
 #elif defined(FRENCHLANG)
 
@@ -185,6 +194,15 @@ static char str_bonus[] = "Bonus:";
 static char str_buildings[] = "b\342timents";
 static char str_difficulty[] = "Difficult\351";
 static char * str_difficulties[] = {"facile", "normal", "difficile"};
+static char str_choosekeys[] = "Choix des touches";
+static char str_spacekey[] = "espace";
+static char str_arrows[] = "fl\350ches";
+static char str_keyshelp1[] = "Entr\351e: changer  Echap: retour";
+static char str_keyshelp2[] = "Retour arri\350re: touches d'origine";
+static char * str_actions[NUMACTIONS] = {"Avancer", "Reculer", "Gauche", "Droite",
+	"Attaquer", "Viser haut", "Viser bas", "Vue haut", "Vue bas",
+	"Vue gauche", "Vue droite", "Carte +", "Carte -",
+	"Pause", "D\351tail", "Son", "Musique"};
 
 #else
 
@@ -212,7 +230,7 @@ static    char medstring[]		= " (MED)";
 static    char highstring[]		= " (HIGH)";
 static    char unavailablestring[] 	= " ( - )";
 
-static    char str_mouse_keys[]		= "mouse/arrows";
+static    char str_mouse_keys[]		= "arrows";
 static    char str_shoot[]		= "left btn/x";
 static    char str_az[]		    = "a z";
 
@@ -272,6 +290,15 @@ static char str_bonus[] = "Bonus:";
 static char str_buildings[] = "buildings";
 static char str_difficulty[] = "Difficulty";
 static char * str_difficulties[] = {"easy", "normal", "hard"};
+static char str_choosekeys[] = "Choose the keys";
+static char str_spacekey[] = "space";
+static char str_arrows[] = "arrows";
+static char str_keyshelp1[] = "Enter: change   Esc: back";
+static char str_keyshelp2[] = "Backspace: original keys";
+static char * str_actions[NUMACTIONS] = {"Forward", "Backward", "Left", "Right",
+	"Attack", "Aim up", "Aim down", "View up", "View down",
+	"View left", "View right", "Map +", "Map -",
+	"Pause", "Detail", "Sound", "Music"};
 #endif
 
 

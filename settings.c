@@ -10,9 +10,15 @@
 #endif
 
 #include "battalion.h"
+#include <ctype.h>
 
 extern char playerHome[256];
 extern int lod, difficulty;
+
+/* the screen where the keys are chosen */
+int showControls;	/* is it on the screen? */
+int controlsLine;	/* the selected action */
+int controlsWaiting;	/* waiting for its new key */
 
 static char settingsPath[MAXPATH];
 
@@ -30,6 +36,31 @@ static const struct
 	{"detail",	&lod,		-1, 2},
 	{"difficulty",	&difficulty,	0, MAXDIFFICULTY},
 	{NULL}};
+
+/* the rest of the program only knows the original keys: code is the one of */
+/* an action, and key the one the player uses, 0 if there is none           */
+static struct
+    {
+    const char * name;
+    int code, key;
+    } bindings[NUMACTIONS] = {
+	{"key_forward",	  CODEFORWARD, 0},  /* besides the arrows */
+	{"key_back",	  CODEBACK,    0},
+	{"key_left",	  CODELEFT,    0},
+	{"key_right",	  CODERIGHT,   0},
+	{"key_fire",	  'x', 'x'},
+	{"key_lookup",	  'a', 'a'},
+	{"key_lookdown",  'z', 'z'},
+	{"key_viewup",	  'i', 'i'},
+	{"key_viewdown",  'k', 'k'},
+	{"key_viewleft",  'j', 'j'},
+	{"key_viewright", 'l', 'l'},
+	{"key_zoomin",	  'q', 'q'},
+	{"key_zoomout",	  'w', 'w'},
+	{"key_pause",	  'p', 'p'},
+	{"key_detail",	  'd', 'd'},
+	{"key_sound",	  's', 's'},
+	{"key_music",	  'm', 'm'}};
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create the missing directories of a path, one level at a time    */
@@ -77,6 +108,13 @@ static void findSettings(void)
 	snprintf(settingsPath, sizeof(settingsPath), "%s/settings", dir);
 }
 
+/* the digits choose the views and the monsters */
+
+static int validKey(int key)
+{
+    return((key == ' ') || ((key > ' ') && (key < 127) && !isdigit(key)));
+}
+
 /* read the settings, and apply those which need it */
 
 void loadSettings(void)
@@ -91,10 +129,15 @@ void loadSettings(void)
     if (f != NULL)
 	{
 	while (fscanf(f, "%31s %d", name, &value) == 2)
+	    {
 	    for (i = 0; settings[i].name != NULL; i++)
 		if (same(name, (char *) settings[i].name) &&
 		    (value >= settings[i].min) && (value <= settings[i].max))
 		    *settings[i].value = value;
+	    for (i = 0; i < NUMACTIONS; i++)
+		if (same(name, (char *) bindings[i].name) && ((value == 0) || validKey(value)))
+		    bindings[i].key = value;
+	    }
 	fclose(f);
 	}
 
@@ -130,5 +173,92 @@ void saveSettings(void)
 
     for (i = 0; settings[i].name != NULL; i++)
 	fprintf(f, "%s %d\n", settings[i].name, *settings[i].value);
+    for (i = 0; i < NUMACTIONS; i++)
+	fprintf(f, "%s %d\n", bindings[i].name, bindings[i].key);
     fclose(f);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* give the original key of the action chosen by the player, or 0    */
+/* menu: a key was pressed while the menus are active                */
+
+int translateKey(int key, int menu)
+{
+    int i;
+
+    if ((key >= 'A') && (key <= 'Z'))
+	key = tolower(key);
+
+    /* escape and the digits cannot change, nor can the menus */
+    if ((key == 27) || isdigit(key) || (menu && (strchr(MENUKEYS, key) != NULL)))
+	return(key);
+
+    if (key < ' ')
+	return(0);
+
+    for (i = 0; i < NUMACTIONS; i++)
+	if (bindings[i].key == key)
+	    return(bindings[i].code);
+
+    /* the original key of an action which now has another one */
+    for (i = 0; i < NUMACTIONS; i++)
+	if (bindings[i].code == key)
+	    return(0);
+
+    return(key);
+}
+
+int actionKey(int action)
+{
+    return(bindings[action].key);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* keys of the screen where they are chosen                         */
+
+void controlsMove(int change)
+{
+    if (!controlsWaiting)
+	controlsLine = (controlsLine + change + NUMACTIONS) % NUMACTIONS;
+}
+
+void controlsKey(int key)
+{
+    int i;
+
+    if ((key >= 'A') && (key <= 'Z'))
+	key = tolower(key);
+
+    if (controlsWaiting)
+	{
+	if (key == 27)
+	    controlsWaiting = 0;
+	else if (validKey(key))
+	    {
+	    /* an action which had this key takes the previous one */
+	    for (i = 0; i < NUMACTIONS; i++)
+		if (bindings[i].key == key)
+		    bindings[i].key = bindings[controlsLine].key;
+
+	    bindings[controlsLine].key = key;
+	    controlsWaiting = 0;
+	    saveSettings();
+	    }
+	return;
+	}
+
+    switch (key)
+	{
+	case 27:    showControls = 0;
+		    break;
+
+	case 13:    controlsWaiting = 1;
+		    break;
+
+	case 8:	    /* back to the original keys */
+	case 127:   for (i = 0; i < NUMACTIONS; i++)
+			bindings[i].key = (bindings[i].code < ' ') ? 0 : bindings[i].code;
+		    saveSettings();
+		    break;
+	}
 }

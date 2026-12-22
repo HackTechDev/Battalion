@@ -62,6 +62,8 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 
 La souris n'est pas utilisée.
 
+Sauf les chiffres et `Échap`, toutes ces touches se changent : dans le menu, appuyez sur `R`, choisissez une action avec les flèches, validez avec `Entrée`, puis appuyez sur la nouvelle touche. Vous pouvez aussi donner des touches à l'avance, au recul et à la rotation, en plus des flèches. Les tableaux ci-dessus donnent les touches d'origine.
+
 ## Énergie
 
 La barre en haut à gauche va de 0 à 100. Elle est verte, passe au marron sous un tiers et au rouge sous 10.

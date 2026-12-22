@@ -105,6 +105,7 @@ int viewW = 640,  viewH = 480;
 int alone;
 int oldview,  view;
 int showOptions;
+extern int showControls, controlsLine, controlsWaiting;
 int paused;
 int noSound;
 int no3D;
@@ -2073,7 +2074,9 @@ textLineWidth = 1.01;
 	    showframes, paused, pointerGrab,
 	    (mode == PLAYMODE) ? buildingsToDestroy : -1);
 
-	if (mode == DEMOMODE)
+	if (showControls)
+	    showControlsScreen(controlsLine, controlsWaiting, lod);
+	else if (mode == DEMOMODE)
     {
 	    if (!(Googelon.timeDead > 100) && !victory && !showOptions)
 		if (Googelon.moveCount < 150)
@@ -5979,6 +5982,13 @@ void demoKeys(int key)
 			    }
 			break;
 
+	case 'r':	if (showOptions)
+			    {
+			    showControls = 1;
+			    controlsWaiting = 0;
+			    }
+			break;
+
 	case '6':	mode = PLAYMODE;
 			    showOptions = 0;
 			    Googelon.monster = GOOGELON;
@@ -6067,8 +6077,30 @@ void releaseSpKey(int key, int x, int y)
      }
 }
 
+/* the arrow which does the same as a key chosen by the player */
+
+static int arrowOf(int code)
+{
+    switch (code)
+	{
+	case CODEFORWARD:   return(GLUT_KEY_UP);
+	case CODEBACK:	    return(GLUT_KEY_DOWN);
+	case CODELEFT:	    return(GLUT_KEY_LEFT);
+	case CODERIGHT:	    return(GLUT_KEY_RIGHT);
+	}
+    return(0);
+}
+
 void releaseNormalKey(unsigned char key, int x, int y)
 {
+    key = translateKey(key, 0);
+
+    if (arrowOf(key))
+	{
+	releaseSpKey(arrowOf(key), x, y);
+	return;
+	}
+
     switch(key)
     {
         /********************************************/
@@ -6109,6 +6141,17 @@ void releaseNormalKey(unsigned char key, int x, int y)
 
 void processSpKey(int key, int x, int y)
 {
+    if (showControls)
+	{
+	if (key == GLUT_KEY_UP)
+	    controlsMove(-1);
+	else if (key == GLUT_KEY_DOWN)
+	    controlsMove(1);
+	else if ((key == GLUT_KEY_LEFT) || (key == GLUT_KEY_RIGHT))
+	    controlsMove((NUMACTIONS + 1) / 2);
+	return;
+	}
+
     if ((mode == PLAYMODE) && !paused)
     {
         switch(key)
@@ -6148,7 +6191,20 @@ void processSpKey(int key, int x, int y)
 
 void processNormalKey(unsigned char key, int x, int y)
 {
-   
+    if (showControls)
+	{
+	controlsKey(key);
+	return;
+	}
+
+    key = translateKey(key, mode == DEMOMODE);
+
+    if (arrowOf(key))
+	{
+	processSpKey(arrowOf(key), x, y);
+	return;
+	}
+
     if (mode == DEMOMODE)
 	    demoKeys(key);
 	    

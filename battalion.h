@@ -747,6 +747,32 @@ void showCommands(char *);
 
 int makeDirectories(char *);
 void loadSettings(void);
+
+/* what the player can do with a key of their choice; same order as */
+/* bindings in settings.c and str_actions in language.h             */
+enum action
+	{
+	ACTFORWARD, ACTBACK, ACTLEFT, ACTRIGHT,
+	ACTFIRE, ACTLOOKUP, ACTLOOKDOWN,
+	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
+	ACTZOOMIN, ACTZOOMOUT,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC,
+	NUMACTIONS
+	};
+
+/* internal codes of the keys which act like the arrows */
+#define CODEFORWARD	1
+#define CODEBACK	2
+#define CODELEFT	3
+#define CODERIGHT	4
+
+/* keys of the menus, which cannot be changed */
+#define MENUKEYS	" er"
+
+int  translateKey(int key, int menu);
+int  actionKey(int action);
+void controlsKey(int key);
+void controlsMove(int change);
 void saveSettings(void);
 
 /*******************************
@@ -941,6 +967,7 @@ void showText(struct targetInfo *, float,  int,  long, int, int, int);
 void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
+void showControlsScreen(int, int, int);
 void showMessage(char *, char *, int);
 void showCityDestroyed(char *, int, int);
 
