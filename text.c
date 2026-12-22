@@ -927,6 +927,14 @@ void showEffects(void)
     glPopAttrib();
     showPlayerEffects();
 
+    if (breathLeft() > 0)
+	{
+	snprintf(line, sizeof(line), "%s %d%%", T(air), breathLeft());
+	glColor3f(0.5, 0.8, 1);
+	drawTextAt(-4.8, 3.6, line);
+	glColor3fv(colorwhite);
+	}
+
     if (currentNews() != NULL)
 	{
 	glColor3f(1, 0.75, 0);

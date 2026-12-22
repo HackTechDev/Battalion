@@ -278,6 +278,7 @@ void loadLevel(int level)
     forgetMelee();
     resetAlert();
     resetClimate();
+    resetSwim();
     startTraffic(level);
     placeBase();
     forgetThrow();

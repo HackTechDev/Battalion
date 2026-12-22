@@ -237,6 +237,16 @@ Les étoiles, en haut au milieu, montrent à quel point l'armée vous prend au s
 
 Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile toutes les 10 secondes, et deux fois plus vite si aucun véhicule n'est à moins de 8 pas. Elle repart de zéro dans chaque ville.
 
+### Nager et plonger
+
+Les lacs ne vous arrêtent plus : votre monstre y nage, un peu moins vite que sur la terre. Restez immobile une seconde sans attaquer, et il plonge :
+
+- plus personne ne le voit ni ne le touche, et l'alerte peut redescendre ;
+- son énergie remonte deux fois plus vite ;
+- il tient 12 secondes, puis remonte respirer. La réserve d'air s'affiche à gauche.
+
+Avancer ou attaquer le fait remonter. Dès la première étoile d'alerte, des **patrouilleurs** surveillent les grands lacs : ils tirent des roquettes, et leurs grenades sous-marines vous touchent même sous l'eau. La Vapeur et Flutter passent au-dessus de l'eau sans plonger.
+
 ### Base militaire
 
 Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plupart des chars, lance-missiles, masers et hélicoptères en sortent. Elle est bien plus solide qu'un immeuble, et vous pouvez gagner la ville sans y toucher. La raser rapporte 300 points et change la suite :

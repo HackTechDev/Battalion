@@ -45,10 +45,19 @@ float climateSpeed(int type)
 
 float sightRange(struct tank * t, struct monsterInfo * m)
 {
+    if (isDiving(m))
+	return(0);
     if ((t->strength > 0) || (currentSky() != SKYNIGHT) ||
 	((m == &Googelon) ? (seen > 0) : m->beamOn))
 	return(t->range);
     return(t->range * NIGHTRANGE);
+}
+
+/* it comes nearer if it does not see enough, but nobody follows a diver */
+
+int tooFar(struct tank * t, struct monsterInfo * m)
+{
+    return(!isDiving(m) && (t->rad > 0.9 * sightRange(t, m)));
 }
 
 /* added to the speed of the flames towards the ground, where they go out; */

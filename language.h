@@ -109,6 +109,7 @@
     TEXT(wave, "oleada", "vague", "wave") \
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
+    TEXT(air, "aire", "air", "air") \
     TEXT(speed, "velocidad", "vitesse", "speed") \
     TEXT(shield, "escudo", "bouclier", "shield") \
     TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \

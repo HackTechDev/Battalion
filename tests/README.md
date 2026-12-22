@@ -26,6 +26,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `tree x z`, `tank type x z` | Ajoute un arbre, ou un véhicule immobile |
 | `army type x z` | Ajoute un véhicule qui attaque |
 | `base x z` | Déplace la base militaire |
+| `water n` | Creuse un lac carré de n × n cases autour du monstre |
 | `bomb n` | Fait exploser une voiture (0), un passant (1) ou le train (2) |
 | `second énergie` | Change l'énergie du second joueur |
 | `hit forme force` | Frappe tous les bâtiments de cette forme, comme le joueur |

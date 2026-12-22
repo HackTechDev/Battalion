@@ -193,7 +193,7 @@ void updateProjectiles()
 
 	if ((pproj->type != PROJWATER) && (pproj->type != PROJFIRE) && (pproj->type != PROJSCAR))
     	    {
-	    if ((Googelon.monsterIsDead != 1) &&
+	    if ((Googelon.monsterIsDead != 1) && !isDiving(&Googelon) &&
 		(px <= Googelon.width) && (pz <= Googelon.width) &&
 		(py <= Googelon.height) && (py >= Googelon.bottom))    
 		    {
@@ -755,7 +755,7 @@ void doUpdate()
 		{
 		ttree = *temptree;
 		
-		if (ttree.rad < mRad)
+		if ((ttree.rad < mRad) && !((ttree.type == 2) && canSwim(&Googelon)))
 		    {
 		    obsangle = ttree.theta;
 		    if (obsangle < 0)
@@ -828,8 +828,8 @@ void doUpdate()
 	
 	if (!blocked)
 	    {
-	    zv = cos(mAngle) * Googelon.speed * speedFactor();
-	    xv = sin(mAngle) * Googelon.speed * speedFactor();
+	    zv = cos(mAngle) * Googelon.speed * speedFactor() * swimSpeed();
+	    xv = sin(mAngle) * Googelon.speed * speedFactor() * swimSpeed();
 
 	    for(temptank = tanklist->next;temptank != NULL;temptank = temptank->next)
 		{

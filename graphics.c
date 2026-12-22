@@ -3355,7 +3355,12 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 				glCallList(slagtank);
 				break;
 	
-		case LAUNCHER:	glTranslatef(ttank->x, ttank->y-0.015, ttank->z);
+		case LAUNCHER:	if (ttank->boat)
+				    {
+				    drawBoat(ttank);
+				    break;
+				    }
+				glTranslatef(ttank->x, ttank->y-0.015, ttank->z);
 				glScalef(1+0.015*c,  1-0.015*c,  1+0.015*c);
 				glRotatef(angle2, 0, 1, 0);
 				glCallList(slaglaunchertank);
@@ -3611,7 +3616,12 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 				glCallList(plaintank);
 				break;
 
-		case LAUNCHER:	glTranslatef(cTank.x, cTank.y, cTank.z);
+		case LAUNCHER:	if (cTank.boat)
+				    {
+				    drawBoat(&cTank);
+				    break;
+				    }
+				glTranslatef(cTank.x, cTank.y, cTank.z);
   				glRotatef(angle2, 0, 1, 0);
 				glCallList(launchertank);
 				break;

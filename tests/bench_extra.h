@@ -50,3 +50,5 @@
 {"bestspider", &S[0].number},
 {"base", NULL, NULL, baseNow},
 {"respite", NULL, NULL, respiteNow},
+{"boats", NULL, NULL, boatsNow},
+{"depth", NULL, NULL, depthNow},

@@ -129,3 +129,6 @@ army.o: army.c
 
 base.o: base.c
 	$(CC) -c base.c -o base.o $(CFLAGS)
+
+swim.o: swim.c
+	$(CC) -c swim.c -o swim.o $(CFLAGS)

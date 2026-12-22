@@ -688,7 +688,9 @@ void updateTanks(struct tank * allTanks, float width, float height,
 
 	if ((ttank->strength > 0) && moveBoss(ttank))
 	    ;
-	else if ((ttank->rad > ttank->finalR) || (ttank->rad > 0.9 * sightRange(ttank, nearestMonster)) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
+	else if (ttank->boat)
+	    moveBoat(ttank);
+	else if ((ttank->rad > ttank->finalR) || tooFar(ttank, nearestMonster) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
     {
 
 	    /**********************************/

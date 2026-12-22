@@ -1,0 +1,40 @@
+# Il nage, plonge quand il ne bouge plus, et récupère à l'abri
+3 press 6
+4 set tutorial 0
+64 water 15
+66 set energy 50
+80 check depth > 0.5
+80 check depth < 0.6
+81 picture swim
+110 check depth > 1.5
+110 army 0 3 3
+111 check lastsight = 0
+112 picture dive
+140 check energy > 60
+# Attaquer le fait remonter
+141 press x
+160 check depth < 0.6
+160 check lastsight = 6
+161 release x
+# Il avance dans l'eau
+162 press up
+200 check depth > 0.5
+200 check depth < 0.6
+201 release up
+# Il finit par manquer d'air
+203 set energy 100
+225 set energy 100
+420 set energy 100
+500 check depth > 1.5
+550 check depth < 0.7
+# Avec l'alerte viennent les patrouilleurs
+551 hit 5 3
+552 press right
+700 release right
+750 set energy 100
+760 set energy 100
+960 check boats > 0
+961 picture boat
+962 set energy 100
+1100 show energy
+1101 end

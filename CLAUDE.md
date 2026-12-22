@@ -88,6 +88,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Adaptation of the army (`army.c`)**: in play mode `chooseVehicle()` draws the type of the reinforcements from their usual shares, the losses and the habits of the player. `announce()` shows a few words on the screen.
 
+**Lakes (`swim.c`)**: only the players enter the water (`canSwim()`). A boat is a `LAUNCHER` whose field `boat` is set; `isDiving()` hides the monster from every weapon.
+
 **Military base (`base.c`)**: a building of shape `BASESHAPE`, placed by `placeBase()` where nothing is built; it is not counted in `buildingsToDestroy`. Most of the vehicles leave it.
 
 **Climate (`climate.c`)**: what the sky of the city changes in the rules (speed on snow, sight at night, fires in the rain).

@@ -1094,6 +1094,7 @@ static void stepGame(void)
 	             updateClimate();
 	             updateArmy();
 	             updateBase();
+	             updateSwim();
 	             updateMelee();
 	             updateTutorial();
 	             updateThrow();

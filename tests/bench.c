@@ -27,6 +27,7 @@ extern struct projectile * projectFlight;
 extern float globalxshift, globalzshift;
 
 void loadLevel(int);
+void addScenery(float, float, int, int);
 void releaseNormalKey(unsigned char, int, int);
 void releaseSpKey(int, int, int);
 void processSpKey(int, int, int);
@@ -151,6 +152,21 @@ static double heloInterest(void)
 static double newsNow(void)
 {
     return currentNews() != NULL;
+}
+
+static double boatsNow(void)
+{
+    struct tank * t;
+    int n = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	n += t->boat;
+    return(n);
+}
+
+static double depthNow(void)
+{
+    return swimDepth(&Googelon, 0, 0, 0, 1);
 }
 
 static double baseNow(void)
@@ -492,6 +508,14 @@ static void run(char * line)
 		t->x = atof(a);
 		t->z = atof(b);
 		}
+	}
+    else if (!strcmp(cmd, "water"))	/* water <n>: a square lake of n x n pieces around the monster */
+	{
+	int j, n = atoi(a);
+
+	for (i = 0; i < n; i++)
+	    for (j = 0; j < n; j++)
+		addScenery((i - n / 2) * 0.6, (j - n / 2) * 0.6, 2, 0);
 	}
     else if (!strcmp(cmd, "boss"))	/* boss <x> <z>: move it */
 	{

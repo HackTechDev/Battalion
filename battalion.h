@@ -474,7 +474,9 @@ struct tank
 	int damage;		    /* amount of damage vehicle can take */
 	int strength;		    /* damage of a boss at first, 0 = no boss */
 	int boss;		    /* which boss, see bosses.c */
-	float path;		    /* distance covered by a boss */
+	float path;		    /* distance covered by a boss, or heading of a boat */
+	int boat;		    /* a patrol boat, see swim.c */
+	float goalx, goalz;	    /* where it goes, relative to the ground */
 	int stuck;		    /* steps before it gets out of a web */
 	float stuckx, stuckz;	    /* where, relative to the ground */
 	int walking;
@@ -948,7 +950,20 @@ void  resetClimate(void);
 void  updateClimate(void);
 float climateSpeed(int type);
 float sightRange(struct tank * t, struct monsterInfo * m);
+int   tooFar(struct tank * t, struct monsterInfo * m);
 float rainOnFire(struct monsterInfo * owner);
+
+/* lakes, diving and patrol boats, see swim.c */
+void  resetSwim(void);
+void  updateSwim(void);
+int   canSwim(struct monsterInfo * m);
+int   isDiving(struct monsterInfo * m);
+int   breathLeft(void);
+float swimSpeed(void);
+float swimDepth(struct monsterInfo * m, int isTarget, float x, float z, float now);
+void  moveBoat(struct tank * b);
+void  drawSwim(float now);
+void  drawBoat(struct tank * b);
 
 /* the military base of the city, see base.c */
 #define BASESHAPE	    38

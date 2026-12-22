@@ -561,7 +561,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
     if ((fabs(x) <= PLANESIZE) && (fabs(z) <= PLANESIZE))
 	{
 	glPushMatrix();
-	    glTranslatef(x,  0,  z);
+	    glTranslatef(x, -swimDepth(&monster, isTarget, x, z, blend), z);
 	    grown = hasUpgrades(&monster, isTarget) && (isTarget || (view != MONSTERVIEW));
 	    if (grown)
 		growMonster();
@@ -870,6 +870,7 @@ void doDrawing (int eyeball)
     drawStrike(0, 0, 0, Googelon.headHorzRotate, still);
     if (temptarget != NULL)
 	drawStrike(1, temptarget->x, temptarget->z, temptarget->monster.headHorzRotate, still);
+    drawSwim(blend);
     drawMarks();
     drawThrow(still);
 

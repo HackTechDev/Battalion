@@ -281,7 +281,7 @@ void updateTargets()
 
 		    trad = sqrt((ttree.x - tx) * (ttree.x - tx) + (ttree.z - tz) * (ttree.z - tz));
 
-		    if (trad < mRad)
+		    if ((trad < mRad) && !((ttree.type == 2) && canSwim(&thaMonster)))
 			{
 			obsangle = computeAngle(ttree.z,  tz, ttree.x,  tx);
     
