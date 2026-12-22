@@ -1265,6 +1265,7 @@ void loadLevel(int level)
 
     bossState = bossBonus = bossCount = 0;
     forgetPlaces();
+    forgetEffects();
 
     /* do not blend with the previous city */
     rememberStep();
@@ -1921,6 +1922,9 @@ void doDrawing (int eyeball)
     /* rotate and draw the battlefield */
     /***********************************/
 
+    if (!paused)
+	shakeCamera(blend);
+
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
 
@@ -2074,6 +2078,10 @@ void doDrawing (int eyeball)
 	else
 	    drawBooms(projectboom, lod);
 	}
+
+    /* smoke is transparent: it comes after everything else */
+    if (lod >= 1)
+	drawSmoke(scrollX, scrollZ, blend);
 
     glDisable(GL_FOG);
 
@@ -3846,7 +3854,7 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
           for (i=-1; i<2; i++)
 		    for (j=0; j<jmax; j++)
 			for (k=-1; k<2; k++)
-			    if ((rand() % 100) < 50)
+			    if ((rand() % 100) < 80)
 				{	    
 				addProjectile( x + i * 0.2, y + (j * 0.2) + 0.1, z + k * 0.2, PROJTANK, 
 				    sin(randy(PI)) * Vplane, Vplane, cos(randy(PI)) * Vplane, 75, NULL);
@@ -3869,7 +3877,10 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
 	if (dead)
     {
 	    if ((temptree->type == 1) && (temptree->treeshape != 33))
+		{
 		dropItem(x, z);
+		smokeBuilding(x, z, buildingHeight(temptree->type, temptree->treeshape));
+		}
 
 	    ttree->next = temptree->next;
 	    free(temptree);
@@ -5031,6 +5042,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
         }        
  #endif
 	    addBoom(ttank->x, ttank->y, ttank->z, NULL);
+	    smokeTank(ttank->x, ttank->y, ttank->z, ttank->strength > 0);
 		
 	    killertank = temptank->next;
 	    temptank->next = temptank->next->next;
@@ -6660,6 +6672,9 @@ static void stepGame(void)
     struct targetInfo * temptarget;
 
     rememberStep();
+
+    if (!paused)
+	updateEffects();
 
     if ((mode == PLAYMODE) && (levelStartCount > 0))
         levelStartCount -= 1;

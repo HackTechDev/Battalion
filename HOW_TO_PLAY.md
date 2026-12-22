@@ -67,7 +67,7 @@ La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments 
 | Touche | Action |
 |---|---|
 | `P` | Pause |
-| `D` | Niveau de détail (vectoriel, bas, moyen, haut) |
+| `D` | Niveau de détail (vectoriel, bas, moyen, haut) ; la fumée n'apparaît qu'en moyen et en haut |
 | `S` / `M` | Son / musique |
 | `Échap` | Quitter le jeu (le score est enregistré) |
 

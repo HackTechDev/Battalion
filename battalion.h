@@ -813,6 +813,12 @@ void updatePowers(void);
 
 void aimMiniMap(void);
 void showMiniMap(void);
+void smokeBuilding(float x, float z, float height);
+void smokeTank(float x, float y, float z, int big);
+void shakeCamera(float blend);
+void forgetEffects(void);
+void updateEffects(void);
+void drawSmoke(float scrollX, float scrollZ, float blend);
 
 /*******************************
  * net.c

@@ -1,6 +1,7 @@
 /*
  * effects.c
- * what is only drawn to help or please the player: the mini-map
+ * what is only drawn to help or please the player: the mini-map,
+ * the smoke and the trembling of the ground
  */
 
 #include "battalion.h"
@@ -9,6 +10,7 @@ extern struct tank * tanklist;
 extern struct tree * treelist;
 extern struct targetInfo * targets;
 extern struct monsterInfo Googelon;
+extern float globalxshift, globalzshift;
 extern float colorwhite[], coloryellow[];
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -125,5 +127,176 @@ void showMiniMap(void)
     glEnd();
 
     glColor3fv(colorwhite);
+    glPopAttrib();
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* smoke and dust of what is destroyed                              */
+
+#define MAXPUFFS    400
+
+/* the places are relative to the ground */
+static struct
+    {
+    float x, y, z;
+    float xv, yv, zv;
+    float size, growth, grey;
+    int age, life;		/* steps; life 0 = free */
+    } puffs[MAXPUFFS];
+
+static int nextPuff;
+
+static void addPuff(float x, float y, float z, float spread, float rise, float size, float grey, int life)
+{
+    /* when there are too many, the oldest one disappears */
+    int i = nextPuff;
+
+    nextPuff = (nextPuff + 1) % MAXPUFFS;
+
+    puffs[i].x = x - globalxshift + randy(0.2);
+    puffs[i].y = y;
+    puffs[i].z = z - globalzshift + randy(0.2);
+    puffs[i].xv = randy(spread);
+    puffs[i].yv = rise * (0.6 + 0.4 * randy(1.0));
+    puffs[i].zv = randy(spread);
+    puffs[i].size = size;
+    puffs[i].growth = size * 0.025;
+    puffs[i].grey = grey + randy(0.08);
+    puffs[i].age = 0;
+    puffs[i].life = life + rand() % 20;
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the ground trembles when something big falls near the monster     */
+
+#define SHAKETIME   15
+
+static float shake;		/* from 0 to 1 */
+static int shakeAge;
+
+static void addShake(float x, float z, float strength)
+{
+    strength *= 1 - sqrt(x * x + z * z) / 10;
+
+    if (strength > shake)
+	shake = (strength > 1) ? 1 : strength;
+}
+
+/* moves the camera for the image between two steps */
+
+void shakeCamera(float blend)
+{
+    float time = shakeAge + blend;
+
+    if (shake > 0)
+	glTranslatef(sin(time * 2.6) * shake * 0.07, sin(time * 3.7) * shake * 0.05, 0);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* a building falls: dust on the ground and smoke above it           */
+
+void smokeBuilding(float x, float z, float height)
+{
+    int i;
+
+    for (i = 0; i < 5; i++)
+	addPuff(x, PLANEY + 0.1, z, 0.035, 0.005, 0.32, 0.75, 35);
+    for (i = 0; i < 6; i++)
+	addPuff(x, PLANEY + 0.3 + i * 0.18, z, 0.008, 0.022, 0.3, 0.2, 90);
+
+    addShake(x, z, 0.5 + 0.4 * (height - PLANEY));
+}
+
+/* a vehicle burns */
+
+void smokeTank(float x, float y, float z, int big)
+{
+    int i;
+
+    for (i = 0; i < (big ? 15 : 3); i++)
+	addPuff(x, y + (big ? randy(0.8) : 0), z, big ? 0.03 : 0.006, 0.02, big ? 0.5 : 0.2, 0.15, 60);
+
+    if (big)
+	addShake(x, z, 1.5);
+}
+
+/* another city is loaded */
+
+void forgetEffects(void)
+{
+    memset(puffs, 0, sizeof(puffs));
+    shake = 0;
+}
+
+/* called at each step of the simulation */
+
+void updateEffects(void)
+{
+    int i;
+
+    for (i = 0; i < MAXPUFFS; i++)
+	if (puffs[i].life > 0)
+	    {
+	    puffs[i].x += puffs[i].xv;
+	    puffs[i].y += puffs[i].yv;
+	    puffs[i].z += puffs[i].zv;
+	    puffs[i].xv *= 0.95;
+	    puffs[i].zv *= 0.95;
+	    puffs[i].size += puffs[i].growth;
+	    puffs[i].age += 1;
+	    if (puffs[i].age >= puffs[i].life)
+		puffs[i].life = 0;
+	    }
+
+    shakeAge += 1;
+    shake -= 1.0 / SHAKETIME;
+    if (shake < 0)
+	shake = 0;
+}
+
+/* each puff is a disc facing the camera, transparent at its edge */
+
+void drawSmoke(float scrollX, float scrollZ, float blend)
+{
+    GLfloat m[16];
+    float x, y, z, size, right, up, back = 1 - blend;
+    int i, j;
+
+    glGetFloatv(GL_MODELVIEW_MATRIX, m);
+
+    glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_LIGHTING_BIT);
+    glEnable(GL_BLEND);
+    glDisable(GL_CULL_FACE);
+    glDepthMask(GL_FALSE);
+    glShadeModel(GL_SMOOTH);
+
+    for (i = 0; i < MAXPUFFS; i++)
+	{
+	if (puffs[i].life == 0)
+	    continue;
+
+	x = puffs[i].x + globalxshift + scrollX - puffs[i].xv * back;
+	y = puffs[i].y - puffs[i].yv * back;
+	z = puffs[i].z + globalzshift + scrollZ - puffs[i].zv * back;
+	if ((fabs(x) > PLANESIZE) || (fabs(z) > PLANESIZE))
+	    continue;
+
+	size = puffs[i].size - puffs[i].growth * back;
+
+	glBegin(GL_TRIANGLE_FAN);
+	glColor4f(puffs[i].grey, puffs[i].grey, puffs[i].grey,
+		  0.85 * (1 - (puffs[i].age - back) / puffs[i].life));
+	glVertex3f(x, y, z);
+	glColor4f(puffs[i].grey, puffs[i].grey, puffs[i].grey, 0);
+	for (j = 0; j <= 10; j++)
+	    {
+	    right = cos(j * TWOPI / 10) * size;
+	    up = sin(j * TWOPI / 10) * size;
+	    glVertex3f(x + m[0] * right + m[1] * up, y + m[4] * right + m[5] * up,
+		       z + m[8] * right + m[9] * up);
+	    }
+	glEnd();
+	}
+
     glPopAttrib();
 }
