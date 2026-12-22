@@ -4172,6 +4172,23 @@ void updateTargets()
 
 
 
+/* a vehicle about to be freed must leave the array of the vehicles on the  */
+/* plane, which is still used by checkForBlock during the same step         */
+
+static void forgetTank(struct tank * ttank)
+{
+    int i;
+
+    for (i = 0; i < numTanksOnPlane; i++)
+	if (allTanks2OnPlane[i] == ttank)
+	    {
+	    numTanksOnPlane--;
+	    allTanks2OnPlane[i] = allTanks2OnPlane[numTanksOnPlane];
+	    allTanksOnPlane[i] = allTanksOnPlane[numTanksOnPlane];
+	    return;
+	    }
+}
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* update all of the explosions                                  */
@@ -4893,6 +4910,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
         doSoundAt(getFreeSource(),EXPLOSION, AL_FALSE,
                   ttank->x, ttank->y, ttank->z);
  #endif
+		forgetTank(killertank);
 		free(killertank); 
 		} 
     }
@@ -4902,6 +4920,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 		killertank = temptank->next;
 		temptank->next = temptank->next->next;
 
+		forgetTank(killertank);
 		free(killertank);  
 
 		}
@@ -5071,6 +5090,7 @@ void updateSlagTanks(struct tank * allSlags)
 	    {
 	    killertank = temptank->next;
 	    temptank->next = temptank->next->next;
+	    forgetTank(killertank);
 	    free(killertank);
 	    }
 	else
