@@ -36,3 +36,7 @@
 {"players", &players},
 {"duo", &duoGame},
 {"winner", &winner},
+{"upenergy", &upgrades[UPENERGY]},
+{"upspeed", &upgrades[UPSPEED]},
+{"uprange", &upgrades[UPRANGE]},
+{"upgauge", &upgrades[UPGAUGE]},

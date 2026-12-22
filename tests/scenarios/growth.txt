@@ -1,0 +1,74 @@
+# Les améliorations se voient sur le corps de chaque monstre, vivant ou mort
+3 press 6
+5 set upenergy 3
+5 set upspeed 3
+5 set uprange 3
+5 set upgauge 3
+6 press left
+6 press x
+23 release left
+23 release x
+23 picture m6
+24 check maxenergy > 170
+25 set energy 0
+63 press 7
+65 set upenergy 3
+65 set upspeed 3
+65 set uprange 3
+65 set upgauge 3
+66 press left
+66 press x
+83 release left
+83 release x
+83 picture m7
+84 check maxenergy > 170
+85 set energy 0
+123 press 8
+125 set upenergy 3
+125 set upspeed 3
+125 set uprange 3
+125 set upgauge 3
+126 press left
+126 press x
+143 release left
+143 release x
+143 picture m8
+144 check maxenergy > 170
+145 set energy 0
+183 press 9
+185 set upenergy 3
+185 set upspeed 3
+185 set uprange 3
+185 set upgauge 3
+186 press left
+186 press x
+203 release left
+203 release x
+203 picture m9
+204 check maxenergy > 170
+205 set energy 0
+243 press 0
+245 set upenergy 3
+245 set upspeed 3
+245 set uprange 3
+245 set upgauge 3
+246 press left
+246 press x
+263 release left
+263 release x
+263 picture m0
+264 check maxenergy > 170
+265 set energy 0
+303 press 5
+305 set upenergy 3
+305 set upspeed 3
+305 set uprange 3
+305 set upgauge 3
+306 press left
+306 press x
+323 release left
+323 release x
+323 picture m5
+324 check maxenergy > 170
+325 set energy 0
+363 end

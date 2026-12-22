@@ -556,11 +556,15 @@ void goToOverView(int eyeball)
 void drawAMonster(float x, struct monsterInfo monster, float z,
 			int isTarget, int view)
     {
+    int grown;
 
     if ((fabs(x) <= PLANESIZE) && (fabs(z) <= PLANESIZE))
 	{
 	glPushMatrix();
 	    glTranslatef(x,  0,  z);
+	    grown = hasUpgrades(&monster, isTarget) && (isTarget || (view != MONSTERVIEW));
+	    if (grown)
+		growMonster();
 	    switch(monster.monster){
 		case GOOGELON:  if (monster.energyRemaining <= 0)
 				    {
@@ -619,6 +623,8 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				
 				break;
 	    }
+	    if (grown)
+		drawGrowth(monster, mainCounter);
 	glPopMatrix();
 	}
     }

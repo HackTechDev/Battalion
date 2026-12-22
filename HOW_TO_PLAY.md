@@ -128,6 +128,8 @@ Après chaque ville, choisissez une amélioration avec `↑` / `↓` et `Entrée
 
 Si vous commencez dans une ville plus lointaine, vous choisissez d'abord les améliorations des villes précédentes. En mode survie, vous en gagnez une chaque fois que la ville est rasée.
 
+Chaque amélioration se voit sur le monstre, qui grandit aussi un peu : des **plaques** dans le dos pour l'énergie, des **ailerons** orange pour la vitesse, des **cornes** pour la portée et des **cristaux** bleus pour la jauge, qui brillent quand elle est pleine. Autour de la Vapeur, ce sont des étincelles des mêmes couleurs. Sa taille ne change rien au combat.
+
 ## Énergie
 
 La barre en haut à gauche va de 0 à 100. Elle est verte, passe au marron sous un tiers et au rouge sous 10.

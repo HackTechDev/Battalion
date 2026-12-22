@@ -114,3 +114,6 @@ tutorial.o: tutorial.c
 
 duo.o: duo.c
 	$(CC) -c duo.c -o duo.o $(CFLAGS)
+
+growth.o: growth.c
+	$(CC) -c growth.c -o growth.o $(CFLAGS)

@@ -935,6 +935,11 @@ int  stillUnhurt(void);
 void winMedal(void);
 int  medalPoints(void);
 
+/* what they change in the look of the monster, see growth.c */
+int  hasUpgrades(struct monsterInfo * m, int isTarget);
+void growMonster(void);
+void drawGrowth(struct monsterInfo m, int counter);
+
 /* improvements of the player's monster, see evolution.c */
 enum upgrade { UPENERGY, UPSPEED, UPRANGE, UPGAUGE, NUMUPGRADES };
 
