@@ -78,7 +78,8 @@ extern GLuint plaintank;
 extern GLuint masertank;  
 extern GLuint launchertank;
 
-extern int difficulty;
+extern int difficulty, startCity;
+extern char ** levelNames;
 
     GLuint strokeBase;
     char textline[80];
@@ -1164,8 +1165,10 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     snprintf(textline, sizeof(textline), "e-%s: %s", str_difficulty,
 	     str_difficulties[difficulty]);
     drawTextAt(-4.4, -3.5, textline);
-    snprintf(textline, sizeof(textline), "r-%s", str_choosekeys);
+    snprintf(textline, sizeof(textline), "v-%s: %s", str_startcity, levelNames[startCity]);
     drawTextAt(-4.4, -4.0, textline);
+    snprintf(textline, sizeof(textline), "r-%s", str_choosekeys);
+    drawTextAt(-4.4, -4.5, textline);
 
 
     /*****************/

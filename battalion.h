@@ -768,7 +768,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" er"
+#define MENUKEYS	" erv"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);

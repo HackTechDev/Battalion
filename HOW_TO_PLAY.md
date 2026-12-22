@@ -9,7 +9,8 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 1. Le jeu démarre en mode démonstration : l'ordinateur joue tout seul.
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
-4. Choisissez votre monstre avec `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
+4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
+5. Choisissez votre monstre avec `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
 ## But du jeu
 

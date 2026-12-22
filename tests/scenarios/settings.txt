@@ -1,9 +1,19 @@
 # Les réglages de settings.d sont repris ; une valeur impossible est ignorée
 3 check detail = 0
 3 check difficulty = 2
+3 check startcity = 2
+3 check reached = 3
 4 press space
 5 press e
+5 press v
 6 check difficulty = 0
+6 check startcity = 3
+7 press v
+7 check startcity = 0
+8 press v
+8 press v
+9 press 6
+12 check level = 2
 40 press d
 41 check detail = 1
 41 end

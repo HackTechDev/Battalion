@@ -91,6 +91,8 @@ int levelEndCount;
 int buildingsToDestroy;   /* number of targets to destroy for accessing next level */
 int currentLevel; /* current level number */
 int maxLevels;    /* number of existing levels */
+int startCity;    /* where the next game starts, chosen by the player */
+int reachedCity;  /* the last city which can be chosen */
 int victory;      /* frames since the last city was destroyed, 0 = not won */
 
 #define CITYENERGY  50     /* energy given back when a city is destroyed */
@@ -2306,9 +2308,14 @@ void setPlayConditions()
     victory = 0;
 
     /*********************************/
-    /* load the first level        */
+    /* load the first level          */
     /*********************************/
-    currentLevel = 0;
+    if (reachedCity >= maxLevels)
+	reachedCity = maxLevels - 1;
+    if (startCity > reachedCity)
+	startCity = reachedCity;
+
+    currentLevel = (mode == PLAYMODE) ? startCity : 0;
     loadLevel(currentLevel);
     
     /*********************************/
@@ -6025,6 +6032,13 @@ void demoKeys(int key)
 			    }
 			break;
 
+	case 'v':	if (showOptions)
+			    {
+			    startCity = (startCity + 1) % (reachedCity + 1);
+			    saveSettings();
+			    }
+			break;
+
 	case 'r':	if (showOptions)
 			    {
 			    showControls = 1;
@@ -6467,6 +6481,11 @@ static void stepGame(void)
                     if (currentLevel < maxLevels-1)
                     {
                         currentLevel +=1;
+                        if ((mode == PLAYMODE) && (currentLevel > reachedCity))
+                        {
+                            reachedCity = currentLevel;
+                            saveSettings();
+                        }
                         loadLevel(currentLevel);
                     }
                     else if (mode == DEMOMODE)
