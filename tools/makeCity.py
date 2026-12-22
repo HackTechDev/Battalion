@@ -31,6 +31,7 @@ def read_help(name, start, end=None):
 
 TREE_HELP = read_help('tree02.data', 'line of all 0s', 'nother possible') + (
     '\n				34  small office building'
+    '\n				35  gas tank'
     '\n				36  medium office building'
     '\n				37  large office building\n')
 ROAD_HELP = 'row of 0s ends the actual data\n\nhorz line	0\nvert line	1\nno line		2\ngrey		3\n'
@@ -130,6 +131,7 @@ def port(seed):
     c.section('')
     for x,z in((-5,4),(14,3),(-15,3)): c.put(x,z,3,13)
     c.trees(45,-18,18,2.3,5.8);c.trees(25,-18,18,10,15)
+    for x,z in((-14.75,-4.7),(-13,-8.6),(14.5,-3.4),(7.5,-6.5)): c.put(x,z,1,35)   # réservoirs de gaz
     c.k=[(x,24,0) for x in(-6,-3,0,3,6)]+[(x,30,7) for x in(-4,0,4)]+[(26,-4,1),(26,0,1),(-26,4,1),(-14,-26,2),(-8,-28,2),(8,-28,2),(14,-26,2),(20,20,4)]
     return c
 
@@ -166,6 +168,7 @@ def metropolis(seed):
     for x,z,h in((-6,-15,14),(-4,-15,8),(-2,-15,8),(0,-15,30),(2,-15,8),(4.5,-15,32),(-15,-3,31),(15,3,31),(15,-3,32),(-15,3,32)): c.put(x,z,1,h)
     for x,z in((-17,-9),(17,-9),(-17,10),(17,10)): c.put(x,z,3,13)
     c.trees(20,-19,-14,-14,14);c.trees(20,14,19,-14,14);c.trees(20,-12,12,13.5,17)
+    for x,z in((-9,-9),(9,-9)): c.put(x,z,1,35)                                     # réservoirs de gaz
     c.k=[(x,26,0) for x in(-8,-4,0,4,8)]+[(x,-26,7) for x in(-6,-2,2,6)]+[(26,z,1) for z in(-6,0,6)]+[(-26,z,1) for z in(-6,0,6)]+[(-20,-24,2),(20,-24,2),(-20,24,2),(20,24,2),(24,14,4),(-24,-14,4),(0,30,3),(-28,0,3),(17,17,5)]
     return c
 
@@ -192,7 +195,7 @@ def random_city(seed):
 
     themes = {
         'tours': (1, 22, 23, 24, 37), 'bureaux': (0, 2, 18, 34, 36, 25), 'maisons': (5, 5, 13),
-        'usines': (4, 11, 12, 30, 8, 9), 'commerces': (6, 7, 10, 28, 29, 34)}
+        'usines': (4, 11, 12, 30, 8, 9, 35), 'commerces': (6, 7, 10, 28, 29, 34)}
     names = ['tours', 'bureaux', 'maisons', 'usines', 'commerces', 'parc']
     for x0, x1 in zip(xs, xs[1:]):
         for z0, z1 in zip(zs, zs[1:]):

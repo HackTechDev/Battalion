@@ -260,6 +260,7 @@ void loadLevel(int level)
     bossState = bossBonus = bossCount = 0;
     forgetPlaces();
     forgetEffects();
+    forgetBlasts();
     loadSky(level);
 
     /* do not blend with the previous city */

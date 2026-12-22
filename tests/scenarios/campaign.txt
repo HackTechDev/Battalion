@@ -18,11 +18,11 @@
 201 raze
 205 killboss
 300 check level = 3
-300 check buildings = 99
+300 check buildings = 103
 301 raze
 305 killboss
 400 check level = 4
-400 check buildings = 136
+400 check buildings = 138
 401 raze
 405 killboss
 500 check victory > 0

@@ -279,6 +279,21 @@ static void run(char * line)
 	    if (t->type == 1)
 		t->intact = 0;
 	}
+    else if (!strcmp(cmd, "build"))	/* build <shape> <x> <z>: a building near the player */
+	{
+	t = (struct tree *) calloc(1, sizeof(struct tree));
+	t->type = 1;
+	t->treeshape = atoi(a);
+	t->x = atof(b);
+	t->z = atof(c);
+	t->y = PLANEY;
+	t->height = buildingHeight(t->type, t->treeshape);
+	t->intact = 1;
+	t->death2 = -1;
+	t->next = treelist->next;
+	treelist->next = t;
+	buildingsToDestroy += 1;
+	}
     else if (!strcmp(cmd, "hit"))	/* hit <shape> <force>: every building of this shape */
 	{
 	for (t = treelist->next; t != NULL; t = t->next)

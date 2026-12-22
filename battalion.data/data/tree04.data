@@ -244,6 +244,8 @@
 3.17	14.91	0	0
 -2.1	16.91	0	1
 1.44	14.49	0	0
+-9	-9	1	35
+9	-9	1	35
 
 0	0	0	0
 
@@ -311,5 +313,6 @@ x	z	type		shape
 				12  inside corner
 				13  complete 1-unit hill
 				34  small office building
+				35  gas tank
 				36  medium office building
 				37  large office building

@@ -137,7 +137,7 @@ int weaponForce(struct monsterInfo * m)
     return(((m == &Googelon) && (powerTime > 0)) ? 3 : 1);
 }
 
-static void hitTank(struct tank * t, int damage)
+void hitTank(struct tank * t, int damage, struct monsterInfo * m)
 {
     int points = 0;
 
@@ -152,7 +152,7 @@ static void hitTank(struct tank * t, int damage)
 			break;
 	case CHH:	points = PARTIALC;
 			break;
-	default:	addScore(t->type, &Googelon);
+	default:	addScore(t->type, m);
 			t->damage = -99;
 			return;
 	}
@@ -160,7 +160,7 @@ static void hitTank(struct tank * t, int damage)
     for (; (damage > 0) && (t->damage > 0); damage--)
 	{
 	t->damage -= 1;
-	addScore(points, &Googelon);
+	addScore(points, m);
 	}
 
     if (t->damage <= 0)
@@ -183,7 +183,7 @@ static void updateWave(void)
 
     for (tank = tanklist->next; tank != NULL; tank = tank->next)
 	if (waveReaches(tank->x, tank->z))
-	    hitTank(tank, WAVEDAMAGE);
+	    hitTank(tank, WAVEDAMAGE, &Googelon);
 
     for (tree = treelist->next; tree != NULL; tree = tree->next)
 	if (tree->intact && ((tree->type == 0) || (tree->type == 1)) &&

@@ -1991,6 +1991,26 @@ void drawBuilding36(float * color)
 /* draw office building with sign                                */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* gas tank: a sphere on four legs, with a red stripe */
+
+void drawBuilding35(int detail)
+    {
+    float sphere[4] = {0, 0.48, 0, 0.32};
+    int i;
+
+    if (detail > 0)
+	drawShadow(0, 0, 0.35, 0.35);
+
+    for (i = 0; i < 4; i++)
+	makercubenobtm((i & 1) ? 0.24 : -0.24, 0.2, (i & 2) ? 0.24 : -0.24, 0.03, 0.2, 0.03, colorgrey2);
+
+    glColor3fv(colorwhite);
+    andysphdraw(sphere, (detail > 1) ? 5 : (detail == 1) ? 4 : 3);
+    makercube(0, 0.48, 0, 0.325, 0.03, 0.05, colorred);
+    makercube(0, 0.48, 0, 0.05, 0.03, 0.325, colorred);
+    makercube(0, 0.82, 0, 0.05, 0.04, 0.05, colorred);
+    }
+
 void drawBuilding37(float * color, int detail)
     {
     static float tv1[2] = {0,1};
@@ -3189,6 +3209,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 			    case 33:    drawBuilding33(allTreesOnPlane[treeCounter].deathCount, detail); /* hero entrance */
 					break;
 			    case 34:    drawBuilding34(colorblue2); /* smallest office building */
+					break;
+			    case GASTANK: drawBuilding35(detail);
 					break;
 			    case 36:    drawBuilding36(colorblue2); /* small office building */
 					break;

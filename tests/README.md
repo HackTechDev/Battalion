@@ -22,6 +22,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `show variable` | L'écrit dans le résultat |
 | `city n` | Charge une ville, la première étant 0 |
 | `raze` | Détruit tous les bâtiments |
+| `build forme x z` | Ajoute un bâtiment |
 | `hit forme force` | Frappe tous les bâtiments de cette forme, comme le joueur |
 | `item type x z` | Pose un bonus : 0 énergie, 1 vitesse, 2 bouclier |
 | `fillpower` | Remplit la jauge de l'attaque spéciale |

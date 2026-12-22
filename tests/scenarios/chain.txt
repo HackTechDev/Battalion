@@ -1,0 +1,20 @@
+# Un réservoir explose, abîme une tour et entraîne une tour de refroidissement
+3 press 6
+4 build 35 1.5 -1
+4 build 4 3 -1
+4 build 1 1.5 -2.9
+4 build 5 5 -1
+6 check buildings = 61
+6 press 2
+60 picture before
+64 hit 35 1
+68 check buildings = 60
+74 picture tank
+# le réservoir puis la tour de refroidissement, mais pas encore ce qui l'entoure
+76 check buildings = 58
+90 picture tower
+# puis la maison, à côté de la tour de refroidissement
+92 check buildings < 58
+94 check score > 200
+94 check energy < 100
+96 end

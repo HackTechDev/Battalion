@@ -5,7 +5,7 @@
 7 press c
 # la jauge est vide : rien ne se passe
 50 check score = 0
-50 check buildings > 134
+50 check buildings > 136
 51 points 99
 51 check power = 8
 52 fillpower
@@ -14,7 +14,7 @@
 54 press c
 55 check power = 0
 70 picture attack
-140 check buildings < 134
+140 check buildings < 136
 140 check score > 100
 140 check power = 0
 141 end

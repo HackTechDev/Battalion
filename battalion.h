@@ -272,6 +272,12 @@
 #define NOTANKONPLANE	    -9999
 
 /**********************/
+/* shape of a building */
+/**********************/
+
+#define GASTANK		    35
+
+/**********************/
 /* modes              */
 /**********************/
 
@@ -816,6 +822,8 @@ void forgetPlaces(void);
 int  buildingStrength(int shape);
 void hitTree(struct tree * t, struct monsterInfo * m, int force);
 void updateCity(void);
+void forgetBlasts(void);
+void hitTank(struct tank * t, int damage, struct monsterInfo * m);
 int  weaponForce(struct monsterInfo * m);
 
 
@@ -1112,6 +1120,7 @@ void drawBuilding26(int, int);
 void drawBuilding29(int,int);
 void drawBuilding33(int, int);
 void drawBuilding34(float *);
+void drawBuilding35(int);
 void drawBuilding36(float *);
 void drawBuilding37(float *, int);
 

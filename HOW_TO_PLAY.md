@@ -22,11 +22,12 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | Kasperville | 57 | Jour |
 | Andyville | 95 | Coucher de soleil |
 | Garden-City | 63 | Pluie |
-| Port-Vapeur | 99 | Neige |
-| Monstropolis | 136 | Nuit |
+| Port-Vapeur | 103 | Neige |
+| Monstropolis | 138 | Nuit |
 
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
 - Une maison tombe du premier coup, un petit immeuble au deuxième et une tour au troisième. Un bâtiment touché noircit, penche et brûle. Les attaques spéciales détruisent tout d'un coup.
+- Les réservoirs de gaz (boules blanches), les usines et les tours de refroidissement explosent en tombant. L'explosion touche les bâtiments, les véhicules et les monstres voisins, et peut en déclencher d'autres. Elle vous coûte 4 d'énergie si vous êtes trop près.
 - Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.
 - La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 2500 pour la cinquième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
