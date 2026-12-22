@@ -739,7 +739,7 @@ void doDrawing (int);
 struct monsterInfo autopilot(float, float, struct monsterInfo);
 
 void reshape( int, int);
-static void doDisplay(void);
+void doDisplay(void);
 void id(void);
 
 void showCommands(char *);

@@ -60,3 +60,24 @@ powers.o: powers.c
 
 effects.o: effects.c
 	$(CC) -c effects.c -o effects.o $(CFLAGS)
+
+view.o: view.c
+	$(CC) -c view.c -o view.o $(CFLAGS)
+
+level.o: level.c
+	$(CC) -c level.c -o level.o $(CFLAGS)
+
+scores.o: scores.c
+	$(CC) -c scores.c -o scores.o $(CFLAGS)
+
+tanks.o: tanks.c
+	$(CC) -c tanks.c -o tanks.o $(CFLAGS)
+
+world.o: world.c
+	$(CC) -c world.c -o world.o $(CFLAGS)
+
+monsters.o: monsters.c
+	$(CC) -c monsters.c -o monsters.o $(CFLAGS)
+
+keys.o: keys.c
+	$(CC) -c keys.c -o keys.o $(CFLAGS)

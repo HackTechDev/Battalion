@@ -43,6 +43,8 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 ## Architecture
 
+**Source files**: the state of the game is made of globals, defined in `main.c` and declared in `game.h`, which every file that plays the game includes. `main.c` starts the program and runs the main loop; `level.c` loads cities and starts games (difficulty, waves, boss); `world.c` runs one step (`doUpdate()`), projectiles, explosions and scenery; `tanks.c` the vehicles; `monsters.c` the computer's monsters; `scores.c`, `keys.c` and `view.c` (camera, interpolation, `doDrawing()`) the rest.
+
 **Main loop (`main.c`)**: `id()`, the GLUT idle callback, runs `stepGame()` every 40 ms (`STEPTIME`) and draws with `doDisplay()` as often as the display allows. A step applies `keycontrol` (bitmask of held keys, set and cleared by the key callbacks), runs `autopilot()` for computer monsters, then `doUpdate()`. Speeds and timers are expressed in steps, so never change game state in drawing code.
 
 **Interpolation**: `doDisplay()` calls `blendStep()`, which temporarily moves entities and view angles between the previous and the current step, then `restoreStep()`. `rememberStep()` saves the previous step. An entity created elsewhere must call `setMotion()`, and anything that teleports the world (new level, new game) must call `rememberStep()`. Counters such as `moveCount` are not interpolated.
@@ -51,17 +53,17 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 **Coordinates**: the player's monster (`Googelon`, whichever type is chosen) always stays at the origin and the world scrolls around it (`globalxshift` / `globalzshift`). Rival monsters are in the `targets` list. Monster and view angles are in tenths of a degree (0-3600); use `BIG_DEG_TO_RAD`.
 
-**State**: almost entirely globals at the top of `main.c`, accessed elsewhere through `extern`. Entities are linked lists with a dummy head node (`tanklist`, `slaglist` for wrecks, `treelist`, `projectFlight`, `projectboom`, `targets`), so iterate from `->next`. Each frame, nearby or active entities are copied into fixed-size arrays (`allTanksOnPlane`, `allTreesOnPlane`) for drawing and collisions.
+**State**: almost entirely globals at the top of `main.c`, declared in `game.h`. Entities are linked lists with a dummy head node (`tanklist`, `slaglist` for wrecks, `treelist`, `projectFlight`, `projectboom`, `targets`), so iterate from `->next`. Each frame, nearby or active entities are copied into fixed-size arrays (`allTanksOnPlane`, `allTreesOnPlane`) for drawing and collisions.
 
 **"Tree" means any scenery**: `struct tree` covers trees, buildings, lakes and hills, distinguished by `type` and `treeshape`.
 
-**Update code is split**: despite its name, `update.c` only holds beam/gun handling, monster parameters and helpers. Tanks, projectiles, explosions, trees and targets are updated in `main.c`.
+**Update code is split**: despite its name, `update.c` only holds beam/gun handling, monster parameters and helpers. Tanks, projectiles, explosions, trees and targets are updated in `tanks.c`, `world.c` and `monsters.c`.
 
 **Rendering layers**: `gprim.c` (primitives) → `objects.c` (`make*()` functions returning display lists) → `graphics.c` (`makeObjects()` builds all the lists and loads textures once at startup; `draw*()` functions use them). `text.c` draws the HUD, menus and scores with the stroke font in `font.c`. Many objects have several variants by level of detail (`lod`, from -1 to 2).
 
 Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, and the level files.
 
-Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `main.c` (drawing, weapons of the player and of the rivals, autopilot, scores, key), and the menus, scores and summary in `text.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
+Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, and the menus, scores and summary in `text.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
 **Campaign and survival**: `survival` and `startCity` are the choices of the menu, `survivalGame` is the mode of the current game. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
 

@@ -65,4 +65,4 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **31. Générateur de villes** : ajouter au dépôt le script qui a créé Port-Vapeur et Monstropolis.
 - [ ] **32. Installation facile** : paquet `.deb` ou AppImage. La licence demande l'accord de l'auteur pour distribuer une version modifiée.
 - [ ] **49. Sauvegarde de la partie** : reprendre une campagne avec son score et son énergie.
-- [ ] **50. Découper `main.c`** : il dépasse 6 000 lignes.
+- [x] **50. Découper `main.c`** : il dépasse 6 000 lignes.
