@@ -16,6 +16,8 @@ La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Gar
 | ![Arachna au centre de sa toile](captures/toile.jpg)<br>La toile d'Arachna immobilise les véhicules | ![Googelon face au héros géant](captures/boss.jpg)<br>Chaque ville a son boss |
 | ![Googelon et Flutter dans la même ville](captures/deux-joueurs.jpg)<br>À deux sur le même clavier | |
 
+Le jeu existe en deux versions : pour ordinateur, ci-dessous, et [pour le navigateur](#version-web), encore sans le son.
+
 ## Installation
 
 Sous Ubuntu ou Debian :
@@ -58,11 +60,62 @@ Depuis la racine du dépôt :
 ./battalion -f 1024x768:32    # plein écran
 ```
 
+## Version web
+
+Le jeu se compile aussi pour le navigateur, avec [Emscripten](https://emscripten.org) et [gl4es](https://github.com/ptitSeb/gl4es).
+
+### Installer les outils
+
+Une seule fois, dans un dossier à part (environ 2 Go) :
+
+```sh
+sudo apt install git cmake make python3
+mkdir -p ~/battalion-web && cd ~/battalion-web
+
+git clone --depth 1 https://github.com/emscripten-core/emsdk.git
+./emsdk/emsdk install latest
+./emsdk/emsdk activate latest
+source emsdk/emsdk_env.sh
+
+git clone --depth 1 https://github.com/ptitSeb/gl4es.git
+cd gl4es
+emcmake cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DNOX11=ON -DNOEGL=ON -DSTATICLIB=ON
+cmake --build build -j4
+```
+
+[INSTALL_WEB.md](INSTALL_WEB.md) détaille ces étapes, avec un programme d'essai et les problèmes courants.
+
+### Compiler
+
+Depuis la racine du dépôt :
+
+```sh
+source ~/battalion-web/emsdk/emsdk_env.sh    # dans chaque nouveau terminal
+make web
+```
+
+Le résultat est dans `web/`. `make` répond « Rien à faire » quand il est déjà à jour ; `make webclean` l'efface. Si gl4es est ailleurs, ajoutez `GL4ES=/chemin/vers/gl4es`.
+
+### Jouer
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Ouvrez <http://127.0.0.1:8000/>, et non le fichier `web/index.html` directement. `Ctrl+C` arrête le serveur.
+
+Le menu et les commandes sont ceux de la section suivante, avec ces différences :
+
+- il n'y a ni son, ni musique, ni manette ;
+- les scores, les réglages, la campagne et votre ville sont perdus quand la page est fermée ou rechargée ;
+- `Échap` ne quitte pas le jeu : fermez l'onglet ;
+- `F11` met le navigateur en plein écran.
+
+La licence interdit de mettre cette version en ligne sans l'accord de l'auteur : voir [Licence](#licence).
+
 ## Comment jouer
 
 Le guide complet (monstres, ennemis, score, conseils) se trouve dans [HOW_TO_PLAY.md](HOW_TO_PLAY.md).
-
-Pour jouer dans le navigateur, voyez [INSTALL_WEB.md](INSTALL_WEB.md).
 
 Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le menu, puis choisissez votre monstre :
 
@@ -98,7 +151,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `D` | Changer le niveau de détail |
 | `S` / `M` | Activer ou couper le son / la musique |
 | `P` | Pause |
-| `Échap` | Quitter |
+| `Échap` | Quitter (sauf dans la version web) |
 
 ## Configuration
 
