@@ -1,3 +1,4 @@
 *.o
 /battalion
 *.exe
+/battalion_hiscore
