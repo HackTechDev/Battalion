@@ -236,6 +236,10 @@ void setVolumes()
 /* adds a sound */
 int doSound(ALuint nsource, int nbuffer, ALboolean loop)
 {
+#ifdef __EMSCRIPTEN__
+    if (!soundReady())
+	return -1;
+#endif
     if(soundOn != 0 && maxSources > 0)
     {
         alSourceStop(nsource);
@@ -251,6 +255,11 @@ int doSoundAt(ALuint nsource, int nbuffer, ALboolean loop,
               float x, float y, float z)
 {
     ALfloat position[3];
+
+#ifdef __EMSCRIPTEN__
+    if (!soundReady())
+	return -1;
+#endif
     if(soundOn != 0 && maxSources > 0)
     {
         position[0] = x;

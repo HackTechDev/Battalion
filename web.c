@@ -46,6 +46,22 @@ static EM_BOOL hiddenOrShown(int type, const EmscriptenVisibilityChangeEvent * e
 {
     if (event->hidden)
 	saveStats();
+
+    /* the game stops when it is hidden, so must the music */
+    EM_ASM({
+	var sound = AL.currentCtx && AL.currentCtx.audioCtx;
+
+	if (sound && $0 && (sound.state == 'running'))
+	    {
+	    AL.heldByPage = true;
+	    sound.suspend();
+	    }
+	else if (sound && !$0 && AL.heldByPage)
+	    {
+	    AL.heldByPage = false;
+	    sound.resume();
+	    }
+    }, event->hidden);
     return(EM_FALSE);
 }
 
@@ -122,6 +138,112 @@ void glutJoystickFunc(void (* function)(unsigned int, int, int, int), int interv
 
 void glutIgnoreKeyRepeat(int ignore)
 {
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* ALUT: the sound itself is played by the OpenAL of Emscripten     */
+
+void alutInit(int * argc, char ** argv)
+{
+    ALCdevice * device = alcOpenDevice(NULL);
+
+    if (device == NULL)
+	return;
+    alcMakeContextCurrent(alcCreateContext(device, NULL));
+
+    /* several loud sounds together would crackle: this OpenAL has no limiter */
+    EM_ASM({
+	var context = AL.currentCtx;
+	var limiter;
+
+	if (!context)
+	    return;
+	limiter = context.audioCtx.createDynamicsCompressor();
+	limiter.threshold.value = -12;
+	limiter.knee.value = 6;
+	limiter.ratio.value = 20;
+	limiter.attack.value = 0.002;
+	limiter.release.value = 0.2;
+	context.gain.disconnect();
+	context.gain.connect(limiter);
+	limiter.connect(context.audioCtx.destination);
+    });
+}
+
+void alutExit(void)
+{
+    ALCcontext * context = alcGetCurrentContext();
+    ALCdevice * device;
+
+    if (context == NULL)
+	return;
+    device = alcGetContextsDevice(context);
+    alcMakeContextCurrent(NULL);
+    alcDestroyContext(context);
+    alcCloseDevice(device);
+}
+
+int soundReady(void)
+{
+    return(EM_ASM_INT({ return AL.currentCtx && (AL.currentCtx.audioCtx.state == 'running') ? 1 : 0; }));
+}
+
+static unsigned int littleEndian(const unsigned char * p, int size)
+{
+    unsigned int value = 0;
+
+    while (size-- > 0)
+	value = (value << 8) | p[size];
+    return(value);
+}
+
+/* PCM only; *data is not changed if the file cannot be read */
+
+void alutLoadWAVFile(const char * path, ALenum * format, void ** data, ALsizei * size, ALsizei * freq, ALboolean * loop)
+{
+    FILE * f = fopen(path, "rb");
+    unsigned char head[16];
+    unsigned int length;
+    int channels = 0, bits = 0;
+    void * samples;
+
+    *loop = AL_FALSE;
+    if (f == NULL)
+	return;
+    if ((fread(head, 1, 12, f) == 12) && !memcmp(head, "RIFF", 4) && !memcmp(head + 8, "WAVE", 4))
+	while (fread(head, 1, 8, f) == 8)
+	    {
+	    length = littleEndian(head + 4, 4);
+	    if (!memcmp(head, "fmt ", 4) && (length >= 16))
+		{
+		if ((fread(head, 1, 16, f) != 16) || (littleEndian(head, 2) != 1))
+		    break;
+		channels = littleEndian(head + 2, 2);
+		*freq = littleEndian(head + 4, 4);
+		bits = littleEndian(head + 14, 2);
+		length -= 16;
+		}
+	    else if (!memcmp(head, "data", 4))
+		{
+		if ((channels < 1) || (channels > 2) || ((bits != 8) && (bits != 16)) ||
+		    ((samples = malloc(length)) == NULL))
+		    break;
+		*size = fread(samples, 1, length, f);
+		*size -= *size % (channels * bits / 8);
+		*format = (channels == 1) ? ((bits == 8) ? AL_FORMAT_MONO8 : AL_FORMAT_MONO16) :
+					    ((bits == 8) ? AL_FORMAT_STEREO8 : AL_FORMAT_STEREO16);
+		*data = samples;
+		break;
+		}
+	    /* the parts always have an even size */
+	    fseek(f, length + (length & 1), SEEK_CUR);
+	    }
+    fclose(f);
+}
+
+void alutUnloadWAV(ALenum format, void * data, ALsizei size, ALsizei freq)
+{
+    free(data);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
