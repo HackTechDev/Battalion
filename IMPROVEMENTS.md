@@ -14,7 +14,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **5. Récupération entre les villes** : rendre de l'énergie et donner un bonus de points.
 - [x] **6. Compteur de bâtiments restants** : l'afficher pendant la partie, et plus seulement en mode `DEBUG`.
 - [x] **7. Niveaux de difficulté** : jouer sur la fréquence, la cadence de tir et la précision des ennemis.
-- [ ] **8. Points pour les monstres rivaux** : les combattre ne rapporte rien.
+- [x] **8. Points pour les monstres rivaux** : les combattre ne rapporte rien.
 - [ ] **9. Souris et manette** : l'ancien code de la souris est encore là, en commentaire.
 
 ## Contenu

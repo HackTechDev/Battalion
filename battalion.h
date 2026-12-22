@@ -367,6 +367,7 @@
 
 #define BUILDING    99
 #define MONSTER     75
+#define DEADMONSTER 76
 
 /**********************/
 /* projectiles        */
@@ -474,6 +475,7 @@ struct monsterInfo
 	int monsterGo;		    /* is the monster going forward? */
 	int monsterBack;	    /* is the monster going backward? */
 	int monsterMoving;	    /* is the monster moving? */
+	int hitByPlayer;	    /* has the player hit this rival? */
 #ifdef SOUND
     ALuint source;
 #endif

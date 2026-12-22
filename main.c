@@ -2248,6 +2248,10 @@ void addScore(int tank, struct monsterInfo * m)
 	case MONSTER:	if (m!= NULL)
 			    m->monsterScore += 1;
 			break;
+
+	case DEADMONSTER: if (m!= NULL)
+			    m->monsterScore += 200;
+			break;
 			
 	default:	showError("Bogus Score! (addScore)");
 			break;
@@ -3135,11 +3139,12 @@ void updateProjectiles()
 			    {
 			    temptarget->monster.energyRemaining -= BLASTPOINTS;
 			    monsterHit = 1;
-	
-    /*
-			    if (pproj->mine != NULL)
-				pproj->mine->monsterScore += 1;
-    */
+
+			    if (pproj->mine == &Googelon)
+				{
+				Googelon.monsterScore += BLASTPOINTS;
+				temptarget->monster.hitByPlayer = 1;
+				}
 			    }
 			}
 		}
@@ -3902,6 +3907,10 @@ void updateTargets()
 	else
 	    {
 	    updateDeadMonster(temptarget->x, temptarget->z, &thaMonster);
+
+	    /* it has just died: reward the player who fought it */
+	    if ((thaMonster.deadCount == 1) && thaMonster.hitByPlayer)
+		addScore(DEADMONSTER, &Googelon);
 	    }
       
 	if (thaMonster.monsterMoving)

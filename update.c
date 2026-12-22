@@ -118,6 +118,7 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
     Googelon.monsterIsDead	= 0;
     Googelon.deadCount		= 0;
     Googelon.timeDead		= 0;
+    Googelon.hitByPlayer	= 0;
 
     Googelon.energyRemaining	= MAXLIFE;
 
@@ -486,7 +487,11 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     
 	    if (itsDead)
 		{
-/* 		addScore(MONSTER, m); */
+		if ((m == g) && (temptarget->monster.energyRemaining > 0))
+		    {
+		    addScore(MONSTER, m);
+		    temptarget->monster.hitByPlayer = 1;
+		    }
 		temptarget->monster.energyRemaining -= 1;
 		}
 		
