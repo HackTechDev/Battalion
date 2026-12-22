@@ -11,7 +11,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 
 ## Jouabilité
 
-- [ ] **5. Récupération entre les villes** : rendre de l'énergie et donner un bonus de points.
+- [x] **5. Récupération entre les villes** : rendre de l'énergie et donner un bonus de points.
 - [ ] **6. Compteur de bâtiments restants** : l'afficher pendant la partie, et plus seulement en mode `DEBUG`.
 - [ ] **7. Niveaux de difficulté** : jouer sur la fréquence, la cadence de tir et la précision des ennemis.
 - [ ] **8. Points pour les monstres rivaux** : les combattre ne rapporte rien.

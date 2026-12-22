@@ -88,6 +88,9 @@ int currentLevel; /* current level number */
 int maxLevels;    /* number of existing levels */
 int victory;      /* frames since the last city was destroyed, 0 = not won */
 
+#define CITYENERGY  50     /* energy given back when a city is destroyed */
+#define CITYBONUS(level) (500 * ((level) + 1))
+
 #define VICTORYTIME 1500   /* frames before going back to the demo */
 char** levelNames;
 
@@ -1848,9 +1851,11 @@ textLineWidth = 1.01;
         }
         else
 
-            if(levelStartCount > 0)
+            if(levelEndCount > 0)
+                showCityDestroyed(levelNames[currentLevel], CITYBONUS(currentLevel), lod);
+            else if(levelStartCount > 0)
             {
-                showCityName(levelNames[currentLevel], lod);
+                showMessage(levelNames[currentLevel], NULL, lod);
                 levelStartCount -=1;
             }
 	
@@ -6305,6 +6310,15 @@ void id()
               levelEndCount == 0)
           {
              levelEndCount = 80;
+
+             if (mode == PLAYMODE)
+             {
+                 Googelon.monsterScore += CITYBONUS(currentLevel);
+                 Googelon.energyRemaining += CITYENERGY;
+                 if (Googelon.energyRemaining > MAXLIFE)
+                     Googelon.energyRemaining = MAXLIFE;
+             }
+
 #ifdef SOUND
              playMusic(SUCCESS_MUSIC, AL_FALSE);
 #endif

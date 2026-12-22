@@ -88,6 +88,8 @@ static char str_nothing[] = "...nada";
 static char str_monstersdestroyed[] = "los monstruos destruyeron"; 
 
 static char str_victory[] = "Victoria!  Puntos:";
+static char str_citydestroyed[] = "destruida!";
+static char str_bonus[] = "Bonus:";
 
 #else
 
@@ -168,6 +170,8 @@ static char str_nothing[] = "...nothing";
 static char str_monstersdestroyed[] = "Monsters destroyed";
 
 static char str_victory[] = "Victory!  Score:";
+static char str_citydestroyed[] = "destroyed!";
+static char str_bonus[] = "Bonus:";
 #endif
 
 

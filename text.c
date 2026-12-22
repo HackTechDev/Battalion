@@ -87,6 +87,10 @@ extern GLuint launchertank;
     GLuint strokeBase;
     char textline[80];
 
+#define CHARWIDTH 0.27		/* a character of the stroke font */
+#define BOXDEPTH  7.1		/* the boxes are drawn in front of the text... */
+#define BOXSCALE  (1.9/9.0)	/* ...the eye being at a distance of 9 */
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void initFonts(void)
@@ -556,80 +560,71 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
     
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-void showCityName(char* name, int detail)
+/* draw one or two centered lines of text in a box; line2 may be NULL */
+
+void showMessage(char * line1, char * line2, int detail)
 {
+    char * lines[2];
+    float width, height;
+    int i, count, longest;
 
-    GLfloat lineWidthNow;
+    lines[0] = line1;
+    lines[1] = line2;
+    count = (line2 != NULL) ? 2 : 1;
 
-    static    float nameBox[4][3] = {
-	-0.6,  0.4, 7.1,
-	-0.6, -0.4, 7.1,
-	 0.6, -0.4, 7.1, 
-	 0.6,  0.4, 7.1};
+    longest = strlen(line1);
+    if ((line2 != NULL) && ((int) strlen(line2) > longest))
+	longest = strlen(line2);
 
-glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    /* the box is nearer than the text: it needs smaller coordinates */
+    width  = (longest * CHARWIDTH * 0.5 + 0.7) * BOXSCALE;
+    height = (count * 0.4 + 0.5) * BOXSCALE;
 
-        	
-    /*************************************/
-    /* draw transparent brown background  */
-    /*************************************/
+    glPushAttrib(GL_DEPTH_BUFFER_BIT | GL_POLYGON_BIT);
+
+    glDisable(GL_DEPTH_TEST);
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
     glColor4fv(colorbrown);
 
-    glDisable(GL_DEPTH_TEST);
-
-    if (detail == -1)
-	{
-	glBegin(GL_QUADS);
-	    glVertex3fv(nameBox[0]);
-	    glVertex3fv(nameBox[1]);
-	    glVertex3fv(nameBox[2]);
-	    glVertex3fv(nameBox[3]);
-	glEnd();		
- 	}
-    else  if (detail == 0)
-	{
-
-	glBegin(GL_QUADS);
-	    glVertex3fv(nameBox[0]);
-	    glVertex3fv(nameBox[1]);
-	    glVertex3fv(nameBox[2]);
-	    glVertex3fv(nameBox[3]);
-	glEnd();		
- 	}
-    else
-
-	{
+    if (detail > 0)
 	glEnable(GL_BLEND);
-	
-	glBegin(GL_QUADS);
-	    glVertex3fv(nameBox[0]);
-	    glVertex3fv(nameBox[1]);
-	    glVertex3fv(nameBox[2]);
-	    glVertex3fv(nameBox[3]);
-	glEnd();		
-     
-	glDisable(GL_BLEND);
+
+    glBegin(GL_QUADS);
+	glVertex3f(-width,  height, BOXDEPTH);
+	glVertex3f(-width, -height, BOXDEPTH);
+	glVertex3f( width, -height, BOXDEPTH);
+	glVertex3f( width,  height, BOXDEPTH);
+    glEnd();
+
+    glDisable(GL_BLEND);
+
+    glColor3fv(colorwhite);
+
+    for (i=0; i<count; i++)
+	{
+	glPushMatrix();
+	    glTranslatef(strlen(lines[i]) * CHARWIDTH * -0.5,
+			 (count - 1) * 0.4 - i * 0.8 - 0.18,  0);
+	    DrawStr(strokeBase, lines[i]);
+	glPopMatrix();
 	}
 
-    /*************/
-    /* draw text */
-    /*************/
-
-    glColor3fv(colorwhite); 
-
-   glDisable(GL_DEPTH_TEST);
-
-    glPushMatrix();
-	glTranslatef(-1.2,  0,  0);
-	DrawStr(strokeBase, name);
-    glPopMatrix();
-
-
-
     glPopAttrib();
-    }
-    
+}
+
+/* the city has just been destroyed */
+
+void showCityDestroyed(char * name, int bonus, int detail)
+{
+    char line1[80], line2[40];
+
+    snprintf(line1, sizeof(line1), "%s %s", name, str_citydestroyed);
+    snprintf(line2, sizeof(line2), "%s +%d", str_bonus, bonus);
+
+    showMessage(line1, line2, detail);
+}
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw list of views/options/controls)                          */

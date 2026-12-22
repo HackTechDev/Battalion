@@ -903,7 +903,8 @@ void showText(struct targetInfo *, float,  int,  long, int, int);
 void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
-void showCityName(char *, int);
+void showMessage(char *, char *, int);
+void showCityDestroyed(char *, int, int);
 
 void doOptions(struct monsterInfo, long, int, int, float, int);
 void doSummary(int,  int, long, int,
