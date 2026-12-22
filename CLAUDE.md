@@ -10,9 +10,8 @@ License (`README.txt`): non-commercial redistribution only, and modified version
 
 ## Branches
 
-- `dev` starts from the original 2004 import (`993bf53`), with OpenAL sound enabled in the Makefile.
-- `master` has one more commit, "Remove sound": the `#ifdef SOUND` blocks are deleted from `main.c` for the most part, and OpenAL is commented out in the Makefile.
-- `master` lacks the fixes made on `dev`: there, build with `make CC="gcc -std=gnu89 -D_GNU_SOURCE"`, and `loadLevel()` still overflows `szLevelNumber[4]` (aborts with "stack smashing detected").
+- `master` is the branch to work on.
+- `dev` was merged into it on 2026-12-22, with the sound: "Remove sound" (`906d1c8`) is still in the history of `master`, but no longer has any effect.
 
 ## Build and run
 
