@@ -313,7 +313,9 @@ void processNormalKey(unsigned char key, int x, int y)
 {
     if (showTrophies)
 	{
-	if ((key == 27) || (key == 13) || (key == 'a'))
+	if ((trophiesPage() == PAGECOLORS) && ((key == 13) || (key == ' ')))
+	    takeColor();
+	else if ((key == 27) || (key == 13) || (key == 'a'))
 	    showTrophies = 0;
 	return;
 	}

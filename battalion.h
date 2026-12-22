@@ -887,7 +887,7 @@ enum statistic { STATGAMES, STATTIME, STATBUILDINGS, STATVEHICLES, STATTRAINS, S
 enum achievement { ACH100BUILDINGS, ACH1000BUILDINGS, ACHVEHICLES, ACHTRAIN, ACHBOSSES, ACHWEAK,
 		   ACHRIVALS, ACHDUEL, ACHCOMBO, ACHRAGE, ACHCLIMB, ACHGOLD, ACHROAD, ACHWAVES,
 		   ACHDEFENSE, ACHSCORE, ACHMONSTERS, NUMACHIEVEMENTS };
-enum trophypage { PAGESTATS, PAGEACHIEVEMENTS, NUMPAGES };
+enum trophypage { PAGESTATS, PAGEACHIEVEMENTS, PAGECOLORS, NUMPAGES };
 extern char statsFullPath[MAXPATH];
 extern int showTrophies, achievements;
 void  loadStats(void);
@@ -906,6 +906,19 @@ int   trophiesPage(void);
 char * monsterName(int monster);
 void  showTrophiesScreen(void);
 void  showTitle(float y, char * line);
+
+/* the colors of the player's monster, see colors.c */
+#define NUMCOLORS 9
+extern int monsterColor;
+int   colorWon(int which);
+int   currentColor(void);
+void  beginColor(int which);
+void  endColor(void);
+void  openColors(void);
+void  moveColor(int change);
+void  takeColor(void);
+void  clickColor(float y);
+void  showColors(void);
 
 /* the news between two cities, see tv.c */
 extern int newsOnAir;

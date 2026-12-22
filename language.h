@@ -196,6 +196,27 @@
     TEXT(tv_ticker3, "Cultura: el museo ahora est\341 al aire libre *** Se busca gato, color gris polvo", "Culture: le mus\351e est d\351sormais en plein air *** Perdu chat, couleur gris poussi\350re", "Arts: the museum is now open-air *** Lost: one cat, dusty grey") \
     TEXT(tv_live, "EN DIRECTO", "EN DIRECT", "LIVE") \
     TEXT(tv_help, "Intro: continuar", "Entr\351e: continuer", "Enter: go on") \
+    TEXT(colorspage, "Colores", "Couleurs", "Colours") \
+    TEXT(colorshelp, "Intro: elegir  Flechas  Esc: volver", "Entr\351e: choisir  Fl\350ches  Echap: retour", "Enter: choose  Arrows  Esc: back") \
+    TEXT(colorwon, "ganado", "gagn\351e", "won") \
+    TEXT(color_original, "Original", "Origine", "Original") \
+    TEXT(color_original2, "-", "-", "-") \
+    TEXT(color_silver, "Plata", "Argent", "Silver") \
+    TEXT(color_silver2, "1 medalla de plata", "1 m\351daille d'argent", "1 silver medal") \
+    TEXT(color_gold, "Oro", "Or", "Gold") \
+    TEXT(color_gold2, "2 medallas de oro", "2 m\351dailles d'or", "2 gold medals") \
+    TEXT(color_jade, "Jade", "Jade", "Jade") \
+    TEXT(color_jade2, "1 desaf\355o", "1 d\351fi", "1 challenge") \
+    TEXT(color_lava, "Lava", "Lave", "Lava") \
+    TEXT(color_lava2, "3 desaf\355os", "3 d\351fis", "3 challenges") \
+    TEXT(color_night, "Noche", "Nuit", "Night") \
+    TEXT(color_night2, "5 medallas", "5 m\351dailles", "5 medals") \
+    TEXT(color_ice, "Hielo", "Glace", "Ice") \
+    TEXT(color_ice2, "Arrasar Base-Polaire", "Raser Base-Polaire", "Raze Base-Polaire") \
+    TEXT(color_rainbow, "Arco iris", "Arc-en-ciel", "Rainbow") \
+    TEXT(color_rainbow2, "Todos los desaf\355os", "Tous les d\351fis", "All challenges") \
+    TEXT(color_diamond, "Diamante", "Diamant", "Diamond") \
+    TEXT(color_diamond2, "8 medallas de oro", "8 m\351dailles d'or", "8 gold medals") \
     TEXT(choosefoe, "Contra qu\351 monstruo?", "Contre quel monstre ?", "Against which monster?") \
     TEXT(defendrule, "Salva 3 edificios de 4", "Sauvez 3 b\342timents sur 4", "Save 3 buildings out of 4") \
     TEXT(turret, "Torreta", "Tourelle", "Turret") \

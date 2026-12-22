@@ -223,6 +223,23 @@ Dans le menu, `A` montre ce que vous avez fait depuis votre première partie : b
 
 Les parties du mode défense ne comptent pas dans les statistiques, puisque l'ordinateur y dirige le monstre ; sauver une ville y donne tout de même un succès.
 
+### Couleurs à débloquer
+
+La troisième page de cet écran donne une couleur à votre monstre. Les flèches haut et bas la choisissent, `Entrée` la prend ; un clic fait les deux.
+
+| Couleur | Comment la gagner |
+|---|---|
+| Argent | 1 médaille d'argent |
+| Or | 2 médailles d'or |
+| Jade | 1 défi |
+| Lave | 3 défis |
+| Nuit | 5 médailles, quel que soit leur métal |
+| Glace | Raser Base-Polaire |
+| Arc-en-ciel | Tous les défis |
+| Diamant | 8 médailles d'or |
+
+Elle ne change rien aux forces du monstre, et les autres monstres gardent leurs couleurs.
+
 ## Évolution du monstre
 
 Après chaque ville, choisissez une amélioration avec `↑` / `↓` et `Entrée`, ou avec les touches `1` à `4`. Chacune a trois niveaux :

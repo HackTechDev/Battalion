@@ -234,7 +234,14 @@ void openTrophies(void)
 void trophiesKey(int key)
 {
     if ((key == GLUT_KEY_LEFT) || (key == GLUT_KEY_RIGHT))
-	page = (page + 1) % NUMPAGES;
+	{
+	page = (page + ((key == GLUT_KEY_LEFT) ? NUMPAGES - 1 : 1)) % NUMPAGES;
+	openColors();
+	}
+    else if ((page == PAGECOLORS) && (key == GLUT_KEY_UP))
+	moveColor(-1);
+    else if ((page == PAGECOLORS) && (key == GLUT_KEY_DOWN))
+	moveColor(1);
 }
 
 int trophiesPage(void)
@@ -318,14 +325,16 @@ void showTrophiesScreen(void)
     if (page == PAGEACHIEVEMENTS)
 	snprintf(line, sizeof(line), "%s: %d/%d", T(achievementspage), won, NUMACHIEVEMENTS);
     else
-	snprintf(line, sizeof(line), "%s", T(statspage));
+	snprintf(line, sizeof(line), "%s", (page == PAGECOLORS) ? T(colorspage) : T(statspage));
     glColor3f(1, 1, 1);
     showTitle(2.3, line);
     if (page == PAGEACHIEVEMENTS)
 	showAchievements();
+    else if (page == PAGECOLORS)
+	showColors();
     else
 	showStats();
     glColor3f(1, 1, 1);
-    showTitle(-4.35, T(trophieshelp));
+    showTitle(-4.35, (page == PAGECOLORS) ? T(colorshelp) : T(trophieshelp));
     glPopAttrib();
 }

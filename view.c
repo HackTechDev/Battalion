@@ -575,6 +575,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 	    grown = hasUpgrades(&monster, isTarget) && (isTarget || (view != MONSTERVIEW));
 	    if (grown)
 		growMonster();
+	    beginColor(isTarget ? 0 : currentColor());
 	    switch(monster.monster){
 		case GOOGELON:  if (monster.energyRemaining <= 0)
 				    {
@@ -639,6 +640,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				
 				break;
 	    }
+	    endColor();
 	    if (grown)
 		drawGrowth(monster, mainCounter);
 	    glDisable(GL_CLIP_PLANE0);

@@ -1,0 +1,32 @@
+# Couleurs gagnées avec les médailles et les défis
+2 set tutorial 0
+2 set done 7
+4 press space
+5 press a
+6 press left
+10 picture locked
+11 press down
+12 press enter
+# pas de médaille d'argent
+13 check color = 0
+14 press down
+15 press down
+16 press enter
+17 check color = 3
+18 press down
+19 press enter
+20 check color = 4
+21 picture lava
+22 press escape
+23 check trophies = 0
+24 press 6
+100 picture game
+101 set color 3
+104 picture jade
+# sans défi réussi, la couleur n'est plus permise
+105 set done 0
+108 picture original
+109 set done 63
+110 set color 7
+114 picture rainbow
+115 end

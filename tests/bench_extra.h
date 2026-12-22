@@ -72,6 +72,7 @@
 {"tv", &newsOnAir},
 {"achievements", &achievements},
 {"trophies", &showTrophies},
+{"color", &monsterColor},
 {"razed", NULL, NULL, razedNow},
 {"playedgames", NULL, NULL, gamesNow},
 {"money", NULL, NULL, moneyNow},
