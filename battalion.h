@@ -557,8 +557,8 @@ void tkSwapBuffers(void);
 */
 
 
-void unGrabPointer();
-void grabPointer();
+void unGrabPointer(void);
+void grabPointer(void);
 
 #else
 void updateMonsterMenu(int);
@@ -573,8 +573,8 @@ void disableViewMenu(void);
  * holds the font routines
  ***************************/
 
-extern GLenum tkCreateStrokeFont(GLuint);
-extern void tkDrawStr(GLuint, char *);
+GLenum CreateStrokeFont(GLuint);
+void DrawStr(GLuint, char *);
 
 /***************************
  * update.c
@@ -609,29 +609,30 @@ void addNewTank(struct targetInfo *, float,  float,  int, struct tank *, struct 
  ****************************************************/
 
 
-void turnSoundOff();
-void turnSoundOn();
-void toggleSound();
-int  getSoundOn();
-void turnMusicOff();
-void turnMusicOn();
-void toggleMusic();
-int  getMusicOn();
+void turnSoundOff(void);
+void turnSoundOn(void);
+void toggleSound(void);
+int  getSoundOn(void);
+void turnMusicOff(void);
+void turnMusicOn(void);
+void toggleMusic(void);
+int  getMusicOn(void);
 
 
-int initSound();
-void exitSound();
+int initSound(void);
+void exitSound(void);
  
 #ifdef SOUND
 int doSound(ALuint nsource, int nbuffer, ALboolean loop);
 int doSoundAt(ALuint nsource, int nbuffer, ALboolean loop,
                float x, float y, float z);
 int stopSound(ALuint source);
-int stopAllSounds();
-ALuint getPlayersSource();
-ALuint getFreeSource();
+int stopAllSounds(void);
+ALuint getPlayersSource(void);
+ALuint getFreeSource(void);
 
 int playMusic(int source, ALboolean loop);
+int stopMusic(void);
 #endif
 
 /****************************************************
@@ -648,8 +649,8 @@ void doOmniscientView(void);
 void doArmyView(void);
 void doMapView(void);
 	
-void goToHighDetail();
-void goToLowDetail();
+void goToHighDetail(void);
+void goToLowDetail(void);
 
 void updateScores(char *, int, int, int, char *);
 
@@ -760,11 +761,11 @@ void drawClosedCone(float *, float *,  int);
 
 void maker(float tail2[8][3], float,  float,  float,
 		float,  float,  float, 
-		float *,  float,  float,  float,  float);
+		float c[4],  float,  float,  float,  float);
 
 void makerVapour(float, float, float, float, float, float);
 
-void makerP(float tail2[8][3], float *, float,  float,  float,
+void makerP(float tail2[8][3], float c[4], float,  float,  float,
 		float,  float,  float);
 
 void makerFire(float c[4], float, float, float, float, float, float);
@@ -902,6 +903,7 @@ void showText(struct targetInfo *, float,  int,  long, int, int);
 void showText2(long, int, int, int, int, int, int, int, int, int);
 void showText3(int);
 void showText4(void);
+void showCityName(char *, int);
 
 void doOptions(struct monsterInfo, long, int, int, float, int);
 void doSummary(int,  int, long, int,
@@ -924,7 +926,7 @@ void drawShadow (float, float, float, float);
 void makeCHH(int);
 void drawHelo(float, int);
 void drawAirplane(int);
-void drawFighter();
+void drawFighter(void);
 
 void drawMonster(struct monsterInfo, int, int, int);
 void drawSimpleMonster(struct monsterInfo, int, int, int);

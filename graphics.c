@@ -19,6 +19,7 @@
 
 #include "GL/gl.h"
 #include "GL/glu.h"
+#include "tgaload.h"
 
     /*************/ 
     /*  Textures */
@@ -275,7 +276,7 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     
     strcpy(fullPath, dataPath);
     strcat(fullPath, "textures/road.tga");
-    textures[TEX_ROAD] = tgaLoadAndBind(fullPath, 64, 0);
+    textures[TEX_ROAD] = tgaLoadAndBind(fullPath, 0);
     
     strcpy(fullPath, dataPath);
     strcat(fullPath, "textures/logo.tga");

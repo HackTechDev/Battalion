@@ -23,6 +23,8 @@
 #include <GL/gl.h>
 #include <GL/glu.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "tgaload.h"
 
 /* Extension Management */

@@ -24,8 +24,7 @@ make AUDIOLIB= AUDIODEF=      # without sound
 make clean                    # removes the .o files, not the binary
 ```
 
-- `-std=gnu89` (in `CFLAGS`) is required: the code relies on implicit function declarations, which recent GCC rejects.
-- `-D_GNU_SOURCE` is required: without it `cuserid()` has no prototype, its pointer is truncated on 64-bit, and `initialization()` can segfault.
+- The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
 - The Makefile has no header dependencies: run `make clean` after editing a `.h` or changing flags.
 - Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
 - Compile options: `-DSOUND`, `-DSPANISHLANG` (via `LANGUAGEDEF`), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).

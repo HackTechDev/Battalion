@@ -24,7 +24,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 
 ## Technique
 
-- [ ] **12. Prototypes manquants** : les ajouter pour se passer de `-std=gnu89` et laisser le compilateur repérer les vrais bugs.
+- [x] **12. Prototypes manquants** : les ajouter pour se passer de `-std=gnu89` et laisser le compilateur repérer les vrais bugs.
 - [ ] **13. Compilation automatique sur GitHub** : vérifier les versions avec et sans son à chaque push.
 - [ ] **14. Animation plus fluide** : le jeu est limité à 25 images par seconde et sa vitesse en dépend. Séparer la simulation de l'affichage.
 - [ ] **15. Jeu en réseau** : à réécrire, car `net.c` n'est pas dans le dépôt.

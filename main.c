@@ -22,7 +22,6 @@
 #ifndef WIN32
  #include <pwd.h>
  #include <sys/types.h>
- #include <sys/timeb.h>
  #include <unistd.h>
 #endif
 
@@ -55,21 +54,20 @@
 /* network stuff */
 /*****************/
 
+#define MAXBOOMSOFAR	    800
+#define MAXBOOMTHISFRAME    20
+
 int buildingBoomSoFarCounter;
-int buildingBoomSoFar[800];
+int buildingBoomSoFar[MAXBOOMSOFAR];
 
 int buildingBoomThisFrameCounter;
-int buildingBoomThisFrame[20];
+int buildingBoomThisFrame[MAXBOOMTHISFRAME];
 int currentTankNumber;
 
 
 /*********/
 /* times */
 /*********/
-#ifndef WIN32
-struct timeb tb;
-#endif
-
 unsigned int last_time, now_time,time_second;
 int timePaused,timeMusic,timeSound,timeDetail;
 
@@ -982,7 +980,7 @@ void initialization()
     GLint gdtmp;
     GLint tmp[4];
     GLenum type;
-    char textBuffer[80];
+    char textBuffer[MAXPATH + 80];
     char * dataPtr;
     char * playerPointer;
     char scoredataPath[MAXPATH];
@@ -1054,17 +1052,16 @@ void initialization()
 
  #ifndef WIN32
 
-    playerPointer = (char*)cuserid(NULL);
-    if (playerPointer == NULL)
+    password = getpwuid(getuid());
+
+    if (password != NULL)
+	    playerPointer = password->pw_name;
+    else
 	    playerPointer = getlogin();
 
     if (playerPointer != NULL)
-	sscanf(playerPointer,"%s",playerName);
+	sscanf(playerPointer,"%9s",playerName);
 
-    if (strlen(playerName) > 9)
-		playerName[9] = 0;
-
-    password = getpwuid(getuid());
     if (password != NULL && password->pw_dir != NULL && *(password->pw_dir) !='\0')
 	{
 	    strcpy(playerHome, password->pw_dir);
@@ -1394,7 +1391,7 @@ void initialization()
 	
 	if (hiScoreFile == NULL)
 	    {
-	    sprintf(textBuffer, "Couldn't create high score file: %s", hiScoreFile);
+	    snprintf(textBuffer, sizeof(textBuffer), "Couldn't create high score file: %s", scorefullPath);
 	    showError(textBuffer);
 	    }
 	else
@@ -1419,7 +1416,7 @@ void initialization()
 	    /* Make hiscore file read/writeable for everyone */
 	    if (chmod(scorefullPath, 0666))
 		{
-		  sprintf(textBuffer, "Couldn't change permission of high score file: %s", hiScoreFile);
+		  snprintf(textBuffer, sizeof(textBuffer), "Couldn't change permission of high score file: %s", scorefullPath);
 		  showError(textBuffer);
 		}
 # endif
@@ -1427,21 +1424,21 @@ void initialization()
 	}
     else
 	{	
-	fscanf(hiScoreFile, "%d%c%s", &(G[0].number), &garbage, &(G[0].name));
-	fscanf(hiScoreFile, "%d%c%s", &(G[1].number), &garbage, &(G[1].name));
-	fscanf(hiScoreFile, "%d%c%s", &(G[2].number), &garbage, &(G[2].name));
+	fscanf(hiScoreFile, "%d%c%255s", &(G[0].number), &garbage, G[0].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(G[1].number), &garbage, G[1].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(G[2].number), &garbage, G[2].name);
 
-	fscanf(hiScoreFile, "%d%c%s", &(V[0].number), &garbage, &(V[0].name));
-	fscanf(hiScoreFile, "%d%c%s", &(V[1].number), &garbage, &(V[1].name));
-	fscanf(hiScoreFile, "%d%c%s", &(V[2].number), &garbage, &(V[2].name));
+	fscanf(hiScoreFile, "%d%c%255s", &(V[0].number), &garbage, V[0].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(V[1].number), &garbage, V[1].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(V[2].number), &garbage, V[2].name);
 
-	fscanf(hiScoreFile, "%d%c%s", &(F[0].number), &garbage, &(F[0].name));
-	fscanf(hiScoreFile, "%d%c%s", &(F[1].number), &garbage, &(F[1].name));
-	fscanf(hiScoreFile, "%d%c%s", &(F[2].number), &garbage, &(F[2].name));
+	fscanf(hiScoreFile, "%d%c%255s", &(F[0].number), &garbage, F[0].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(F[1].number), &garbage, F[1].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(F[2].number), &garbage, F[2].name);
 
-	fscanf(hiScoreFile, "%d%c%s", &(T[0].number), &garbage, &(T[0].name));
-	fscanf(hiScoreFile, "%d%c%s", &(T[1].number), &garbage, &(T[1].name));
-	fscanf(hiScoreFile, "%d%c%s", &(T[2].number), &garbage, &(T[2].name));
+	fscanf(hiScoreFile, "%d%c%255s", &(T[0].number), &garbage, T[0].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(T[1].number), &garbage, T[1].name);
+	fscanf(hiScoreFile, "%d%c%255s", &(T[2].number), &garbage, T[2].name);
 
 	fclose(hiScoreFile);
 	}
@@ -2197,13 +2194,13 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
     if (hiScoreFile != NULL)
 	{
 	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%s", &(G[c].number), &garbage, &(G[c].name));    
+	    fscanf(hiScoreFile, "%d%c%255s", &(G[c].number), &garbage, G[c].name);    
 	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%s", &(V[c].number), &garbage, &(V[c].name));
+	    fscanf(hiScoreFile, "%d%c%255s", &(V[c].number), &garbage, V[c].name);
 	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%s", &(F[c].number), &garbage, &(F[c].name));
+	    fscanf(hiScoreFile, "%d%c%255s", &(F[c].number), &garbage, F[c].name);
 	for(c=0;c<3;c++)
-	    fscanf(hiScoreFile, "%d%c%s", &(T[c].number), &garbage, &(T[c].name));
+	    fscanf(hiScoreFile, "%d%c%255s", &(T[c].number), &garbage, T[c].name);
 	
 	fclose(hiScoreFile);
 	
@@ -3134,6 +3131,16 @@ void updateProjectiles()
 /* update the state of all the structures                        */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* these lists are only read by the network code: drop what does not fit */
+static void rememberDestroyed(int number)
+    {
+    if (buildingBoomThisFrameCounter < MAXBOOMTHISFRAME)
+	buildingBoomThisFrame[buildingBoomThisFrameCounter++] = number;
+
+    if (buildingBoomSoFarCounter < MAXBOOMSOFAR)
+	buildingBoomSoFar[buildingBoomSoFarCounter++] = number;
+    }
+
 void updatetrees(struct tree * allTrees, int itsChristmas)
     {
     struct tree *temptree, *ttree;
@@ -3222,8 +3229,7 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
      
             buildingsToDestroy -= 1;
         
-		    buildingBoomThisFrame[buildingBoomThisFrameCounter++] = temptree->number;
-		    buildingBoomSoFar[buildingBoomSoFarCounter++] = temptree->number;
+		    rememberDestroyed(temptree->number);
 
 		    temptree->death2 = rand() % 360;
 		    temptree->height = -0.4;
@@ -3251,8 +3257,7 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
 	    if(temptree->type == 1 && temptree->treeshape != 33)
 	         buildingsToDestroy -= 1;
 
-	    buildingBoomThisFrame[buildingBoomThisFrameCounter++] = temptree->number;
-	    buildingBoomSoFar[buildingBoomSoFarCounter++] = temptree->number;
+	    rememberDestroyed(temptree->number);
 
 	    switch(temptree->treeshape)
 		{
@@ -5888,11 +5893,13 @@ void id()
     /* Windows code milliseconds since program starts*/
     now_time = GetTickCount();
 #else
-   /* linux code milliseconds since reference date*/
-   ftime(&tb);
-   now_time = tb.millitm+1000*tb.time;
+   /* milliseconds, from a clock that never jumps */
+   {
+   struct timespec ts;
 
-
+   clock_gettime(CLOCK_MONOTONIC, &ts);
+   now_time = (unsigned int) (ts.tv_sec * 1000 + ts.tv_nsec / 1000000);
+   }
 #endif
 
 

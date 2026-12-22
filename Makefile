@@ -48,9 +48,7 @@ AUDIODEF = -I/usr/include/AL -DSOUND
 
 # STEP 6: CHOOSE ANY OPTIMIZATIONS OR ADD ANY SPECIAL INCLUSIONS
 # ------------------------------------------------------------
-# -std=gnu89: the code relies on implicit function declarations
-# -D_GNU_SOURCE: declares cuserid(), whose pointer is truncated otherwise
-CFLAGS     = -g -std=gnu89 -D_GNU_SOURCE -I/usr/local/X11/include  -I. $(AUDIODEF) $(LANGUAGEDEF)
+CFLAGS     = -g -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -I/usr/local/X11/include  -I. $(AUDIODEF) $(LANGUAGEDEF)
 
 
 # STEP 7: ADD ANY SPECIAL LIBRARY PATHS
