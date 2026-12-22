@@ -802,6 +802,7 @@ void goto1d(void)
 static void stepGame(void)
 {
     struct targetInfo * temptarget;
+    int held;
 
     rememberStep();
 
@@ -878,7 +879,15 @@ static void stepGame(void)
             /*             check pressed keys                   */
             
             Googelon.monsterMoving = 0;
-    
+
+            /* the arrows move the cursor, and the computer drives the monster */
+            held = keycontrol;
+            if (defendGame && (mode == PLAYMODE))
+                {
+                if (!paused)
+                    moveCursor(held);
+                keycontrol &= KEY_MAPU | KEY_MAPR | KEY_MAPD | KEY_MAPL;
+                }
     
             if(keycontrol & KEY_MAPU) 
                 xrot -= 8;
@@ -953,6 +962,8 @@ static void stepGame(void)
             if(keycontrol & KEY_DOWN)
                 Googelon.headVertRotate += 15;
 
+            keycontrol = held;
+
 /****************************************************/
 
             if (targets->next != NULL)
@@ -1001,8 +1012,11 @@ static void stepGame(void)
                  xsaverot = xrot;
              }
              
-             if ((mode == DEMOMODE) && !Googelon.monsterIsDead && !paused)
+             if (((mode == DEMOMODE) || defendGame) && !Googelon.monsterIsDead && !paused)
+                 {
                  Googelon = autopilot(0, 0, Googelon);
+                 unblockMonster();
+                 }
              
              for(temptarget = targets->next; temptarget != NULL; temptarget = temptarget->next)
                  {
@@ -1052,6 +1066,7 @@ static void stepGame(void)
 	             updateSecond();
 	             updateWorms();
 	             updateChallenge();
+	             updateDefend();
 	             updateMelee();
 	             updateTutorial();
 	             updateThrow();
@@ -1121,6 +1136,7 @@ static void stepGame(void)
           /* is the city destroyed? */
           if( buildingsToDestroy <= 0 && 
               !challengeGame &&
+              !(defendGame && (mode == PLAYMODE)) &&
               !Googelon.monsterIsDead &&
               !victory &&
               !choosingRoad &&

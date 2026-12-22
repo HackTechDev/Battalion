@@ -555,7 +555,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 		 einside.ang = computeAngle(tz, centerZ, tx, centerX);
 		}
 
-	    if (rad <= PLANESIZE)
+	    if (rad <= ((defendGame && (thaMonster.monsterID == Googelon.monsterID)) ? DEFENDSIGHT : PLANESIZE))
 		{
 
 		switch(ttank->type){

@@ -959,8 +959,10 @@ void showEffects(void)
 
     glPushAttrib(GL_ENABLE_BIT);
     glDisable(GL_CULL_FACE);
-    showAlert();
+    if (!defendGame)
+	showAlert();
     showClash();
+    showShop();
     glPopAttrib();
     showPlayerEffects();
 
@@ -1159,6 +1161,24 @@ void showMapTexts(int road, int detail)
 	}
     glColor3fv(colorwhite);
     drawTextAt(strlen(T(maphelp)) * CHARWIDTH * -0.5, -2.8, T(maphelp));
+}
+
+/* what the texts of the shop are written on */
+
+void showPanel(float left, float right, float bottom, float top, int detail)
+{
+    drawBox(left, right, bottom, top, detail);
+}
+
+/* smaller than the other texts */
+
+void showSmall(float x, float y, char * line)
+{
+    glPushMatrix();
+	glTranslatef(x, y, 0);
+	glScalef(0.7, 0.7, 1);
+	DrawStr(strokeBase, line);
+    glPopMatrix();
 }
 
 /* centered, and small enough for its neighbours */
@@ -1675,7 +1695,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-2.72,  1.75,  0);	
-	DrawStr(strokeBase, secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
+	DrawStr(strokeBase, (gameMode == GAMEDEFEND) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
 
     drawName(-4.4,  -0.5,  T(googelon), GOOGELON);
@@ -1847,6 +1867,10 @@ static    float summaryBox[4][3] = {
 	{
 	 snprintf(monsterString, sizeof(monsterString), T(duelwon), winner, score, secondScore());
 	}
+    else if (defendGame && (defendResult() > 0))
+	snprintf(monsterString, sizeof(monsterString), T(citysaved), savedBuildings());
+    else if (defendGame)
+	snprintf(monsterString, sizeof(monsterString), "%s", T(citylost));
     else if (challengeGame)
 	snprintf(monsterString, sizeof(monsterString), "%s: %s", challengeName(challenge),
 		 challengeWon() ? T(challengewon) : T(challengelost));

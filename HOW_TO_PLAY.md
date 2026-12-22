@@ -10,7 +10,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
-5. Choisissez avec `B` la campagne, le mode survie, la ville du jour ou les défis.
+5. Choisissez avec `B` la campagne, le mode survie, la ville du jour, les défis ou la défense.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
 7. Ou choisissez votre monstre avec `4`, `5`, `6`, `7`, `8`, `9` ou `0`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt.
 
@@ -75,6 +75,29 @@ Six missions courtes, avec chacune sa règle. Dans le menu, `B` choisit le mode 
 | Fragile | Rasez Kasperville avec 25 d'énergie au plus |
 | Chasse | Détruisez 25 véhicules en 150 secondes |
 | Siège | Survivez 2 minutes à une alerte de cinq étoiles |
+
+### Défendre la ville
+
+Le jeu à l'envers : dans le menu, choisissez avec `B` le mode « défense », puis le monstre que vous voulez affronter. L'ordinateur le dirige, et vous commandez l'armée.
+
+- Vous gagnez si le monstre meurt, ou si la ville tient 4 minutes.
+- Vous perdez dès qu'un quart des bâtiments est tombé. La marge est affichée sous la liste des unités.
+- Le budget augmente avec le temps, jusqu'à 400.
+
+| Touche | Unité | Prix |
+|---|---|---|
+| `1` | Char | 10 |
+| `2` | Lanceur | 15 |
+| `3` | Maser | 20 |
+| `4` | Hélico | 20 |
+| `5` | Bombardier | 35 |
+| `6` | Tourelle | 50 |
+
+Les touches qui dirigent d'habitude le monstre déplacent le curseur ; `X`, `Entrée` ou `Espace` y place l'unité choisie, et `Tab` passe à la suivante. À la souris, le clic gauche la place sous le pointeur, et le clic droit change d'unité. À la manette : le manche, `A` et `X`.
+
+Le curseur est vert quand l'unité peut être placée. Rien ne se place dans le cercle orange autour du monstre, ni les véhicules au sol et les tourelles sur un bâtiment. Quarante véhicules au plus peuvent se battre en même temps. Le monstre attaque les bâtiments, et ne se retourne que contre ce qui l'approche de près.
+
+Ce mode se joue seul, et ne donne ni score, ni médaille, ni amélioration. La difficulté change votre budget, et la précision de l'armée.
 
 ### Avec un allié
 

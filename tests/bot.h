@@ -36,6 +36,34 @@ static void chooseForBot(void)
 	chooseUpgrade((upgrades[0] + upgrades[1] + upgrades[2] + upgrades[3]) % NUMUPGRADES);
 }
 
+/* defends the city: one unit after the other, around the monster */
+
+static int commander;
+
+static void playCommander(void)
+{
+    static int turn;
+    float a;
+    int i;
+
+    if (!commander || (commander == 3) || !defendGame || (mode != PLAYMODE) || (step % 10))
+	return;
+    chooseUnit(turn % 6);
+    for (i = 0; i < 8; i++)
+	{
+	int before = defendMoney();
+
+	a = (turn * 5 + i) * TWOPI / 8;
+	setCursor(4 * sin(a), 4 * cos(a));
+	placeUnit();
+	if (defendMoney() < before)
+	    {
+	    turn++;
+	    return;
+	    }
+	}
+}
+
 static void playBot(void)
 {
     struct tank * t;
@@ -151,6 +179,7 @@ void __wrap_doUpdate(void)
 {
     if (bot)
 	playBot();
+    playCommander();
     __real_doUpdate();
 }
 
@@ -160,7 +189,7 @@ void __real_doDisplay(void);
 
 void __wrap_doDisplay(void)
 {
-    if (!bot)
+    if (!bot && (commander < 2))
 	__real_doDisplay();
 }
 

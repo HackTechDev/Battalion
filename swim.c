@@ -106,7 +106,8 @@ static void addBoat(void)
 		place = t;
 		}
 	    }
-    if ((boats >= MAXBOATS) || (size < LAKESIZE) || (place == NULL))
+    /* the player who commands the army buys everything */
+    if (defendGame || (boats >= MAXBOATS) || (size < LAKESIZE) || (place == NULL))
 	return;
 
     boat = tanklist->next;

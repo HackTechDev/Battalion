@@ -6,6 +6,7 @@
 
 #include "battalion.h"
 
+extern int mode;
 extern struct tank * tanklist;
 extern struct tree * treelist;
 extern struct targetInfo * targets;
@@ -106,6 +107,13 @@ void showMiniMap(void)
 		glColor3f(0.3, 0.9, 1);
 	    mapPoint(tree->x, tree->z, 0.045);
 	    }
+
+    if (defendGame && (mode == PLAYMODE))
+	{
+	glColor3f(1, 1, 1);
+	cursorPlace(&x, &z);
+	mapPoint(x, z, 0.06);
+	}
 
     if (basePlace(&x, &z))
 	{

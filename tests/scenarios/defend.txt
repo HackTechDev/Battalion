@@ -1,0 +1,59 @@
+# Défendre la ville : l'ordinateur dirige le monstre, le joueur place l'armée
+2 set tutorial 0
+4 press space
+5 press b
+5 press b
+5 press b
+5 press b
+6 picture menu
+7 press 7
+9 check mode = 1
+9 check defend = 1
+9 check monster = 2
+9 check money = 80
+20 cursor 3 3
+21 press 1
+22 press enter
+24 check money = 70
+24 check vehicles > 0
+30 picture place
+# trop près du monstre, puis trop cher
+31 cursor 0.5 0.5
+32 press enter
+33 check money > 70
+34 cursor 4 1.2
+35 press 6
+36 press enter
+37 check turrets = 1
+38 check money < 30
+39 press enter
+40 check turrets = 1
+# les flèches bougent le curseur, pas le monstre
+41 press left
+80 release left
+81 picture moved
+# la souris place le véhicule sous le pointeur, sauf pendant la pause
+82 press 1
+90 press p
+91 click 0 620 620
+92 check vehicles = 2
+120 press p
+131 click 0 620 620
+134 check vehicles > 2
+135 picture click
+# le monstre avance tout seul et attaque
+400 check moved > 1
+400 picture fight
+401 set energy 0
+420 check defended = 1
+600 check mode = 0
+600 picture won
+# perdue : la ville est rasée
+610 press space
+611 press 6
+613 check defend = 1
+615 raze
+618 check defended = -1
+618 check mode = 0
+700 picture lost
+701 end

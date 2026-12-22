@@ -176,6 +176,14 @@ void mouseButton(int button, int state, int x, int y)
 	return;
 	}
 
+    if (driving() && defendGame)
+	{
+	if (button == GLUT_LEFT_BUTTON)
+	    clickGround(x, y);
+	else if (button == GLUT_RIGHT_BUTTON)
+	    nextUnit();
+	return;
+	}
     if (!driving())
 	{
 	if (button == GLUT_LEFT_BUTTON)
@@ -202,7 +210,7 @@ void applyMouse(void)
 {
     int most = 0.8 * Googelon.xspeed, now;
 
-    hidePointer(mouse && driving());
+    hidePointer(mouse && driving() && !defendGame);
     if (!hidden)
 	{
 	turn = tilt = 0;
@@ -300,7 +308,15 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	{
 	bits = stick | ((buttons & (1 << PADA)) ? KEY_FIRE : 0) |
 	       ((buttons & (1 << PADL)) ? KEY_UP : 0) | ((buttons & (1 << PADR)) ? KEY_DOWN : 0);
-	if (twoHumans())
+	if (defendGame)
+	    {
+	    keycontrol = (keycontrol & ~(padStick & ~stick)) | stick;
+	    if (pressed & (1 << PADA))
+		placeUnit();
+	    if (pressed & (1 << PADX))
+		nextUnit();
+	    }
+	else if (twoHumans())
 	    duoPad(bits);
 	else
 	    {
@@ -318,7 +334,7 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	    if (pressed & (1 << PADSTICK))
 		climbKey();
 	    }
-	if (pressed & (1 << PADB))
+	if ((pressed & (1 << PADB)) && !defendGame)
 	    startStrike(twoHumans());
 	if (pressed & (1 << PADSTART))
 	    paused = 1;

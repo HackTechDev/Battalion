@@ -147,6 +147,13 @@ static void addTurret(int i)
 	    }
 }
 
+/* one more, placed by the player */
+
+void buildTurret(float x, float z)
+{
+    build(x, z, TURRETSHAPE);
+}
+
 /* at the beginning of a city, always in the same places */
 
 void placeDefenses(int city)

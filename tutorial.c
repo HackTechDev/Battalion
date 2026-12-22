@@ -53,7 +53,7 @@ static int followed(void)
 
 void updateTutorial(void)
 {
-    if (!tutorial || (duoGame != ONEPLAYER) || (mode != PLAYMODE) || Googelon.monsterIsDead ||
+    if (!tutorial || defendGame || (duoGame != ONEPLAYER) || (mode != PLAYMODE) || Googelon.monsterIsDead ||
 	(levelStartCount > 0) || (levelEndCount > 0) || (bossCount > 0))
 	return;
 
@@ -91,7 +91,7 @@ void updateTutorial(void)
 
 int currentHint(void)
 {
-    if (!tutorial || (duoGame != ONEPLAYER) || (mode != PLAYMODE) || (hintTime < 0) || Googelon.monsterIsDead ||
+    if (!tutorial || defendGame || (duoGame != ONEPLAYER) || (mode != PLAYMODE) || (hintTime < 0) || Googelon.monsterIsDead ||
 	(levelStartCount > 0) || (levelEndCount > 0) || (bossCount > 0) || (choicesLeft > 0))
 	return(-1);
     return(hint);

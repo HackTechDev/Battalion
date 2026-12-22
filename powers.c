@@ -556,7 +556,7 @@ void updatePowers(void)
 	comboCount = 0;
 
     /* the computer does not keep its attack */
-    if ((mode == DEMOMODE) && (tanklist->next != NULL))
+    if (((mode == DEMOMODE) || defendGame) && (tanklist->next != NULL))
 	startPower();
 
     if (Googelon.monsterIsDead)

@@ -47,6 +47,8 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `roads 1` | Le scénario choisit lui-même sa route sur la carte de campagne (sinon, la route calme est prise aussitôt) |
 | `bringboss x z` | Déplace le monde pour amener le boss en x, z |
 | `provoke` | Les rivaux se tournent vers le joueur et lui tirent dessus |
+| `cursor x z` | Place le curseur du mode défense |
+| `commander n` | Un joueur simulé achète l'armée du mode défense (1), sans rien dessiner (2) ; avec 3, rien n'est dessiné ni acheté |
 | `end` | Termine le scénario |
 
 Les variables sont déclarées au début de `bench.c` et dans `bench_extra.h`. Un dossier `<scénario>.d` est copié dans le dossier personnel du jeu avant de le lancer.

@@ -4,6 +4,7 @@
  */
 
 #include "game.h"
+#include "language.h"
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
@@ -731,7 +732,7 @@ void doDrawing (int eyeball)
 	shakeCamera(blend);
 
     if (view == OMNISCIENTVIEW)
-	glTranslatef(0, 0, -duoDistance());
+	glTranslatef(0, 0, -duoDistance() - defendDistance());
 
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
@@ -740,7 +741,10 @@ void doDrawing (int eyeball)
     	glRotatef(0.1 * yrot, 0,1,0);
 
     if (view == OMNISCIENTVIEW)
+	{
 	centerDuo();
+	centerDefend();
+	}
 
     aimMiniMap();
 
@@ -839,6 +843,7 @@ void doDrawing (int eyeball)
 
     drawShields(still);
     drawWeak();
+    drawCursor();
     if (view != MONSTERVIEW)
 	drawRage(still);
 
@@ -1003,7 +1008,7 @@ textLineWidth = 1.01;
 		if (Googelon.moveCount < 150)
 		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
-		    if (gameMode && (gameMode != GAMECHALLENGE))
+		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND))
 			showModeTitle();
 		    }
 		else
@@ -1040,7 +1045,7 @@ textLineWidth = 1.01;
                 if (challengeGame)
                     showMessage(challengeName(challenge), challengeRule(challenge), lod);
                 else
-                    showMessage(cityName(), NULL, lod);
+                    showMessage(cityName(), defendGame ? T(defendrule) : NULL, lod);
             }
             else if (bossCount > 0)
                 showBossMessage(bossOfCity(currentLevel), lod);

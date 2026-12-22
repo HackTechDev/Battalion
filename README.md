@@ -74,7 +74,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `5` | Arachna |
 | `4` | Vermis |
 
-Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne, survie, ville du jour ou défis) et `R` les touches.
+Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne, survie, ville du jour, défis ou défense) et `R` les touches.
 
 ### Commandes
 

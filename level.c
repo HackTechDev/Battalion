@@ -332,6 +332,9 @@ int danger(void)
 }
 void updateDifficulty(void)
 {
+    /* the player who commands the army wants it to be dangerous */
+    int level = (defendGame && (mode == PLAYMODE)) ? MAXDIFFICULTY - difficulty : difficulty;
+
     /*************************************/
     /* vehicles arrive faster later on   */
     /*************************************/
@@ -356,9 +359,9 @@ void updateDifficulty(void)
     if (firingDelay < 43)
 	firingDelay = 43;
 
-    arrivalTime *= difficulties[difficulty].arrival * alertArrival() * baseArrival();
-    accuracy    *= difficulties[difficulty].accuracy;
-    firingDelay *= difficulties[difficulty].firing;
+    arrivalTime *= difficulties[level].arrival * alertArrival() * baseArrival();
+    accuracy    *= difficulties[level].accuracy;
+    firingDelay *= difficulties[level].firing;
 }
 void setPlayConditions()
 {
@@ -386,6 +389,7 @@ void setPlayConditions()
 	startCity = reachedCity;
 
     startChallenge();
+    startDefend();
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
     startDuo();
     dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);
@@ -423,7 +427,8 @@ void setPlayConditions()
     resetPowers();
     resetSecond();
     resetArmy();
-    resetUpgrades(((mode == PLAYMODE) && !challengeGame) ? currentLevel : 0);
+    resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame) ? currentLevel : 0);
+    prepareDefend();
     if (isWeak())
 	Googelon.energyRemaining = weakEnergy();
 

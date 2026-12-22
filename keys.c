@@ -43,14 +43,14 @@ void demoKeys(int key)
 			break;
 
 	/* the challenges are for one player */
-	case 't':	if (showOptions && (gameMode != GAMECHALLENGE))
+	case 't':	if (showOptions && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND))
 			    changePlayers();
 			break;
 
 	case 'b':	if (showOptions)
 			    {
 			    gameMode = (gameMode + 1) % NUMGAMEMODES;
-			    if (gameMode == GAMECHALLENGE)
+			    if ((gameMode == GAMECHALLENGE) || (gameMode == GAMEDEFEND))
 				{
 				players = ONEPLAYER;
 				forgetChoice();
@@ -337,6 +337,9 @@ void processNormalKey(unsigned char key, int x, int y)
 	return;
 	}
 
+    if (defendKey(key))
+	return;
+
     if (duoKey(key, 1))
 	{
 	if ((duoKey(key, 1) != 1) && !paused)
@@ -360,7 +363,8 @@ void processNormalKey(unsigned char key, int x, int y)
 		return;
 	    }
 	    
-    if ((mode == PLAYMODE) && !paused)
+    /* no monster to drive: only the mini-map */
+    if ((mode == PLAYMODE) && !paused && (!defendGame || (key == 'n')))
 	    playNoPauseKeys(key);
 
     if (mode == PLAYMODE)

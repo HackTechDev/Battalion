@@ -851,7 +851,7 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
-enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, NUMGAMEMODES };
+enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, NUMGAMEMODES };
 
 /* short missions, see challenge.c */
 #define NUMCHALLENGES	6
@@ -879,6 +879,35 @@ char * dailyName(void);
 int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
+
+/* the player commands the army, see defend.c */
+extern int defendGame;
+#define DEFENDSIGHT 2.2	    /* farther vehicles do not turn the monster away from the city */
+void  startDefend(void);
+void  prepareDefend(void);
+int   defendResult(void);
+int   savedBuildings(void);
+int   spareBuildings(void);
+int   defendTime(void);
+int   defendMoney(void);
+float defendWound(struct monsterInfo * m);
+void  moveCursor(int held);
+void  cursorPlace(float * x, float * z);
+void  setCursor(float x, float z);
+void  placeUnit(void);
+void  chooseUnit(int which);
+void  nextUnit(void);
+int   defendKey(int key);
+void  clickGround(int px, int py);
+void  updateDefend(void);
+void  unblockMonster(void);
+float defendDistance(void);
+void  centerDefend(void);
+void  drawCursor(void);
+void  showShop(void);
+void  showPanel(float left, float right, float bottom, float top, int detail);
+void  showSmall(float x, float y, char * line);
+void  buildTurret(float x, float z);
 
 /* the weak points of the bosses, see weak.c */
 int   hitWeak(struct tank * t, float x, float y, float z);

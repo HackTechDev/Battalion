@@ -26,13 +26,13 @@ int freePlace(float x, float z, float room)
     struct tree * t;
     int i;
 
-    if (fabs(z - railwayPlace()) < room)
+    if (fabs(z - globalzshift - railwayPlace()) < room)
 	return(0);
     for (t = treelist->next; t != NULL; t = t->next)
 	if ((fabs(t->x - x) < room) && (fabs(t->z - z) < room))
 	    return(0);
     for (i = 0; (roadSystem != NULL) && (roadSystem[i].type != NULLROAD); i++)
-	if ((fabs(roadSystem[i].x - x) < room - 0.4) && (fabs(roadSystem[i].y - z) < room - 0.4))
+	if ((fabs(roadSystem[i].x + globalxshift - x) < room - 0.4) && (fabs(roadSystem[i].y + globalzshift - z) < room - 0.4))
 	    return(0);
     return(1);
 }

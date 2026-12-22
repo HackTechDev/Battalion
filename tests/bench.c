@@ -270,6 +270,26 @@ static double maxEnergyNow(void)
     return maxEnergy();
 }
 
+static double moneyNow(void)
+{
+    return defendMoney();
+}
+
+static double defendedNow(void)
+{
+    return defendResult();
+}
+
+static double vehiclesNow(void)
+{
+    struct tank * t;
+    int n = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	n++;
+    return n;
+}
+
 static double brokenNow(void)
 {
     struct tank * t;
@@ -677,6 +697,10 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "roads"))	/* roads 1: the player chooses its road */
 	easyRoads = !atoi(a);
+    else if (!strcmp(cmd, "cursor"))	/* cursor <x> <z>: that of the player who defends the city */
+	setCursor(atof(a), atof(b));
+    else if (!strcmp(cmd, "commander"))	/* commander 1: a simulated player buys the vehicles, 2: nothing is drawn, 3: nor bought */
+	commander = atoi(a);
     else if (!strcmp(cmd, "provoke"))	/* the rivals turn and fire at the player */
 	{
 	struct targetInfo * r;

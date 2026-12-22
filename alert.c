@@ -48,7 +48,7 @@ int alertLevel(void)
 
 static int watched(void)
 {
-    return(mode == PLAYMODE);
+    return((mode == PLAYMODE) && !defendGame);
 }
 
 /* something was destroyed by a player */

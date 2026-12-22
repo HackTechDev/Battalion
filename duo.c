@@ -105,7 +105,7 @@ int friends(struct monsterInfo * a, struct monsterInfo * b)
 
 void startDuo(void)
 {
-    duoGame = ((mode == PLAYMODE) && !challengeGame) ? players : ONEPLAYER;
+    duoGame = ((mode == PLAYMODE) && !challengeGame && !defendGame) ? players : ONEPLAYER;
     winner = 0;
     keys = pad = 0;
     helpTime = twoHumans() ? HELPTIME : 0;

@@ -42,7 +42,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **73. Escalader les tours** : grimper sur un grand immeuble pour attraper les hélicoptères, au risque qu'il s'effondre.
 - [x] **74. Tourelles et boucliers** : des défenses fixes, et des quartiers protégés tant que leur générateur est debout.
 - [x] **75. Carte de campagne** : choisir la ville suivante entre deux chemins, l'un plus facile, l'autre mieux récompensé.
-- [ ] **76. Défendre la ville** : un mode inversé, où le joueur place les véhicules de l'armée contre un monstre de l'ordinateur.
+- [x] **76. Défendre la ville** : un mode inversé, où le joueur place les véhicules de l'armée contre un monstre de l'ordinateur.
 - [x] **77. Monstre allié** : un compagnon dirigé par l'ordinateur, pour jouer en équipe tout seul.
 - [x] **78. Points faibles des boss** : viser la tête, les roues ou le réacteur blesse davantage et désactive une arme.
 

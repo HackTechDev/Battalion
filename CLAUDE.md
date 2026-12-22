@@ -114,6 +114,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Weak points (`weak.c`)**: what wounds a boss at a place must add `hitWeak()` to its damage; `weakBroken()` changes its weapons in `bosses.c` and `tanks.c`. A new boss needs its place in `touches()` and `weakPlace()`, and its `weak` and `weakdone` texts.
 
+**Defense of the city (`defend.c`)**: in the mode `GAMEDEFEND`, `defendGame` is set: `autopilot()` drives `Googelon` in `PLAYMODE`, the keys move the cursor, and only `placeUnit()` brings vehicles. Test `defendGame && (mode == PLAYMODE)` in what is offered to the player who drives a monster. The wounds use `weakness[]` of this file, and the difficulty of the army is reversed. Check its balance with the bench command `commander`.
+
 **Map of the campaign (`campaign.c`)**: after a city, `askRoad()` stops the simulation (`onHold()`) until `takeRoad()` loads the chosen one; `hardRoad` keeps the alert at two stars and doubles the points of the city. The scenarios take the easy road by themselves, unless they say `roads 1`.
 
 **Turrets and shields (`defense.c`)**: `defenses[]` gives their number for each city. They are buildings (`TURRETSHAPE`, `GENERATORSHAPE`) not counted in `buildingsToDestroy`; `isDefense()` tells them apart. `hitTree()` asks `shieldStops()`, and what looks for a building to attack must skip those which are `isShielded()`.

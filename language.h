@@ -110,11 +110,21 @@
     TEXT(survival, "supervivencia", "survie", "survival") \
     TEXT(daily, "ciudad del d\355a", "ville du jour", "city of the day") \
     TEXT(challenges, "desaf\355os", "d\351fis", "challenges") \
+    TEXT(defend, "defensa", "d\351fense", "defense") \
     TEXT(city, "Ciudad", "Ville", "City") \
     TEXT(wave, "oleada", "vague", "wave") \
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
     TEXT(air, "aire", "air", "air") \
+    TEXT(choosefoe, "Contra qu\351 monstruo?", "Contre quel monstre ?", "Against which monster?") \
+    TEXT(defendrule, "Salva 3 edificios de 4", "Sauvez 3 b\342timents sur 4", "Save 3 buildings out of 4") \
+    TEXT(turret, "Torreta", "Tourelle", "Turret") \
+    TEXT(money, "Presupuesto", "Budget", "Budget") \
+    TEXT(spare, "Margen", "Marge", "Margin") \
+    TEXT(nomoney, "Presupuesto insuficiente", "Budget insuffisant", "Not enough money") \
+    TEXT(noroom, "No hay sitio aqu\355", "Pas de place ici", "No room here") \
+    TEXT(citysaved, "Ciudad salvada! %d edificios", "Ville sauv\351e ! %d b\342timents", "City saved! %d buildings") \
+    TEXT(citylost, "La ciudad est\341 perdida", "La ville est perdue", "The city is lost") \
     TEXT(weak, "Punto d\351bil: la cabeza", "Point faible : la t\352te", "Weak point: the head") \
     TEXT(weak_train, "Punto d\351bil: la locomotora", "Point faible : la locomotive", "Weak point: the engine") \
     TEXT(weak_hero, "Punto d\351bil: la cabeza", "Point faible : la t\352te", "Weak point: the head") \

@@ -123,6 +123,8 @@ float woundOf(struct monsterInfo * m, float energy)
 	1.1,	/* Arachna */
 	0.25};	/* Vermis */
 
+    if (defendGame && (m == &Googelon))
+	return(energy * defendWound(m) * rageWound(m));
     return(energy * weakness[m->monster] * rageWound(m) * allyWound(m));
 }
 

@@ -760,7 +760,7 @@ void doUpdate()
  
     if (!client)
 	{  
-	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead && !inRespite())
+	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead && !inRespite() && !(defendGame && (mode == PLAYMODE)))
 	    {
 	    addNewTank(targets, 0, 0, -1, tanklist, treelist, armyAge(), firingDelay, &Googelon);
 	    
@@ -1061,7 +1061,7 @@ void doUpdate()
     if(Googelon.energyRemaining == 0  && Googelon.deadCount == 1 &&
         mode != DEMOMODE)
     {
-        playMusic(DEFEAT_MUSIC, AL_FALSE);
+        playMusic(defendGame ? SUCCESS_MUSIC : DEFEAT_MUSIC, AL_FALSE);
     }
 #endif
 	}
