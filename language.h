@@ -94,6 +94,94 @@ static char str_buildings[] = "edificios";
 static char str_difficulty[] = "Dificultad";
 static char * str_difficulties[] = {"facil", "normal", "dificil"};
 
+#elif defined(FRENCHLANG)
+
+/* the accented letters are Latin-1 characters written in octal, see font.c */
+
+static    char str_energy[]		= "\351nergie:";
+static    char str_paused[]		= "<p>ause";
+static    char str_grabbed[]	= "<g> souris";
+
+/**********************************************/
+static    char str_score[]	= "points";
+static    char str_highscores[]	= "Meilleurs scores";
+static    char str_none[]	= "aucun";
+
+/***********************************************/
+static    char str_views[]	= "Vues:";
+static    char str_views1[]	= "-Monstre";
+static    char str_views2[]	= "-A\351rienne";
+static    char str_views3[]	= "-Arm\351e";
+
+static    char onstring[]		= " (ON)";
+static    char offstring[]		= " (OFF)";
+static    char linstring[]		= " (VEC)";
+static    char lowstring[]		= " (BAS)";
+static    char medstring[]		= " (MOYEN)";
+static    char highstring[]		= " (HAUT)";
+static    char unavailablestring[] 	= " ( - )";
+
+static    char str_mouse_keys[]		= "fl\350ches";
+static    char str_shoot[]		= "x";
+static    char str_az[]		    = "a z";
+
+static    char str_grab[]		    = "-PtGrab";
+/* static    char videoEnglish[]	= "-3D"; */
+
+static    char str_rotate[]		= "- Tourner la vue";
+static    char str_ijkl[]		= "ijkl";
+static    char str_showcase[]	= "-Aide";
+
+static    char str_pause[]		= "-Pause";
+static    char str_detail[]		= "-D\351tail";
+static    char str_sound[]		= "-Son";
+static    char str_music[]		= "-Musique";
+
+
+static    char str_controls[]		= "-Commandes:";
+static    char str_options[]		= "-Options:";
+static    char str_move[]		    = "-Bouger";
+static    char str_attack[]		    = "-Attaquer";
+static    char str_tilthead[]		= "-Viser";
+
+static    char str_space[]		= "Appuyez sur espace";
+
+static    char str_googelon[]	= "Googelon-6";    
+static    char str_techs[]		= "Techs-7";    
+static    char str_vapour[]		= "La Vapeur-8";    
+static    char str_flutter[]		= "Flutter-9";
+
+static    char str_andy[]		= "andy johnson's";
+static    char str_version[]		= "2004b";
+
+static char str_choosemonster[]     = "Choisissez un monstre:";
+static char str_hero[]     = "H\351ros";
+
+static char str_tank[]     = "Char";
+static char str_helo[]     = "H\351lico";
+static char str_maser[]     = "Maser";
+static char str_hunter[]     = "Hunter";
+static char str_launcher[]     = "Lanceur";
+static char str_fighter[]     = "Chasseur";
+static char str_bomber[]     = "Bombardier";
+static char str_mechag[]     = "MechaG";
+
+static char str_googelondest[] = "Googelon a d\351truit";
+static char str_vapourdest[] = "La Vapeur a d\351truit";
+static char str_techsdest[] = "Techs a d\351truit";
+static char str_flutterdest[] = "Flutter a d\351truit";
+
+
+static char str_nothing[] = "...rien";
+static char str_monstersdestroyed[] = "Les monstres ont d\351truit"; 
+
+static char str_victory[] = "Victoire!  Points:";
+static char str_citydestroyed[] = "est d\351truite!";
+static char str_bonus[] = "Bonus:";
+static char str_buildings[] = "b\342timents";
+static char str_difficulty[] = "Difficult\351";
+static char * str_difficulties[] = {"facile", "normal", "difficile"};
+
 #else
 
 /* Default language is english */

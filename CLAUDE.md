@@ -27,7 +27,7 @@ make clean                    # removes the .o files, not the binary
 - The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
 - The Makefile has no header dependencies: run `make clean` after editing a `.h` or changing flags.
 - Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
-- Compile options: `-DSOUND`, `-DSPANISHLANG` (via `LANGUAGEDEF`), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
+- Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
 - `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.
 
 Run from the repository root:
@@ -61,7 +61,7 @@ Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `mak
 
 **Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`.
 
-**Text**: user-visible strings live in `language.h`, in both a Spanish and an English block; add new ones to both.
+**Text**: user-visible strings live in `language.h`, in one block per language (Spanish, French, English); add new ones to all three. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.
 
 ## Levels
 

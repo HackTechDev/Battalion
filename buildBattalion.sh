@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Compile Battalion 2004.
-# Usage : ./buildBattalion.sh [--no-sound] [--spanish] [--run] [--clean] [--help]
+# Usage : ./buildBattalion.sh [--no-sound] [--spanish] [--french] [--run] [--clean] [--help]
 
 set -euo pipefail
 
@@ -11,6 +11,7 @@ Usage : ./buildBattalion.sh [options]
 
   --no-sound   compile sans le son (OpenAL/ALUT inutiles)
   --spanish    compile la version espagnole
+  --french     compile la version française
   --run        lance le jeu après la compilation
   --clean      supprime les fichiers compilés, sans compiler
   -h, --help   affiche cette aide
@@ -26,6 +27,7 @@ for arg in "$@"; do
     case "$arg" in
         --no-sound) sound=0; make_args+=("AUDIOLIB=" "AUDIODEF=") ;;
         --spanish)  make_args+=("LANGUAGEDEF=-DSPANISHLANG") ;;
+        --french)   make_args+=("LANGUAGEDEF=-DFRENCHLANG") ;;
         --run)      run=1 ;;
         --clean)    clean_only=1 ;;
         -h|--help)  usage; exit 0 ;;

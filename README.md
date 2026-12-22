@@ -24,6 +24,7 @@ Compilation avec le script fourni :
 |---|---|
 | `--no-sound` | Compile sans le son (OpenAL et ALUT inutiles) |
 | `--spanish` | Compile la version espagnole |
+| `--french` | Compile la version française |
 | `--run` | Lance le jeu après la compilation |
 | `--clean` | Supprime les fichiers compilés, sans compiler |
 | `--help` | Affiche l'aide |

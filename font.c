@@ -1363,31 +1363,79 @@ GLint strokeFont[][1+MAX_STROKES*3] = {
     }
 };
 
+/* accented letters (Latin-1): a letter of the font and an accent above it */
+
+enum { ACUTE, GRAVE, CIRCUMFLEX, DIAERESIS, CEDILLA };
+
+static const struct
+{
+    int code, letter, accent;
+} accentedLetters[] = {
+    {0xE0, 'a', GRAVE},      {0xE1, 'a', ACUTE},      {0xE2, 'a', CIRCUMFLEX},
+    {0xE7, 'c', CEDILLA},
+    {0xE8, 'e', GRAVE},      {0xE9, 'e', ACUTE},      {0xEA, 'e', CIRCUMFLEX},
+    {0xEB, 'e', DIAERESIS},
+    {0xED, 'i', ACUTE},      {0xEE, 'i', CIRCUMFLEX}, {0xEF, 'i', DIAERESIS},
+    {0xF3, 'o', ACUTE},      {0xF4, 'o', CIRCUMFLEX},
+    {0xF9, 'u', GRAVE},      {0xFA, 'u', ACUTE},      {0xFB, 'u', CIRCUMFLEX}
+};
+
+static void drawAccent(int accent)
+{
+    /* x and y of the points, joined two by two */
+    static const float lines[][8] = {
+	{1.5, 7.5,  3, 9,    0, 0,  0, 0},	/* acute */
+	{1, 9,  2.5, 7.5,    0, 0,  0, 0},	/* grave */
+	{0.5, 7.5,  2, 9,    2, 9,  3.5, 7.5},	/* circumflex */
+	{1, 7.5,  1, 8.5,    3, 7.5,  3, 8.5},	/* diaeresis */
+	{2, 2,  2.5, 1,      2.5, 1,  1.5, 0}	/* cedilla */
+    };
+    int i;
+
+    glBegin(GL_LINES);
+    for (i = 0; i < 8; i += 2)
+	glVertex2f(lines[accent][i]*STROKE_SCALE, lines[accent][i+1]*STROKE_SCALE);
+    glEnd();
+}
+
+/* draw the strokes of a character, then move to the next one */
+
+static void drawGlyph(GLint * glyph)
+{
+    GLint mode, j;
+
+    for (j = 1; (mode = glyph[j]) != 0; j += 3) {
+	GLfloat x = glyph[j+1]*STROKE_SCALE;
+	GLfloat y = glyph[j+2]*STROKE_SCALE;
+
+	if (mode == FONT_ADVANCE) {
+	    glTranslatef(x, y, 0.0);
+	    break;
+	}
+	if (mode == FONT_BEGIN)
+	    glBegin(GL_LINE_STRIP);
+	glVertex2f(x, y);
+	if (mode == FONT_END)
+	    glEnd();
+    }
+}
+
 GLenum CreateStrokeFont(GLuint fontBase)
 {
-    GLint mode, i, j;
+    int i, j;
 
     for (i = 0; strokeFont[i][0] != END_OF_LIST; i++) {
 	glNewList(fontBase+(unsigned int)strokeFont[i][0], GL_COMPILE);
-	for (j = 1; (mode = strokeFont[i][j]) != 0; j += 3) {
-	    if (mode == FONT_BEGIN) {
-		glBegin(GL_LINE_STRIP);
-		glVertex2f((float)strokeFont[i][j+1]*STROKE_SCALE,
-			   (float)strokeFont[i][j+2]*STROKE_SCALE);
-	    } else if (mode == FONT_NEXT) {
-		glVertex2f((float)strokeFont[i][j+1]*STROKE_SCALE,
-			   (float)strokeFont[i][j+2]*STROKE_SCALE);
-	    } else if (mode == FONT_END) {
-		glVertex2f((float)strokeFont[i][j+1]*STROKE_SCALE,
-			   (float)strokeFont[i][j+2]*STROKE_SCALE);
-		glEnd();
-	    } else if (mode == FONT_ADVANCE) {
-		glTranslatef((float)strokeFont[i][j+1]*STROKE_SCALE,
-			     (float)strokeFont[i][j+2]*STROKE_SCALE, 0.0);
-		break;
-	    }
-	}
+	drawGlyph(strokeFont[i]);
 	glEndList();
+
+	for (j = 0; j < (int) (sizeof(accentedLetters)/sizeof(accentedLetters[0])); j++)
+	    if (accentedLetters[j].letter == strokeFont[i][0]) {
+		glNewList(fontBase+accentedLetters[j].code, GL_COMPILE);
+		drawAccent(accentedLetters[j].accent);
+		drawGlyph(strokeFont[i]);
+		glEndList();
+	    }
     }
     return GL_TRUE;
 }
