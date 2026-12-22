@@ -96,6 +96,7 @@ extern int currentLevel;
 extern int medals[], cityMedal;
 extern struct score S[3];
 extern struct score W[3];
+extern struct score L[3];
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -321,6 +322,8 @@ static float energyBar[4][3] = {
 		    case MEKAGON:   DrawStr(strokeBase,"Mekagon");
 				    break;
 		    case ARACHNA:   DrawStr(strokeBase,"Arachna");
+				    break;
+		    case FLORAX:    DrawStr(strokeBase,"Florax");
 				    break;
 		    case VERMIS:    DrawStr(strokeBase,"Vermis");
 				    break;
@@ -712,7 +715,12 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
     if (W[0].number > -1)
 	{
 	snprintf(textString, sizeof(textString), "Vermis: %d %s", W[0].number, W[0].name);
-	drawTextAt(-4, -5.05, textString);
+	showSmall(-4, -4.95, textString);
+	}
+    if (L[0].number > -1)
+	{
+	snprintf(textString, sizeof(textString), "Florax: %d %s", L[0].number, L[0].name);
+	showSmall(-4, -5.3, textString);
 	}
 
     /*************************************/
@@ -1719,8 +1727,9 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glPopMatrix();
 
     drawName(-4.4,  -0.5,  T(googelon), GOOGELON);
-    drawName(-0.9,  -0.5,  T(mekagon), MEKAGON);
-    drawName(2.2,   -0.5,  T(techs), TECHS);
+    drawName(-1.85, -0.5,  T(mekagon), MEKAGON);
+    drawName(0.3,   -0.5,  T(techs), TECHS);
+    drawName(2.4,   -0.5,  T(florax), FLORAX);
     drawName(-4.4,  -2.85, T(vapour), VAPOUR);
     drawName(-1.85, -2.85, T(arachna), ARACHNA);
     drawName(0.3,   -2.85, T(vermis), VERMIS);
@@ -1777,9 +1786,15 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glPopMatrix();
 	
     glPushMatrix();
-	glTranslatef(+.52,  0.27,  7.2);
+	glTranslatef(+.16,  0.27,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawTechs(tempMonster, detail);
+    glPopMatrix();
+
+    glPushMatrix();
+	glTranslatef(+.53,  0.27,  7.2);
+	glScalef(.24,  .24,  .24);
+	drawFlorax(tempMonster, counter, detail, 1);
     glPopMatrix();
 
     glPushMatrix();
@@ -1807,7 +1822,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(0,  0.27,  7.2);
+	glTranslatef(-.2,  0.27,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawMekagon(tempMonster, counter, detail);
     glPopMatrix();
@@ -1918,6 +1933,8 @@ static    float summaryBox[4][3] = {
 	    case MEKAGON:   sprintf(monsterString, "%s %s", T(mekagondest), resultString);
 			    break;
 	    case ARACHNA:   sprintf(monsterString, "%s %s", T(arachnadest), resultString);
+			    break;
+	    case FLORAX:    sprintf(monsterString, "%s %s", T(floraxdest), resultString);
 			    break;
 	    case VERMIS:    sprintf(monsterString, "%s %s", T(vermisdest), resultString);
 			    break;

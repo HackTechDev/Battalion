@@ -20,7 +20,7 @@ extern int startCity, reachedCity, gameMode, survivalGame, wave, miniMap, langua
 extern int killtanks, showOptions, showSettings;
 extern int upgrades[], choicesLeft, cityMedal, firingDelay;
 extern struct monsterInfo Googelon;
-extern struct score G[3], S[3], W[3];
+extern struct score G[3], S[3], W[3], L[3];
 extern struct tree * treelist;
 extern struct targetInfo * targets;
 extern struct tank * tanklist;

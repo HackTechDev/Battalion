@@ -90,6 +90,9 @@ void demoKeys(int key)
 	case '5':	chooseMonster(ARACHNA);
 			    break;
 
+	case '3':	chooseMonster(FLORAX);
+			    break;
+
 	case '4':	chooseMonster(VERMIS);
 			    break;
 

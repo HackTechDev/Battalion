@@ -22,6 +22,7 @@
 #define VENOMSTEP   6
 #define VENOMRANGE  8
 
+#define GARDENTIME  200	    /* of Florax, see plant.c */
 #define SANDTIME    100	    /* of Vermis */
 #define SANDRANGE   6
 #define SANDFOOD    3	    /* energy for each vehicle */
@@ -31,7 +32,8 @@ static int announced;
 static float strikeX, strikeZ;	/* last strike of Techs, relative to the ground */
 
 static const int durations[NUMMONSTERS] = {
-    BREATHTIME, MISTTIME, ORBITTIME, CYCLONETIME, ARMORTIME, VENOMTIME, SANDTIME};
+    BREATHTIME, MISTTIME, ORBITTIME, CYCLONETIME, ARMORTIME, VENOMTIME, SANDTIME,
+    GARDENTIME};
 
 void resetSecond(void)
 {
@@ -239,6 +241,9 @@ void updateSecond(void)
 			break;
 
 	case VERMIS:	swallow();
+			break;
+
+	case FLORAX:	updateGarden(step);
 			break;
 	}
 }

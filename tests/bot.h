@@ -117,6 +117,13 @@ static void playBot(void)
 	    horz = Googelon.headHorzRotate;
 	}
 
+    /* the vines are short, but longer when it stands */
+    else if (Googelon.monster == FLORAX)
+	{
+	nearest = 2;
+	range = isRooted(&Googelon) ? 4.4 : 2.5;
+	}
+
     /* the worm comes out right under its target, and nothing stops it */
     else if (Googelon.monster == VERMIS)
 	nearest = 0.5;

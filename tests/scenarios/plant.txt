@@ -1,0 +1,45 @@
+# Florax s'enracine, fouette avec ses lianes et repousse
+2 press space
+4 picture menu
+5 press 3
+6 set tutorial 0
+10 check root < 0.5
+90 check root = 1
+90 set energy 50
+90 picture rooted
+# enraciné, il reprend des forces bien plus vite
+115 check energy > 54
+# ses lianes trouvent seules un véhicule devant lui
+116 army 0 0.5 3
+116 set score 0
+117 press x
+121 picture vine
+140 check score > 0
+140 release x
+141 press up
+146 picture walk
+160 check root = 0
+160 release up
+161 fillpower
+162 press c
+190 picture brambles
+220 set energy 100
+300 evolve 2
+301 fillpower
+303 army 0 2 2
+303 army 0 -2 2
+303 set score 0
+304 press v
+330 picture garden
+450 check score > 15
+# il meurt sur ses racines : il repousse une seule fois
+460 check regrown = 0
+460 set energy 0
+462 check regrown = 1
+462 check energy > 30
+470 picture sprout
+530 set energy 0
+533 check regrown = 1
+533 check energy < 5
+560 picture dead
+570 end

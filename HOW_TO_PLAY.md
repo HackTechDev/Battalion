@@ -12,7 +12,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
 5. Choisissez avec `B` la campagne, le mode survie, la ville du jour, les défis ou la défense.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
-7. Ou choisissez votre monstre avec `4`, `5`, `6`, `7`, `8`, `9` ou `0`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt.
+7. Ou choisissez votre monstre avec `3`, `4`, `5`, `6`, `7`, `8`, `9` ou `0`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt.
 
 Pendant les premières parties, des conseils s'affichent en bas à gauche. Chacun disparaît quand vous l'avez suivi, ou au bout de 12 secondes. Pour les couper ou les revoir : `Espace`, `O`, puis la ligne « Conseils ».
 
@@ -270,6 +270,7 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Mekagon | +2,5 | 0 | −2 | −4,5 |
 | Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
 | Vermis | +2,5 | −1 | 0 | −3,5 |
+| Florax | +2,5, puis +5,5 enraciné | 0 | −0,5, puis +2,5 enraciné | −3 |
 
 Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que leur retire un obus de char, ou un débris d'immeuble qui les touche :
 
@@ -278,7 +279,7 @@ Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que
 | The Vapour | 0,2 |
 | Vermis | 0,8 |
 | Techs | 0,9 |
-| Googelon, Mekagon | 1,2 |
+| Googelon, Mekagon, Florax | 1,2 (0,6 pour Florax enraciné) |
 | Arachna | 3,3 |
 | Flutter | 4,8 |
 
@@ -315,6 +316,14 @@ Araignée géante, rapide au sol et la plus agile pour tourner. Elle lance un fi
 ### Vermis (`4`)
 
 Ver géant. Dès qu'il avance, il s'enfonce, et rien ne l'arrête plus : il passe sous les immeubles, les collines et les lacs. Sous terre, personne ne le voit ni ne le touche, mais creuser lui coûte de l'énergie. Lâchez la touche pour le faire jaillir : la sortie détruit les véhicules et abîme fortement les bâtiments à moins d'un pas. À la surface, il crache de l'acide par rafales de trois.
+
+### Florax (`3`)
+
+Plante carnivore géante, lente. Dès qu'elle s'arrête, ses **racines** s'enfoncent : en 2 secondes, elle reprend des forces deux fois plus vite, souffre deux fois moins des tirs et ses lianes s'allongent. Marcher les arrache.
+
+Ses **lianes** fouettent trois fois par seconde et trouvent seules leur proie devant elle, à 2,6 pas, ou 4,6 pas quand elle est enracinée : d'abord les véhicules et les rivaux, même en l'air, puis les bâtiments, et les arbres en dernier.
+
+Si elle meurt enracinée, elle **repousse** avec 40 % de son énergie. Cela n'arrive qu'une fois par ville.
 
 ### Coup de queue
 
@@ -355,6 +364,7 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | Mekagon | Salve : cinq volées de missiles en éventail |
 | Arachna | Toile : elle immobilise pendant 8 secondes les véhicules au sol et les hélicoptères, et abat ce qui est près de son centre |
 | Vermis | Faille : le sol s'ouvre sur 7 pas devant lui |
+| Florax | Ronces : elles percent le sol tout autour d'elle, jusqu'à 5 pas |
 
 Dès que le monstre a reçu **deux améliorations**, il apprend une seconde attaque, sur la touche `V`. Elle vide la même jauge : à vous de choisir laquelle utiliser.
 
@@ -367,6 +377,7 @@ Dès que le monstre a reçu **deux améliorations**, il apprend une seconde atta
 | Mekagon | Dôme électrique : plus aucun dégât pendant 8 secondes, et les véhicules qui s'approchent grillent |
 | Arachna | Venin : pendant 6 secondes, il touche l'un après l'autre les véhicules les plus proches |
 | Vermis | Sables mouvants : pendant 4 secondes, ils attirent les véhicules au sol vers sa gueule ; chacun lui rend 3 d'énergie |
+| Florax | Jardin carnivore : cinq fleurs poussent autour d'elle et mangent ce qui passe pendant 8 secondes ; chaque bouchée lui rend 1 d'énergie |
 
 L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros. La faille leur en retire 5 à chacune des ouvertures qui les touchent.
 

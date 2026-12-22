@@ -995,6 +995,10 @@ void doUpdate()
 				Googelon.energyRemaining -= 0.09;
 				break;
 				
+	    case FLORAX:	updateVines(0, 0, Googelon.headHorzRotate, &Googelon);
+				Googelon.energyRemaining -= 0.12;
+				break;
+				
 	    case VERMIS:	updateAcid(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate, mainCounter, &Googelon);
 				Googelon.energyRemaining -= 0.1;
 				break;
@@ -1041,6 +1045,7 @@ void doUpdate()
     if (secondPlayer() != NULL)
 	lendEnergy(&Googelon, &secondPlayer()->monster);
 
+    growAgain();
     if (Googelon.energyRemaining > 0)
 	{
 	Googelon.energyRemaining += Googelon.regenRate;

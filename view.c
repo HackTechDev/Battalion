@@ -617,6 +617,15 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				    drawVermis(monster, mainCounter, lod);
 				break;
 
+		case FLORAX:	if (monster.energyRemaining <= 0)
+				    {
+				    /* it fades and falls */
+				    glTranslatef(0, -monster.deadCount * 0.012, 0);
+				    glRotatef(monster.deadCount * 1.6, 0,0,1);
+				    }
+				drawFlorax(monster, mainCounter, lod, isTarget || (view != MONSTERVIEW));
+				break;
+
 		case ARACHNA:	if (monster.energyRemaining <= 0)
 				    {
 				    /* it falls on its back */
@@ -854,6 +863,7 @@ void doDrawing (int eyeball)
     /**********************************/
 
     drawSecond(blend);
+    drawPlants(still);
     if (getWave(still, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
 	drawWave(waveX + scrollX, waveZ + scrollZ, waveRadius, waveDirection, waveAngle, lod);
 

@@ -11,8 +11,8 @@ int menuMonster = -1;	    /* line of the menu chosen with the arrows, or -1 */
 
 /* the monsters, in the order of the menu: three, then four in a row */
 static const int menuOrder[NUMMONSTERS] = {
-    GOOGELON, MEKAGON, TECHS, VAPOUR, ARACHNA, VERMIS, FLUTTER};
-#define FIRSTROW    3
+    GOOGELON, MEKAGON, TECHS, FLORAX, VAPOUR, ARACHNA, VERMIS, FLUTTER};
+#define FIRSTROW    4
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* choosing a monster with the arrows                               */
@@ -111,7 +111,7 @@ static void textPlace(int px, int py, float * x, float * y)
 
 static void clickMenu(float x, float y)
 {
-    static const float right[NUMMONSTERS] = {-1.2, 1.9, 9, -2, 0.1, 2.2, 9};
+    static const float right[NUMMONSTERS] = {-2, 0.1, 2.2, 9, -2, 0.1, 2.2, 9};
     int i;
 
     if ((y < 1.6) && (y > -3))

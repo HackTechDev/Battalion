@@ -220,6 +220,11 @@ void updateTargets()
 				    thaMonster.energyRemaining -= 0.09;
 				    break;
 				    
+		case FLORAX:	    updateVines(temptarget->x, temptarget->z, thaMonster.headHorzRotate, &(temptarget->monster));
+				    thaMonster = temptarget->monster;
+				    thaMonster.energyRemaining -= 0.12;
+				    break;
+				    
 		case VERMIS:	    updateAcid(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
 					thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
 				    thaMonster.energyRemaining -= 0.1;
@@ -420,6 +425,11 @@ void updateTargets()
                                   temptarget->x, PLANEY, temptarget->z);
 #endif
 				    thaMonster.energyRemaining -= 0.09;
+				    break;
+				    
+		case FLORAX:	    updateVines(temptarget->x, temptarget->z, thaMonster.headHorzRotate, &(temptarget->monster));
+				    thaMonster = temptarget->monster;
+				    thaMonster.energyRemaining -= 0.12;
 				    break;
 				    
 		case VERMIS:	    updateAcid(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
@@ -762,6 +772,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 	case MEKAGON:
 	case ARACHNA:
 	case VERMIS:
+	case FLORAX:
 	case TECHS:		
 	    if ((thaMonster.energyRemaining > 5) && (t != -1)  && (t != HERO) &&
 		(t != MECHAG) && ((fabs(speed) < 3) || (r < 1)))

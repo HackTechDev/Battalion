@@ -439,6 +439,7 @@ void setPlayConditions()
     startCampaign(0);
     resetPowers();
     resetSecond();
+    resetPlants();
     resetArmy();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame) ? currentLevel : 0);
     prepareDefend();

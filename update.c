@@ -127,8 +127,10 @@ float woundOf(struct monsterInfo * m, float energy)
 	1.6,	/* Flutter */
 	0.4,	/* Mekagon */
 	1.1,	/* Arachna */
-	0.25};	/* Vermis */
+	0.25,	/* Vermis */
+	0.4};	/* Florax */
 
+    energy *= plantWound(m);
     if (defendGame && (m == &Googelon))
 	return(energy * defendWound(m) * rageWound(m));
     return(energy * weakness[m->monster] * rageWound(m) * allyWound(m));
@@ -246,6 +248,17 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.bottom	    = PLANEY;
 			Googelon.regenRate  = 0.1;
 			Googelon.dig = Googelon.oldDig = Googelon.burst = 0;
+			break;
+			
+	case FLORAX:	Googelon.speed	    = 0.065;
+			Googelon.xspeed	    = 36;
+			Googelon.moveCost   = 0.1;
+			Googelon.height	    = PLANEY + 1.3;
+			Googelon.width	    = 0.3;
+			Googelon.bottom	    = PLANEY;
+			Googelon.regenRate  = 0.1;
+			Googelon.root = Googelon.oldRoot = 0;
+			Googelon.vine = Googelon.sprout = Googelon.regrown = 0;
 			break;
 			
 	default:	showError("Bogus Monster! (setPlayConditions)");
@@ -604,6 +617,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case MEKAGON:
 		case ARACHNA:
 		case VERMIS:
+		case FLORAX:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;
@@ -675,6 +689,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case MEKAGON:
 		case ARACHNA:
 		case VERMIS:
+		case FLORAX:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;

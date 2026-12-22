@@ -63,6 +63,8 @@ tests/balance.sh 30 600 201 # 30 parties, avec les tirages au sort 201 à 230
 
 Le joueur simulé de `bot.h` joue la même campagne avec chaque monstre, et un tableau donne la moyenne des points, des immeubles et de la survie. La colonne `+/-` est l'erreur type sur les points : un écart plus petit ne veut rien dire. Il joue moins bien qu'une personne et suit la même tactique avec tous ; il sert à comparer les monstres entre eux, pas à juger la difficulté du jeu.
 
+Florax (point 80) a été mesuré à part, sur 12 parties (tirages 601 à 612) : 19528 points, quand les sept autres vont de 11715 (La Vapeur) à 27367 (Mekagon).
+
 Les résistances se règlent dans `woundOf()` et les vitesses dans `resetMonsterParameters()` (`update.c`). Après un réglage, vérifiez-le avec d'autres tirages que ceux qui ont servi à le trouver.
 
 Résultats du 22 décembre 2026, en points, sur 30 parties : avant l'équilibrage, après (tirages 201 à 230), puis avec les points 51 à 60 d'`IMPROVEMENTS.md` et de nouvelles résistances (tirages 601 à 630) :

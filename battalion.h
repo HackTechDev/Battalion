@@ -153,7 +153,8 @@
 #define MEKAGON		    4
 #define ARACHNA		    5
 #define VERMIS		    6
-#define NUMMONSTERS	    7
+#define FLORAX		    7
+#define NUMMONSTERS	    8
 
 /**********************/
 /* misc stuff         */
@@ -527,6 +528,10 @@ struct monsterInfo
 	int hitByPlayer;	    /* has the player hit this rival? */
 	float dig, oldDig;	    /* Vermis: 1 when it is under the ground */
 	int burst;		    /* it is going to come out */
+	float root, oldRoot;	    /* Florax: 1 when it is rooted */
+	int vine;		    /* steps before another lash */
+	float vineX, vineY, vineZ;  /* what it hits, relative to the monster */
+	int regrown, sprout;	    /* it grows again once in each city */
 	int angry;		    /* steps during which a rival answers, see clash.c */
 	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
 #ifdef SOUND
@@ -906,6 +911,18 @@ int   trophiesPage(void);
 char * monsterName(int monster);
 void  showTrophiesScreen(void);
 void  showTitle(float y, char * line);
+
+/* the giant plant, see plant.c */
+int   isRooted(struct monsterInfo * m);
+float plantWound(struct monsterInfo * m);
+void  resetPlants(void);
+void  growAgain(void);
+void  updateVines(float x, float z, int horz, struct monsterInfo * m);
+void  updatePlants(void);
+void  addBramble(int number, float x, float z);
+void  updateGarden(int step);
+void  drawFlorax(struct monsterInfo m, int counter, int detail, int body);
+void  drawPlants(float now);
 
 /* the colors of the player's monster, see colors.c */
 #define NUMCOLORS 9

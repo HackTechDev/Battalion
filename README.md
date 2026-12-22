@@ -12,7 +12,7 @@ La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Gar
 
 | | |
 |---|---|
-| ![Menu avec les sept monstres](captures/menu.jpg)<br>Le choix du monstre | ![Googelon et son rayon sous la neige](captures/rayon.jpg)<br>Googelon à Port-Vapeur, sous la neige |
+| ![Menu avec les huit monstres](captures/menu.jpg)<br>Le choix du monstre | ![Googelon et son rayon sous la neige](captures/rayon.jpg)<br>Googelon à Port-Vapeur, sous la neige |
 | ![Arachna au centre de sa toile](captures/toile.jpg)<br>La toile d'Arachna immobilise les véhicules | ![Googelon face au héros géant](captures/boss.jpg)<br>Chaque ville a son boss |
 | ![Googelon et Flutter dans la même ville](captures/deux-joueurs.jpg)<br>À deux sur le même clavier | |
 
@@ -73,6 +73,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `0` | Mekagon |
 | `5` | Arachna |
 | `4` | Vermis |
+| `3` | Florax |
 
 Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne, survie, ville du jour, défis ou défense) et `R` les touches.
 

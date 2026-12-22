@@ -330,9 +330,10 @@ static void fireShell(float height, int horz, float slope)
 		  x * 0.2, slope, z * 0.2, 1000, &Googelon);
 }
 
-static void splitGround(float r)
+/* what is at this place is hit from below */
+
+static void splitAt(float x, float z)
 {
-    float x = r * sin(powerAngle * BIG_DEG_TO_RAD), z = r * cos(powerAngle * BIG_DEG_TO_RAD);
     struct tree * tree;
     struct tank * t;
     struct targetInfo * target;
@@ -349,8 +350,15 @@ static void splitGround(float r)
 	    target->monster.energyRemaining -= SPLITDAMAGE;
 	    target->monster.hitByPlayer = 1;
 	    }
-    addCrater(x, z, 0.6);
     addBoom(x, PLANEY + 0.2, z, &Googelon);
+}
+
+static void splitGround(float r)
+{
+    float x = r * sin(powerAngle * BIG_DEG_TO_RAD), z = r * cos(powerAngle * BIG_DEG_TO_RAD);
+
+    splitAt(x, z);
+    addCrater(x, z, 0.6);
 }
 
 static void updatePower(void)
@@ -374,6 +382,16 @@ static void updatePower(void)
 	case VERMIS:	/* the ground splits open in front of it */
 	    if ((step % 3) == 0)
 		splitGround(0.8 + step * 0.17);
+	    break;
+
+	case FLORAX:	/* brambles in a spiral around it */
+	    if ((step % 3) == 0)
+		{
+		angle = powerAngle * BIG_DEG_TO_RAD + step / 3 * 2.4;
+		radius = 1 + 0.1 * step;
+		splitAt(radius * sin(angle), radius * cos(angle));
+		addBramble(step / 3, radius * sin(angle), radius * cos(angle));
+		}
 	    break;
 
 	case VAPOUR:	/* spiral of fire */

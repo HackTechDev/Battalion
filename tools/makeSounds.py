@@ -116,6 +116,13 @@ def vermis():
     return shape(mix((ground, 2), (growl, 0.6)), 0.15, 0.4)
 
 
+def florax():
+    """craquements de bois et sifflement humide"""
+    creak = [v * (1 if math.sin(40 * (i / RATE) ** 2 + 30 * i / RATE) > 0.2 else 0.15) for i, v in enumerate(tone(1.4, lambda t: 95 + 70 * t, SAW, 0.08, 17))]
+    hiss = lowpass(noise(1.4, 13), lambda t: 900 + 2600 * math.sin(math.pi * t / 1.4))
+    return shape(mix((creak, 0.6), (hiss, 0.7)), 0.06, 0.5)
+
+
 def clawstep():
     """pattes griffues"""
     taps = [0.0] * int(0.3 * RATE)
@@ -168,7 +175,7 @@ def swipe():
     return shape(lowpass(n, lambda t: 300 + 5000 * math.sin(math.pi * t / 0.35)), 0.08, 0.6)
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, vermis]
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, vermis, florax]
 VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4}
 
 

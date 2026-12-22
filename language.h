@@ -217,6 +217,9 @@
     TEXT(color_rainbow2, "Todos los desaf\355os", "Tous les d\351fis", "All challenges") \
     TEXT(color_diamond, "Diamante", "Diamant", "Diamond") \
     TEXT(color_diamond2, "8 medallas de oro", "8 m\351dailles d'or", "8 gold medals") \
+    TEXT(florax, "Florax-3", "Florax-3", "Florax-3") \
+    TEXT(floraxdest, "Florax destruyo", "Florax a d\351truit", "Florax destroyed") \
+    TEXT(regrowth, "\241Florax rebrota!", "Florax repousse !", "Florax grows again!") \
     TEXT(choosefoe, "Contra qu\351 monstruo?", "Contre quel monstre ?", "Against which monster?") \
     TEXT(defendrule, "Salva 3 edificios de 4", "Sauvez 3 b\342timents sur 4", "Save 3 buildings out of 4") \
     TEXT(turret, "Torreta", "Tourelle", "Turret") \
@@ -254,6 +257,7 @@
     TEXT(second_mekagon, "cupula electrica", "d\364me \351lectrique", "electric dome") \
     TEXT(second_arachna, "veneno", "venin", "venom") \
     TEXT(second_vermis, "arenas movedizas", "sables mouvants", "quicksand") \
+    TEXT(second_florax, "jard\355n carn\355voro", "jardin carnivore", "carnivorous garden") \
     TEXT(challenge, "Desaf\355o", "D\351fi", "Challenge") \
     TEXT(challengewon, "Desaf\355o superado", "D\351fi r\351ussi", "Challenge completed") \
     TEXT(challengelost, "Desaf\355o fallido", "D\351fi manqu\351", "Challenge failed") \
