@@ -171,6 +171,10 @@ Un bâtiment détruit sur huit environ laisse un cube lumineux. Marchez dessus p
 | Jaune | Vitesse augmentée de 60 % pendant 10 secondes |
 | Bleu | Bouclier : l'énergie ne baisse plus pendant 10 secondes, même en attaquant |
 
+## Les civils
+
+Des voitures circulent sur les routes, des passants sortent des bâtiments et un train traverse certaines villes. Tous s'enfuient à votre approche. Ils ne sont pas nécessaires pour gagner : une voiture vaut **5 points**, le train **100 points**, et les passants courent trop vite pour être touchés.
+
 ## Les ennemis
 
 De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plus vite. Les plus dangereux n'arrivent en renfort qu'après un certain temps, mais certaines villes en contiennent dès le départ.

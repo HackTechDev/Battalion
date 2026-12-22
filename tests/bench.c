@@ -83,6 +83,27 @@ static double moved(void)
     return(fabs(globalxshift) + fabs(globalzshift));
 }
 
+static double carsNow(void)
+{
+    float x, z;
+
+    return trafficCount(0, &x, &z);
+}
+
+static double peopleNow(void)
+{
+    float x, z;
+
+    return trafficCount(1, &x, &z);
+}
+
+static double trainNow(void)
+{
+    float x, z;
+
+    return trafficCount(2, &x, &z);
+}
+
 static double holdingNow(void)
 {
     return holding();
@@ -320,6 +341,16 @@ static void run(char * line)
 	    tanklist->next->speed = 0;
 	    tanklist->next->range = 0;
 	    }
+	}
+    else if (!strcmp(cmd, "bomb"))	/* bomb <0 car | 1 passer-by | 2 train> */
+	{
+	float x = 99, z = 99;
+
+	trafficCount(atoi(a), &x, &z);
+	if (x < 99)
+	    addBoom(x, PLANEY + 0.1, z, NULL);
+	else
+	    printf("FAIL step %d: nothing to bomb\n", step), failures++;
 	}
     else if (!strcmp(cmd, "tree"))	/* tree <x> <z> */
 	{

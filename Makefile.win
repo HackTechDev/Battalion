@@ -99,3 +99,6 @@ objectives.o: objectives.c
 
 melee.o: melee.c
 	$(CC) -c melee.c -o melee.o $(CFLAGS)
+
+traffic.o: traffic.c
+	$(CC) -c traffic.c -o traffic.o $(CFLAGS)

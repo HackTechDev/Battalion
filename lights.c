@@ -102,7 +102,7 @@ static void lightWindows(struct tree * t, float scrollX, float scrollZ)
 
 static GLfloat eye[16];	    /* the modelview matrix, to face the camera */
 
-static void groundLight(float x, float z, float radius, float r, float g, float b)
+void groundLight(float x, float z, float radius, float r, float g, float b)
 {
     int i;
 
@@ -115,7 +115,7 @@ static void groundLight(float x, float z, float radius, float r, float g, float 
     glEnd();
 }
 
-static void halo(float x, float y, float z, float radius, float r, float g, float b)
+void halo(float x, float y, float z, float radius, float r, float g, float b)
 {
     int i;
     float right, up;
@@ -209,6 +209,8 @@ void drawLights(float scrollX, float scrollZ)
     for (boom = projectboom->next; boom != NULL; boom = boom->next)
 	if ((fabs(boom->x) < PLANESIZE) && (fabs(boom->z) < PLANESIZE))
 	    halo(boom->x, boom->y, boom->z, 0.6, 0.3, 0.22, 0.08);
+
+    lightTraffic(paused ? 1 : blend);
 
     for (tank = tanklist->next; tank != NULL; tank = tank->next)
 	{

@@ -21,3 +21,6 @@
 {"medal", &cityMedal},
 {"timeleft", NULL, NULL, timeLeftNow},
 {"holding", NULL, NULL, holdingNow},
+{"cars", NULL, NULL, carsNow},
+{"people", NULL, NULL, peopleNow},
+{"train", NULL, NULL, trainNow},

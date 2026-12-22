@@ -837,6 +837,17 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
+/* cars, passers-by and trains, see traffic.c */
+void startTraffic(int city);
+void updateTraffic(void);
+int  trafficCount(int kind, float * x, float * z);
+void drawTraffic(float still);
+void lightTraffic(float still);
+void leaveBuilding(float x, float z);
+void drawTrainPart(int part, int civil);
+void groundLight(float x, float z, float radius, float r, float g, float b);
+void halo(float x, float y, float z, float radius, float r, float g, float b);
+
 /* attacks of the body, see melee.c */
 void  forgetMelee(void);
 void  startStrike(void);

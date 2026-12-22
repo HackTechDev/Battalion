@@ -309,9 +309,22 @@ static void wheels(void)
 	}
 }
 
-static void drawTrainPart(int part)
+/* the armoured train, or an ordinary one */
+
+void drawTrainPart(int part, int civil)
 {
+    static float blue[4] = {0.15, 0.3, 0.6, 1};
+    static float cream[4] = {0.9, 0.85, 0.7, 1};
+
     wheels();
+    if (civil && (part > 0))
+	{
+	makercube(0, 0.24, 0, 0.23, 0.1, 0.43, blue);
+	makercube(0, 0.42, 0, 0.225, 0.08, 0.42, cream);
+	makercube(0, 0.42, 0, 0.23, 0.05, 0.36, glass);
+	makercube(0, 0.52, 0, 0.23, 0.02, 0.43, dark);
+	return;
+	}
     if (part == 0)
 	{
 	makercube(0, 0.2, 0, 0.24, 0.07, 0.44, dark);
@@ -470,7 +483,7 @@ int drawBoss(struct tank * t, int counter, float back, int wreck)
 		if (wreck)
 		    glRotatef((part % 2) ? 25 : -20, 0, 0, 1);
 		if (t->boss == BOSSTRAIN)
-		    drawTrainPart(part);
+		    drawTrainPart(part, 0);
 		else
 		    {
 		    if (!wreck)

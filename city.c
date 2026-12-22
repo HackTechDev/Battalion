@@ -131,6 +131,7 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	if ((t->wounds > 0) && (cityStep - t->lastHit < HITDELAY) && (force < 2))
 	    return;
 
+	leaveBuilding(t->x, t->z);
 	t->wounds += force;
 	t->lastHit = cityStep;
 

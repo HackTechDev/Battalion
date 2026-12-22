@@ -755,6 +755,8 @@ void doDrawing (int eyeball)
 
 
 
+    drawTraffic(still);
+
     /**********************************/   
     /* draw monsterBeam               */
     /**********************************/
