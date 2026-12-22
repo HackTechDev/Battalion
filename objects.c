@@ -923,24 +923,27 @@ GLuint makeSimpleTail()
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
-/* draw Googelon's small arms, stretched forward, and their claws */
+/* create object for one of Googelon's small arms, stretched     */
+/* forward, and its claws: side is -1 or 1                       */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-void drawArms()
+GLuint makeArm(int side)
     {
-    int side, claw;
-    float x;
+    GLuint O;
+    int claw;
+    float x = side * 0.215;
 
-    for (side = -1; side <= 1; side += 2)
-	{
-	x = side * 0.215;
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
 
-	makercube(x, PLANEY+0.90, 0.03,  0.065, 0.08, 0.07, colorred);
-	makercube(x, PLANEY+0.80, 0.15,  0.05,  0.045, 0.15, colorred);
+    makercube(x, PLANEY+0.90, 0.03,  0.065, 0.08, 0.07, colorred);
+    makercube(x, PLANEY+0.80, 0.15,  0.05,  0.045, 0.15, colorred);
 
-	for (claw = -1; claw <= 1; claw++)
-	    makercube(x + claw * 0.033, PLANEY+0.79, 0.33,  0.012, 0.018, 0.035, colorwhite);
-	}
+    for (claw = -1; claw <= 1; claw++)
+	makercube(x + claw * 0.033, PLANEY+0.79, 0.33,  0.012, 0.018, 0.035, colorwhite);
+
+    glEndList();
+    return(O);
     }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -957,7 +960,6 @@ GLuint makeBody()
     
     makercube(     0.0, PLANEY+0.5, 0.0,  0.2,  0.3, 0.2,  colorred);
     makercubenobtm(0.0, PLANEY+0.9, 0.0,  0.15, 0.2, 0.15, colorred);
-    drawArms();
    
     glEndList();
     return(O);
@@ -1335,24 +1337,36 @@ GLuint makeMekagonBody()
     makercube(0.0, PLANEY+0.83, 0.17,  0.09, 0.09, 0.02, colorred);
     makercube(0.0, PLANEY+0.83, 0.185,  0.045, 0.045, 0.02, coloryellow);
 
-    /* arms, forearms stretched forward and missiles for fingers */
-
-    makercube(0.3, PLANEY+0.77, 0.02,  0.045, 0.09, 0.055, colorgrey2);
-    makercube(-0.3, PLANEY+0.77, 0.02,  0.045, 0.09, 0.055, colorgrey2);
-    makercube(0.3, PLANEY+0.69, 0.15,  0.06, 0.055, 0.13, colorgrey1);
-    makercube(-0.3, PLANEY+0.69, 0.15,  0.06, 0.055, 0.13, colorgrey1);
-    makercube(0.265, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
-    makercube(-0.335, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
-    makercube(0.3, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
-    makercube(-0.3, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
-    makercube(0.335, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
-    makercube(-0.265, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
-
     /* plates of the back */
 
     makeitPyr(4, colorwhite, 0.0, PLANEY+1.02, -0.2,  0.07, 0.1, 0.02);
     makeitPyr(4, colorwhite, 0.0, PLANEY+0.83, -0.21,  0.09, 0.12, 0.02);
     makeitPyr(4, colorwhite, 0.0, PLANEY+0.6, -0.21,  0.09, 0.12, 0.02);
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create object for one of Mekagon's arms, stretched forward,   */
+/* with missiles for fingers: side is -1 or 1                    */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+GLuint makeMekagonArm(int side)
+    {
+    GLuint O;
+    int finger;
+    float x = side * 0.3;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(x, PLANEY+0.77, 0.02,  0.045, 0.09, 0.055, colorgrey2);
+    makercube(x, PLANEY+0.69, 0.15,  0.06, 0.055, 0.13, colorgrey1);
+
+    for (finger = -1; finger <= 1; finger++)
+	makercube(x + finger * 0.035, PLANEY+0.69, 0.32,  0.012, 0.012, 0.05, colorwhite);
 
     glEndList();
     return(O);

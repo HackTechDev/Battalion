@@ -104,6 +104,7 @@
 	techsSimpleBody, techsSimpleHead, 
 
 	mekagonHead, mekagonBody, mekagonLeg, mekagonTail,
+	mekagonArm[2], monsterArm[2],
 	
 	watershellObj, heroshellObj,  
 
@@ -308,6 +309,8 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     monsterSimpleTail	= makeSimpleTail();
     monsterTail		= makeTail();
     monsterBody		= makeBody();
+    monsterArm[0]	= makeArm(-1);
+    monsterArm[1]	= makeArm(1);
     flutterHead		= makeFlutterHead();
     techsBody		= makeTechsBody();
     techsHead		= makeTechsHead();
@@ -317,6 +320,8 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     mekagonHead		= makeMekagonHead();
     mekagonBody		= makeMekagonBody();
     mekagonLeg		= makeMekagonLeg();
+    mekagonArm[0]	= makeMekagonArm(-1);
+    mekagonArm[1]	= makeMekagonArm(1);
     mekagonTail		= makeMekagonTail();
 
     tankShadow		= makeTankShadow();
@@ -543,6 +548,51 @@ void drawFighter(void)
 
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw an arm turned around its shoulder: a negative angle raises  */
+/* it, and recoil moves it backward                                 */
+
+static void placeArm(GLuint arm, float height, float angle, float recoil)
+    {
+    glPushMatrix();
+	glTranslatef(0, height, -recoil);
+	glRotatef(angle, 1, 0, 0);
+	glTranslatef(0, -height, 0);
+	glCallList(arm);
+    glPopMatrix();
+    }
+
+/* Googelon swings its arms when it walks, and shakes its claws in  */
+/* the air when it attacks                                          */
+
+static void drawArms(struct monsterInfo monster, int counter)
+    {
+    float raised = 0, swing = monster.rot2 * 400;
+
+    if (monster.beamOn && !monster.monsterIsDead)
+	{
+	raised = -45;
+	swing = sin(counter * 0.8) * 10;
+	}
+
+    placeArm(monsterArm[0], PLANEY+0.9, raised + swing, 0);
+    placeArm(monsterArm[1], PLANEY+0.9, raised - swing, 0);
+    }
+
+/* Mekagon aims with its arms, which recoil when a missile leaves   */
+
+static void drawMekagonArms(struct monsterInfo monster, int counter)
+    {
+    int i, attacks = monster.beamOn && !monster.monsterIsDead;
+
+    for (i = 0; i < 2; i++)
+	if (attacks)
+	    placeArm(mekagonArm[i], PLANEY+0.8, monster.headVertRotate * 0.06 - 12,
+		     (((counter + i * 8) % 16) < 4) ? 0.06 : 0);
+	else
+	    placeArm(mekagonArm[i], PLANEY+0.8, monster.rot2 * (i ? -300 : 300), 0);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw Googelon                                                 */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -612,6 +662,7 @@ static    float googShadow3[3] = {-0.1, SHADOWS, -0.5};
 	/********/
 
 	glCallList(monsterBody);
+	drawArms(monster, counter);
     
 	/***********************/
 	/* legs, feet and toes */
@@ -744,7 +795,7 @@ void drawSimpleMonster(struct monsterInfo monster, int counter,
 
 	makercubeTopBack(0.0, PLANEY+0.5, 0.0,  0.2,  0.3, 0.2,  colorred);
 	makercubeTopBack(0.0, PLANEY+0.9, 0.0,  0.15, 0.2, 0.15, colorred);
-	drawArms();
+	drawArms(monster, counter);
     
 	/***********************/
 	/* legs, feet and toes */
@@ -996,6 +1047,7 @@ void drawMekagon(struct monsterInfo monster, int counter, int detail)
     glPopMatrix();
 
     glCallList(mekagonBody);
+    drawMekagonArms(monster, counter);
 
     glPushMatrix();
 	glTranslatef(0.18,  monster.rot1,  monster.rot2);

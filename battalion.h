@@ -920,7 +920,7 @@ GLuint makeTail(void);
 GLuint makeSimpleHead(void);
 GLuint makeSimpleTail(void);
 GLuint makeBody(void);
-void drawArms(void);
+GLuint makeArm(int side);
 
 GLuint makeFlutterHead(void);
 GLuint makeFlutterShadow(void);
@@ -938,6 +938,7 @@ GLuint makeTechsShadow(void);
 GLuint makeMekagonHead(void);
 GLuint makeMekagonBody(void);
 GLuint makeMekagonLeg(void);
+GLuint makeMekagonArm(int side);
 GLuint makeMekagonTail(void);
 
 GLuint makePowerTower(void);
