@@ -45,6 +45,8 @@ Depuis la racine du dépôt :
 
 ## Comment jouer
 
+Le guide complet (monstres, ennemis, score, conseils) se trouve dans [HOW_TO_PLAY.md](HOW_TO_PLAY.md).
+
 Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le menu, puis choisissez votre monstre :
 
 | Touche | Monstre |
