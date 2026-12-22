@@ -528,6 +528,7 @@ void playNoPauseKeys(int key)
     case 'x': 
     case 'X':
                 keycontrol |= KEY_FIRE; 
+                clashPush(0);
 			    break;
 	}
 } 

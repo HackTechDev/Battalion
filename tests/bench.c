@@ -270,6 +270,11 @@ static double maxEnergyNow(void)
     return maxEnergy();
 }
 
+static double clashNow(void)
+{
+    return clashing() ? clashBalance() : -2;
+}
+
 static double skyNow(void)
 {
     return(currentSky());
@@ -593,6 +598,16 @@ static void run(char * line)
 	targets->next->monster.speed = targets->next->monster.xspeed = 0;
 	targets->next->x = atof(b);
 	targets->next->z = atof(c);
+	}
+    else if (!strcmp(cmd, "provoke"))	/* the rivals turn and fire at the player */
+	{
+	struct targetInfo * r;
+
+	for (r = targets->next; r != NULL; r = r->next)
+	    {
+	    r->monster.xspeed = 30;
+	    provoke(&r->monster);
+	    }
 	}
     else if (!strcmp(cmd, "window"))
 	glutReshapeWindow(atoi(a), atoi(b));

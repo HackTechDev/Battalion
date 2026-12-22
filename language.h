@@ -113,6 +113,7 @@
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
     TEXT(air, "aire", "air", "air") \
+    TEXT(clash, "Pulsa %s r\341pido!", "Martelez la touche %s !", "Hammer the %s key!") \
     TEXT(second_googelon, "aliento de fuego", "souffle de feu", "fire breath") \
     TEXT(second_vapour, "niebla", "brume", "mist") \
     TEXT(second_techs, "rayo orbital", "tir orbital", "orbital strike") \

@@ -235,6 +235,7 @@ void updateProjectiles()
 				{
 				Googelon.monsterScore += BLASTPOINTS;
 				temptarget->monster.hitByPlayer = 1;
+				provoke(&temptarget->monster);
 				}
 			    }
 			}
@@ -656,6 +657,54 @@ void updateBooms(struct boom * allBooms, struct tank * tanklist)
 	    tempboom = tempboom->next;
 	}
     }
+
+/* the player's monster goes x, z farther: everything else comes nearer */
+
+void scrollWorld(float xv, float zv)
+{
+    struct tank * temptank;
+    struct boom * tempboom;
+    struct projectile * temp;
+    struct tree * temptree;
+    struct targetInfo * temptarget;
+
+    for(temptank = tanklist->next;temptank != NULL;temptank = temptank->next)
+	{
+	temptank->x -= xv;
+	temptank->z -= zv;
+	}
+    for(tempboom = projectboom->next;tempboom != NULL;tempboom = tempboom->next)
+	{
+	tempboom->x -= xv;
+	tempboom->z -= zv;
+	}
+    for(temp = projectFlight->next;temp != NULL;temp = temp->next)
+	{
+	temp->x -= xv;
+	temp->z -= zv;
+	}
+    for(temptank = slaglist->next;temptank != NULL;temptank = temptank->next)
+	{
+	temptank->x -= xv;
+	temptank->z -= zv;
+	}
+    for(temptree = treelist->next;temptree != NULL;temptree = temptree->next)
+	{
+	temptree->x -= xv;
+	temptree->z -= zv;
+	}
+    for(temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
+	    {
+	    temptarget->x -= xv;
+	    temptarget->z -= zv;
+
+	    temptarget->net_x -= xv;
+	    temptarget->net_z -= zv;
+	    }
+	
+    globalxshift -= xv;
+    globalzshift -= zv;
+}
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* update everything                                             */
@@ -835,42 +884,7 @@ void doUpdate()
 	    zv = cos(mAngle) * Googelon.speed * speedFactor() * swimSpeed();
 	    xv = sin(mAngle) * Googelon.speed * speedFactor() * swimSpeed();
 
-	    for(temptank = tanklist->next;temptank != NULL;temptank = temptank->next)
-		{
-		temptank->x -= xv;
-		temptank->z -= zv;
-		}
-	    for(tempboom = projectboom->next;tempboom != NULL;tempboom = tempboom->next)
-		{
-		tempboom->x -= xv;
-		tempboom->z -= zv;
-		}
-	    for(temp = projectFlight->next;temp != NULL;temp = temp->next)
-		{
-		temp->x -= xv;
-		temp->z -= zv;
-		}
-	    for(temptank = slaglist->next;temptank != NULL;temptank = temptank->next)
-		{
-		temptank->x -= xv;
-		temptank->z -= zv;
-		}
-	    for(temptree = treelist->next;temptree != NULL;temptree = temptree->next)
-		{
-		temptree->x -= xv;
-		temptree->z -= zv;
-		}
-	    for(temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
-		    {
-		    temptarget->x -= xv;
-		    temptarget->z -= zv;
-
-		    temptarget->net_x -= xv;
-		    temptarget->net_z -= zv;
-		    }
-		
-	    globalxshift -= xv;
-	    globalzshift -= zv;
+	    scrollWorld(xv, zv);
 	    }
 	}
 	

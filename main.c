@@ -1017,7 +1017,10 @@ static void stepGame(void)
                  if (temptarget->monster.human)
                      driveSecond(&temptarget->monster);
                  else
+                     {
                      temptarget->monster = autopilot(temptarget->x, temptarget->z, temptarget->monster);
+                     retaliate(temptarget);
+                     }
                  }
              
              /**********************************/
@@ -1038,6 +1041,7 @@ static void stepGame(void)
 #endif
              if (!paused)
              {
+	             updateClash();
 	             doUpdate();
 	             updatePowers();
 	             updateDuo();

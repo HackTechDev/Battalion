@@ -184,6 +184,8 @@ void mouseButton(int button, int state, int x, int y)
 	return;
 
     keycontrol |= bit;
+    if (bit == KEY_FIRE)
+	clashPush(0);
     if (button == GLUT_MIDDLE_BUTTON)
 	startPower();
     else if (button == WHEELUP)
@@ -303,6 +305,8 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	    before = padStick | ((padButtons & (1 << PADA)) ? KEY_FIRE : 0) |
 		     ((padButtons & (1 << PADL)) ? KEY_UP : 0) | ((padButtons & (1 << PADR)) ? KEY_DOWN : 0);
 	    keycontrol = (keycontrol & ~(before & ~bits)) | (bits & ~before);
+	    if (pressed & (1 << PADA))
+		clashPush(0);
 	    if (pressed & (1 << PADX))
 		grabOrThrow();
 	    if (pressed & (1 << PADY))

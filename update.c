@@ -148,6 +148,7 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
     Googelon.deadCount		= 0;
     Googelon.timeDead		= 0;
     Googelon.hitByPlayer	= 0;
+    Googelon.angry		= 0;
 
     Googelon.energyRemaining	= MAXLIFE;
 
@@ -358,7 +359,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     horz = m->headHorzRotate;
     vert = m->headVertRotate;
 
-    R = beamLength(vert, m == g);
+    R = beamOf(m);
 	
     loc3[0] = x + R * -cos((900 + horz) * BIG_DEG_TO_RAD);
     loc3[2] = z + R * sin((900 + horz) * BIG_DEG_TO_RAD);
@@ -609,6 +610,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		    {
 		    addScore(MONSTER, m);
 		    temptarget->monster.hitByPlayer = 1;
+		    provoke(&temptarget->monster);
 		    }
 		temptarget->monster.energyRemaining -= 1;
 		}

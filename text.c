@@ -912,6 +912,30 @@ static void showAlert(void)
 
 static void showPlayerEffects(void);
 
+/* two beams push each other: who is ahead, and what to do */
+
+void showClash(void)
+{
+    char line[60];
+
+    if (!clashing())
+	return;
+    snprintf(line, sizeof(line), T(clash), (duoGame == ONEPLAYER) ? keyName(ACTFIRE) : "...");
+    glColor3fv(coloryellow);
+    drawTextAt(strlen(line) * CHARWIDTH * -0.5, 2.0, line);
+    glColor3f(0.2, 0.5, 1);
+    glRectf(-3, 1.4, 3 * clashBalance(), 1.7);
+    glColor3f(0.9, 0.2, 0.1);
+    glRectf(3 * clashBalance(), 1.4, 3, 1.7);
+    glColor3fv(colorwhite);
+    glBegin(GL_LINE_LOOP);
+	glVertex2f(-3, 1.4);
+	glVertex2f(3, 1.4);
+	glVertex2f(3, 1.7);
+	glVertex2f(-3, 1.7);
+    glEnd();
+}
+
 void showEffects(void)
 {
     char line[40];
@@ -936,6 +960,7 @@ void showEffects(void)
     glPushAttrib(GL_ENABLE_BIT);
     glDisable(GL_CULL_FACE);
     showAlert();
+    showClash();
     glPopAttrib();
     showPlayerEffects();
 

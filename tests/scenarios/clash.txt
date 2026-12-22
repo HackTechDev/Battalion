@@ -1,0 +1,46 @@
+# Deux rayons se rencontrent : celui qui martèle sa touche repousse l'autre
+2 set tutorial 0
+3 press 6
+65 rival 5 0 4.5
+66 check clash = -2
+# le rival se tourne vers le joueur, puis lui tire dessus
+66 provoke
+150 press x
+153 check clash > -1
+153 check beam = 1
+155 picture meet
+156 press x
+157 press x
+158 press x
+159 press x
+160 press x
+161 press x
+162 press x
+163 check clash > 0.3
+163 picture ahead
+163 check rivalenergy > 40
+164 press x
+165 press x
+166 press x
+167 press x
+168 press x
+169 press x
+170 press x
+171 release x
+173 check clash = -2
+173 check rivalenergy < 30
+173 check rivalhit = 1
+173 check score > 20
+180 picture won
+181 check moved = 0
+# contre un autre, sans rien faire, c'est le joueur qui recule
+290 set energy 100
+290 rival 5 0 4.5
+290 provoke
+375 press x
+379 check clash > -1
+480 check clash = -2
+480 check energy < 85
+480 check moved > 0.2
+480 picture lost
+481 end

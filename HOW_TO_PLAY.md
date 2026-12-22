@@ -249,6 +249,12 @@ Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'u
 
 `G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.
 
+### Duel de rayons
+
+Un rival que vous touchez se retourne et vous répond. Si son rayon rencontre le vôtre, les deux se bloquent : martelez votre touche d'attaque (`Entrée`, `X`, bouton de la souris ou de la manette) pour repousser le sien. Le perdant recule ; le rival y laisse 25 d'énergie, vous 20. Il pousse plus fort quand la difficulté monte. À deux en duel, chacun martèle sa touche.
+
+Seuls les monstres à rayon sont concernés : Googelon, Flutter, Mekagon et Arachna.
+
 ### Attaques spéciales
 
 La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 % par bâtiment, 4 % par véhicule. Pleine, elle devient jaune : appuyez sur `C`. L'attaque ne coûte pas d'énergie. La jauge recommence à se remplir 4 secondes plus tard.

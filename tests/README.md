@@ -43,6 +43,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `mouse x y` | Déplace la souris de x pixels vers la droite et y vers le bas |
 | `click bouton x y`, `up bouton` | Appuie (0 gauche, 1 milieu, 2 droit, 3 et 4 molette) en x, y, en millièmes de la fenêtre, puis relâche |
 | `pad boutons x y` | État de la manette : un bit par bouton, manche de -1000 à 1000 |
+| `provoke` | Les rivaux se tournent vers le joueur et lui tirent dessus |
 | `end` | Termine le scénario |
 
 Les variables sont déclarées au début de `bench.c` et dans `bench_extra.h`. Un dossier `<scénario>.d` est copié dans le dossier personnel du jeu avant de le lancer.

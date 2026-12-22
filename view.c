@@ -807,7 +807,7 @@ void doDrawing (int eyeball)
  
     if ((Googelon.beamOn) && hasBeam(Googelon.monster))
 	drawBeam(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate,
-			Googelon.monster, lod, beamLength(Googelon.headVertRotate, 1));
+			Googelon.monster, lod, beamOf(&Googelon));
 
     for (temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
 	if ((temptarget->monster.beamOn) && hasBeam(temptarget->monster.monster))
@@ -815,7 +815,8 @@ void doDrawing (int eyeball)
 			temptarget->monster.headHorzRotate,
 			temptarget->monster.headVertRotate,
 			temptarget->monster.monster, lod,
-			beamLength(temptarget->monster.headVertRotate, 0));
+			beamOf(&temptarget->monster));
+    drawClash();
 
 
 

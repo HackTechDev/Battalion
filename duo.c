@@ -180,6 +180,8 @@ void driveSecond(struct monsterInfo * m)
 
 void duoPad(int bits)
 {
+    if (bits & ~pad & KEY_FIRE)
+	clashPush(1);
     pad = bits;
 }
 
@@ -297,7 +299,11 @@ int duoKey(int key, int down)
 	if (other[i].key == key)
 	    {
 	    if (down)
+		{
 		keys |= other[i].bit;
+		if (other[i].bit == KEY_FIRE)
+		    clashPush(1);
+		}
 	    else
 		keys &= ~other[i].bit;
 	    return(1);

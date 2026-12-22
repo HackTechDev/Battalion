@@ -525,6 +525,7 @@ struct monsterInfo
 	int hitByPlayer;	    /* has the player hit this rival? */
 	float dig, oldDig;	    /* Vermis: 1 when it is under the ground */
 	int burst;		    /* it is going to come out */
+	int angry;		    /* steps during which a rival answers, see clash.c */
 	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
 #ifdef SOUND
     ALuint source;
@@ -876,6 +877,19 @@ char * dailyName(void);
 int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
+
+/* the beams which meet, see clash.c */
+void  resetClash(void);
+void  updateClash(void);
+int   clashing(void);
+float clashBalance(void);
+void  clashPush(int who);
+void  provoke(struct monsterInfo * m);
+void  retaliate(struct targetInfo * t);
+float beamOf(struct monsterInfo * m);
+void  drawClash(void);
+void  showClash(void);
+void  scrollWorld(float x, float z);
 
 /* the mouse and the gamepad, see input.c */
 extern int mouse, menuMonster;

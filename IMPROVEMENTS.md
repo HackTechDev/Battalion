@@ -37,7 +37,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **56. Nager et plonger** : se cacher et récupérer dans l'eau, où patrouillent des navires.
 - [x] **57. Deuxième attaque spéciale** : une par monstre, débloquée par l'évolution.
 - [x] **60. Défis** : des missions courtes avec une contrainte, comme gagner sans tirer ou battre trois boss à la suite.
-- [ ] **71. Rayons qui se percutent** : quand deux monstres se tirent dessus, un duel de touches décide lequel repousse l'autre.
+- [x] **71. Rayons qui se percutent** : quand deux monstres se tirent dessus, un duel de touches décide lequel repousse l'autre.
 - [ ] **72. Mode rage** : sous 15 d'énergie, quelques secondes de force et de vitesse, une fois par ville.
 - [ ] **73. Escalader les tours** : grimper sur un grand immeuble pour attraper les hélicoptères, au risque qu'il s'effondre.
 - [ ] **74. Tourelles et boucliers** : des défenses fixes, et des quartiers protégés tant que leur générateur est debout.
