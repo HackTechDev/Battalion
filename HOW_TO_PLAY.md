@@ -121,6 +121,16 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 
 L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros.
 
+## Bonus
+
+Un bâtiment détruit sur huit environ laisse un cube lumineux. Marchez dessus pour le prendre avant qu'il ne disparaisse, au bout de 30 secondes :
+
+| Cube | Effet |
+|---|---|
+| Vert | +25 points d'énergie |
+| Jaune | Vitesse augmentée de 60 % pendant 10 secondes |
+| Bleu | Bouclier : l'énergie ne baisse plus pendant 10 secondes, même en attaquant |
+
 ## Les ennemis
 
 De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plus vite. Les plus dangereux n'arrivent en renfort qu'après un certain temps, mais certaines villes en contiennent dès le départ.

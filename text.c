@@ -753,6 +753,31 @@ void showWave(int wave, int starts, int detail)
 	}
 }
 
+/* the effects of the items, with the seconds left */
+
+void showEffects(void)
+{
+    char line[40];
+    int seconds = (itemEffect(ITEMSPEED) + 24) / 25;
+
+    if (seconds > 0)
+	{
+	snprintf(line, sizeof(line), "%s %d", str_speed, seconds);
+	glColor3fv(coloryellow);
+	drawTextAt(1.8, 2.15, line);
+	}
+
+    seconds = (itemEffect(ITEMSHIELD) + 24) / 25;
+    if (seconds > 0)
+	{
+	snprintf(line, sizeof(line), "%s %d", str_shield, seconds);
+	glColor3f(0.4, 0.8, 1);
+	drawTextAt(1.8, 1.6, line);
+	}
+
+    glColor3fv(colorwhite);
+}
+
 /* the scores on the screen are those of the survival mode */
 
 void showSurvivalTitle(void)

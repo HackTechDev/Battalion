@@ -36,7 +36,7 @@ void __real_srand(unsigned int);
 
 static void (*gameIdle)(void);
 static long fakeTime = 1000000;	/* milliseconds */
-static int step, stepsPerImage = 1;
+static int step, stepsPerImage = 2;
 static int failures, checks;
 static char lines[500][120];
 static int lineCount, nextLine;
@@ -80,6 +80,26 @@ static double rivalHit(void)
 static double moved(void)
 {
     return(fabs(globalxshift) + fabs(globalzshift));
+}
+
+static double itemsNow(void)
+{
+    float x, z;
+    int i, type, time, n = 0;
+
+    for (i = 0; getItem(i, &x, &z, &type, &time); i++)
+	n += (time > 0);
+    return(n);
+}
+
+static double shieldNow(void)
+{
+    return(itemEffect(ITEMSHIELD));
+}
+
+static double speedNow(void)
+{
+    return(itemEffect(ITEMSPEED));
 }
 
 static double powerNow(void)
@@ -248,6 +268,8 @@ static void run(char * line)
 	    if (t->type == 1)
 		t->intact = 0;
 	}
+    else if (!strcmp(cmd, "item"))	/* item <type> <x> <z> */
+	addItem(atof(b), atof(c), atoi(a));
     else if (!strcmp(cmd, "fillpower"))
 	{
 	for (i = 0; i < 20; i++)

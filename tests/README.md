@@ -22,12 +22,13 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `show variable` | L'écrit dans le résultat |
 | `city n` | Charge une ville, la première étant 0 |
 | `raze` | Détruit tous les bâtiments |
+| `item type x z` | Pose un bonus : 0 énergie, 1 vitesse, 2 bouclier |
 | `fillpower` | Remplit la jauge de l'attaque spéciale |
 | `points type` | Compte des points, comme si le joueur venait de détruire une cible |
 | `rival monstre x z` | Ajoute un monstre rival immobile |
 | `window largeur hauteur` | Change la taille de la fenêtre |
 | `picture nom` | Enregistre l'image dans `nom.ppm` |
-| `speed n` | Nombre de pas par image, de 1 à 5, pour aller plus vite |
+| `speed n` | Nombre de pas par image, de 1 à 5 (2 au départ) |
 | `end` | Termine le scénario |
 
 Les variables sont déclarées au début de `bench.c` et dans `bench_extra.h`. Un dossier `<scénario>.d` est copié dans le dossier personnel du jeu avant de le lancer.

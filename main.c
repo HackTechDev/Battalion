@@ -1992,6 +1992,15 @@ void doDrawing (int eyeball)
 
 
     /**********************************/
+    /* draw the items and the shield  */
+    /**********************************/
+
+    drawItems(scrollX, scrollZ, mainCounter, lod);
+
+    if ((itemEffect(ITEMSHIELD) > 0) && (view != MONSTERVIEW))
+	drawShield(Googelon.height, itemEffect(ITEMSHIELD), lod);
+
+    /**********************************/
     /* draw the special attack        */
     /**********************************/
 
@@ -2151,6 +2160,9 @@ textLineWidth = 1.01;
             }
             else if (waveCount > 0)
                 showWave(wave, 1, lod);
+
+	if (mode == PLAYMODE)
+	    showEffects();
 
 	/* it stays under the summary of the game */
 	if (survivalGame && !showOptions && !showControls)
@@ -3838,6 +3850,9 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
 	
 	if (dead)
     {
+	    if ((temptree->type == 1) && (temptree->treeshape != 33))
+		dropItem(x, z);
+
 	    ttree->next = temptree->next;
 	    free(temptree);
 	}
@@ -5405,8 +5420,8 @@ void doUpdate()
 	
 	if (!blocked)
 	    {
-	    zv = cos(mAngle) * Googelon.speed;
-	    xv = sin(mAngle) * Googelon.speed;
+	    zv = cos(mAngle) * Googelon.speed * speedFactor();
+	    xv = sin(mAngle) * Googelon.speed * speedFactor();
 
 	    for(temptank = tanklist->next;temptank != NULL;temptank = temptank->next)
 		{
@@ -5583,6 +5598,8 @@ void doUpdate()
     /****************************/
     /* update monster's energy  */
     /****************************/
+
+    Googelon.energyRemaining = shieldEnergy(Googelon.energyRemaining);
 
     if (Googelon.energyRemaining > 0)
 	{

@@ -1,6 +1,7 @@
 /*
  * powers.c
- * what makes the player's monster stronger: combos and special attacks
+ * what makes the player's monster stronger: combos, special attacks
+ * and items left by the destroyed buildings
  */
 
 #include "battalion.h"
@@ -224,10 +225,10 @@ static void updatePower(void)
 	    break;
 
 	case VAPOUR:	/* spiral of fire */
-	    radius = 0.4 + step * 0.09;
-	    for (i = 0; i < 3; i++)
+	    radius = 0.4 + step * 0.1;
+	    for (i = 0; i < 6; i++)
 		{
-		angle = step * 0.35 + i * TWOPI / 3;
+		angle = step * 0.15 + i * TWOPI / 6;
 		addProjectile(sin(angle) * radius, PLANEY + 0.12, cos(angle) * radius,
 			      PROJFIRE, 0, -0.0005, 0, 10000, &Googelon);
 		}
@@ -251,21 +252,138 @@ int getWave(float blend, float * x, float * z, float * radius, float * direction
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* items: some buildings leave one, taken by walking on it          */
+
+#define MAXITEMS	20
+#define ITEMCHANCE	12	/* percentage of the buildings */
+#define ITEMTIME	750	/* steps before it disappears */
+#define ITEMREACH	0.6
+#define ITEMENERGY	25
+#define EFFECTTIME	250	/* steps of the speed and of the shield */
+#define SPEEDFACTOR	1.6
+
+/* the places are relative to the ground */
+static struct
+    {
+    float x, z;
+    int type, time;
+    } items[MAXITEMS];
+
+static int effectTime[NUMITEMS];    /* steps left, not used for the energy */
+static float shieldedEnergy;	    /* the shield does not let it decrease */
+
+void addItem(float x, float z, int type)
+{
+    int i;
+
+    for (i = 0; i < MAXITEMS; i++)
+	if (items[i].time == 0)
+	    {
+	    items[i].x = x - globalxshift;
+	    items[i].z = z - globalzshift;
+	    items[i].type = type;
+	    items[i].time = ITEMTIME;
+	    return;
+	    }
+}
+
+/* a building has been destroyed here */
+
+void dropItem(float x, float z)
+{
+    if ((rand() % 100) < ITEMCHANCE)
+	addItem(x, z, rand() % NUMITEMS);
+}
+
+/* the items to draw; returns 0 if there is none with this number */
+
+int getItem(int i, float * x, float * z, int * type, int * time)
+{
+    if ((i < 0) || (i >= MAXITEMS))
+	return(0);
+
+    *x = items[i].x + globalxshift;
+    *z = items[i].z + globalzshift;
+    *type = items[i].type;
+    *time = items[i].time;	/* 0 = no item here */
+    return(1);
+}
+
+int itemEffect(int type)
+{
+    return(effectTime[type]);
+}
+
+float speedFactor(void)
+{
+    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1);
+}
+
+/* called before testing whether the monster dies */
+
+float shieldEnergy(float energy)
+{
+    if ((effectTime[ITEMSHIELD] > 0) && (energy < shieldedEnergy))
+	return(shieldedEnergy);
+    return(energy);
+}
+
+static void updateItems(void)
+{
+    int i;
+
+    for (i = 0; i < NUMITEMS; i++)
+	if (effectTime[i] > 0)
+	    effectTime[i] -= 1;
+
+    for (i = 0; i < MAXITEMS; i++)
+	{
+	if (items[i].time == 0)
+	    continue;
+
+	items[i].time -= 1;
+
+	if (!Googelon.monsterIsDead && (fabs(items[i].x + globalxshift) < ITEMREACH) &&
+	    (fabs(items[i].z + globalzshift) < ITEMREACH))
+	    {
+	    items[i].time = 0;
+
+	    if (items[i].type == ITEMENERGIZER)
+		{
+		Googelon.energyRemaining += ITEMENERGY;
+		if (Googelon.energyRemaining > MAXLIFE)
+		    Googelon.energyRemaining = MAXLIFE;
+		}
+	    else
+		effectTime[items[i].type] = EFFECTTIME;
+
+#ifdef SOUND
+	    doSoundAt(getFreeSource(), TELEPORTER, AL_FALSE, 0, 0, 0);
+#endif
+	    }
+	}
+
+    shieldedEnergy = Googelon.energyRemaining;
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* a new game starts                                                */
 
 void resetPowers(void)
 {
     comboCount = comboTime = 0;
     power = emptyTime = 0;
+    memset(effectTime, 0, sizeof(effectTime));
     forgetPlaces();
 }
 
-/* another city is loaded: nothing remains of the attack */
+/* another city is loaded: the attack and the items do not follow */
 
 void forgetPlaces(void)
 {
     wave.radius = 0;
     powerTime = 0;
+    memset(items, 0, sizeof(items));
 }
 
 /* called at each step of the simulation */
@@ -295,4 +413,6 @@ void updatePowers(void)
 
     if (wave.radius > 0)
 	updateWave();
+
+    updateItems();
 }

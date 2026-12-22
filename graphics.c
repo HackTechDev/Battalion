@@ -3750,6 +3750,96 @@ void makeBooms()
 
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw the items: a spinning cube in a beam of light. They blink    */
+/* before they disappear                                             */
+
+void drawItems(float scrollX, float scrollZ, int counter, int detail)
+    {
+static float itemColors[NUMITEMS][4] = {
+	{0.1, 0.9, 0.2, 1},	/* energy */
+	{1.0, 0.9, 0.0, 1},	/* speed  */
+	{0.2, 0.6, 1.0, 1}};	/* shield */
+    float x, z, * color;
+    int i, side, type, time;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+
+    for (i = 0; getItem(i, &x, &z, &type, &time); i++)
+	{
+	if ((time == 0) || ((time < 125) && ((time / 5) % 2)) ||
+	    (fabs(x) > PLANESIZE) || (fabs(z) > PLANESIZE))
+	    continue;
+
+	color = itemColors[type];
+
+	glPushMatrix();
+	    glTranslatef(x + scrollX, 0, z + scrollZ);
+	    glRotatef((counter * 6) % 360, 0, 1, 0);
+
+	    makercube(0, PLANEY + 0.35 + sin(counter * 0.1) * 0.06, 0,  0.13, 0.13, 0.13, color);
+
+	    if (detail > 0)
+		{
+		glEnable(GL_BLEND);
+		glBegin(GL_QUADS);
+		for (side = 0; side < 2; side++)
+		    {
+		    glColor4f(color[0], color[1], color[2], 0.5);
+		    glVertex3f(side ? 0 : -0.1, PLANEY, side ? -0.1 : 0);
+		    glVertex3f(side ? 0 : 0.1, PLANEY, side ? 0.1 : 0);
+		    glColor4f(color[0], color[1], color[2], 0);
+		    glVertex3f(side ? 0 : 0.1, PLANEY + 2.5, side ? 0.1 : 0);
+		    glVertex3f(side ? 0 : -0.1, PLANEY + 2.5, side ? -0.1 : 0);
+		    }
+		glEnd();
+		glDisable(GL_BLEND);
+		}
+	glPopMatrix();
+	}
+
+    glPopAttrib();
+    }
+
+/* draw the shield around the player's monster; it blinks at the end */
+
+void drawShield(float height, int time, int detail)
+    {
+    int i, j;
+    float middle = (height + PLANEY) / 2, radius = (height - PLANEY) * 0.6, up, angle;
+
+    if ((time < 60) && ((time / 5) % 2))
+	return;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    if (detail > 0)
+	{
+	glEnable(GL_BLEND);
+	glDepthMask(GL_FALSE);
+	}
+
+    for (i = 0; i < 6; i++)
+	{
+	glBegin(GL_QUAD_STRIP);
+	for (j = 0; j <= 16; j++)
+	    {
+	    angle = j * TWOPI / 16;
+	    up = PI * (i / 6.0 - 0.5);
+	    glColor4f(0.3, 0.7, 1, 0.12 + 0.03 * i);
+	    glVertex3f(sin(angle) * cos(up) * radius, middle + sin(up) * radius, cos(angle) * cos(up) * radius);
+	    up = PI * ((i + 1) / 6.0 - 0.5);
+	    glColor4f(0.5, 0.9, 1, 0.15 + 0.03 * i);
+	    glVertex3f(sin(angle) * cos(up) * radius, middle + sin(up) * radius, cos(angle) * cos(up) * radius);
+	    }
+	glEnd();
+	}
+
+    glDepthMask(GL_TRUE);
+    glPopAttrib();
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw the front of a wave: a wall of light, fading as it spreads  */
 
 void drawWave(float x, float z, float radius, float direction, float halfAngle, int detail)

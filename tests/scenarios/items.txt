@@ -1,0 +1,33 @@
+# Les trois bonus, puis leur disparition
+5 press 6
+6 item 0 0 0.8
+6 item 1 1.2 0.9
+6 item 2 -1.2 0.9
+7 set energy 40
+8 picture items
+8 check items = 3
+# trop loin pour être pris
+9 check energy < 45
+10 item 0 0 0
+11 check items = 3
+11 check energy > 64
+12 item 1 0 0
+12 item 2 0 0
+14 check speedup > 240
+14 check shield > 240
+15 press x
+16 set energy 5
+30 check energy > 60
+31 speed 5
+100 picture shield
+31 release x
+200 check energy > 60
+275 check speedup = 0
+275 check shield = 0
+276 set energy 30
+277 check energy < 35
+780 check items = 0
+781 raze
+783 check items > 2
+784 picture ruins
+785 end

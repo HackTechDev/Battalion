@@ -49,7 +49,7 @@ else
 fi
 
 # --- compilation, avec la détection des erreurs mémoire
-jobs=$(( ($(nproc) + 1) / 2 ))
+jobs=$(( $(nproc) > 1 ? $(nproc) - 1 : 1 ))
 wrap="-Wl,--wrap=glutSwapBuffers,--wrap=glutIdleFunc,--wrap=clock_gettime,--wrap=srand"
 build() {
     local dir="$work/$1"; shift
@@ -75,6 +75,7 @@ wait $b1 $!
 play() {
     local variant="$1" name="$2" dir="$work/$1-$2" status
     mkdir -p "$dir/home"
+    local start=$SECONDS
     ln -s "$root/battalion.data" "$dir/battalion.data"
     (
         cd "$dir" || exit 1
@@ -87,7 +88,7 @@ play() {
     ) >"$dir/log" 2>&1
     status=$?
     if [ "$status" -eq 0 ] && grep -q '^PASSED' "$dir/log"; then
-        echo "ok    $variant $name ($(grep '^PASSED' "$dir/log" | cut -d' ' -f2-))"
+        echo "ok    $variant $name ($(grep '^PASSED' "$dir/log" | cut -d' ' -f2-), $((SECONDS - start)) s)"
         ! grep '^step' "$dir/log"
     else
         echo "ÉCHEC $variant $name (code $status)"

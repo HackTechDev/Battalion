@@ -320,7 +320,7 @@
 /**********************/
 	    
 #define MAXTREESONPLANE	    800
-#define MAXFIRESONPLANE	    600
+#define MAXFIRESONPLANE	    1200
 #define MAXTANKSONPLANE	    200
 
 #define ARENASIZE	    100000
@@ -789,6 +789,15 @@ void fillPower(int building);
 int  startPower(void);
 int  getWave(float, float *, float *, float *, float *, float *);
 void forgetPlaces(void);
+
+enum item { ITEMENERGIZER, ITEMSPEED, ITEMSHIELD, NUMITEMS };
+
+void  addItem(float x, float z, int type);
+void  dropItem(float x, float z);
+int   getItem(int, float *, float *, int *, int *);
+int   itemEffect(int type);
+float speedFactor(void);
+float shieldEnergy(float energy);
 int  comboFactor(void);
 int  comboPoints(int points);
 void resetPowers(void);
@@ -990,6 +999,7 @@ void showText4(void);
 void showControlsScreen(int, int, int);
 void showWave(int, int, int);
 void showSurvivalTitle(void);
+void showEffects(void);
 void showMessage(char *, char *, int);
 void showCityDestroyed(char *, int, int);
 
@@ -1077,6 +1087,8 @@ void drawHeroWeapon(float, float, float, float, float, float *, float, float);
 
 void drawBooms(struct boom *, int);
 void drawWave(float, float, float, float, float, int);
+void drawItems(float, float, int, int);
+void drawShield(float height, int time, int detail);
 void drawBeam(float, float, int,  int, int, int);
 
 void drawRoads(struct road *,  float,  float, int, int, int);

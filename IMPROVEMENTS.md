@@ -17,7 +17,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **8. Points pour les monstres rivaux** : les combattre ne rapporte rien.
 - [ ] **9. Souris et manette** : l'ancien code de la souris est encore là, en commentaire.
 - [x] **17. Attaque spéciale** : une par monstre, avec une jauge qui se remplit en détruisant.
-- [ ] **18. Bonus à ramasser** : énergie, vitesse ou bouclier temporaire, laissés par les bâtiments détruits.
+- [x] **18. Bonus à ramasser** : énergie, vitesse ou bouclier temporaire, laissés par les bâtiments détruits.
 - [x] **19. Combos** : les destructions enchaînées multiplient les points.
 - [ ] **20. Boss de fin de ville** : un ennemi géant à battre une fois la ville rasée.
 - [x] **21. Mode survie** : une ville sans fin, des vagues de plus en plus dures et un classement à part.

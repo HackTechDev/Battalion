@@ -7,3 +7,6 @@
 {"wave", &wave},
 {"record", &G[0].number},
 {"power", NULL, NULL, powerNow},
+{"items", NULL, NULL, itemsNow},
+{"shield", NULL, NULL, shieldNow},
+{"speedup", NULL, NULL, speedNow},

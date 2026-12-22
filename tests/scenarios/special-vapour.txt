@@ -14,7 +14,7 @@
 54 press c
 55 check power = 0
 70 picture attack
-140 check buildings < 134
+140 check buildings < 132
 140 check score > 100
 140 check power = 0
 141 end
