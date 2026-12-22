@@ -1,0 +1,13 @@
+# De longs combats dans les villes les plus chargées, joués par l'ordinateur
+5 press 6
+8 city 3
+9 press up
+9 press x
+10 speed 5
+500 set energy 100
+900 press 9
+905 city 4
+906 press up
+906 press x
+1300 set energy 100
+1700 end

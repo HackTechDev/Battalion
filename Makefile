@@ -64,6 +64,9 @@ LIBFLAGS     =
 TARGET 	= battalion
 
 OBJ 	= main.o audio.o gprim.o graphics.o objects.o text.o update.o  font.o tgaload.o 
+# more objects to link, used by the tests
+EXTRAOBJ =
+
 LIBS    = -L/usr/X11R6/lib -lm  
 
 all:	$(TARGET)
@@ -71,8 +74,8 @@ all:	$(TARGET)
 #$(OBJ): $(?:.o=.c)
 #	$(CC) $(CFLAGS) $(LIBFLAG) $(OS) $(WHICHLIB) $(AUDIOLIB) -c $?
 
-$(TARGET): $(OBJ)
-	$(CC) -o $(TARGET) $(OBJ) $(LIBFLAGS) $(GLIB) $(LIBS) $(AUDIODEF) $(AUDIOLIB)
+$(TARGET): $(OBJ) $(EXTRAOBJ)
+	$(CC) -o $(TARGET) $(OBJ) $(EXTRAOBJ) $(LIBFLAGS) $(GLIB) $(LIBS) $(AUDIODEF) $(AUDIOLIB)
 
 clean:
 	rm -f $(OBJ)

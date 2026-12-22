@@ -33,6 +33,8 @@ Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-s
 
 Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans le son). Dans ce cas, lancez `make clean` avant de changer d'options.
 
+`tests/run.sh` vérifie le jeu en jouant des scénarios : voir [tests/README.md](tests/README.md).
+
 Les évolutions prévues et réalisées sont dans [IMPROVEMENTS.md](IMPROVEMENTS.md).
 
 Pour Windows, le dépôt contient les projets Dev-C++ d'origine (`battalion2004_en.dev` et `battalion2004_es.dev`).

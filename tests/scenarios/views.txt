@@ -1,0 +1,26 @@
+# Les vues, la pause, les niveaux de détail et les formes de fenêtre
+5 press 0
+10 press 1
+12 check view = 1
+20 press 3
+22 check view = 2
+30 press 4
+32 check view = 4
+40 press 2
+42 check view = 0
+45 press p
+50 check paused = 1
+51 show counter
+80 press p
+81 check paused = 0
+90 press d
+92 check detail = -1
+120 press d
+122 check detail = 0
+150 press d
+152 check detail = 1
+160 window 300 700
+180 press d
+182 check detail = 2
+185 window 900 300
+200 end

@@ -39,7 +39,7 @@ Run from the repository root:
 
 Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). A `battalion_hiscore` in the current directory (ignored by git) is only read, to initialize the user's file on the first run.
 
-There are no tests and no linter. `IMPROVEMENTS.md` tracks planned and completed work.
+`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. There is no linter. `IMPROVEMENTS.md` tracks planned and completed work.
 
 ## Architecture
 

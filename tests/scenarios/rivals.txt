@@ -1,0 +1,8 @@
+# Un rival attaqué par Googelon perd de l'énergie et rapporte des points
+5 press 6
+10 rival 2 0 2.5
+11 check rivals = 1
+12 press x
+60 check rivalenergy < 40
+60 check score > 5
+61 end

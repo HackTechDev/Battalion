@@ -1,0 +1,30 @@
+# Les cinq villes à la suite, jusqu'à la victoire, puis une nouvelle partie
+5 press 6
+6 check mode = 1
+6 check buildings = 57
+10 set energy 20
+11 raze
+13 check buildings = 0
+14 check score = 500
+14 check energy > 69
+14 speed 5
+100 check level = 1
+100 check buildings = 95
+101 raze
+200 check level = 2
+201 raze
+300 check level = 3
+300 check buildings = 99
+301 raze
+400 check level = 4
+400 check buildings = 136
+401 raze
+500 check victory > 0
+500 check mode = 0
+500 check score = 7500
+505 press 7
+510 check mode = 1
+510 check level = 0
+510 check score = 0
+510 check monster = 2
+510 end
