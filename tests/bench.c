@@ -83,6 +83,16 @@ static double moved(void)
     return(fabs(globalxshift) + fabs(globalzshift));
 }
 
+static double stuckNow(void)
+{
+    struct tank * t;
+    int count = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	count += (t->stuck > 0);
+    return count;
+}
+
 static double carsNow(void)
 {
     float x, z;

@@ -85,7 +85,7 @@ void importOldScores(char * newPath)
 /* the scores of each monster, in the order of the file; those of Mekagon */
 /* are missing from the older files                                       */
 
-static struct score * scoreTables[] = {G, V, F, T, M, NULL};
+static struct score * scoreTables[] = {G, V, F, T, M, S, NULL};
 
 static int readScores(char * path)
 {
@@ -130,7 +130,7 @@ void loadScores(char * path)
 	return;
 	}
 
-    for (i = 0; i < 15; i++)
+    for (i = 0; i < 18; i++)
 	fprintf(f, "-1 -\n");
     fclose(f);
 
@@ -280,6 +280,8 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 				break;				
 
 	    case MEKAGON:	currentOne = M;
+				break;
+	    case ARACHNA:	currentOne = S;
 				break;
 	    } 
     

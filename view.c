@@ -596,6 +596,15 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				drawMekagon(monster, mainCounter, lod);
 				break;
 
+		case ARACHNA:	if (monster.energyRemaining <= 0)
+				    {
+				    /* it falls on its back */
+				    glTranslatef(0, monster.deadCount * 0.006, 0);
+				    glRotatef(monster.deadCount * 3.4, 0,0,1);
+				    }
+				drawArachna(monster, lod);
+				break;
+
 		case FLUTTER:   if (monster.energyRemaining <= 0)
 				    {
 				    glTranslatef(0, -monster.deadCount * 0.025, 0);
@@ -761,6 +770,7 @@ void doDrawing (int eyeball)
 
 
     drawTraffic(still);
+    drawWeb(still);
 
     /**********************************/   
     /* draw monsterBeam               */

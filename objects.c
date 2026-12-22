@@ -1374,6 +1374,91 @@ GLuint makeMekagonArm(int side)
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* create the objects of Arachna, the giant spider               */
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+
+static float spiderSkin[4]  = {0.33, 0.2, 0.42, 1};
+static float spiderDark[4]  = {0.2, 0.11, 0.27, 1};
+static float spiderMark[4]  = {0.95, 0.45, 0.05, 1};
+static float spiderEye[4]   = {0.95, 0.1, 0.1, 1};
+static float spiderFang[4]  = {0.9, 0.9, 0.8, 1};
+
+GLuint makeSpiderHead(void)
+    {
+    GLuint O;
+    int side;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(0.0, PLANEY+1.05, 0.3,  0.14, 0.11, 0.12, spiderSkin);
+    makercube(0.0, PLANEY+1.05, 0.43,  0.1, 0.08, 0.03, spiderDark);
+
+    for (side = -1; side < 2; side += 2)
+	{
+	makercube(side * 0.05, PLANEY+1.11, 0.46,  0.025, 0.025, 0.015, spiderEye);
+	makercube(side * 0.1, PLANEY+1.13, 0.41,  0.025, 0.025, 0.02, spiderEye);
+	makercube(side * 0.035, PLANEY+1.05, 0.46,  0.015, 0.015, 0.01, spiderEye);
+	makercube(side * 0.05, PLANEY+0.92, 0.42,  0.025, 0.08, 0.025, spiderFang);
+	}
+
+    glEndList();
+    return(O);
+    }
+
+GLuint makeSpiderBody(void)
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    /* thorax and waist */
+    makercube(0.0, PLANEY+0.98, 0.05,  0.17, 0.11, 0.17, spiderSkin);
+    makercube(0.0, PLANEY+0.98, -0.16,  0.07, 0.07, 0.06, spiderDark);
+
+    /* round abdomen, with a mark on its back */
+    makercube(0.0, PLANEY+1.05, -0.52,  0.2, 0.25, 0.33, spiderDark);
+    makercube(0.0, PLANEY+1.05, -0.52,  0.28, 0.17, 0.25, spiderDark);
+    makercube(0.0, PLANEY+1.05, -0.52,  0.24, 0.21, 0.29, spiderSkin);
+    makercube(0.0, PLANEY+1.31, -0.42,  0.09, 0.012, 0.09, spiderMark);
+    makercube(0.0, PLANEY+1.31, -0.56,  0.04, 0.012, 0.05, spiderMark);
+    makercube(0.0, PLANEY+1.31, -0.7,  0.09, 0.012, 0.09, spiderMark);
+    makercube(0.0, PLANEY+1.0, -0.88,  0.05, 0.05, 0.05, spiderMark);
+
+    glEndList();
+    return(O);
+    }
+
+/* a leg stretched to the right: up to the knee, then down to the ground */
+
+GLuint makeSpiderLeg(void)
+    {
+    GLuint O;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    glPushMatrix();
+	glTranslatef(0.31, PLANEY+1.15, 0);
+	glRotatef(43, 0, 0, 1);
+	makercube(0, 0, 0,  0.27, 0.045, 0.045, spiderSkin);
+    glPopMatrix();
+
+    makercube(0.5, PLANEY+1.33, 0,  0.055, 0.055, 0.055, spiderMark);
+
+    glPushMatrix();
+	glTranslatef(0.65, PLANEY+0.68, 0);
+	glRotatef(-77, 0, 0, 1);
+	makercube(-0.3, 0, 0,  0.36, 0.04, 0.04, spiderSkin);
+	makercube(0.34, 0, 0,  0.33, 0.025, 0.025, spiderDark);
+    glPopMatrix();
+
+    glEndList();
+    return(O);
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create object for Mekagon's leg                               */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 

@@ -151,7 +151,8 @@
 #define	TECHS		    2
 #define FLUTTER		    3
 #define MEKAGON		    4
-#define NUMMONSTERS	    5
+#define ARACHNA		    5
+#define NUMMONSTERS	    6
 
 /**********************/
 /* misc stuff         */
@@ -305,7 +306,8 @@
 #define ITEMSOUND      14
 #define BOSSSOUND      15
 #define SWIPE	       16
-#define CRY            17	/* + number of the monster */
+#define CLAWSTEP       17
+#define CRY            18	/* + number of the monster */
 
 /************************/
 /*   music              */
@@ -471,6 +473,8 @@ struct tank
 	int strength;		    /* damage of a boss at first, 0 = no boss */
 	int boss;		    /* which boss, see bosses.c */
 	float path;		    /* distance covered by a boss */
+	int stuck;		    /* steps before it gets out of a web */
+	float stuckx, stuckz;	    /* where, relative to the ground */
 	int walking;
 	int number;
 	char type;		    /* type of vehicle */
@@ -847,6 +851,10 @@ int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
 
+/* the web of Arachna, see powers.c */
+void updateGlue(void);
+void drawWeb(float still);
+
 /* cars, passers-by and trains, see traffic.c */
 void startTraffic(int city);
 void updateTraffic(void);
@@ -1098,6 +1106,9 @@ GLuint makeMekagonBody(void);
 GLuint makeMekagonLeg(void);
 GLuint makeMekagonArm(int side);
 GLuint makeMekagonTail(void);
+GLuint makeSpiderBody(void);
+GLuint makeSpiderHead(void);
+GLuint makeSpiderLeg(void);
 
 GLuint makePowerTower(void);
 GLuint makeGenericWindows(void);
@@ -1178,6 +1189,7 @@ void drawVapour(struct monsterInfo, int, int);
 void drawFlutter(struct monsterInfo, int, int, float, int, int);
 void drawTechs(struct monsterInfo, int);
 void drawMekagon(struct monsterInfo, int, int);
+void drawArachna(struct monsterInfo, int);
 void drawSimpleTechs(struct monsterInfo, int);
 void drawHeroDude(int, int,  int, int, int);
 void drawHeroDude2(int, int,  int, int, int);

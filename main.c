@@ -197,6 +197,7 @@ struct score F[3];
 struct score V[3];
 struct score T[3];
 struct score M[3];
+struct score S[3];
 int multipleHighScores;
 
 struct projectile * tproj,  *deadproj;

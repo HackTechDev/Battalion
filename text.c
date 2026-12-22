@@ -94,6 +94,7 @@ extern int difficulty, startCity, gameMode, mode;
 extern int upgrades[], upgradeLine;
 extern int currentLevel;
 extern int medals[], cityMedal;
+extern struct score S[3];
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -167,6 +168,25 @@ static void drawTextAt(float x, float y, char * text)
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw status display (energy and score)                        */
+/* the scores of a monster, at the bottom of the table */
+
+static void showColumn(struct score * scores, float x)
+{
+    char line[300];
+    int i;
+
+    for (i = 0; i < 3; i++)
+	{
+	if (scores[i].number > -1)
+	    snprintf(line, sizeof(line), "%5d %s", scores[i].number, scores[i].name);
+	else if (i == 0)
+	    snprintf(line, sizeof(line), " %s", T(none));
+	else
+	    continue;
+	drawTextAt(x, -3.5 - 0.5 * i, line);
+	}
+}
+
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void showText(struct targetInfo * targets, float energy, int score,
@@ -287,6 +307,8 @@ static float energyBar[4][3] = {
 		    case FLUTTER:   DrawStr(strokeBase,"Flutter");
 				    break;
 		    case MEKAGON:   DrawStr(strokeBase,"Mekagon");
+				    break;
+		    case ARACHNA:   DrawStr(strokeBase,"Arachna");
 				    break;
 		    }
 		glPopMatrix();
@@ -524,9 +546,15 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(-0.4,  -0.62,  7.2);
+	glTranslatef(-0.8,  -0.62,  7.2);
 	glScalef(.2,  .2,  .2);
 	drawMekagon(tempMonster, counter, detail);
+    glPopMatrix();
+
+    glPushMatrix();
+	glTranslatef(+.06,  -0.58,  7.2);
+	glScalef(.12,  .12,  .12);
+	drawArachna(tempMonster, detail);
     glPopMatrix();
 
     glLineWidth(lineWidthNow);
@@ -661,19 +689,8 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	
     /*************************************/
 
-    for (i = 0; i < 3; i++)
-	if ((i == 0) || (mscore[i].number > -1))
-	    {
-	    if (mscore[i].number > -1)
-		sprintf(textString, "%5d %s", mscore[i].number, mscore[i].name);
-	    else
-		sprintf(textString, " %s", T(none));
-
-	    glPushMatrix();
-		glTranslatef(-2,  -3.5 - 0.5 * i,  0);
-		DrawStr(strokeBase, textString);
-	    glPopMatrix();
-	    }
+    showColumn(mscore, -4);
+    showColumn(S, 0.6);
 
     /*************************************/
 
@@ -1454,8 +1471,9 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     drawTextAt(-4.4, -0.5,  T(googelon));
     drawTextAt(strlen(T(mekagon)) * CHARWIDTH * -0.5, -0.5,  T(mekagon));
     drawTextAt(2.0,  -0.5,  T(techs));
-    drawTextAt(-3.6, -2.85, T(vapour));
-    drawTextAt(0.8,  -2.85, T(flutter));
+    drawTextAt(-4.4, -2.85, T(vapour));
+    drawTextAt(strlen(T(arachna)) * CHARWIDTH * -0.5 + 0.2, -2.85, T(arachna));
+    drawTextAt(2.0,  -2.85, T(flutter));
 
     snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
 	     TDIFFICULTY(difficulty));
@@ -1497,13 +1515,19 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(-.38,  -0.23,  7.2);
+	glTranslatef(-.58,  -0.23,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawVapour(tempMonster, itsChristmas, detail);
     glPopMatrix();
 
     glPushMatrix();
-	glTranslatef(+.4,  -0.23,  7.2);
+	glTranslatef(+.03,  -0.23,  7.2);
+	glScalef(.21,  .21,  .21);
+	drawArachna(tempMonster, detail);
+    glPopMatrix();
+
+    glPushMatrix();
+	glTranslatef(+.56,  -0.23,  7.2);
 	glScalef(.25,  .25,  .25);
 	drawFlutter(tempMonster, counter, itsChristmas, offsetX, OMNISCIENTVIEW, detail);
     glPopMatrix();
@@ -1607,6 +1631,8 @@ static    float summaryBox[4][3] = {
 	    case FLUTTER:   sprintf(monsterString, "%s %s", T(flutterdest), resultString);
 			    break;
 	    case MEKAGON:   sprintf(monsterString, "%s %s", T(mekagondest), resultString);
+			    break;
+	    case ARACHNA:   sprintf(monsterString, "%s %s", T(arachnadest), resultString);
 			    break;
 	    default:	    showError("Bogus Monster! (doSummary)");
 			    break;

@@ -284,7 +284,7 @@ if ((!netUp) || (newtype == MASERTANK))
     blocked = 1;
     attempts = 0;
 
-    temptank = (struct tank *) malloc(sizeTank);
+    temptank = (struct tank *) calloc(1, sizeTank);
     
     if (temptank != NULL)
 	{

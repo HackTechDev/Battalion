@@ -11,7 +11,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
 5. Choisissez avec `B` la campagne ou le mode survie.
-6. Choisissez votre monstre avec `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
+6. Choisissez votre monstre avec `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
 ## But du jeu
 
@@ -120,6 +120,7 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | The Vapour | +3,5 | +2,25 | +1 | −0,25 |
 | Flutter | +2,5 | +1 | −1,25 | −2,75 |
 | Mekagon | +2,5 | 0 | −2 | −4,5 |
+| Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
 
 ## Les monstres
 
@@ -143,6 +144,10 @@ Vole et tire le même type de rayon que Googelon. Rapide, elle survole les maiso
 
 Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré des yeux et des missiles lancés par les mains, qui portent plus loin que le rayon. C'est le monstre le mieux armé, mais il est lent, tourne lentement et son attaque est la plus coûteuse.
 
+### Arachna (`5`)
+
+Araignée géante, rapide au sol et la plus agile pour tourner. Elle lance un fil de soie de même portée que le rayon de Googelon, un peu moins coûteux.
+
 ### Coup de queue
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
@@ -162,6 +167,7 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | The Vapour | Tornade : une spirale de feu qui s'élargit |
 | Flutter | Bourrasque : un coup d'ailes qui rase tout devant elle, très loin |
 | Mekagon | Salve : cinq volées de missiles en éventail |
+| Arachna | Toile : elle immobilise pendant 8 secondes les véhicules au sol et les hélicoptères, et abat ce qui est près de son centre |
 
 L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros.
 

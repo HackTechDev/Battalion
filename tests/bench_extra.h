@@ -25,3 +25,4 @@
 {"cars", NULL, NULL, carsNow},
 {"people", NULL, NULL, peopleNow},
 {"train", NULL, NULL, trainNow},
+{"stuck", NULL, NULL, stuckNow},

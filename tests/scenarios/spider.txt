@@ -1,0 +1,31 @@
+# Arachna, l'araignée géante : fil de soie, toile et coup de patte
+3 window 900 700
+4 press space
+6 picture menu
+8 press 5
+10 check monster = 5
+10 press 2
+11 tank 0 2 3
+11 tank 0 -3 6
+12 build 5 0 3
+20 press x
+26 check beam = 1
+30 picture silk
+40 release x
+40 press up
+56 check moved > 1
+57 picture walk
+58 release up
+59 fillpower
+60 press c
+61 check stuck > 0
+75 picture web
+120 press up
+150 check stuck > 0
+150 release up
+262 check stuck = 0
+270 set energy 0
+285 picture falls
+330 picture dead
+340 check mode = 0
+500 end

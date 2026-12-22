@@ -194,6 +194,15 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.regenRate  = 0.1;
 			break;
 			
+	case ARACHNA:	Googelon.speed	    = 0.1;
+			Googelon.xspeed	    = 45;
+			Googelon.moveCost   = 0.07;
+			Googelon.height	    = PLANEY + 1.4;
+			Googelon.width	    = 0.35;
+			Googelon.bottom	    = PLANEY;
+			Googelon.regenRate  = 0.1;
+			break;
+			
 	default:	showError("Bogus Monster! (setPlayConditions)");
 			break;
     }
@@ -255,7 +264,7 @@ void updateMissiles(float x, float z, int horz, int vert, int counter, struct mo
 
 int hasBeam(int monster)
     {
-    return((monster == GOOGELON) || (monster == FLUTTER) || (monster == MEKAGON));
+    return((monster == GOOGELON) || (monster == FLUTTER) || (monster == MEKAGON) || (monster == ARACHNA));
     }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -547,6 +556,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case GOOGELON:
 		case VAPOUR:
 		case MEKAGON:
+		case ARACHNA:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;
@@ -615,6 +625,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case GOOGELON:
 		case VAPOUR:
 		case MEKAGON:
+		case ARACHNA:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
 				    itsDead = 1;

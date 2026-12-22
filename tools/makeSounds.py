@@ -96,6 +96,23 @@ def mekagon():
     return shape(mix((metal, 0.6), (tone(1.4, lambda t: pitch(t) / 2, SQUARE), 0.5)), 0.03, 0.6)
 
 
+def arachna():
+    """sifflement et claquements d'araignée"""
+    hiss = lowpass(noise(1.2, 8), lambda t: 7000 - 2500 * t)
+    clicks = [s * (1 if (i * 14 // RATE) % 2 else 0.25) for i, s in enumerate(tone(1.2, lambda t: 420 - 120 * t, SQUARE))]
+    return shape(mix((hiss, 0.7), (clicks, 0.4)), 0.05, 0.5)
+
+
+def clawstep():
+    """pattes griffues"""
+    taps = [0.0] * int(0.3 * RATE)
+    for start in (0, 0.07, 0.13, 0.2):
+        for i, s in enumerate(decay(lowpass(noise(0.08, 9), 3500), 60)):
+            if int(start * RATE) + i < len(taps):
+                taps[int(start * RATE) + i] += 0.5 * s
+    return taps
+
+
 def step():
     """pas lourd"""
     thud = tone(0.35, lambda t: 70 - 90 * t, [(1, 1), (2, 0.3)])
@@ -138,7 +155,7 @@ def swipe():
     return shape(lowpass(n, lambda t: 300 + 5000 * math.sin(math.pi * t / 0.35)), 0.08, 0.6)
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe]
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep]
 VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6}
 
 

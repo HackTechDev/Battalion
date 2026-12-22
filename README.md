@@ -61,6 +61,7 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `8` | The Vapour |
 | `9` | Flutter |
 | `0` | Mekagon |
+| `5` | Arachna |
 
 Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne ou survie) et `R` les touches.
 

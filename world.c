@@ -914,6 +914,7 @@ void doUpdate()
 	updateTanks(tanklist, Googelon.width, Googelon.height, Googelon.bottom,
 	    Googelon.monsterIsDead, Googelon.monster, slaglist, accuracy,
 	    firingDelay, mainCounter, &Googelon, targets);
+    updateGlue();
 
 
     /****************************/
@@ -948,6 +949,10 @@ void doUpdate()
 	    {
 	    case GOOGELON:	updateBeam(&Googelon, targets, 0, 0, tanklist, allTreesOnPlanePtrs, numTreesOnPlane, &Googelon);
 				Googelon.energyRemaining -= 0.15;
+				break;
+				
+	    case ARACHNA:	updateBeam(&Googelon, targets, 0, 0, tanklist, allTreesOnPlanePtrs, numTreesOnPlane, &Googelon);
+				Googelon.energyRemaining -= 0.12;
 				break;
 				
 	    case MEKAGON:	updateBeam(&Googelon, targets, 0, 0, tanklist, allTreesOnPlanePtrs, numTreesOnPlane, &Googelon);

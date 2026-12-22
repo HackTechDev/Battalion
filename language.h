@@ -47,6 +47,7 @@
     TEXT(vapour, "El Vapor-8", "La Vapeur-8", "The Vapour-8") \
     TEXT(flutter, "Flutter-9", "Flutter-9", "Flutter-9") \
     TEXT(mekagon, "Mekagon-0", "Mekagon-0", "Mekagon-0") \
+    TEXT(arachna, "Arachna-5", "Arachna-5", "Arachna-5") \
     TEXT(andy, "andy johnson's", "andy johnson's", "andy johnson's") \
     TEXT(version, "2004b", "2004b", "2004b") \
     TEXT(choosemonster, "Elige tu monstruo:", "Choisissez un monstre:", "Choose your monster:") \
@@ -64,6 +65,7 @@
     TEXT(techsdest, "Techs destruyo", "Techs a d\351truit", "Techs destroyed") \
     TEXT(flutterdest, "Flutter destruyo", "Flutter a d\351truit", "Flutter destroyed") \
     TEXT(mekagondest, "Mekagon destruyo", "Mekagon a d\351truit", "Mekagon destroyed") \
+    TEXT(arachnadest, "Arachna destruyo", "Arachna a d\351truit", "Arachna destroyed") \
     TEXT(nothing, "...nada", "...rien", "...nothing") \
     TEXT(monstersdestroyed, "los monstruos destruyeron", "Les monstres ont d\351truit", "Monsters destroyed") \
     TEXT(victory, "Victoria!  Puntos:", "Victoire!  Points:", "Victory!  Score:") \

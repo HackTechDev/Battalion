@@ -107,6 +107,7 @@ extern float blend;
 
 	mekagonHead, mekagonBody, mekagonLeg, mekagonTail,
 	mekagonArm[2], monsterArm[2],
+	spiderHead, spiderBody, spiderLeg,
 	
 	watershellObj, heroshellObj,  
 
@@ -325,6 +326,9 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     mekagonArm[0]	= makeMekagonArm(-1);
     mekagonArm[1]	= makeMekagonArm(1);
     mekagonTail		= makeMekagonTail();
+    spiderHead		= makeSpiderHead();
+    spiderBody		= makeSpiderBody();
+    spiderLeg		= makeSpiderLeg();
 
     tankShadow		= makeTankShadow();
     planeShadow		= makePlaneShadow();
@@ -1075,6 +1079,50 @@ void drawMekagon(struct monsterInfo monster, int counter, int detail)
 	{
 	glColor4fv(colorblack);
 	drawShadow (0.0,  -0.5,  0.08,  0.35);
+	}
+
+    glPopMatrix();
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw the giant spider: its legs move in two groups of four    */
+
+void drawArachna(struct monsterInfo monster, int detail)
+    {
+    int i, side, group;
+    float dead = monster.monsterIsDead ? monster.deadCount * 0.7 : 0;
+
+    glPushMatrix();
+
+    glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
+
+    glPushMatrix();
+	glRotatef(0.05 * monster.headVertRotate, 1, 0, 0);
+	glCallList(spiderHead);
+    glPopMatrix();
+
+    glCallList(spiderBody);
+
+    for (side = -1; side < 2; side += 2)
+	for (i = 0; i < 4; i++)
+	    {
+	    group = ((i + (side > 0)) % 2) ? 1 : -1;
+	    glPushMatrix();
+		glTranslatef(0, group * monster.rot1, 0);
+		glRotatef(((side > 0) ? 0 : 180) + side * (i - 1.5) * 32 + group * monster.rot2 * 130, 0, 1, 0);
+		/* the legs of a dead spider fold up */
+		glTranslatef(0.1, PLANEY + 0.95, 0);
+		glRotatef((dead > 35) ? -35 : -dead, 0, 0, 1);
+		glTranslatef(-0.1, -PLANEY - 0.95, 0);
+		glCallList(spiderLeg);
+	    glPopMatrix();
+	    }
+
+    if ((!monster.monsterIsDead) && (detail > 0))
+	{
+	glColor4fv(colorblack);
+	drawShadow (0.0,  0.0,  0.3,  0.25);
+	drawShadow (0.0,  -0.45,  0.25,  0.3);
 	}
 
     glPopMatrix();
@@ -4104,6 +4152,8 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
     
     if ((monsterName == FLUTTER) || (monsterName == MEKAGON))
 	col = colororange;
+    else if (monsterName == ARACHNA)
+	col = colorwhite;
     else
 	col = colorblue;
 
@@ -4162,6 +4212,10 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
 	loc2[2] = loc3[2] + randy(0.04);
 
 	c[1] = 0.5 + randy(0.5);
+
+	/* Arachna throws threads of silk */
+	if (monsterName == ARACHNA)
+	    c[0] = c[1] = c[2] = 0.7 + randy(0.3);
 
 	/* Mekagon's beam has all the colors of the rainbow */
 	if (monsterName == MEKAGON)

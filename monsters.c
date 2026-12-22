@@ -198,6 +198,11 @@ void updateTargets()
 				    break;
 				    
 				    
+		case ARACHNA:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
+					    numTreesEverywhere, &thaMonster);
+				    thaMonster.energyRemaining -= 0.12;
+				    break;
+				    
 		case MEKAGON:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
 					    numTreesEverywhere, &thaMonster);
 				    updateMissiles(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
@@ -388,6 +393,11 @@ void updateTargets()
 					    numTreesEverywhere, &thaMonster);
 					    
 				    thaMonster.energyRemaining -= 0.15;
+				    break;
+				    
+		case ARACHNA:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
+					    numTreesEverywhere, &thaMonster);
+				    thaMonster.energyRemaining -= 0.12;
 				    break;
 				    
 		case MEKAGON:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
@@ -738,6 +748,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
     switch(thaMonster.monster){
 	case GOOGELON:
 	case MEKAGON:
+	case ARACHNA:
 	case TECHS:		
 	    if ((thaMonster.energyRemaining > 5) && (t != -1)  && (t != HERO) &&
 		(t != MECHAG) && ((fabs(speed) < 3) || (r < 1)))

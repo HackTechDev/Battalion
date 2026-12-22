@@ -10,7 +10,8 @@ extern struct monsterInfo Googelon;
 extern struct tank * tanklist;
 extern struct tree * treelist;
 extern struct targetInfo * targets;
-extern int mode;
+extern int mode, lod;
+extern float scrollX, scrollZ;
 extern float globalxshift, globalzshift;
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -90,6 +91,108 @@ static void startWave(float speed, float maxRadius, float halfAngle)
     wave.halfAngle = halfAngle;
 }
 
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* Arachna's web: it holds the vehicles for some time, and pulls    */
+/* down what is in its middle                                       */
+
+#define WEBTIME	    200
+#define WEBRADIUS   8.0
+#define WEBMIDDLE   4.0
+
+static struct
+    {
+    float x, z;
+    int time;
+    } web;
+
+static void spinWeb(void)
+{
+    struct tank * t;
+    struct tree * tree;
+
+    web.x = -globalxshift;
+    web.z = -globalzshift;
+    web.time = WEBTIME;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if ((hypot(t->x, t->z) < WEBRADIUS) && (t->strength <= 0) &&
+	    (t->type != AIRPLANE) && (t->type != FIGHTER))
+	    {
+	    t->stuck = WEBTIME;
+	    t->stuckx = t->x - globalxshift;
+	    t->stuckz = t->z - globalzshift;
+	    }
+
+    for (tree = treelist->next; tree != NULL; tree = tree->next)
+	if ((tree->type <= 1) && (hypot(tree->x, tree->z) < WEBMIDDLE))
+	    hitTree(tree, &Googelon, weaponForce(&Googelon));
+}
+
+/* after the vehicles have moved: those of the web come back, and wait */
+/* before they fire                                                      */
+
+void updateGlue(void)
+{
+    struct tank * t;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if (t->stuck > 0)
+	    {
+	    t->stuck -= 1;
+	    t->x = t->stuckx + globalxshift;
+	    t->z = t->stuckz + globalzshift;
+	    if (t->count < 10)
+		t->count = 10;
+	    }
+
+    if (web.time > 0)
+	web.time -= 1;
+}
+
+void drawWeb(float still)
+{
+    float x = web.x + globalxshift + scrollX, z = web.z + globalzshift + scrollZ;
+    float a, r, size;
+    int i, j;
+
+    if (web.time <= 0)
+	return;
+
+    /* it spreads at the beginning, and vanishes at the end */
+    size = (WEBTIME - web.time + still) / 10;
+    if (size > 1)
+	size = 1;
+
+    glPushAttrib(GL_ENABLE_BIT | GL_LINE_BIT | GL_CURRENT_BIT);
+    if (lod > 0)
+	glEnable(GL_BLEND);
+    glLineWidth(1.5);
+    glColor4f(1, 1, 1, (web.time < 50) ? web.time * 0.016 : 0.8);
+
+    glBegin(GL_LINES);
+    for (i = 0; i < 16; i++)
+	{
+	a = i * TWOPI / 16;
+	glVertex3f(x, PLANEY + 0.06, z);
+	glVertex3f(x + size * WEBRADIUS * sin(a), PLANEY + 0.06, z + size * WEBRADIUS * cos(a));
+	}
+    glEnd();
+
+    for (j = 1; j < 10; j++)
+	{
+	glBegin(GL_LINE_LOOP);
+	for (i = 0; i < 32; i++)
+	    {
+	    /* the threads hang between the spokes */
+	    a = i * TWOPI / 32;
+	    r = size * WEBRADIUS * j / 9.5 * ((i % 2) ? 0.93 : 1);
+	    glVertex3f(x + r * sin(a), PLANEY + 0.06, z + r * cos(a));
+	    }
+	glEnd();
+	}
+    glPopAttrib();
+}
+
 /* the player asks for the special attack; returns 0 if it is not ready */
 
 int startPower(void)
@@ -106,6 +209,8 @@ int startPower(void)
 	startWave(0.2, 5, PI);
     else if (Googelon.monster == FLUTTER)
 	startWave(0.35, 8, 0.7);
+    else if (Googelon.monster == ARACHNA)
+	spinWeb();
 
 #ifdef SOUND
     doSoundAt(getFreeSource(), POWERSOUND, AL_FALSE, 0, 0, 0);
@@ -386,6 +491,7 @@ void resetPowers(void)
 void forgetPlaces(void)
 {
     wave.radius = 0;
+    web.time = 0;
     powerTime = 0;
     memset(items, 0, sizeof(items));
 }

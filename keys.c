@@ -76,6 +76,12 @@ void demoKeys(int key)
 			    setPlayConditions();
 			    break;
 
+	case '5':	mode = PLAYMODE;
+			    showOptions = 0;
+			    Googelon.monster = ARACHNA;
+			    setPlayConditions();
+			    break;
+
 	case '0':	mode = PLAYMODE;
 			    showOptions = 0;
 			    Googelon.monster = MEKAGON;
