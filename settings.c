@@ -52,6 +52,7 @@ static struct
 	{"key_left",	  CODELEFT,    0},
 	{"key_right",	  CODERIGHT,   0},
 	{"key_fire",	  'x', 'x'},
+	{"key_special",	  'c', 'c'},
 	{"key_lookup",	  'a', 'a'},
 	{"key_lookdown",  'z', 'z'},
 	{"key_viewup",	  'i', 'i'},

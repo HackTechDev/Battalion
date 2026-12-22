@@ -44,6 +44,7 @@ La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, ave
 | `↑` / `↓` | Avancer / reculer |
 | `←` / `→` | Tourner |
 | `X` (maintenir) | Attaquer |
+| `C` | Attaque spéciale, quand sa jauge est pleine |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
 
 ### Vues
@@ -105,6 +106,20 @@ Vole et tire le même type de rayon que Googelon. Rapide, elle survole les maiso
 ### Mekagon (`0`)
 
 Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré des yeux et des missiles lancés par les mains, qui portent plus loin que le rayon. C'est le monstre le mieux armé, mais il est lent, tourne lentement et son attaque est la plus coûteuse.
+
+### Attaques spéciales
+
+La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 % par bâtiment, 4 % par véhicule. Pleine, elle devient jaune : appuyez sur `C`. L'attaque ne coûte pas d'énergie. La jauge recommence à se remplir 4 secondes plus tard.
+
+| Monstre | Attaque spéciale |
+|---|---|
+| Googelon | Onde de choc : rase tout autour de lui |
+| Techs | Tir tournant : des projectiles dans toutes les directions |
+| The Vapour | Tornade : une spirale de feu qui s'élargit |
+| Flutter | Bourrasque : un coup d'ailes qui rase tout devant elle, très loin |
+| Mekagon | Salve : cinq volées de missiles en éventail |
+
+L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros.
 
 ## Les ennemis
 

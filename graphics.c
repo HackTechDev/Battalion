@@ -3750,6 +3750,33 @@ void makeBooms()
 
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* draw the front of a wave: a wall of light, fading as it spreads  */
+
+void drawWave(float x, float z, float radius, float direction, float halfAngle, int detail)
+    {
+    int i, steps = 40;
+    float angle, fade = 1 - radius / 10;
+
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    if (detail > 0)
+	glEnable(GL_BLEND);
+
+    glBegin(GL_QUAD_STRIP);
+    for (i = 0; i <= steps; i++)
+	{
+	angle = direction + halfAngle * (2.0 * i / steps - 1);
+	glColor4f(1, 0.9, 0.4, 0.8 * fade);
+	glVertex3f(x + sin(angle) * radius, PLANEY + 0.02, z + cos(angle) * radius);
+	glColor4f(1, 0.5, 0.1, 0.15 * fade);
+	glVertex3f(x + sin(angle) * (radius - 0.25), PLANEY + 0.7, z + cos(angle) * (radius - 0.25));
+	}
+    glEnd();
+
+    glPopAttrib();
+    }
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw explosions                                               */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

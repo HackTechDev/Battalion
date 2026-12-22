@@ -107,7 +107,7 @@ static char str_arrows[] = "flechas";
 static char str_keyshelp1[] = "Intro: cambiar  Esc: volver";
 static char str_keyshelp2[] = "Retroceso: teclas originales";
 static char * str_actions[NUMACTIONS] = {"Avanzar", "Retroceder", "Izquierda", "Derecha",
-	"Atacar", "Mirar arriba", "Mirar abajo", "Vista arriba", "Vista abajo",
+	"Atacar", "Especial", "Mirar arriba", "Mirar abajo", "Vista arriba", "Vista abajo",
 	"Vista izq.", "Vista der.", "Mapa +", "Mapa -",
 	"Pausa", "Detalle", "Sonido", "Musica"};
 
@@ -212,7 +212,7 @@ static char str_arrows[] = "fl\350ches";
 static char str_keyshelp1[] = "Entr\351e: changer  Echap: retour";
 static char str_keyshelp2[] = "Retour arri\350re: touches d'origine";
 static char * str_actions[NUMACTIONS] = {"Avancer", "Reculer", "Gauche", "Droite",
-	"Attaquer", "Viser haut", "Viser bas", "Vue haut", "Vue bas",
+	"Attaquer", "Sp\351cial", "Viser haut", "Viser bas", "Vue haut", "Vue bas",
 	"Vue gauche", "Vue droite", "Carte +", "Carte -",
 	"Pause", "D\351tail", "Son", "Musique"};
 
@@ -314,7 +314,7 @@ static char str_arrows[] = "arrows";
 static char str_keyshelp1[] = "Enter: change   Esc: back";
 static char str_keyshelp2[] = "Backspace: original keys";
 static char * str_actions[NUMACTIONS] = {"Forward", "Backward", "Left", "Right",
-	"Attack", "Aim up", "Aim down", "View up", "View down",
+	"Attack", "Special", "Aim up", "Aim down", "View up", "View down",
 	"View left", "View right", "Map +", "Map -",
 	"Pause", "Detail", "Sound", "Music"};
 #endif

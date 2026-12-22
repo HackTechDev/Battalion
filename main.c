@@ -1255,6 +1255,8 @@ void loadLevel(int level)
     /* transition between levels */
     levelEndCount = 0;
 
+    forgetPlaces();
+
     /* do not blend with the previous city */
     rememberStep();
     
@@ -1852,6 +1854,7 @@ void doDrawing (int eyeball)
     {
     GLenum glErrorVal;
     GLint tmp[4];
+    float waveX, waveZ, waveRadius, waveDirection, waveAngle;
     struct targetInfo * temptarget;
 
     /***********************/
@@ -1987,6 +1990,13 @@ void doDrawing (int eyeball)
 			temptarget->monster.monster, lod);
 
 
+
+    /**********************************/
+    /* draw the special attack        */
+    /**********************************/
+
+    if (getWave(blend, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
+	drawWave(waveX + scrollX, waveZ + scrollZ, waveRadius, waveDirection, waveAngle, lod);
 
     /*************************************************/
     /* draw explosions to be seen through the VAPOUR */
@@ -2554,7 +2564,10 @@ void addScore(int tank, struct monsterInfo * m)
 
     /* wounds are not enough for a combo */
     if ((m == &Googelon) && ((tank == BUILDING) || (tank < MONSTER)))
+	{
 	m->monsterScore += comboPoints(m->monsterScore - before);
+	fillPower(tank == BUILDING);
+	}
  }	    
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -6489,6 +6502,9 @@ void playNoPauseKeys(int key)
 
 	case 'z':
 	case 'Z':	keycontrol |= KEY_DOWN; 
+			    break;
+
+    case 'c':	startPower();
 			    break;
 
     case 'x': 

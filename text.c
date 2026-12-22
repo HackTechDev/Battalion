@@ -101,6 +101,22 @@ void initFonts(void)
     }
  
 
+/* the name of the key chosen by the player for an action */
+
+static char * keyName(int action)
+{
+    static char name[2];
+    int key = actionKey(action);
+
+    if (key == ' ')
+	return(str_spacekey);
+    if (key == 0)
+	return((action <= ACTRIGHT) ? str_arrows : "-");
+
+    name[0] = key;
+    return(name);
+}
+
 /* draw the background of a box, in the units of the text */
 
 static void drawBox(float left, float right, float bottom, float top, int detail)
@@ -144,6 +160,7 @@ void showText(struct targetInfo * targets, float energy, int score,
     float pixtoSpace;
     struct targetInfo * temptarget;
     float drop;
+    int full = 0;
 
     
 static float energyBar[4][3] = {
@@ -199,7 +216,7 @@ static float energyBar[4][3] = {
 
     if (targets->next != NULL)
 	{
-	drop = 0;
+	drop = -0.25;	/* under the gauge */
 	for(temptarget = targets->next; temptarget != NULL; temptarget = temptarget->next)
 	    if ((fabs(temptarget->x) <= PLANESIZE) && (fabs(temptarget->z) <= PLANESIZE))
 	    {
@@ -260,7 +277,32 @@ static float energyBar[4][3] = {
 	    }	
 	}
 	
+    /*************************************/
+    /* draw the gauge of special attacks */
+    /*************************************/
+
+    if (mode == PLAYMODE)
+	{
+	full = (powerGauge() >= FULLPOWER);
+	glColor3fv(full ? coloryellow : colorblue);
+	glRectf(-4, 4.17, -4 + 3 * powerGauge() / FULLPOWER, 4.31);
+	glColor3fv(colorwhite);
+	glBegin(GL_LINE_LOOP);
+	    glVertex2f(-4, 4.17);
+	    glVertex2f(-1, 4.17);
+	    glVertex2f(-1, 4.31);
+	    glVertex2f(-4, 4.31);
+	glEnd();
+	}
+
     glPopAttrib(); /* polygon drawing */
+
+    if ((mode == PLAYMODE) && full)
+	{
+	glColor3fv(coloryellow);
+	drawTextAt(-0.8, 4.1, keyName(ACTSPECIAL));
+	glColor3fv(colorwhite);
+	}
  
     glPushMatrix();
 	glTranslatef(-3.8,  4.45,  0);
@@ -723,22 +765,6 @@ void showSurvivalTitle(void)
     glPopAttrib();
 }
 
-/* the name of the key chosen by the player for an action */
-
-static char * keyName(int action)
-{
-    static char name[2];
-    int key = actionKey(action);
-
-    if (key == ' ')
-	return(str_spacekey);
-    if (key == 0)
-	return((action <= ACTRIGHT) ? str_arrows : "-");
-
-    name[0] = key;
-    return(name);
-}
-
 /* the screen where the player chooses the keys */
 
 void showControlsScreen(int selected, int waiting, int detail)
@@ -759,7 +785,7 @@ void showControlsScreen(int selected, int waiting, int detail)
 	snprintf(line, sizeof(line), "%s: %s", str_actions[i],
 		 (waiting && (i == selected)) ? "?" : keyName(i));
 	glColor3fv((i == selected) ? coloryellow : colorwhite);
-	drawTextAt((i < rows) ? -4.7 : 0.4, 1.4 - 0.55 * (i % rows), line);
+	drawTextAt((i < rows) ? -4.7 : 0.4, 1.5 - 0.5 * (i % rows), line);
 	}
 
     glColor3fv(colorwhite);

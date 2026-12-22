@@ -82,6 +82,11 @@ static double moved(void)
     return(fabs(globalxshift) + fabs(globalzshift));
 }
 
+static double powerNow(void)
+{
+    return(powerGauge());
+}
+
 static double comboNow(void)
 {
     return(comboFactor());
@@ -242,6 +247,11 @@ static void run(char * line)
 	for (t = treelist->next; t != NULL; t = t->next)
 	    if (t->type == 1)
 		t->intact = 0;
+	}
+    else if (!strcmp(cmd, "fillpower"))
+	{
+	for (i = 0; i < 20; i++)
+	    fillPower(1);
 	}
     else if (!strcmp(cmd, "points"))	/* as if the player had destroyed this */
 	addScore(atoi(a), &Googelon);

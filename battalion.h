@@ -320,7 +320,7 @@
 /**********************/
 	    
 #define MAXTREESONPLANE	    800
-#define MAXFIRESONPLANE	    150
+#define MAXFIRESONPLANE	    600
 #define MAXTANKSONPLANE	    200
 
 #define ARENASIZE	    100000
@@ -754,7 +754,7 @@ void loadSettings(void);
 enum action
 	{
 	ACTFORWARD, ACTBACK, ACTLEFT, ACTRIGHT,
-	ACTFIRE, ACTLOOKUP, ACTLOOKDOWN,
+	ACTFIRE, ACTSPECIAL, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
 	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC,
@@ -781,6 +781,14 @@ void saveSettings(void);
  * what makes the player's monster stronger
  ****************************************************/
 
+#define FULLPOWER   100
+#define WAVEDAMAGE  15	    /* energy lost by a rival or a big vehicle */
+
+float powerGauge(void);
+void fillPower(int building);
+int  startPower(void);
+int  getWave(float, float *, float *, float *, float *, float *);
+void forgetPlaces(void);
 int  comboFactor(void);
 int  comboPoints(int points);
 void resetPowers(void);
@@ -1068,6 +1076,7 @@ void drawMaser(float, float, float, int, float, float, float, float, float, floa
 void drawHeroWeapon(float, float, float, float, float, float *, float, float);
 
 void drawBooms(struct boom *, int);
+void drawWave(float, float, float, float, float, int);
 void drawBeam(float, float, int,  int, int, int);
 
 void drawRoads(struct road *,  float,  float, int, int, int);

@@ -6,3 +6,4 @@
 {"survivalgame", &survivalGame},
 {"wave", &wave},
 {"record", &G[0].number},
+{"power", NULL, NULL, powerNow},
