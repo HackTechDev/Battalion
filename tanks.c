@@ -118,7 +118,7 @@ int checkForBlock(struct tank * ttank, float rad, float theta, float y)
 		raddy = temptree->rad; /* radius and theta to the player's monster */
 		}
     
-	    if ((treeInRad >= raddy) && (treeOutRad <= raddy) && (y <= (temptree->height + 0.5)))
+	    if ((treeInRad >= raddy) && (treeOutRad <= raddy) && (y <= (temptree->height + 0.5)) && !isBridge(temptree))
 		{
 		if (useTarg) /* theta to the target */
 		    {
@@ -704,7 +704,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 
 	    if (!blocked)
 		{
-		    Vplane = ttank->speed * climateSpeed(tanktype);
+		    Vplane = ttank->speed * climateSpeed(tanktype) * terrainSpeed(ttank);
 	    
 		    ttank->walking += 1;
 	    

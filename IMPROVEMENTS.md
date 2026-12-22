@@ -33,7 +33,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **52. Armée qui s'adapte** : elle choisit ses véhicules selon le monstre et la façon de jouer.
 - [x] **53. Niveau d'alerte** : il monte avec les dégâts, fait venir des renforts plus lourds, et redescend quand le monstre se cache.
 - [x] **54. Base militaire** : les renforts arrivent tant qu'elle est debout ; la raser donne un répit.
-- [ ] **55. Terrain destructible** : cratères, routes coupées et ponts qui s'effondrent.
+- [x] **55. Terrain destructible** : cratères, routes coupées et ponts qui s'effondrent.
 - [x] **56. Nager et plonger** : se cacher et récupérer dans l'eau, où patrouillent des navires.
 - [ ] **57. Deuxième attaque spéciale** : une par monstre, débloquée par l'évolution.
 - [ ] **60. Défis** : des missions courtes avec une contrainte, comme gagner sans tirer ou battre trois boss à la suite.

@@ -37,7 +37,8 @@ int buildingStrength(int shape)
 	case 21:
 	case 30:
 	case 34:
-	case 36:    return(2);
+	case 36:
+	case BRIDGESHAPE:   return(2);
 	}
     return(1);
 }
@@ -103,6 +104,7 @@ static void explode(float x, float z, int mine)
     for (i = 0; i < 8; i++)
 	addBoom(x + 0.5 * sin(i * PI / 4), PLANEY + 0.2 + 0.15 * (i % 4), z + 0.5 * cos(i * PI / 4), m);
     smokeTank(x, PLANEY + 0.6, z, 1);
+    addCrater(x, z, 0.9);
 #ifdef SOUND
     doSoundAt(getFreeSource(), POWERSOUND, AL_FALSE, x, 0, z);
 #endif

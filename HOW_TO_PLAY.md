@@ -237,6 +237,11 @@ Les étoiles, en haut au milieu, montrent à quel point l'armée vous prend au s
 
 Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile toutes les 10 secondes, et deux fois plus vite si aucun véhicule n'est à moins de 8 pas. Elle repart de zéro dans chaque ville.
 
+### Terrain destructible
+
+- **Cratères** : les grosses explosions, l'onde de choc de Googelon et les obus des boss creusent le sol. Les véhicules qui traversent un cratère roulent trois fois moins vite, et une route touchée est coupée : les voitures font demi-tour.
+- **Ponts** : les trois jetées de Port-Vapeur sont reliées au quai par des ponts. Ils ne comptent pas parmi les bâtiments à détruire. Quand l'un d'eux s'effondre, ce qui roulait dessus est détruit, et vous perdez 5 d'énergie si vous y étiez.
+
 ### Nager et plonger
 
 Les lacs ne vous arrêtent plus : votre monstre y nage, un peu moins vite que sur la terre. Restez immobile une seconde sans attaquer, et il plonge :

@@ -132,3 +132,6 @@ base.o: base.c
 
 swim.o: swim.c
 	$(CC) -c swim.c -o swim.o $(CFLAGS)
+
+terrain.o: terrain.c
+	$(CC) -c terrain.c -o terrain.o $(CFLAGS)

@@ -169,6 +169,28 @@ static double depthNow(void)
     return swimDepth(&Googelon, 0, 0, 0, 1);
 }
 
+static double cratersNow(void)
+{
+    return craterCount();
+}
+
+static double roadsNow(void)
+{
+    return roadsLeft();
+}
+
+/* pieces of water of the city */
+
+static double waterNow(void)
+{
+    struct tree * t;
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	n += (t->type == 2);
+    return(n);
+}
+
 static double baseNow(void)
 {
     float x, z;
@@ -437,7 +459,7 @@ static void run(char * line)
     else if (!strcmp(cmd, "raze"))
 	{
 	for (t = treelist->next; t != NULL; t = t->next)
-	    if ((t->type == 1) && (t->treeshape != BASESHAPE))
+	    if ((t->type == 1) && (t->treeshape != BASESHAPE) && !isBridge(t))
 		t->intact = 0;
 	}
     else if (!strcmp(cmd, "build"))	/* build <shape> <x> <z>: a building near the player */

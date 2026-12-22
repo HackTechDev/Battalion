@@ -52,3 +52,6 @@
 {"respite", NULL, NULL, respiteNow},
 {"boats", NULL, NULL, boatsNow},
 {"depth", NULL, NULL, depthNow},
+{"craters", NULL, NULL, cratersNow},
+{"roads", NULL, NULL, roadsNow},
+{"water", NULL, NULL, waterNow},

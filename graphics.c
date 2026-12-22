@@ -3271,6 +3271,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case 37:    drawBuilding37(colorblue2, detail);
 					break;
+			    case BRIDGESHAPE: drawBridge();
+					break;
 			    case BASESHAPE: drawBase(counter, detail);
 					break;
 			    default:    showError("Bogus Building in Tree List! (drawtrees)");

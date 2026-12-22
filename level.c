@@ -76,7 +76,8 @@ void addScenery(float x, float z, int type, int shape)
 	temptree->height    = buildingHeight(temptree->type, temptree->treeshape);
 	}
 
-    if (type == 1)
+    /* nobody has to destroy the bridges */
+    if ((type == 1) && (shape != BRIDGESHAPE))
 	buildingsToDestroy += 1;
 
     temptree->next = treelist->next;
@@ -279,6 +280,7 @@ void loadLevel(int level)
     resetAlert();
     resetClimate();
     resetSwim();
+    forgetCraters();
     startTraffic(level);
     placeBase();
     forgetThrow();

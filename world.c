@@ -253,6 +253,8 @@ void updateProjectiles()
 	else
 	    groundHit = 0;
 	   
+	if (groundHit && pproj->strong)
+	    addCrater(pproj->x, pproj->z, 0.4);
 	if (monsterHit || groundHit)
 	    addBoom(pproj->x, pproj->y, pproj->z, pproj->mine);
 	    
@@ -513,6 +515,8 @@ void updatetrees(struct tree * allTrees, int itsChristmas)
 	    /* every construction except the hero teleporter*/
 	    if(temptree->type == 1 && temptree->treeshape == BASESHAPE)
 		 baseFalls(temptree);
+	    else if (isBridge(temptree))
+		 bridgeFalls(x, z);
 	    else if(temptree->type == 1 && temptree->treeshape != 33)
 	         buildingsToDestroy -= 1;
 
@@ -755,7 +759,7 @@ void doUpdate()
 		{
 		ttree = *temptree;
 		
-		if ((ttree.rad < mRad) && !((ttree.type == 2) && canSwim(&Googelon)))
+		if ((ttree.rad < mRad) && !((ttree.type == 2) && canSwim(&Googelon)) && !isBridge(&ttree))
 		    {
 		    obsangle = ttree.theta;
 		    if (obsangle < 0)

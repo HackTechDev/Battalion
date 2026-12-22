@@ -33,7 +33,8 @@ TREE_HELP = read_help('tree02.data', 'line of all 0s', 'nother possible') + (
     '\n				34  small office building'
     '\n				35  gas tank'
     '\n				36  medium office building'
-    '\n				37  large office building\n')
+    '\n				37  large office building'
+    '\n				39  bridge along z (not to be destroyed)\n')
 ROAD_HELP = 'row of 0s ends the actual data\n\nhorz line	0\nvert line	1\nno line		2\ngrey		3\n'
 TANK_HELP = read_help('tank02.data', 'line of all 0s') + '\nlauncher	7\nfighter		8\n'
 
@@ -115,6 +116,7 @@ def port(seed):
     for x in(-6,0,6): c.grey(x,x,-17,-13)
     c.section('')
     for x in(-6,6): c.put(x,-16.8,1,10,.5)            # grues au bout des jetées
+    for x in(-6,0,6): c.put(x,-14.3,1,39,force=True)  # ponts
     c.put(0,-16.8,1,14,.5)                            # phare
     for i,x in enumerate((-16,-14,-12,-8,-4,-2,2,4,8,12,14,16)): c.put(x,-11.7,1,30 if i%3 else 8)
     c.section('')

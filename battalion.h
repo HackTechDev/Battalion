@@ -953,6 +953,20 @@ float sightRange(struct tank * t, struct monsterInfo * m);
 int   tooFar(struct tank * t, struct monsterInfo * m);
 float rainOnFire(struct monsterInfo * owner);
 
+/* craters and bridges, see terrain.c */
+#define BRIDGESHAPE	    39
+
+void  forgetCraters(void);
+void  addCrater(float x, float z, float radius);
+int   craterCount(void);
+int   roadsLeft(void);
+float terrainSpeed(struct tank * t);
+int   isBridge(struct tree * t);
+void  bridgeFalls(float x, float z);
+void  updateTerrain(void);
+void  drawCraters(void);
+void  drawBridge(void);
+
 /* lakes, diving and patrol boats, see swim.c */
 void  resetSwim(void);
 void  updateSwim(void);

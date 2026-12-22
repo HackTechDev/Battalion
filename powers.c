@@ -206,7 +206,10 @@ int startPower(void)
     powerAngle = Googelon.headHorzRotate;
 
     if (Googelon.monster == GOOGELON)
+	{
 	startWave(0.2, 5, PI);
+	addCrater(0, 0, 0.8);
+	}
     else if (Googelon.monster == FLUTTER)
 	startWave(0.35, 8, 0.7);
     else if (Googelon.monster == ARACHNA)

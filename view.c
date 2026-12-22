@@ -729,6 +729,7 @@ void doDrawing (int eyeball)
 
     drawBattlefield(roadSystem, globalxshift + scrollX, globalzshift + scrollZ, lod,
 		itsChristmas || groundIsWhite(), view);
+    drawCraters();
 
     if (lod != -1)   
 	glEnable(GL_DEPTH_TEST);
