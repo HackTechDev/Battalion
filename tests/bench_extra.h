@@ -58,3 +58,8 @@
 {"secondtime", NULL, NULL, secondNow},
 {"dig", NULL, &Googelon.dig},
 {"bestworm", &W[0].number},
+{"challenge", &challenge},
+{"done", &challengesDone},
+{"victory", &victory},
+{"spent", &challengeSpent},
+{"killtanks", &killtanks},

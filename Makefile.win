@@ -141,3 +141,6 @@ second.o: second.c
 
 worm.o: worm.c
 	$(CC) -c worm.c -o worm.o $(CFLAGS)
+
+challenge.o: challenge.c
+	$(CC) -c challenge.c -o challenge.o $(CFLAGS)

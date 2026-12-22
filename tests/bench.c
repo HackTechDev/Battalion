@@ -17,6 +17,7 @@ extern int mainCounter, mode, view, buildingsToDestroy, currentLevel, maxLevels;
 extern int levelEndCount, paused, lod, difficulty, arrivalTime, victory;
 extern int keycontrol, numTanksOnPlane;
 extern int startCity, reachedCity, gameMode, survivalGame, wave, miniMap, language, soundVolume, musicVolume;
+extern int killtanks;
 extern int upgrades[], choicesLeft, cityMedal, firingDelay;
 extern struct monsterInfo Googelon;
 extern struct score G[3], S[3], W[3];

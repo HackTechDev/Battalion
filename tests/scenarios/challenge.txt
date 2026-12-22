@@ -1,0 +1,71 @@
+# Les six défis, choisis dans le menu avec B puis V
+2 press space
+3 press b
+3 press b
+3 press b
+4 check gamemode = 3
+5 check challenge = 0
+6 picture menu
+# Sans tirer : l'arme ne répond pas, et la ville n'a pas de boss
+10 press 6
+15 picture rule
+70 press x
+75 check beam = 0
+76 release x
+80 raze
+84 check victory > 0
+84 check done = 1
+84 check medal = 0
+110 picture won
+# Trois boss à la suite
+120 press space
+121 press v
+122 check challenge = 1
+123 press 6
+240 check boss = 1
+241 picture first
+242 killboss
+340 check boss = 1
+341 picture second
+342 killboss
+440 check boss = 1
+442 killboss
+500 check victory > 0
+500 check done = 3
+# Contre la montre : trop tard
+510 press space
+511 press v
+512 press 6
+580 picture race
+581 set spent 2249
+590 check dead = 1
+590 check victory = 0
+590 check done = 3
+705 picture lost
+# Fragile
+710 press space
+711 press v
+712 press 6
+714 check energy < 26
+780 check energy < 26
+781 raze
+785 check done = 11
+# Chasse
+790 press space
+791 press v
+792 press 6
+860 army 0 3 3
+862 bomb 3 3
+880 picture hunt
+881 set killtanks 25
+884 check victory > 0
+884 check done = 27
+# Siège
+890 press space
+891 press v
+892 press 6
+960 check alert = 5
+961 set spent 2998
+965 check done = 59
+966 check victory > 0
+967 end

@@ -849,7 +849,26 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
-enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, NUMGAMEMODES };
+enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, NUMGAMEMODES };
+
+/* short missions, see challenge.c */
+#define NUMCHALLENGES	6
+extern int challenge, challengesDone, challengeGame, challengeSpent;
+char * challengeName(int i);
+char * challengeRule(int i);
+int   challengeCity(void);
+void  startChallenge(void);
+void  updateChallenge(void);
+int   challengeWon(void);
+int   challengeTime(void);
+void  challengeProgress(char * line, int size);
+int   cannotFire(void);
+int   isWeak(void);
+float weakEnergy(void);
+int   underSiege(void);
+int   rushBoss(void);
+int   callBoss(void);
+void  giveCityEnergy(void);
 
 /* the city of the day, see daily.c */
 extern int dailyDate, dailyGame;

@@ -10,7 +10,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
-5. Choisissez avec `B` la campagne, le mode survie ou la ville du jour.
+5. Choisissez avec `B` la campagne, le mode survie, la ville du jour ou les défis.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
 7. Ou choisissez votre monstre avec `4`, `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
@@ -50,6 +50,19 @@ La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, ave
 ### Ville du jour
 
 Une ville tirée au sort d'après la date : elle est la même pour tous les joueurs, avec la même météo et le même boss, et change chaque jour. La partie s'arrête quand elle est détruite. Le classement est celui du jour : il est effacé le lendemain.
+
+### Défis
+
+Six missions courtes, avec chacune sa règle. Dans le menu, `B` choisit le mode « défis » et `V` le défi ; ceux que vous avez réussis portent une médaille d'or. Ils se jouent seul, et ne donnent ni score ni médaille de ville. Un défi échoue quand votre monstre meurt ou que le temps est écoulé.
+
+| Défi | Règle |
+|---|---|
+| Sans tirer | Rasez Kasperville sans l'arme du monstre. Coup de queue, lancers et attaques spéciales sont permis |
+| Trois boss | Battez à la suite un MechaG géant, un héros géant et une soucoupe |
+| Contre la montre | Rasez Kasperville en 90 secondes |
+| Fragile | Rasez Kasperville avec 25 d'énergie au plus |
+| Chasse | Détruisez 25 véhicules en 150 secondes |
+| Siège | Survivez 2 minutes à une alerte de cinq étoiles |
 
 ### À deux joueurs
 

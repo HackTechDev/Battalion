@@ -36,7 +36,15 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **55. Terrain destructible** : cratères, routes coupées et ponts qui s'effondrent.
 - [x] **56. Nager et plonger** : se cacher et récupérer dans l'eau, où patrouillent des navires.
 - [x] **57. Deuxième attaque spéciale** : une par monstre, débloquée par l'évolution.
-- [ ] **60. Défis** : des missions courtes avec une contrainte, comme gagner sans tirer ou battre trois boss à la suite.
+- [x] **60. Défis** : des missions courtes avec une contrainte, comme gagner sans tirer ou battre trois boss à la suite.
+- [ ] **71. Rayons qui se percutent** : quand deux monstres se tirent dessus, un duel de touches décide lequel repousse l'autre.
+- [ ] **72. Mode rage** : sous 15 d'énergie, quelques secondes de force et de vitesse, une fois par ville.
+- [ ] **73. Escalader les tours** : grimper sur un grand immeuble pour attraper les hélicoptères, au risque qu'il s'effondre.
+- [ ] **74. Tourelles et boucliers** : des défenses fixes, et des quartiers protégés tant que leur générateur est debout.
+- [ ] **75. Carte de campagne** : choisir la ville suivante entre deux chemins, l'un plus facile, l'autre mieux récompensé.
+- [ ] **76. Défendre la ville** : un mode inversé, où le joueur place les véhicules de l'armée contre un monstre de l'ordinateur.
+- [ ] **77. Monstre allié** : un compagnon dirigé par l'ordinateur, pour jouer en équipe tout seul.
+- [ ] **78. Points faibles des boss** : viser la tête, les roues ou le réacteur blesse davantage et désactive une arme.
 
 ## Contenu
 
@@ -53,6 +61,10 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [ ] **61. Succès et statistiques** : bâtiments rasés, trains déraillés, monstre préféré.
 - [ ] **62. Éditeur de ville** : poser routes et bâtiments à la souris, dans le jeu.
 - [ ] **63. Trois nouvelles villes** : île volcanique, base polaire, ville futuriste.
+- [ ] **79. Catastrophes** : séisme, tornade ou éruption, qui frappent la ville, l'armée et le monstre.
+- [ ] **80. Nouveau monstre** : une plante géante qui s'enracine, étend ses lianes et repousse.
+- [ ] **81. Couleurs à débloquer** : des apparences gagnées avec les médailles et les défis.
+- [ ] **82. Journal télévisé** : entre deux villes, une dépêche humoristique raconte ce que le joueur vient de faire.
 
 ## Image et confort
 
@@ -72,6 +84,9 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [ ] **66. Ombres portées et reflets** : reflets sur l'eau.
 - [ ] **67. Capture d'écran** : une touche enregistre l'image.
 - [ ] **68. Accessibilité** : couleurs pour daltoniens, textes plus grands, tremblements réglables.
+- [ ] **83. Revoir la partie** : enregistrer les touches et le tirage au sort, puis rejouer la partie avec une caméra libre.
+- [ ] **84. Musique qui suit l'action** : plus calme quand le monstre se cache, plus tendue avec l'alerte et les boss.
+- [ ] **85. Immeubles qui basculent** : ils tombent du côté opposé au coup et écrasent ce qui s'y trouve.
 
 ## Technique
 
@@ -86,3 +101,6 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **50. Découper `main.c`** : il dépasse 6 000 lignes.
 - [x] **69. Équilibrage mesuré** : des parties automatiques comparent le score et la survie des six monstres.
 - [ ] **70. Tests plus rapides** : regrouper les scénarios courts.
+- [ ] **86. Dépendances des en-têtes** : les faire suivre par le Makefile, pour ne plus avoir à lancer `make clean` après la modification d'un `.h`.
+- [ ] **87. Monstres et véhicules dans des fichiers de réglages** : vitesse, résistance et armes modifiables sans recompiler.
+- [ ] **88. Affichage moderne** : passer du pipeline fixe à OpenGL 3, pour des ombres et des lumières réelles.

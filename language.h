@@ -107,6 +107,7 @@
     TEXT(campaign, "campa\361a", "campagne", "campaign") \
     TEXT(survival, "supervivencia", "survie", "survival") \
     TEXT(daily, "ciudad del d\355a", "ville du jour", "city of the day") \
+    TEXT(challenges, "desaf\355os", "d\351fis", "challenges") \
     TEXT(city, "Ciudad", "Ville", "City") \
     TEXT(wave, "oleada", "vague", "wave") \
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
@@ -119,6 +120,21 @@
     TEXT(second_mekagon, "cupula electrica", "d\364me \351lectrique", "electric dome") \
     TEXT(second_arachna, "veneno", "venin", "venom") \
     TEXT(second_vermis, "arenas movedizas", "sables mouvants", "quicksand") \
+    TEXT(challenge, "Desaf\355o", "D\351fi", "Challenge") \
+    TEXT(challengewon, "Desaf\355o superado", "D\351fi r\351ussi", "Challenge completed") \
+    TEXT(challengelost, "Desaf\355o fallido", "D\351fi manqu\351", "Challenge failed") \
+    TEXT(challenge_nofire, "Sin disparar", "Sans tirer", "No firing") \
+    TEXT(rule_nofire, "Destruye la ciudad sin tu arma", "Rasez la ville sans votre arme", "Raze the city without your weapon") \
+    TEXT(challenge_rush, "Tres jefes", "Trois boss", "Three bosses") \
+    TEXT(rule_rush, "Vence a tres jefes seguidos", "Battez trois boss \340 la suite", "Beat three bosses in a row") \
+    TEXT(challenge_race, "Contrarreloj", "Contre la montre", "Time trial") \
+    TEXT(rule_race, "Destruye la ciudad en 90 segundos", "Rasez la ville en 90 secondes", "Raze the city in 90 seconds") \
+    TEXT(challenge_weak, "Fr\341gil", "Fragile", "Fragile") \
+    TEXT(rule_weak, "Destruye la ciudad con 25 de energ\355a", "Rasez la ville avec 25 d'\351nergie", "Raze the city with 25 energy") \
+    TEXT(challenge_hunt, "Cacer\355a", "Chasse", "Hunt") \
+    TEXT(rule_hunt, "Destruye 25 veh\355culos en 150 segundos", "D\351truisez 25 v\351hicules en 150 secondes", "Destroy 25 vehicles in 150 seconds") \
+    TEXT(challenge_siege, "Asedio", "Si\350ge", "Siege") \
+    TEXT(rule_siege, "Sobrevive 2 minutos a cinco estrellas", "Survivez 2 minutes \340 cinq \351toiles", "Survive five stars for 2 minutes") \
     TEXT(speed, "velocidad", "vitesse", "speed") \
     TEXT(shield, "escudo", "bouclier", "shield") \
     TEXT(boss, "MechaG gigante!", "MechaG g\351ant!", "Giant MechaG!") \

@@ -25,7 +25,7 @@
 
 int bossOfCity(int city)
 {
-    return(city % NUMBOSSES);
+    return((rushBoss() >= 0) ? rushBoss() : city % NUMBOSSES);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

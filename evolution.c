@@ -63,6 +63,8 @@ void chooseUpgrade(int which)
 
 float maxEnergy(void)
 {
+    if (isWeak())
+	return(weakEnergy());
     return(MAXLIFE + UPGRADEENERGY * upgrades[UPENERGY]);
 }
 

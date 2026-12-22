@@ -977,7 +977,7 @@ static void stepGame(void)
             else 
                 Googelon.monsterBack = 0;	    
             
-            if(keycontrol & KEY_FIRE)
+            if((keycontrol & KEY_FIRE) && !cannotFire())
             {    
 #ifdef SOUND
                 /* start the beam sound only if monster is alive*/
@@ -1099,6 +1099,7 @@ static void stepGame(void)
 	             updateTerrain();
 	             updateSecond();
 	             updateWorms();
+	             updateChallenge();
 	             updateMelee();
 	             updateTutorial();
 	             updateThrow();
@@ -1167,6 +1168,7 @@ static void stepGame(void)
           
           /* is the city destroyed? */
           if( buildingsToDestroy <= 0 && 
+              !challengeGame &&
               !Googelon.monsterIsDead &&
               !victory &&
               levelEndCount == 0 &&

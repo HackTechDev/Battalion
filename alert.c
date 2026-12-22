@@ -88,6 +88,8 @@ void updateAlert(void)
     if (heat < 0)
 	heat = 0;
 
+    if (underSiege())
+	heat = STARHEAT * MAXALERT;
     stars = heat / STARHEAT;
     if (stars > MAXALERT)
 	stars = MAXALERT;

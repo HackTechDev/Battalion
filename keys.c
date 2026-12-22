@@ -29,7 +29,10 @@ void demoKeys(int key)
 
 	case 'v':	if (showOptions)
 			    {
-			    startCity = (startCity + 1) % (reachedCity + 1);
+			    if (gameMode == GAMECHALLENGE)
+				challenge = (challenge + 1) % NUMCHALLENGES;
+			    else
+				startCity = (startCity + 1) % (reachedCity + 1);
 			    saveSettings();
 			    }
 			break;
@@ -38,13 +41,19 @@ void demoKeys(int key)
 			    continueGame();
 			break;
 
-	case 't':	if (showOptions)
+	/* the challenges are for one player */
+	case 't':	if (showOptions && (gameMode != GAMECHALLENGE))
 			    changePlayers();
 			break;
 
 	case 'b':	if (showOptions)
 			    {
 			    gameMode = (gameMode + 1) % NUMGAMEMODES;
+			    if (gameMode == GAMECHALLENGE)
+				{
+				players = ONEPLAYER;
+				forgetChoice();
+				}
 			    loadModeScores();
 			    saveSettings();
 			    }

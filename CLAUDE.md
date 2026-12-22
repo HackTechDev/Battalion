@@ -66,6 +66,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Campaign, survival and city of the day**: `gameMode` and `startCity` are the choices of the menu, `survivalGame` and `dailyGame` tell the mode of the current game. `daily.c` builds the city of the day from the date with its own random numbers: changing the order of the draws changes every city. Show the name of the city with `cityName()`. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
 
+**Challenges (`challenge.c`)**: a new one needs a line in `enum challenges`, `missions[]` and `updateChallenge()`, `NUMCHALLENGES` and its two texts (`challenge_`, `rule_`), at the end because `challengesDone` keeps one bit for each. `challengeGame` turns off the medals, the scores and the save.
+
 **Player's powers (`powers.c`)**: combos, special attacks, items. Their places are stored relative to the ground (local position minus `globalxshift`/`globalzshift`), so they do not have to be scrolled. `addScore()` feeds the combo and the gauge.
 
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles.

@@ -32,7 +32,7 @@ void startObjectives(int buildings)
 
 static int watched(void)
 {
-    return((mode == PLAYMODE) && !survivalGame && !duoGame);
+    return((mode == PLAYMODE) && !survivalGame && !challengeGame && !duoGame);
 }
 
 /* one step; the boss does not count */
@@ -51,6 +51,8 @@ void updateObjectives(void)
 
 int timeLeft(void)
 {
+    if (challengeGame)
+	return(challengeTime());
     if (!watched() || (spent >= limit) || (buildingsToDestroy <= 0))
 	return(0);
     return((limit - spent) * STEPTIME / 1000 + 1);

@@ -381,7 +381,8 @@ void setPlayConditions()
     if (startCity > reachedCity)
 	startCity = reachedCity;
 
-    currentLevel = (mode == PLAYMODE) ? startCity : 0;
+    startChallenge();
+    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
     startDuo();
     dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);
     if (dailyGame)
@@ -417,7 +418,9 @@ void setPlayConditions()
     resetPowers();
     resetSecond();
     resetArmy();
-    resetUpgrades((mode == PLAYMODE) ? currentLevel : 0);
+    resetUpgrades(((mode == PLAYMODE) && !challengeGame) ? currentLevel : 0);
+    if (isWeak())
+	Googelon.energyRemaining = weakEnergy();
 
 #ifdef SOUND
     if (mode == PLAYMODE)
@@ -602,6 +605,16 @@ static int addBoss(void)
 #endif
     return(1);
 }
+/* the next boss of a challenge */
+
+int callBoss(void)
+{
+    if (!addBoss())
+	return(0);
+    bossCount = 60;
+    return(1);
+}
+
 void giveCityEnergy(void)
 {
     Googelon.energyRemaining += CITYENERGY;

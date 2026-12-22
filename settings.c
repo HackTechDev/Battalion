@@ -50,6 +50,8 @@ static const struct
 	{"players",	&players,	0, NUMDUOS - 1},	/* see enum duo */
 	{"daily_date",	&dailyDate,	0, 99999999},
 	{"minimap",	&miniMap,	0, 1},
+	{"challenge",	&challenge,	0, NUMCHALLENGES - 1},
+	{"challenges_done", &challengesDone, 0, (1 << NUMCHALLENGES) - 1},
 	{"city_start",	&startCity,	0, 98},
 	{"city_reached", &reachedCity,	0, 98},
 	{NULL}};

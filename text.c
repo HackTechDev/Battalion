@@ -939,6 +939,14 @@ void showEffects(void)
     glPopAttrib();
     showPlayerEffects();
 
+    if (challengeGame)
+	{
+	challengeProgress(line, sizeof(line));
+	glColor3fv(coloryellow);
+	drawTextAt(-4.8, 3.1, line);
+	glColor3fv(colorwhite);
+	}
+
     if (breathLeft() > 0)
 	{
 	snprintf(line, sizeof(line), "%s %d%%", T(air), breathLeft());
@@ -1606,17 +1614,22 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     drawName(2.2,   -0.5,  T(techs));
     drawName(-4.4,  -2.85, T(vapour));
     drawName(-1.85, -2.85, T(arachna));
-    drawName(0.15,  -2.85, T(vermis));
-    drawName(2.1,   -2.85, T(flutter));
+    drawName(0.3,   -2.85, T(vermis));
+    drawName(2.4,   -2.85, T(flutter));
 
     snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
 	     TDIFFICULTY(difficulty));
     drawTextAt(-4.4, -3.45, textline);
-    snprintf(textline, sizeof(textline), "v-%s: %s", (gameMode == GAMEDAILY) ? T(city) : T(startcity),
-	     (gameMode == GAMEDAILY) ? dailyName() : levelNames[startCity]);
+    if (gameMode == GAMECHALLENGE)
+	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
+    else
+	snprintf(textline, sizeof(textline), "v-%s: %s", (gameMode == GAMEDAILY) ? T(city) : T(startcity),
+		 (gameMode == GAMEDAILY) ? dailyName() : levelNames[startCity]);
     drawTextAt(-4.4, -3.9, textline);
     if (gameMode == GAMECAMPAIGN)
 	drawMedal(medals[startCity], -4.1 + strlen(textline) * CHARWIDTH, -3.9);
+    if ((gameMode == GAMECHALLENGE) && (challengesDone & (1 << challenge)))
+	drawMedal(GOLD, -4.1 + strlen(textline) * CHARWIDTH, -3.9);
     snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), texts[TEXT_campaign + gameMode][language]);
     drawTextAt(-4.4, -4.35, textline);
 
@@ -1765,6 +1778,9 @@ static    float summaryBox[4][3] = {
 	{
 	 snprintf(monsterString, sizeof(monsterString), T(duelwon), winner, score, secondScore());
 	}
+    else if (challengeGame)
+	snprintf(monsterString, sizeof(monsterString), "%s: %s", challengeName(challenge),
+		 challengeWon() ? T(challengewon) : T(challengelost));
     else if (victory)
 	{
 	 snprintf(monsterString, sizeof(monsterString), "%s %d", T(victory), score);

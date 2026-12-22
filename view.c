@@ -987,7 +987,7 @@ textLineWidth = 1.01;
 		if (Googelon.moveCount < 150)
 		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
-		    if (gameMode)
+		    if (gameMode && (gameMode != GAMECHALLENGE))
 			showModeTitle();
 		    }
 		else
@@ -1021,7 +1021,10 @@ textLineWidth = 1.01;
                     bossBonus + (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel)), lod);
             else if(levelStartCount > 0)
             {
-                showMessage(cityName(), NULL, lod);
+                if (challengeGame)
+                    showMessage(challengeName(challenge), challengeRule(challenge), lod);
+                else
+                    showMessage(cityName(), NULL, lod);
             }
             else if (bossCount > 0)
                 showBossMessage(bossOfCity(currentLevel), lod);
