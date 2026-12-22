@@ -427,6 +427,20 @@ Chaque ville a le sien :
 
 Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 
+#### Points faibles
+
+Un cadre jaune montre le point faible du boss ; il rougit à mesure que vous le touchez. Ce qui le touche blesse deux fois plus. Après un nombre de coups égal au cinquième de sa résistance, il casse, et le boss perd une partie de ses moyens :
+
+| Boss | Point faible | Une fois cassé |
+|---|---|---|
+| MechaG géant | La tête | Plus de rayon |
+| Train blindé | La locomotive | Il s'arrête |
+| Héros géant | La tête | Rafales trois fois plus courtes |
+| Cuirassé | La passerelle | Deux tourelles sur trois se taisent |
+| Soucoupe volante | Le réacteur, dessous | Elle reste près du sol et tire deux fois moins |
+
+Visez avec `A` et `Z`.
+
 ### Monstres rivaux
 
 Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé par l'ordinateur peut apparaître. Il y en a trois au maximum à la fois. Leur barre d'énergie s'affiche sous la vôtre et ils commencent à 50. Chaque point d'énergie que vous leur retirez rapporte 1 point, et leur mort 200 points si vous les avez touchés. Le feu de The Vapour les brûle aussi tant qu'ils restent dedans, sauf Flutter, qui vole trop haut.

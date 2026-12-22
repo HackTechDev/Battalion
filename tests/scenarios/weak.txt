@@ -1,0 +1,38 @@
+# Les points faibles : viser la tête du MechaG le blesse deux fois plus et casse son rayon
+2 set tutorial 0
+5 press 6
+6 raze
+8 check weak = 0
+9 boss 0 3
+68 picture title
+80 boss 0 3
+# tout droit : rien au point faible
+81 press x
+82 set energy 100
+90 boss 0 3
+95 check weak = 0
+96 set tilt -220
+100 boss 0 3
+100 picture head
+112 boss 0 3
+112 set energy 100
+128 check weak = 100
+128 release x
+129 picture broken
+129 set tilt 0
+# le train s'arrête quand sa locomotive est cassée
+130 city 1
+131 raze
+133 check boss = 1
+134 check weak = 0
+200 picture train
+# la soucoupe, par en dessous
+210 city 4
+211 raze
+290 picture saucer
+291 set energy 100
+300 city 3
+301 raze
+330 bringboss 0 4
+332 picture ship
+340 end

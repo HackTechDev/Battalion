@@ -270,6 +270,16 @@ static double maxEnergyNow(void)
     return maxEnergy();
 }
 
+static double brokenNow(void)
+{
+    struct tank * t;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if (t->strength > 0)
+	    return t->broken ? 100 : t->weak;
+    return -1;
+}
+
 static double turretsNow(void)
 {
     struct tree * t;
@@ -619,6 +629,15 @@ static void run(char * line)
 		{
 		tank->x = atof(a);
 		tank->z = atof(b);
+		}
+	}
+    else if (!strcmp(cmd, "bringboss"))	/* bringboss <x> <z>: the world moves so that the boss is there */
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if (tank->strength > 0)
+		{
+		scrollWorld(tank->x - atof(a), tank->z - atof(b));
+		break;
 		}
 	}
     else if (!strcmp(cmd, "killboss"))

@@ -838,6 +838,7 @@ void doDrawing (int eyeball)
 	drawShield(Googelon.height, itemEffect(ITEMSHIELD), lod);
 
     drawShields(still);
+    drawWeak();
     if (view != MONSTERVIEW)
 	drawRage(still);
 

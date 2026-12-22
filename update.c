@@ -510,7 +510,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
 	if (itsDead)
 	    {
-	    ttank->damage -= 1;
+	    ttank->damage -= 1 + hitWeak(ttank, aimX, ttank->y + 0.2 - tanky, aimZ);
 
 	    switch (ttank->type)
 		{

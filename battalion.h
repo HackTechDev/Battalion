@@ -475,6 +475,8 @@ struct tank
 	int damage;		    /* amount of damage vehicle can take */
 	int strength;		    /* damage of a boss at first, 0 = no boss */
 	int boss;		    /* which boss, see bosses.c */
+	int weak;		    /* hits on its weak point, see weak.c */
+	int broken;		    /* it has lost it */
 	float path;		    /* distance covered by a boss, or heading of a boat */
 	int boat;		    /* a patrol boat, see swim.c */
 	float goalx, goalz;	    /* where it goes, relative to the ground */
@@ -877,6 +879,13 @@ char * dailyName(void);
 int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
+
+/* the weak points of the bosses, see weak.c */
+int   hitWeak(struct tank * t, float x, float y, float z);
+int   weakBroken(struct tank * t);
+void  weakPlace(struct tank * t, float * x, float * y, float * z);
+void  updateWeak(void);
+void  drawWeak(void);
 
 /* the map of the campaign, see campaign.c */
 extern int choosingRoad, hardRoad;

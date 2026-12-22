@@ -877,7 +877,7 @@ void showWave(int wave, int starts, int detail)
 
 void showBossMessage(int boss, int detail)
 {
-    showMessage(texts[TEXT_boss + boss][language], NULL, detail);
+    showMessage(texts[TEXT_boss + boss][language], texts[TEXT_weak + boss][language], detail);
 }
 
 /* the effects of the items, with the seconds left */

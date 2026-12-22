@@ -622,7 +622,7 @@ void updateBooms(struct boom * allBooms, struct tank * tanklist)
 		if (tankHit(temptank->next, bboom->x, bboom->y, bboom->z))
 		    {
 		    tanktype		    = temptank->next->type;
-		    temptank->next->damage -= 1;
+		    temptank->next->damage -= 1 + hitWeak(temptank->next, bboom->x, bboom->y, bboom->z);
 		    switch (tanktype)
 			{
 			case TANK:

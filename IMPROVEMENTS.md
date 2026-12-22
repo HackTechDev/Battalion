@@ -44,7 +44,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **75. Carte de campagne** : choisir la ville suivante entre deux chemins, l'un plus facile, l'autre mieux récompensé.
 - [ ] **76. Défendre la ville** : un mode inversé, où le joueur place les véhicules de l'armée contre un monstre de l'ordinateur.
 - [x] **77. Monstre allié** : un compagnon dirigé par l'ordinateur, pour jouer en équipe tout seul.
-- [ ] **78. Points faibles des boss** : viser la tête, les roues ou le réacteur blesse davantage et désactive une arme.
+- [x] **78. Points faibles des boss** : viser la tête, les roues ou le réacteur blesse davantage et désactive une arme.
 
 ## Contenu
 

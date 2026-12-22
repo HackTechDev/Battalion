@@ -115,6 +115,16 @@
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
     TEXT(basefallen, "Base destruida: un respiro!", "Base ras\351e : un r\351pit !", "Base destroyed: some respite!") \
     TEXT(air, "aire", "air", "air") \
+    TEXT(weak, "Punto d\351bil: la cabeza", "Point faible : la t\352te", "Weak point: the head") \
+    TEXT(weak_train, "Punto d\351bil: la locomotora", "Point faible : la locomotive", "Weak point: the engine") \
+    TEXT(weak_hero, "Punto d\351bil: la cabeza", "Point faible : la t\352te", "Weak point: the head") \
+    TEXT(weak_ship, "Punto d\351bil: el puente", "Point faible : la passerelle", "Weak point: the bridge") \
+    TEXT(weak_ufo, "Punto d\351bil: el reactor, debajo", "Point faible : le r\351acteur, dessous", "Weak point: the reactor, below") \
+    TEXT(weakdone, "Rayo destruido!", "Rayon d\351truit !", "Beam destroyed!") \
+    TEXT(weakdone_train, "Locomotora parada!", "Locomotive arr\352t\351e !", "Engine stopped!") \
+    TEXT(weakdone_hero, "R\341fagas rotas!", "Rafales bris\351es !", "Bursts broken!") \
+    TEXT(weakdone_ship, "Dos torretas mudas!", "Deux tourelles muettes !", "Two turrets silenced!") \
+    TEXT(weakdone_ufo, "Ya no puede subir!", "Elle ne peut plus monter !", "It cannot climb any more!") \
     TEXT(map, "\277Adonde vas?", "O\371 aller ?", "Where to go?") \
     TEXT(maphelp, "Flechas y Intro, o 1 y 2", "Fl\350ches et Entr\351e, ou 1 et 2", "Arrows and Enter, or 1 and 2") \
     TEXT(easyroad, "Camino tranquilo", "Route calme", "Quiet road") \

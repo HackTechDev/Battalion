@@ -786,7 +786,8 @@ void updateTanks(struct tank * allTanks, float width, float height,
 		ttank->count = firingDelay;
 		}
 
-	    if ((ttank->count <= 0) && (ttank->maserCount <= 0) && ((rand() % 10) == 0))
+	    /* a boss without its head has no beam any more */
+	    if ((ttank->count <= 0) && (ttank->maserCount <= 0) && !weakBroken(ttank) && ((rand() % 10) == 0))
 		{
 		ttank->maserCount = 10 + (rand() % 5);
 		ttank->count = firingDelay;

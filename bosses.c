@@ -134,7 +134,8 @@ int moveBoss(struct tank * t)
 
     switch (t->boss)
 	{
-	case BOSSTRAIN:	    t->path += TRAINSPEED;
+	case BOSSTRAIN:	    if (!weakBroken(t))
+				t->path += TRAINSPEED;
 			    break;
 	case BOSSSHIP:	    t->path += SHIPSPEED;
 			    break;
@@ -142,7 +143,7 @@ int moveBoss(struct tank * t)
 	/* it turns around the monster, and comes down from time to time */
 	case BOSSUFO:	    t->path += 0.035;
 			    phase = (int) (t->path / 0.035) % 200;
-			    height = PLANEY + ((phase < 110) ? 1.7 : 0.35);
+			    height = PLANEY + (((phase < 110) && !weakBroken(t)) ? 1.7 : 0.35);
 			    x = 1.9 * sin(t->path);
 			    z = 1.9 * cos(t->path);
 			    t->x += (x - t->x) * 0.06;
@@ -199,7 +200,7 @@ int bossFires(struct tank * t, float centerX, float centerZ)
 	{
 	case BOSSMECHAG:    return(0);
 
-	case BOSSHERO:	    if (t->walking % 45 < 6)
+	case BOSSHERO:	    if (t->walking % 45 < (weakBroken(t) ? 2 : 6))
 				bossRocket(t, 0.5, centerX, centerZ, t->walking % 45 == 0);
 			    break;
 
@@ -213,11 +214,11 @@ int bossFires(struct tank * t, float centerX, float centerZ)
 			    break;
 
 	/* a salvo of its three guns */
-	case BOSSSHIP:	    if ((t->walking % 50 < 9) && (t->walking % 3 == 0))
+	case BOSSSHIP:	    if ((t->walking % 50 < (weakBroken(t) ? 3 : 9)) && (t->walking % 3 == 0))
 				bossShell(t->x, t->z, centerX, centerZ);
 			    break;
 
-	case BOSSUFO:	    if (t->walking % 16 == 0)
+	case BOSSUFO:	    if (t->walking % (weakBroken(t) ? 32 : 16) == 0)
 				bossRocket(t, -0.1, centerX, centerZ, 1);
 			    break;
 	}
@@ -469,7 +470,7 @@ int drawBoss(struct tank * t, int counter, float back, int wreck)
 	{
 	case BOSSTRAIN:
 	case BOSSSHIP:
-	    path = t->path - (wreck ? 0 : back * ((t->boss == BOSSTRAIN) ? TRAINSPEED : SHIPSPEED));
+	    path = t->path - (wreck ? 0 : back * ((t->boss == BOSSSHIP) ? SHIPSPEED : t->broken ? 0 : TRAINSPEED));
 
 	    if (t->boss == BOSSTRAIN)
 		drawRails(scrollX, scrollZ);

@@ -1036,6 +1036,7 @@ static void stepGame(void)
              if (!paused)
              {
 	             updateDefenses();
+	             updateWeak();
 	             updateRage();
 	             updateClimb();
 	             updateClash();
