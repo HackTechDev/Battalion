@@ -33,6 +33,10 @@ void demoKeys(int key)
 			    }
 			break;
 
+	case 'c':	if (showOptions)
+			    continueGame();
+			break;
+
 	case 'b':	if (showOptions)
 			    {
 			    gameMode = (gameMode + 1) % NUMGAMEMODES;

@@ -82,6 +82,7 @@
     TEXT(combo, "combo", "combo", "combo") \
     TEXT(startcity, "Ciudad", "Ville", "City") \
     TEXT(mode, "Modo", "Mode", "Mode") \
+    TEXT(continuegame, "Continuar", "Continuer", "Continue") \
     TEXT(campaign, "campa\361a", "campagne", "campaign") \
     TEXT(survival, "supervivencia", "survie", "survival") \
     TEXT(daily, "ciudad del d\355a", "ville du jour", "city of the day") \

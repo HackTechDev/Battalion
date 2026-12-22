@@ -719,6 +719,8 @@ void initialization()
     importOldScores(scorefullPath);
 
     snprintf(survivalFullPath, sizeof(survivalFullPath), "%s/%s", scoredataPath, SURVIVALFILE);
+    snprintf(saveFullPath, sizeof(saveFullPath), "%s/%s", scoredataPath, SAVEFILE);
+    loadSave();
     snprintf(dailyFullPath, sizeof(dailyFullPath), "%s/%s", scoredataPath, DAILYFILE);
     loadScores(scorefullPath);
 
@@ -890,7 +892,10 @@ static void stepGame(void)
                         }
                         loadLevel(currentLevel);
                         if (mode == PLAYMODE)
+                            {
                             earnUpgrade();
+                            saveGame();
+                            }
                     }
                     else if (mode == DEMOMODE)
                         setPlayConditions();
@@ -898,6 +903,7 @@ static void stepGame(void)
                     {
                         /* that was the last city: the player wins */
                         victory = 1;
+                        forgetSave();
                         recordScore();
                         mode = DEMOMODE;
                         view = OMNISCIENTVIEW;

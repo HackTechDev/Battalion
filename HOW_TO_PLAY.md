@@ -10,8 +10,9 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
-5. Choisissez avec `B` la campagne ou le mode survie.
-6. Choisissez votre monstre avec `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
+5. Choisissez avec `B` la campagne, le mode survie ou la ville du jour.
+6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
+7. Ou choisissez votre monstre avec `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
 
 ## But du jeu
 

@@ -1,7 +1,7 @@
 [Project]
 FileName=battalion2004_en.dev
 Name=battalion2004
-UnitCount=27
+UnitCount=28
 Type=1
 Ver=1
 ObjFiles=
@@ -309,6 +309,16 @@ BuildCmd=
 
 [Unit27]
 FileName=daily.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit28]
+FileName=savegame.c
 CompileCpp=0
 Folder=battalion2004
 Compile=1

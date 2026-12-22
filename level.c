@@ -362,6 +362,7 @@ void setPlayConditions()
 
 
     victory = 0;
+    leaveSave();
 
     /*********************************/
     /* load the first level          */

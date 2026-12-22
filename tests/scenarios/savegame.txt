@@ -1,0 +1,26 @@
+# La campagne sauvegardée dans savegame.d est reprise, puis enregistrée à chaque ville
+3 check saved = 4200
+4 press space
+6 picture menu
+8 press c
+10 check mode = 1
+10 check level = 2
+10 check monster = 3
+10 check score = 4200
+10 check energy < 70
+10 check choices = 1
+10 check maxenergy = 125
+11 press 2
+# la ville suivante : le score enregistré est celui de son début
+20 raze
+24 killboss
+120 check level = 3
+120 check saved > 5000
+122 press 2
+# elle reste pendant que la partie continue
+129 check saved > 5000
+129 check choices = 0
+# la mort efface la sauvegarde
+130 set energy 0
+145 check saved = -1
+146 end

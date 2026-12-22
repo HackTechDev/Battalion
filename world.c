@@ -1046,7 +1046,10 @@ void doUpdate()
     /*************************************/
 
    if (Googelon.monsterIsDead && (Googelon.deadCount == 1))
+	{
 	recordScore();
+	forgetSave();
+	}
 
     /*********************************/
     /* deal with dead targets        */

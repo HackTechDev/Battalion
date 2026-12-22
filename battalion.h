@@ -797,7 +797,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervbo"
+#define MENUKEYS	" ervboc"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -850,6 +850,16 @@ char * dailyName(void);
 int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
+
+/* the saved campaign, see savegame.c */
+void loadSave(void);
+void saveGame(void);
+void leaveSave(void);
+void forgetSave(void);
+int  canContinue(void);
+char * savedCity(void);
+int  savedScore(void);
+void continueGame(void);
 
 /* the web of Arachna, see powers.c */
 void updateGlue(void);

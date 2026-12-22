@@ -68,6 +68,7 @@ extern int bossCount;	  /* for announcing the boss */
 #define SCOREFILE "battalion_hiscore"
 #define SURVIVALFILE "battalion_survival"
 #define DAILYFILE    "battalion_daily"
+#define SAVEFILE     "battalion_save"
 
 #define VICTORYTIME 1500   /* frames before going back to the demo */
 extern char** levelNames;
@@ -128,7 +129,7 @@ extern struct tree * treelist;
 extern char dataPath[MAXPATH];
 extern char fullPath[MAXPATH];
 extern char scorefullPath[MAXPATH];
-extern char survivalFullPath[MAXPATH], dailyFullPath[MAXPATH];
+extern char survivalFullPath[MAXPATH], dailyFullPath[MAXPATH], saveFullPath[MAXPATH];
 extern struct monsterInfo Googelon;
 extern float offsetX; /* needed global to bank flutter */
 extern struct targetInfo * targets;

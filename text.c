@@ -1486,6 +1486,14 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), texts[TEXT_campaign + gameMode][language]);
     drawTextAt(-4.4, -4.35, textline);
 
+    if (canContinue())
+	{
+	snprintf(textline, sizeof(textline), "c-%s: %s, %d", T(continuegame), savedCity(), savedScore());
+	glColor3fv(coloryellow);
+	drawTextAt(-4.4, -4.8, textline);
+	glColor3fv(colorwhite);
+	}
+
     snprintf(textline, sizeof(textline), "r-%s", T(keys));
     drawTextAt(2.0, -3.45, textline);
     snprintf(textline, sizeof(textline), "o-%s", T(settings));

@@ -105,3 +105,6 @@ traffic.o: traffic.c
 
 daily.o: daily.c
 	$(CC) -c daily.c -o daily.o $(CFLAGS)
+
+savegame.o: savegame.c
+	$(CC) -c savegame.c -o savegame.o $(CFLAGS)
