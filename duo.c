@@ -18,7 +18,8 @@ int winner;		    /* of a duel: 1, 2, or 0 as long as nobody has won */
 
 static struct monsterInfo second;   /* follows from one city to the next */
 static int firstMonster = -1;	    /* chosen by the first player in the menu */
-static int control;		    /* keys held by the second player, as keycontrol */
+static int keys;		    /* keys held by the second player, as keycontrol */
+static int pad;			    /* the same for the gamepad */
 static int helpTime;
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -92,7 +93,7 @@ void startDuo(void)
 {
     duoGame = ((mode == PLAYMODE) && !challengeGame) ? players : ONEPLAYER;
     winner = 0;
-    control = 0;
+    keys = pad = 0;
     helpTime = (duoGame == ONEPLAYER) ? 0 : HELPTIME;
     if (duoGame == ONEPLAYER)
 	return;
@@ -156,6 +157,8 @@ void placeSecond(void)
 
 void driveSecond(struct monsterInfo * m)
 {
+    int control = keys | pad;
+
     if (paused || m->monsterIsDead || (mode != PLAYMODE))
 	return;
 
@@ -173,6 +176,11 @@ void driveSecond(struct monsterInfo * m)
     m->monsterGo = (control & KEY_FORW) != 0;
     m->monsterBack = !m->monsterGo && (control & KEY_BACK);
     m->beamOn = (control & KEY_FIRE) != 0;
+}
+
+void duoPad(int bits)
+{
+    pad = bits;
 }
 
 /* in cooperation, nobody dies as long as the other one can help */
@@ -289,9 +297,9 @@ int duoKey(int key, int down)
 	if (other[i].key == key)
 	    {
 	    if (down)
-		control |= other[i].bit;
+		keys |= other[i].bit;
 	    else
-		control &= ~other[i].bit;
+		keys &= ~other[i].bit;
 	    return(1);
 	    }
 

@@ -1,0 +1,34 @@
+# La souris : dans les menus, puis pour diriger le monstre
+3 click 0 500 500
+4 check menu = 1
+5 picture menu
+# la ligne des options, puis celle de la souris
+6 click 0 760 875
+7 check settings = 1
+8 click 0 600 718
+9 check mouse = 1
+10 picture options
+11 click 0 20 20
+12 check settings = 0
+# Mekagon, au milieu de la première rangée
+13 click 0 500 450
+14 check mode = 1
+14 check monster = 4
+64 mouse 50 0
+66 check heading > 3000
+67 mouse -100 30
+75 check heading < 1000
+75 check tilt > 180
+76 click 0 500 500
+76 click 2 500 500
+90 check beam = 1
+90 check moved > 0.5
+91 up 0
+91 up 2
+93 check beam = 0
+94 click 3 500 500
+95 picture strike
+96 fillpower
+97 click 1 500 500
+99 check power = 0
+100 end

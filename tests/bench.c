@@ -17,7 +17,7 @@ extern int mainCounter, mode, view, buildingsToDestroy, currentLevel, maxLevels;
 extern int levelEndCount, paused, lod, difficulty, arrivalTime, victory;
 extern int keycontrol, numTanksOnPlane;
 extern int startCity, reachedCity, gameMode, survivalGame, wave, miniMap, language, soundVolume, musicVolume;
-extern int killtanks;
+extern int killtanks, showOptions, showSettings;
 extern int upgrades[], choicesLeft, cityMedal, firingDelay;
 extern struct monsterInfo Googelon;
 extern struct score G[3], S[3], W[3];
@@ -565,6 +565,14 @@ static void run(char * line)
 	    if (tank->strength > 0)
 		tank->damage = -99;
 	}
+    else if (!strcmp(cmd, "mouse"))	/* mouse <pixels to the right> <pixels down>: it moves */
+	mouseMoved(glutGet(GLUT_WINDOW_WIDTH) / 2 + atoi(a), glutGet(GLUT_WINDOW_HEIGHT) / 2 + atoi(b));
+    else if (!strcmp(cmd, "click"))	/* click <button> <x> <y>, up <button>: x and y in thousandths */
+	mouseButton(atoi(a), GLUT_DOWN, atoi(b) * glutGet(GLUT_WINDOW_WIDTH) / 1000, atoi(c) * glutGet(GLUT_WINDOW_HEIGHT) / 1000);
+    else if (!strcmp(cmd, "up"))
+	mouseButton(atoi(a), GLUT_UP, 0, 0);
+    else if (!strcmp(cmd, "pad"))	/* pad <buttons, one bit each> <x> <y>: the gamepad */
+	padMoved(atoi(a), atoi(b), atoi(c), 0);
     else if (!strcmp(cmd, "bot"))	/* bot <0 or 1>: a simulated player, see bot.h */
 	bot = atoi(a);
     else if (!strcmp(cmd, "item"))	/* item <type> <x> <z> */

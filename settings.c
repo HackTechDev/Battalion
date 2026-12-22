@@ -47,6 +47,7 @@ static const struct
 	{"language",	&language,	0, NUMLANGUAGES - 1},
 	{"survival",	&gameMode,	0, NUMGAMEMODES - 1},	/* see enum gamemode */
 	{"tutorial",	&tutorial,	0, 1},
+	{"mouse",	&mouse,		0, 1},
 	{"players",	&players,	0, NUMDUOS - 1},	/* see enum duo */
 	{"daily_date",	&dailyDate,	0, 99999999},
 	{"minimap",	&miniMap,	0, 1},
@@ -330,6 +331,7 @@ static const struct
 	{&soundVolume,	0, MAXVOLUME},
 	{&musicVolume,	0, MAXVOLUME},
 	{&tutorial,	0, 1},
+	{&mouse,	0, 1},
 	{&language,	0, NUMLANGUAGES - 1}};
 
 int optionValue(int option)

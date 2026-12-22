@@ -112,6 +112,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and the `action_` lines of `language.h`, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes; to put it on the options screen, add it to `enum option`, `options[]`, the `option_` texts and `optionText()`.
 
+**Mouse and gamepad (`input.c`)**: they set the same bits of `keycontrol` and call the same functions as the keys. `clickMenu()` knows the places of the texts of `doOptions()`: change both together.
+
 **Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`, after the cries (`CRY` + monster). The files are listed in `soundFiles[]`; `tools/makeSounds.py` synthesizes those which are not from the original game.
 
 **Text**: user-visible strings live in `language.h`, one line per text with its Spanish, French and English versions; `T(name)` gives the one of the current `language`. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.

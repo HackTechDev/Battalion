@@ -743,7 +743,6 @@ void initialization(void);
 void goto3d(void);
 void goto1d(void);
 
-void checkMouse(void);
 void checkInput (void);
 GLenum MouseDown(int, int, GLenum);
 GLenum MouseUp(int, int, GLenum);
@@ -814,7 +813,7 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTLANGUAGE, NUMOPTIONS };
 
 int  optionValue(int option);
 void settingsMove(int change);
@@ -878,6 +877,17 @@ int  dailyChoice(int use, int n);
 void buildDailyCity(void);
 void addDailyTanks(void);
 
+/* the mouse and the gamepad, see input.c */
+extern int mouse, menuMonster;
+void startInput(void);
+void applyMouse(void);
+void mouseMoved(int x, int y);
+void mouseButton(int button, int state, int x, int y);
+void padMoved(unsigned int buttons, int x, int y, int z);
+void menuArrow(int key);
+void menuEnter(void);
+int  chosenMonster(void);
+
 /* two players, see duo.c */
 enum duo { ONEPLAYER, COOPERATION, DUEL, NUMDUOS };
 extern int players, duoGame, winner;
@@ -896,6 +906,7 @@ void endOfDuo(void);
 int  secondScore(void);
 int  duoHelp(void);
 int  duoKey(int key, int down);
+void duoPad(int bits);
 float duoDistance(void);
 void centerDuo(void);
 void drawMarks(void);

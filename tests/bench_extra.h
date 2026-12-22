@@ -63,3 +63,6 @@
 {"victory", &victory},
 {"spent", &challengeSpent},
 {"killtanks", &killtanks},
+{"mouse", &mouse},
+{"menu", &showOptions},
+{"settings", &showSettings},

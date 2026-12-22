@@ -16,6 +16,7 @@ void demoKeys(int key)
 	{
 	case ' ':  
             showOptions = 1;
+            menuMonster = -1;
             forgetChoice();
 			break;
 			
@@ -247,6 +248,12 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if ((mode == DEMOMODE) && showOptions)
+	{
+	menuArrow(key);
+	return;
+	}
+
     if ((mode == PLAYMODE) && !paused)
     {
         switch(key)
@@ -306,6 +313,12 @@ void processNormalKey(unsigned char key, int x, int y)
 	    chooseUpgrade(key - '1');
 	if (key != 27)
 	    return;
+	}
+
+    if ((mode == DEMOMODE) && showOptions && (key == 13))
+	{
+	menuEnter();
+	return;
 	}
 
     if (duoKey(key, 1))

@@ -791,56 +791,6 @@ void goto1d(void)
 
  	mode3D = 0; 
 }
-/******************************************************************/
-void checkMouse()
-{
-/*    int x, y;
-    float offsetY;
-
-    Googelon.monsterGo = Googelon.monsterBack = 0;
-    
-    if (Gfor)
-	Googelon.monsterGo = 1;
-
-    if (Gbak)
-	Googelon.monsterBack = 1;
-	
-    if ((mode == PLAYMODE) && !paused)
-	{
-	tkGetMouseLoc(&x, &y);
-		    
-	offsetX = 2*(x / (float) viewW - 0.5);
-	offsetY = 2*(y / (float) viewH - 0.5);
-    
-	
-	if (offsetX > 1)
-	    offsetX = 1;
-	else if (offsetX < -1)
-	    offsetX = -1;
-    
-	if (offsetY > 1)
-	    offsetY = 1;
-	else if (offsetY < -1)
-	    offsetY = -1;
-
-	if (fabs(offsetX) > 0.2)
-	    {
-	    Googelon.headHorzRotate -= (int) (offsetX * Googelon.xspeed);
-	    Googelon.monsterMoving = 1;
-	    }
-	    
-	if (offsetY > 0.3)
-	    Googelon.monsterBack = 1;	
-	else if (offsetY < -0.3)
-	    Googelon.monsterGo = 1;
-	}
-		
-	Gfor = 0;
-	Gbak = 0;	
-	Gturn = 0;
-	*/
-
-}           
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* id                                                            */
 /*                                                               */
@@ -967,6 +917,8 @@ static void stepGame(void)
                 Googelon.monsterMoving = 1;
             }
             
+            applyMouse();
+            
             if(keycontrol & KEY_FORW)
                 Googelon.monsterGo = 1;
             else 
@@ -1028,8 +980,6 @@ static void stepGame(void)
                  Googelon.beamOn = 0;
              }
              
-             checkMouse();
-
              /**************************************/
              /* update the frames / second counter */
              /**************************************/
@@ -1288,6 +1238,7 @@ int main(int argc, char **argv)
 	glutSpecialUpFunc(releaseSpKey);
 
 	glutIgnoreKeyRepeat(1);
+	startInput();
 
 #ifdef SOUND
     /* openAL initialization */

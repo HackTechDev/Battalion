@@ -170,6 +170,7 @@
     TEXT(option_sound, "Sonidos", "Sons", "Sounds") \
     TEXT(option_music, "M\372sica", "Musique", "Music") \
     TEXT(option_tutorial, "Consejos", "Conseils", "Advice") \
+    TEXT(option_mouse, "Rat\363n", "Souris", "Mouse") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
     TEXT(spacekey, "espacio", "espace", "space") \
     TEXT(arrows, "flechas", "fl\350ches", "arrows") \

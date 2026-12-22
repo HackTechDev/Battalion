@@ -1,0 +1,45 @@
+# La manette : le menu, le jeu, puis le second joueur
+# le manche seul ne fait rien tant qu'aucun bouton n'a servi
+2 pad 0 900 0
+3 pad 1 0 0
+4 check menu = 1
+5 pad 0 0 0
+6 pad 0 1000 0
+7 pad 0 0 0
+8 pad 0 0 1000
+9 pad 0 0 0
+10 picture menu
+# Vapeur est sous Googelon
+11 pad 1 0 0
+12 check mode = 1
+12 check monster = 1
+13 pad 0 0 0
+60 pad 1 0 -900
+70 check beam = 1
+70 check moved > 0.5
+71 pad 0 0 0
+73 check beam = 0
+74 fillpower
+75 pad 8 0 0
+77 check power = 0
+78 pad 128 0 0
+79 check paused = 1
+80 pad 0 0 0
+81 pad 128 0 0
+82 check paused = 0
+83 pad 0 0 0
+# avec deux joueurs, elle dirige le second
+85 set energy 0
+100 press space
+101 press t
+102 press 6
+103 press 0
+105 check duo = 1
+110 pad 1 -900 0
+120 check beam2 = 1
+120 check beam = 0
+120 check heading2 != 0
+120 check heading = 0
+121 pad 0 0 0
+124 check beam2 = 0
+125 end

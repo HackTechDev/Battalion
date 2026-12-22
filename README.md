@@ -6,7 +6,7 @@
 
 Battalion est un jeu 3D en C et OpenGL dans lequel vous incarnez un monstre géant qui rase des villes pendant que l'armée tente de l'arrêter. Le jeu original a été écrit par Andrew Johnson (1994-1996) ; cette version 2004 est l'œuvre de Jaime Alemany.
 
-La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Garden-City), le son 3D avec OpenAL, la gestion de la fenêtre et du clavier avec GLUT et des textures au format TGA. Le contrôle à la souris et le jeu en réseau de la version d'origine n'y sont plus disponibles.
+La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Garden-City), le son 3D avec OpenAL, la gestion de la fenêtre et du clavier avec GLUT et des textures au format TGA. Le jeu en réseau de la version d'origine n'y est plus disponible.
 
 ## Captures d'écran
 

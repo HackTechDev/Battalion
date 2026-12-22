@@ -15,7 +15,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **6. Compteur de bâtiments restants** : l'afficher pendant la partie, et plus seulement en mode `DEBUG`.
 - [x] **7. Niveaux de difficulté** : jouer sur la fréquence, la cadence de tir et la précision des ennemis.
 - [x] **8. Points pour les monstres rivaux** : les combattre ne rapporte rien.
-- [ ] **9. Souris et manette** : l'ancien code de la souris est encore là, en commentaire.
+- [x] **9. Souris et manette** : l'ancien code de la souris était encore là, en commentaire.
 - [x] **17. Attaque spéciale** : une par monstre, avec une jauge qui se remplit en détruisant.
 - [x] **18. Bonus à ramasser** : énergie, vitesse ou bouclier temporaire, laissés par les bâtiments détruits.
 - [x] **19. Combos** : les destructions enchaînées multiplient les points.

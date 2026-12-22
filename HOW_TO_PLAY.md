@@ -12,7 +12,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
 5. Choisissez avec `B` la campagne, le mode survie, la ville du jour ou les défis.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
-7. Ou choisissez votre monstre avec `4`, `5`, `6`, `7`, `8`, `9` ou `0`. La partie commence aussitôt.
+7. Ou choisissez votre monstre avec `4`, `5`, `6`, `7`, `8`, `9` ou `0`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt.
 
 Pendant les premières parties, des conseils s'affichent en bas à gauche. Chacun disparaît quand vous l'avez suivi, ou au bout de 12 secondes. Pour les couper ou les revoir : `Espace`, `O`, puis la ligne « Conseils ».
 
@@ -121,11 +121,40 @@ La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments 
 | `S` / `M` | Son / musique |
 | `Échap` | Quitter le jeu (le score est enregistré) |
 
-La souris n'est pas utilisée.
+### Souris
+
+Dans les menus, cliquez sur un monstre, une ligne ou une amélioration ; un clic hors du cadre ferme l'écran des options. Pour diriger aussi le monstre à la souris, activez-la : `Espace`, `O`, puis la ligne « Souris ».
+
+| Souris | Action |
+|---|---|
+| Déplacer | Tourner et viser |
+| Bouton gauche (maintenir) | Attaquer |
+| Bouton droit (maintenir) | Avancer |
+| Bouton du milieu | Attaque spéciale |
+| Molette vers le haut / vers le bas | Coup de queue / attraper et lancer |
+
+Le pointeur est caché pendant la partie ; la pause le rend.
+
+### Manette
+
+Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu'aucun n'a servi, elle est ignorée. Les boutons sont donnés dans l'ordre habituel des manettes de type Xbox.
+
+| Manette | En jeu | Dans le menu |
+|---|---|---|
+| Manche gauche | Avancer, reculer, tourner | Choisir le monstre |
+| 1 (`A`) | Attaquer | Valider |
+| 2 (`B`) | Coup de queue | Retour |
+| 3 (`X`) | Attraper et lancer | Ville ou défi |
+| 4 (`Y`) | Attaque spéciale | Mode |
+| 5, 6 (gâchettes hautes) | Viser plus haut, plus bas | |
+| 7 | Seconde attaque spéciale | |
+| 8 | Pause | Options |
+
+À deux joueurs, la manette dirige le second monstre.
 
 Sauf les chiffres et `Échap`, toutes ces touches se changent : dans le menu, appuyez sur `R`, choisissez une action avec les flèches, validez avec `Entrée`, puis appuyez sur la nouvelle touche. Vous pouvez aussi donner des touches à l'avance, au recul et à la rotation, en plus des flèches. Les tableaux ci-dessus donnent les touches d'origine.
 
-Les options (`O` dans le menu) se choisissent avec `↑` / `↓` et se changent avec `←` / `→` : difficulté, détail, mini-carte, volume des sons, volume de la musique et langue (français, anglais ou espagnol).
+Les options (`O` dans le menu) se choisissent avec `↑` / `↓` et se changent avec `←` / `→` : difficulté, détail, mini-carte, volume des sons, volume de la musique, conseils, souris et langue (français, anglais ou espagnol).
 
 ## Médailles
 

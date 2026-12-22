@@ -1525,13 +1525,15 @@ void showText4()
 
 /* the names of the monsters are a little smaller, there are four in a row */
 
-static void drawName(float x, float y, char * name)
+static void drawName(float x, float y, char * name, int monster)
 {
+    glColor3fv((monster == chosenMonster()) ? coloryellow : colorwhite);
     glPushMatrix();
 	glTranslatef(x, y, 0);
 	glScalef(0.8, 0.8, 1);
 	DrawStr(strokeBase, name);
     glPopMatrix();
+    glColor3fv(colorwhite);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -1609,13 +1611,13 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	DrawStr(strokeBase, secondChooses() ? T(choosesecond) : T(choosemonster));
     glPopMatrix();
 
-    drawName(-4.4,  -0.5,  T(googelon));
-    drawName(-0.9,  -0.5,  T(mekagon));
-    drawName(2.2,   -0.5,  T(techs));
-    drawName(-4.4,  -2.85, T(vapour));
-    drawName(-1.85, -2.85, T(arachna));
-    drawName(0.3,   -2.85, T(vermis));
-    drawName(2.4,   -2.85, T(flutter));
+    drawName(-4.4,  -0.5,  T(googelon), GOOGELON);
+    drawName(-0.9,  -0.5,  T(mekagon), MEKAGON);
+    drawName(2.2,   -0.5,  T(techs), TECHS);
+    drawName(-4.4,  -2.85, T(vapour), VAPOUR);
+    drawName(-1.85, -2.85, T(arachna), ARACHNA);
+    drawName(0.3,   -2.85, T(vermis), VERMIS);
+    drawName(2.4,   -2.85, T(flutter), FLUTTER);
 
     snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
 	     TDIFFICULTY(difficulty));
