@@ -79,7 +79,7 @@ Détruisez tous les bâtiments d'une ville pour passer à la suivante. Se dépla
 | Variable d'environnement | Rôle |
 |---|---|
 | `BATTALIONDATADIR` | Dossier des données (par défaut `./battalion.data/`) ; les sons sont toujours lus dans `./battalion.data/` |
-| `BATTALIONSCOREDIR` | Dossier du fichier de scores `battalion_hiscore` (par défaut `.`) |
+| `BATTALIONSCOREDIR` | Dossier du fichier de scores `battalion_hiscore` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
 | `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
 
 Les villes sont décrites par des fichiers texte dans `battalion.data/data/`. Leur format est expliqué à la fin de chaque fichier.

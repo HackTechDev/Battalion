@@ -22,6 +22,7 @@
 #ifndef WIN32
  #include <pwd.h>
  #include <sys/types.h>
+ #include <sys/stat.h>
  #include <unistd.h>
 #endif
 
@@ -995,6 +996,83 @@ void loadLevel(int level)
 /* initialize everything at the start of battalion               */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+#define SCOREFILE "battalion_hiscore"
+
+/* where the scores are kept: BATTALIONSCOREDIR if it is defined, else the  */
+/* user's data directory, else (or on Windows) the current directory        */
+
+static void findScoreDirectory(char * path, size_t size)
+{
+    char * dir = getenv("BATTALIONSCOREDIR");
+    int length = -1;
+
+    if (dir != NULL && *dir != '\0')
+	length = snprintf(path, size, "%s", dir);
+
+#ifndef WIN32
+    else
+	{
+	char * p;
+
+	dir = getenv("XDG_DATA_HOME");
+
+	if (dir != NULL && *dir == '/')
+	    length = snprintf(path, size, "%s/battalion", dir);
+	else if (playerHome[0] != '\0')
+	    length = snprintf(path, size, "%s/.local/share/battalion", playerHome);
+
+	if (length > 0 && length < (int) size)
+	    {
+	    /* create the missing directories, one level at a time */
+	    for (p = path + 1; *p != '\0'; p++)
+		if (*p == '/')
+		    {
+		    *p = '\0';
+		    mkdir(path, 0755);
+		    *p = '/';
+		    }
+	    mkdir(path, 0755);
+
+	    if (access(path, W_OK) != 0)
+		length = -1;
+	    }
+	}
+#endif
+
+    if (length < 0 || length >= (int) size)
+	strcpy(path, ".");
+}
+
+/* the first time, start from the scores of the versions which kept them in */
+/* the current directory                                                    */
+
+static void importOldScores(char * newPath)
+{
+    FILE * from, * to;
+    int c;
+
+    to = fopen(newPath, "r");
+    if (to != NULL)
+	{
+	fclose(to);
+	return;
+	}
+
+    from = fopen(SCOREFILE, "r");
+    if (from == NULL)
+	return;
+
+    to = fopen(newPath, "w");
+    if (to != NULL)
+	{
+	while ((c = getc(from)) != EOF)
+	    putc(c, to);
+	fclose(to);
+	}
+
+    fclose(from);
+}
+
 void initialization()
 {
     struct passwd *password;
@@ -1009,7 +1087,7 @@ void initialization()
     char textBuffer[MAXPATH + 80];
     char * dataPtr;
     char * playerPointer;
-    char scoredataPath[MAXPATH];
+    char scoredataPath[MAXPATH - 32];
     char garbage;
 
     
@@ -1088,10 +1166,13 @@ void initialization()
     if (playerPointer != NULL)
 	sscanf(playerPointer,"%9s",playerName);
 
-    if (password != NULL && password->pw_dir != NULL && *(password->pw_dir) !='\0')
+    dataPtr = getenv("HOME");
+    if ((dataPtr == NULL || *dataPtr == '\0') && password != NULL)
+	    dataPtr = password->pw_dir;
+
+    if (dataPtr != NULL && strlen(dataPtr) < sizeof(playerHome))
 	{
-	    strcpy(playerHome, password->pw_dir);
-	    playerHome[strlen(playerHome)] = '\0';
+	    strcpy(playerHome, dataPtr);
     }
     else
 	{
@@ -1397,18 +1478,11 @@ void initialization()
 
     hiScoreFile = NULL;
 
-    dataPtr = getenv("BATTALIONSCOREDIR");
-    if (dataPtr != NULL)
-	    strcpy(scoredataPath, dataPtr);
-    else
-	    strcpy(scoredataPath, ".");
+    findScoreDirectory(scoredataPath, sizeof(scoredataPath));
 
-    if (scoredataPath[strlen(scoredataPath)-1] != '/')
-	    strcat(scoredataPath, "/");
-    
-    strcpy(scorefullPath, scoredataPath);
-    
-    strcat(scorefullPath, "battalion_hiscore");
+    snprintf(scorefullPath, sizeof(scorefullPath), "%s/%s", scoredataPath, SCOREFILE);
+    importOldScores(scorefullPath);
+
     hiScoreFile = fopen(scorefullPath, "r");
 
     if (hiScoreFile == NULL)

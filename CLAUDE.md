@@ -37,7 +37,7 @@ Run from the repository root:
 ./battalion -f 1024x768:32    # full screen, GLUT game mode string
 ```
 
-Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `.`). `battalion_hiscore` is tracked by git and rewritten when a monster dies.
+Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). The tracked `battalion_hiscore` is only read, to initialize the user's file on the first run.
 
 There are no tests and no linter.
 
