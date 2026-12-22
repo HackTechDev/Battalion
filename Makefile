@@ -80,4 +80,28 @@ $(TARGET): $(OBJ) $(EXTRAOBJ)
 clean:
 	rm -f $(OBJ)
 
+# the version for the browser, without sound: see INSTALL_WEB.md
+#-------------------------------------------------------------------
+
+EMCC	= emcc
+GL4ES	= $(HOME)/battalion-web/gl4es
+WEBOBJ	= $(OBJ:%.o=web/%.o) web/web.o
+WEBFLAGS = -O2 -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -Wno-absolute-value -Wno-parentheses-equality -Wno-literal-conversion -Wno-sometimes-uninitialized -I. -I$(GL4ES)/include $(LANGUAGEDEF)
+
+web:	web/index.html
+
+web/%.o: %.c battalion.h game.h language.h
+	@mkdir -p web
+	$(EMCC) $(WEBFLAGS) -c $< -o $@
+
+web/index.html: $(WEBOBJ) tools/web.html $(shell find battalion.data/data battalion.data/textures -type f)
+	$(EMCC) -O2 $(WEBOBJ) $(GL4ES)/lib/libGL.a -sFULL_ES2=1 -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1MB -lglut \
+		--preload-file battalion.data --exclude-file "*/music/*" --exclude-file "*/sounds/*" \
+		--shell-file tools/web.html -o $@
+
+webclean:
+	rm -rf web
+
+.PHONY: all clean web webclean
+
 

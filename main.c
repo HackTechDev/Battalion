@@ -1215,9 +1215,9 @@ void id()
     if (now_time - last_drawing < MINFRAMETIME)
     {
         /* leave the processor to the others */
-#ifdef WIN32
+#if defined(WIN32)
         Sleep(1);
-#else
+#elif !defined(__EMSCRIPTEN__)
         usleep(1000);
 #endif
         return;
@@ -1262,8 +1262,14 @@ int main(int argc, char **argv)
          glutCreateWindow    ("Battalion-2004");
     }
 
+#ifdef __EMSCRIPTEN__
+    startWeb();
+#endif
 
+
+#ifndef __EMSCRIPTEN__
     glutIdleFunc(id);
+#endif
     glutReshapeFunc(reshape);		/* llamada para eventos de reshape de ventana*/
 
     //normal keys
@@ -1292,6 +1298,9 @@ int main(int argc, char **argv)
 
 	
      // start the main loop
+#ifdef __EMSCRIPTEN__
+	runWeb();
+#endif
 	glutMainLoop();
 	
 	return(0);

@@ -1395,7 +1395,8 @@ static void drawAccent(int accent)
     int i;
 
     glBegin(GL_LINES);
-    for (i = 0; i < 8; i += 2)
+    /* a second line without any length would leave a dot */
+    for (i = 0; i < ((lines[accent][4] || lines[accent][5]) ? 8 : 4); i += 2)
 	glVertex2f(lines[accent][i]*STROKE_SCALE, lines[accent][i+1]*STROKE_SCALE);
     glEnd();
 }

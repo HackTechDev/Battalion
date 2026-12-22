@@ -1,0 +1,324 @@
+/*
+ * web.c
+ * what the browser lacks: the start of gl4es, which translates the old OpenGL
+ * for WebGL, and the functions of GLU and GLUT used by the game. It is only
+ * compiled by "make web", see INSTALL_WEB.md
+ */
+
+#ifdef __EMSCRIPTEN__
+
+#include <stdlib.h>
+#include <emscripten.h>
+#include <emscripten/html5.h>
+
+#include "game.h"
+
+#define CANVAS "#canvas"
+
+void initialize_gl4es(void);
+
+/* after the creation of the window, and before any function of OpenGL */
+
+void startWeb(void)
+{
+    /* with these buffers WebGL refuses to draw the display lists */
+    setenv("LIBGL_USEVBO", "0", 1);
+    setenv("LIBGL_NOBANNER", "1", 1);
+    initialize_gl4es();
+}
+
+/* the image has as many pixels as its place in the page */
+
+static EM_BOOL resized(int type, const EmscriptenUiEvent * event, void * data)
+{
+    double width, height;
+
+    if (emscripten_get_element_css_size(CANVAS, &width, &height) != EMSCRIPTEN_RESULT_SUCCESS)
+	return(EM_FALSE);
+    emscripten_set_canvas_element_size(CANVAS, (int) width, (int) height);
+    reshape((int) width, (int) height);
+    return(EM_TRUE);
+}
+
+/* the browser calls id() before each image; this never returns */
+
+void runWeb(void)
+{
+    resized(0, NULL, NULL);
+    emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, NULL, EM_FALSE, resized);
+    emscripten_set_main_loop(id, 0, 1);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the mouse: the browser must lock the pointer, or it leaves the page */
+
+void lockPointer(int lock)
+{
+    if (lock)
+	emscripten_request_pointerlock(CANVAS, 1);
+    else
+	emscripten_exit_pointerlock();
+}
+
+int pointerLocked(void)
+{
+    EmscriptenPointerlockChangeEvent state;
+
+    return((emscripten_get_pointerlock_status(&state) == EMSCRIPTEN_RESULT_SUCCESS) && state.isActive);
+}
+
+/* once it is locked, its place is only a count of the movements */
+
+void glutWarpPointer(int x, int y)
+{
+    EM_ASM({ Browser.mouseX = $0; Browser.mouseY = $1; }, x, y);
+}
+
+/* the browser has its own full screen, and the gamepad comes later */
+
+void glutGameModeString(const char * mode)
+{
+}
+
+int glutGameModeGet(GLenum what)
+{
+    return(0);
+}
+
+int glutEnterGameMode(void)
+{
+    return(0);
+}
+
+int glutDeviceGet(GLenum what)
+{
+    return(0);
+}
+
+void glutJoystickFunc(void (* function)(unsigned int, int, int, int), int interval)
+{
+}
+
+/* already done by the GLUT of Emscripten */
+
+void glutIgnoreKeyRepeat(int ignore)
+{
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* GLU: the matrices                                                */
+
+void gluPerspective(GLdouble angle, GLdouble aspect, GLdouble zNear, GLdouble zFar)
+{
+    GLdouble top = zNear * tan(angle * PI / 360);
+
+    glFrustum(-top * aspect, top * aspect, -top, top, zNear, zFar);
+}
+
+static void normalize(GLdouble v[3])
+{
+    GLdouble n = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    int i;
+
+    for (i = 0; (n > 0) && (i < 3); i++)
+	v[i] /= n;
+}
+
+static void cross(const GLdouble a[3], const GLdouble b[3], GLdouble out[3])
+{
+    out[0] = a[1] * b[2] - a[2] * b[1];
+    out[1] = a[2] * b[0] - a[0] * b[2];
+    out[2] = a[0] * b[1] - a[1] * b[0];
+}
+
+void gluLookAt(GLdouble eyeX, GLdouble eyeY, GLdouble eyeZ, GLdouble atX, GLdouble atY, GLdouble atZ,
+	       GLdouble upX, GLdouble upY, GLdouble upZ)
+{
+    GLdouble forward[3] = {atX - eyeX, atY - eyeY, atZ - eyeZ}, up[3] = {upX, upY, upZ}, side[3];
+    GLdouble m[16] = {0};
+    int i;
+
+    normalize(forward);
+    cross(forward, up, side);
+    normalize(side);
+    cross(side, forward, up);
+    for (i = 0; i < 3; i++)
+	{
+	m[4 * i]     = side[i];
+	m[4 * i + 1] = up[i];
+	m[4 * i + 2] = -forward[i];
+	}
+    m[15] = 1;
+    glMultMatrixd(m);
+    glTranslated(-eyeX, -eyeY, -eyeZ);
+}
+
+/* the inverse of a matrix, by elimination; returns 0 if there is none */
+
+static int invert(const GLdouble in[16], GLdouble out[16])
+{
+    GLdouble a[4][8], t;
+    int i, j, k, best;
+
+    for (i = 0; i < 4; i++)
+	for (j = 0; j < 4; j++)
+	    {
+	    a[i][j] = in[4 * j + i];
+	    a[i][j + 4] = (i == j);
+	    }
+    for (i = 0; i < 4; i++)
+	{
+	best = i;
+	for (j = i + 1; j < 4; j++)
+	    if (fabs(a[j][i]) > fabs(a[best][i]))
+		best = j;
+	if (a[best][i] == 0)
+	    return(0);
+	for (k = 0; k < 8; k++)
+	    {
+	    t = a[i][k];
+	    a[i][k] = a[best][k];
+	    a[best][k] = t;
+	    }
+	t = a[i][i];
+	for (k = 0; k < 8; k++)
+	    a[i][k] /= t;
+	for (j = 0; j < 4; j++)
+	    if (j != i)
+		{
+		t = a[j][i];
+		for (k = 0; k < 8; k++)
+		    a[j][k] -= t * a[i][k];
+		}
+	}
+    for (i = 0; i < 4; i++)
+	for (j = 0; j < 4; j++)
+	    out[4 * j + i] = a[i][j + 4];
+    return(1);
+}
+
+GLint gluUnProject(GLdouble winX, GLdouble winY, GLdouble winZ, const GLdouble * model, const GLdouble * proj,
+		   const GLint * view, GLdouble * x, GLdouble * y, GLdouble * z)
+{
+    GLdouble both[16], inverse[16], in[4], out[4];
+    int i, j, k;
+
+    for (i = 0; i < 4; i++)
+	for (j = 0; j < 4; j++)
+	    for (both[4 * j + i] = 0, k = 0; k < 4; k++)
+		both[4 * j + i] += proj[4 * k + i] * model[4 * j + k];
+    if (!invert(both, inverse))
+	return(GL_FALSE);
+    in[0] = 2 * (winX - view[0]) / view[2] - 1;
+    in[1] = 2 * (winY - view[1]) / view[3] - 1;
+    in[2] = 2 * winZ - 1;
+    in[3] = 1;
+    for (i = 0; i < 4; i++)
+	for (out[i] = 0, k = 0; k < 4; k++)
+	    out[i] += inverse[4 * k + i] * in[k];
+    if (out[3] == 0)
+	return(GL_FALSE);
+    *x = out[0] / out[3];
+    *y = out[1] / out[3];
+    *z = out[2] / out[3];
+    return(GL_TRUE);
+}
+
+const GLubyte * gluErrorString(GLenum error)
+{
+    static char text[32];
+
+    snprintf(text, sizeof(text), "OpenGL error 0x%x", error);
+    return((const GLubyte *) text);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* GLU: the textures and the round shapes, only filled ones         */
+
+GLint gluBuild2DMipmaps(GLenum target, GLint components, GLsizei width, GLsizei height, GLenum format,
+			GLenum type, const void * data)
+{
+    int size = (format == GL_RGBA) ? 4 : (format == GL_RGB) ? 3 : 1, wide = 1, high = 1, x, y, k;
+    const unsigned char * from = data, * p, * q, * r, * s;
+    unsigned char * scaled, * to;
+    float fx, fy;
+
+    /* WebGL only repeats the textures whose sizes are powers of two */
+    while (wide < width)
+	wide *= 2;
+    while (high < height)
+	high *= 2;
+    scaled = to = malloc(wide * high * size);
+    if (scaled == NULL)
+	return(GL_OUT_OF_MEMORY);
+    for (y = 0; y < high; y++)
+	for (x = 0; x < wide; x++)
+	    {
+	    fx = (float) x * width / wide;
+	    fy = (float) y * height / high;
+	    p = from + size * ((int) fy * width + (int) fx);
+	    q = ((int) fx + 1 < width) ? p + size : p;
+	    r = ((int) fy + 1 < height) ? p + size * width : p;
+	    s = r + (q - p);
+	    fx -= (int) fx;
+	    fy -= (int) fy;
+	    for (k = 0; k < size; k++)
+		*to++ = (1 - fy) * ((1 - fx) * p[k] + fx * q[k]) + fy * ((1 - fx) * r[k] + fx * s[k]);
+	    }
+
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glTexParameteri(target, GL_GENERATE_MIPMAP, GL_TRUE);
+    glTexImage2D(target, 0, format, wide, high, 0, format, type, scaled);
+    free(scaled);
+    return(0);
+}
+
+/* the game never changes the settings of a quadric: there is nothing in it */
+
+GLUquadric * gluNewQuadric(void)
+{
+    static int unused;
+
+    return((GLUquadric *) &unused);
+}
+
+void gluDeleteQuadric(GLUquadric * quadric)
+{
+}
+
+void gluDisk(GLUquadric * quadric, GLdouble inner, GLdouble outer, GLint slices, GLint loops)
+{
+    int i;
+
+    glNormal3f(0, 0, 1);
+    glBegin(GL_QUAD_STRIP);
+    for (i = 0; i <= slices; i++)
+	{
+	float s = sin(i * TWOPI / slices), c = cos(i * TWOPI / slices);
+
+	glVertex3f(outer * s, outer * c, 0);
+	glVertex3f(inner * s, inner * c, 0);
+	}
+    glEnd();
+}
+
+void gluSphere(GLUquadric * quadric, GLdouble radius, GLint slices, GLint stacks)
+{
+    int i, j, k;
+
+    for (j = 0; j < stacks; j++)
+	{
+	glBegin(GL_QUAD_STRIP);
+	for (i = 0; i <= slices; i++)
+	    for (k = 1; k >= 0; k--)
+		{
+		float a = (j + k) * PI / stacks, r = sin(a), s = sin(i * TWOPI / slices), c = cos(i * TWOPI / slices);
+
+		glNormal3f(r * s, r * c, cos(a));
+		glVertex3f(radius * r * s, radius * r * c, radius * cos(a));
+		}
+	glEnd();
+	}
+}
+
+#endif

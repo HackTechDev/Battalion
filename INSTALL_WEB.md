@@ -1,6 +1,6 @@
 # Préparer une version web
 
-Ce didacticiel installe de quoi compiler du C et de l'OpenGL pour le navigateur, puis le vérifie avec un petit programme. **Il ne donne pas encore un jeu jouable** : ce qui manque est à la fin.
+Ce didacticiel installe de quoi compiler du C et de l'OpenGL pour le navigateur, le vérifie avec un petit programme, puis compile le jeu. **La version web se joue, mais sans le son et sans garder les scores** : ce qui manque est à la fin.
 
 | Outil | Rôle |
 |---|---|
@@ -161,6 +161,21 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Ouvrez <http://127.0.0.1:8000/essai.html> : un cube coloré tourne sur un fond bleu clair. `Ctrl+C` arrête le serveur.
 
+## 5. Compiler le jeu
+
+Depuis le dépôt du jeu, dans un terminal où Emscripten est activé (étape 2) :
+
+```sh
+make web
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour le menu, puis jouez comme dans la version normale ([HOW_TO_PLAY.md](HOW_TO_PLAY.md)).
+
+- Le résultat est dans `web/`, que git ignore. `make webclean` l'efface.
+- Si gl4es est ailleurs : `make web GL4ES=/chemin/vers/gl4es`.
+- `Échap` ne quitte pas le jeu, une page ne pouvant pas se fermer elle-même. Avec l'option « Souris », cette touche libère le pointeur .
+
 ## En cas de problème
 
 | Ce qui se passe | Que faire |
@@ -171,25 +186,18 @@ Ouvrez <http://127.0.0.1:8000/essai.html> : un cube coloré tourne sur un fond b
 | « must use array buffers… » | La ligne `setenv("LIBGL_USEVBO", "0", 1)` manque, ou vient après `initialize_gl4es()` |
 | Le cube n'apparaît pas | Ouvrez la console du navigateur (`F12`) et vérifiez que WebGL est activé |
 
-## Où en est le jeu
+## Ce qui manque encore
 
-Sans le son, tous ses fichiers `.c` se compilent déjà avec Emscripten. L'édition des liens échoue, car il manque ces fonctions :
-
-| Fonctions | Solution envisagée |
+| Manque | Solution envisagée |
 |---|---|
-| `gluLookAt`, `gluPerspective`, `gluUnProject`, `gluErrorString`, `gluBuild2DMipmaps`, `gluNewQuadric`, `gluDeleteQuadric`, `gluSphere`, `gluDisk` | Les écrire, ou compiler une bibliothèque GLU pour le web |
-| `glutGameModeString`, `glutGameModeGet`, `glutEnterGameMode` | Le plein écran du navigateur |
-| `glutWarpPointer` | Le verrouillage de la souris du navigateur |
-| `glutJoystickFunc`, `glutDeviceGet` | Les manettes du navigateur |
-| `glutIgnoreKeyRepeat` | Ignorer les répétitions du clavier |
+| Le son et la musique | Remplacer ALUT par un petit lecteur de fichiers WAV, Emscripten fournissant OpenAL |
+| Les scores, les réglages, la campagne et la ville dessinée, perdus quand on ferme la page | Les garder dans le stockage du navigateur |
+| La manette | Lire celles du navigateur |
+| Le plein écran | Un bouton dans la page ; en attendant, `F11` |
 
-Il restera ensuite à :
+Au démarrage, la console affiche une fois `OpenGL error 0x502`, qui vient de gl4es, et quelques `INVALID_ENUM` : aucun effet n'a été constaté sur l'image.
 
-1. ajouter les deux lignes de gl4es dans `main.c`, réservées à la version web avec `#ifdef __EMSCRIPTEN__` ;
-2. joindre `battalion.data/` à la page, avec l'option `--preload-file battalion.data` ;
-3. remplacer ALUT par un petit lecteur de fichiers WAV, Emscripten fournissant OpenAL ;
-4. garder les scores, les réglages et la ville dessinée dans le stockage du navigateur ;
-5. mesurer la fluidité, que le cube ne permet pas de juger.
+La fluidité dépend de la carte graphique. Pendant les essais, sans carte graphique, le jeu affichait de 30 à 37 images par seconde en 960 × 600.
 
 ## Tout enlever
 

@@ -78,6 +78,9 @@ static void hidePointer(int hide)
 	return;
     hidden = hide;
     glutSetCursor(hide ? GLUT_CURSOR_NONE : GLUT_CURSOR_INHERIT);
+#ifdef __EMSCRIPTEN__
+    lockPointer(hide);
+#endif
     if (hide)
 	glutWarpPointer(viewW / 2, viewH / 2);
 }
@@ -91,6 +94,10 @@ void mouseMoved(int x, int y)
 	}
     if (!hidden)
 	return;
+#ifdef __EMSCRIPTEN__
+    if (!pointerLocked())
+	return;
+#endif
     x -= viewW / 2;
     y -= viewH / 2;
     if ((x == 0) && (y == 0))

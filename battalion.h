@@ -912,6 +912,14 @@ char * monsterName(int monster);
 void  showTrophiesScreen(void);
 void  showTitle(float y, char * line);
 
+#ifdef __EMSCRIPTEN__
+/* the version for the browser, see web.c */
+void  startWeb(void);
+void  runWeb(void);
+void  lockPointer(int lock);
+int   pointerLocked(void);
+#endif
+
 /* the city of the player, see editor.c */
 extern int editing, ownGame;
 void  loadOwnCity(void);

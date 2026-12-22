@@ -62,6 +62,8 @@ Depuis la racine du dépôt :
 
 Le guide complet (monstres, ennemis, score, conseils) se trouve dans [HOW_TO_PLAY.md](HOW_TO_PLAY.md).
 
+Pour jouer dans le navigateur, voyez [INSTALL_WEB.md](INSTALL_WEB.md).
+
 Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le menu, puis choisissez votre monstre :
 
 | Touche | Monstre |
