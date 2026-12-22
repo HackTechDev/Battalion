@@ -1,0 +1,3 @@
+*.o
+/battalion
+*.exe
