@@ -55,13 +55,14 @@ Le joueur simulé de `bot.h` joue la même campagne avec chaque monstre, et un t
 
 Les résistances se règlent dans `woundOf()` et les vitesses dans `resetMonsterParameters()` (`update.c`). Après un réglage, vérifiez-le avec d'autres tirages que ceux qui ont servi à le trouver.
 
-Résultat du 22 décembre 2026 (30 parties, tirages 201 à 230), en points :
+Résultats du 22 décembre 2026, en points, sur 30 parties : avant l'équilibrage, après (tirages 201 à 230), puis avec les points 51 à 60 d'`IMPROVEMENTS.md` et de nouvelles résistances (tirages 601 à 630) :
 
-| Monstre | Avant | Après |
-|---|---|---|
-| Googelon | 1290 | 5263 |
-| La Vapeur | 176 | 6941 |
-| Techs | 1166 | 4954 |
-| Flutter | 9528 | 7863 |
-| Mekagon | 658 | 6031 |
-| Arachna | 6106 | 5220 |
+| Monstre | Avant | Après | Points 51 à 60 |
+|---|---|---|---|
+| Googelon | 1290 | 5263 | 11759 |
+| La Vapeur | 176 | 6941 | 9867 |
+| Techs | 1166 | 4954 | 10846 |
+| Flutter | 9528 | 7863 | 11645 |
+| Mekagon | 658 | 6031 | 12395 |
+| Arachna | 6106 | 5220 | 12307 |
+| Vermis | | | 9699 |
