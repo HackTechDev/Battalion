@@ -3,4 +3,12 @@
 4 bot 1
 1000 check buildings < 57
 1000 check score > 100
-1001 end
+# il choisit une amélioration après chaque ville, et continue
+1001 set energy 100
+1001 raze
+1005 killboss
+1100 check level = 1
+1100 check choices = 0
+1100 set counter 1
+1200 check counter > 50
+1201 end

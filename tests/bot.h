@@ -24,6 +24,16 @@ static int turnBot(int wanted, int now, int most)
     return(d > most ? most : d < -most ? -most : d);
 }
 
+/* the game is stopped until the choice is made: called outside of its steps */
+
+static void chooseForBot(void)
+{
+    if (!bot || (mode != PLAYMODE))
+	return;
+    while (choicesLeft > 0)
+	chooseUpgrade((upgrades[0] + upgrades[1] + upgrades[2] + upgrades[3]) % NUMUPGRADES);
+}
+
 static void playBot(void)
 {
     struct tank * t;
@@ -33,9 +43,6 @@ static void playBot(void)
 
     if ((mode != PLAYMODE) || Googelon.monsterIsDead)
 	return;
-
-    while (choicesLeft > 0)
-	chooseUpgrade((upgrades[0] + upgrades[1] + upgrades[2] + upgrades[3]) % NUMUPGRADES);
 
     for (t = tanklist->next; t != NULL; t = t->next)
 	{

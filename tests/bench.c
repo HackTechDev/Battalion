@@ -620,6 +620,7 @@ static void benchIdle(void)
 
     if ((nextLine >= lineCount) || botOver())
 	finish();
+    chooseForBot();
 
     /* do not jump over the next command */
     n = atoi(lines[nextLine]) - step;
