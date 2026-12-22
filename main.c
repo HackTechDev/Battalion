@@ -1074,6 +1074,7 @@ static void stepGame(void)
              {
 	             doUpdate();
 	             updatePowers();
+	             updateMelee();
 	             updateCity();
 	             updateObjectives();
              }

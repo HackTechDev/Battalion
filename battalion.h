@@ -304,7 +304,8 @@
 #define POWERSOUND     13
 #define ITEMSOUND      14
 #define BOSSSOUND      15
-#define CRY            16	/* + number of the monster */
+#define SWIPE	       16
+#define CRY            17	/* + number of the monster */
 
 /************************/
 /*   music              */
@@ -778,7 +779,7 @@ void loadSettings(void);
 enum action
 	{
 	ACTFORWARD, ACTBACK, ACTLEFT, ACTRIGHT,
-	ACTFIRE, ACTSPECIAL, ACTLOOKUP, ACTLOOKDOWN,
+	ACTFIRE, ACTSPECIAL, ACTMELEE, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
 	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP,
@@ -835,6 +836,13 @@ void bossSize(struct tank * t, float * wide, float * high);
 int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
+
+/* attacks of the body, see melee.c */
+void  forgetMelee(void);
+void  startStrike(void);
+void  updateMelee(void);
+float strikeAngle(float still);
+void  drawStrike(float still);
 
 /* secondary objectives, see objectives.c */
 enum medal { NOMEDAL, BRONZE, SILVER, GOLD };

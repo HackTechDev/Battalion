@@ -47,6 +47,7 @@ static const char * soundFiles[] = {
     "sounds/beam", "sounds/boom", "sounds/crash", "sounds/monsterbeam", "sounds/rocket",
     "sounds/slag", "sounds/tank", "sounds/tech", "sounds/electrical", "sounds/teleporter",
     "sounds/step", "sounds/metalstep", "sounds/flap", "sounds/power", "sounds/item", "sounds/boss",
+    "sounds/swipe",
     "sounds/googelon", "sounds/vapour", "sounds/techs", "sounds/flutter", "sounds/mekagon",
     "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4"};
 

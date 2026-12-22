@@ -261,6 +261,7 @@ void loadLevel(int level)
     forgetPlaces();
     forgetEffects();
     forgetBlasts();
+    forgetMelee();
     startObjectives(buildingsToDestroy);
     loadSky(level);
 

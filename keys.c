@@ -471,6 +471,9 @@ void playNoPauseKeys(int key)
 			    saveSettings();
 			    break;
 
+    case 'f':	startStrike();
+		break;
+
     case 'c':	startPower();
 			    break;
 

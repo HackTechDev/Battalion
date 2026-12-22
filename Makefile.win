@@ -96,3 +96,6 @@ bosses.o: bosses.c
 
 objectives.o: objectives.c
 	$(CC) -c objectives.c -o objectives.o $(CFLAGS)
+
+melee.o: melee.c
+	$(CC) -c melee.c -o melee.o $(CFLAGS)

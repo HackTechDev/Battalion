@@ -132,8 +132,14 @@ def boss():
     return shape(lowpass(tone(1.8, pitch, SAW), 1800), 0.05, 0.2)
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss]
-VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6}
+def swipe():
+    """coup de queue"""
+    n = noise(0.35, 7)
+    return shape(lowpass(n, lambda t: 300 + 5000 * math.sin(math.pi * t / 0.35)), 0.08, 0.6)
+
+
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe]
+VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6}
 
 
 def main():

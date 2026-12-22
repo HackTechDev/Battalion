@@ -823,7 +823,11 @@ void doDrawing (int eyeball)
     /* draw the player's monster      */
     /**********************************/
 
+    glPushMatrix();
+    glRotatef(strikeAngle(still), 0, 1, 0);
     drawAMonster(0, Googelon, 0, 0,view);
+    glPopMatrix();
+    drawStrike(still);
 
     /**********************************/
     /* draw explosions                */

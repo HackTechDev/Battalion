@@ -28,7 +28,7 @@ Idées d'amélioration de Battalion 2004 et état d'avancement. Une case cochée
 - [x] **35. Boss variés** : un boss différent dans chaque ville.
 - [x] **36. Objectifs secondaires** : finir une ville vite ou sans trop de dégâts, avec une médaille à la clé.
 - [ ] **37. Attraper et lancer** : saisir un véhicule ou un arbre et le jeter sur une cible.
-- [ ] **38. Attaque de mêlée** : coup de queue ou de griffes, sans coût d'énergie.
+- [x] **38. Attaque de mêlée** : coup de queue ou de griffes, sans coût d'énergie.
 
 ## Contenu
 
