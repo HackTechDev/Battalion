@@ -2,9 +2,6 @@
 
 Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 175.
 
-## Villes et armée
-
-
 ## Modes de jeu
 
 - **146. Campagne de l'armée** : la défense, avec un budget, des recherches et un monstre différent à chaque ville.
