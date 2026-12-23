@@ -271,7 +271,7 @@ float beamOf(struct monsterInfo * m)
 	if (m->monsterID == rivalID)
 	    return(distance - part);
 	}
-    return(beamLength(m->headVertRotate, m == &Googelon));
+    return(beamLength(m->headVertRotate, m));
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

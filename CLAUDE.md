@@ -66,7 +66,7 @@ Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `mak
 
 The shapes 42 to 48 (`landmarks.c`) are drawn there without any display list, as are the palm tree (tree shape 2) and the volcano (hill shape 20, whose slopes are added by `addScenery()`). A new city also needs its line in `battalion.skies`, `defenses[]` (`defense.c`) and `bosses[]` (`bosses.c`); a road tile of type 0 at the center would end its file.
 
-Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, the menus, scores and summary in `text.c`, and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
+Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the tables of `tuning.c`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, the menus, scores and summary in `text.c`, and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
 **Campaign, survival and city of the day**: `gameMode` and `startCity` are the choices of the menu, `survivalGame` and `dailyGame` tell the mode of the current game. `daily.c` builds the city of the day from the date with its own random numbers: changing the order of the draws changes every city. Show the name of the city with `cityName()`. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
 
@@ -110,7 +110,9 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, `make*
 
 **Climate (`climate.c`)**: what the sky of the city changes in the rules (speed on snow, sight at night, fires in the rain).
 
-**Damage**: what the army or a debris takes from a monster goes through `woundOf()` (`update.c`), which holds the resistance of each one.
+**Values of the monsters and vehicles (`tuning.c`)**: speed, turning rate, cost, energy, resistance and beam of each monster, and speed, range and strength of each vehicle. `battalion.monsters` and `battalion.vehicles` replace the tables of the file: change both together.
+
+**Damage**: what the army or a debris takes from a monster goes through `woundOf()` (`update.c`), with the resistance of `monsterTuning()`.
 
 **Look of the evolution (`growth.c`)**: drawn only; a new monster needs a line in `places[]`.
 

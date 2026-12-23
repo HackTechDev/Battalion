@@ -65,7 +65,7 @@ Le joueur simulé de `bot.h` joue la même campagne avec chaque monstre, et un t
 
 Florax (point 80) a été mesuré à part, sur 12 parties (tirages 601 à 612) : 19528 points, quand les sept autres vont de 11715 (La Vapeur) à 27367 (Mekagon).
 
-Les résistances se règlent dans `woundOf()` et les vitesses dans `resetMonsterParameters()` (`update.c`). Après un réglage, vérifiez-le avec d'autres tirages que ceux qui ont servi à le trouver.
+Les résistances et les vitesses se règlent dans `battalion.data/data/battalion.monsters` et `tuning.c`, qui doivent rester identiques. Après un réglage, vérifiez-le avec d'autres tirages que ceux qui ont servi à le trouver.
 
 Résultats du 22 décembre 2026, en points, sur 30 parties : avant l'équilibrage, après (tirages 201 à 230), puis avec les points 51 à 60 de `FEATURES.md` et de nouvelles résistances (tirages 601 à 630) :
 

@@ -920,6 +920,13 @@ void  lockPointer(int lock);
 int   pointerLocked(void);
 #endif
 
+/* the values of the monsters and of the vehicles, see tuning.c */
+struct monsterTuning { float speed, turn, cost, energy, wound, beam; };
+struct vehicleTuning { float speed, range, nearest, strength; };
+void  loadTuning(void);
+const struct monsterTuning * monsterTuning(int monster);
+const struct vehicleTuning * vehicleTuning(int type);
+
 /* the city of the player, see editor.c */
 extern int editing, ownGame;
 void  loadOwnCity(void);
@@ -1308,7 +1315,7 @@ float maxEnergy(void);
 float upgradeSpeed(void);
 float upgradeRange(void);
 float upgradeGauge(void);
-float beamLength(int vert, int player);
+float beamLength(int vert, struct monsterInfo * m);
 void forgetBlasts(void);
 void hitTank(struct tank * t, int damage, struct monsterInfo * m);
 int  weaponForce(struct monsterInfo * m);

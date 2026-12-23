@@ -414,53 +414,30 @@ if ((!netUp) || (newtype == MASERTANK))
 	    
 	    temptank->subtype = (char) (rand() % 2);
 
+	    temptank->range	= vehicleTuning(temptank->type)->range;
+	    temptank->minrange	= vehicleTuning(temptank->type)->nearest;
+	    temptank->damage	= vehicleTuning(temptank->type)->strength;
+	    temptank->speed	= vehicleTuning(temptank->type)->speed * TANKV;
+
 	    switch (temptank->type)
 		{
-		case TANK:	    temptank->range	= 6;
-				    temptank->damage	= 1;
-				    temptank->minrange	= 0.5;
-				    temptank->speed	= TANKV;
-				    break;
+		case TANK:	    break;
 				    
-		case LAUNCHER:	    temptank->range	= 4;
-				    temptank->damage	= 1;
-				    temptank->minrange	= 0.5;
-				    temptank->speed	= 0.8 * TANKV;
-				    temptank->count	= firingDelay/3;
+		case LAUNCHER:	    temptank->count	= firingDelay/3;
 				    break;
 
-		case MASERTANK:	    temptank->range	= 3;
-				    temptank->damage	= 1;
-				    temptank->minrange	= 0.5;
-				    temptank->speed	= 1.2 * TANKV;
-				    break;
+		case MASERTANK:	    break;
 
-		case HELO:	    temptank->range	= 4;
-				    temptank->y		= PLANEY + 1.0 + randy(0.2);
-				    temptank->damage	= 1;
-				    temptank->minrange	= 0.5;
-				    temptank->speed	= 1.5 * TANKV;
+		case HELO:	    temptank->y		= PLANEY + 1.0 + randy(0.2);
 				    break;
 				    
-		case MECHAG:	    temptank->range	= 4.5;
-				    temptank->y		= PLANEY +0.4;
-				    temptank->damage	= 50;
-				    temptank->minrange	= 0.5;
-				    temptank->speed	= TANKV;
+		case MECHAG:	    temptank->y		= PLANEY +0.4;
 				    break;
 				    
-		case CHH:	    temptank->range	= 4.5;
-				    temptank->y		= PLANEY + 1.0 + randy(0.2);
-				    temptank->damage	= 20;
-				    temptank->minrange	= 0.5;
-				    temptank->speed	= 1.2 * TANKV;
+		case CHH:	    temptank->y		= PLANEY + 1.0 + randy(0.2);
 				    break;
 				    
-		case HERO:	    temptank->range	= 4;
-				    temptank->y		= PLANEY +0.58;
-				    temptank->damage	= 100;
-				    temptank->minrange	= 0.5;
-				    temptank->speed	= TANKV;
+		case HERO:	    temptank->y		= PLANEY +0.58;
 				    
 				    temptree = (struct tree *) malloc(sizeof(struct tree));
 				    if (temptree != NULL)
@@ -482,19 +459,11 @@ if ((!netUp) || (newtype == MASERTANK))
 					}
 				    break;
 				    
-		case AIRPLANE:	    temptank->range	= 1.5;
-				    temptank->y		= PLANEY +2.5 + randy(0.25);
-				    temptank->damage	= 1;
-				    temptank->minrange	= 0.0;
-				    temptank->speed	= 4 * TANKV;
+		case AIRPLANE:	    temptank->y		= PLANEY +2.5 + randy(0.25);
 				    temptank->finalR	= -1;
 				    break;
 
-		case FIGHTER:	    temptank->range	= 5;
-				    temptank->y		= PLANEY + 2.0 + randy(0.2);
-				    temptank->damage	= 1;
-				    temptank->minrange	= 4.5;
-				    temptank->speed	= 6 * TANKV;
+		case FIGHTER:	    temptank->y		= PLANEY + 2.0 + randy(0.2);
 				    temptank->finalR	= -1;
 				    temptank->count = 0;
 				    break;

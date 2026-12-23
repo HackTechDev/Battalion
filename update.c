@@ -120,20 +120,10 @@ int different(char * first,  char * second)
 
 float woundOf(struct monsterInfo * m, float energy)
 {
-    static const float weakness[NUMMONSTERS] = {
-	0.4,	/* Googelon */
-	0.08,	/* Vapour */
-	0.3,	/* Techs */
-	1.6,	/* Flutter */
-	0.4,	/* Mekagon */
-	1.1,	/* Arachna */
-	0.25,	/* Vermis */
-	0.4};	/* Florax */
-
     energy *= plantWound(m);
     if (defendGame && (m == &Googelon))
 	return(energy * defendWound(m) * rageWound(m));
-    return(energy * weakness[m->monster] * rageWound(m) * allyWound(m));
+    return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m));
 }
 
 /* a shot of a boss: the resistance does not help */
@@ -184,79 +174,52 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
     /*************************************/
     /* reset specific monster parameters */
     /*************************************/
+
+    Googelon.speed	= monsterTuning(Googelon.monster)->speed;
+    Googelon.xspeed	= monsterTuning(Googelon.monster)->turn;
+    Googelon.moveCost	= monsterTuning(Googelon.monster)->cost;
+    Googelon.regenRate	= monsterTuning(Googelon.monster)->energy;
     
     switch(Googelon.monster){
-	case GOOGELON:	Googelon.speed	    = 0.08;
-			Googelon.xspeed	    = 30;
-			Googelon.moveCost   = 0.1;
-			Googelon.height	    = PLANEY + 1.3;
+	case GOOGELON:	Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;
 			Googelon.bottom	    = PLANEY;
-			Googelon.regenRate  = 0.1;
 			break;
 			
-	case VAPOUR:	Googelon.speed	    = 0.12;
-			Googelon.xspeed	    = 40;
-			Googelon.moveCost   = 0.05;
-			Googelon.height	    = PLANEY + 1.3;
+	case VAPOUR:	Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;
 			Googelon.bottom	    = PLANEY;
-			Googelon.regenRate  = 0.14;
 			break;
 			
-	case TECHS:	Googelon.speed	    = 0.06;
-			Googelon.xspeed	    = 35;
-			Googelon.moveCost   = 0.1;
-			Googelon.height	    = PLANEY + 1.3;
+	case TECHS:	Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;
 			Googelon.bottom	    = PLANEY;
-			Googelon.regenRate  = 0.1;
 			break;
 			
-	case FLUTTER:	Googelon.speed	    = 0.12;
-			Googelon.xspeed	    = 40;
-			Googelon.moveCost   = 0.06;
-			Googelon.height	    = PLANEY + 1.4;
+	case FLUTTER:	Googelon.height	    = PLANEY + 1.4;
 			Googelon.width	    = 0.5;
 			Googelon.bottom	    = PLANEY + 0.9;
-			Googelon.regenRate  = 0.1;
 			break;
 			
-	case MEKAGON:	Googelon.speed	    = 0.075;
-			Googelon.xspeed	    = 33;
-			Googelon.moveCost   = 0.1;
-			Googelon.height	    = PLANEY + 1.3;
+	case MEKAGON:	Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;
 			Googelon.bottom	    = PLANEY;
-			Googelon.regenRate  = 0.1;
 			break;
 			
-	case ARACHNA:	Googelon.speed	    = 0.1;
-			Googelon.xspeed	    = 45;
-			Googelon.moveCost   = 0.07;
-			Googelon.height	    = PLANEY + 1.4;
+	case ARACHNA:	Googelon.height	    = PLANEY + 1.4;
 			Googelon.width	    = 0.35;
 			Googelon.bottom	    = PLANEY;
-			Googelon.regenRate  = 0.1;
 			break;
 			
-	case VERMIS:	Googelon.speed	    = 0.09;
-			Googelon.xspeed	    = 40;
-			Googelon.moveCost   = 0.14;
-			Googelon.height	    = PLANEY + 1.3;
+	case VERMIS:	Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;
 			Googelon.bottom	    = PLANEY;
-			Googelon.regenRate  = 0.1;
 			Googelon.dig = Googelon.oldDig = Googelon.burst = 0;
 			break;
 			
-	case FLORAX:	Googelon.speed	    = 0.065;
-			Googelon.xspeed	    = 36;
-			Googelon.moveCost   = 0.1;
-			Googelon.height	    = PLANEY + 1.3;
+	case FLORAX:	Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;
 			Googelon.bottom	    = PLANEY;
-			Googelon.regenRate  = 0.1;
 			Googelon.root = Googelon.oldRoot = 0;
 			Googelon.vine = Googelon.sprout = Googelon.regrown = 0;
 			break;

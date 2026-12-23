@@ -1,0 +1,19 @@
+# The vehicles of the army. A line is a name, then four values; those of a
+# missing or wrong line are the ones of the game (see tuning.c). The bosses
+# have their own strength.
+#
+# speed     compared to a tank (0 to 20)
+# range     distance from which it can fire (0.5 to 20)
+# nearest   distance under which it cannot (0 to 20)
+# strength  hits it can take (1 to 1000)
+#
+#               speed  range  nearest  strength
+tank            1      6      0.5      1
+maser           1.2    3      0.5      1
+helicopter      1.5    4      0.5      1
+mechag          1      4.5    0.5      50
+bighelicopter   1.2    4.5    0.5      20
+hero            1      4      0.5      100
+airplane        4      1.5    0        1
+launcher        0.8    4      0.5      1
+fighter         6      5      4.5      1

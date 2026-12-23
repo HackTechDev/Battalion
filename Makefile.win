@@ -5,8 +5,8 @@ CPP  = g++.exe
 CC   = gcc.exe
 WINDRES = windres.exe
 RES  = 
-OBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o font.o tgaload.o $(RES)
-LINKOBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o font.o tgaload.o $(RES)
+OBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o font.o tgaload.o $(RES)
+LINKOBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o font.o tgaload.o $(RES)
 LIBS =  -L"D:/DEV-CPP/lib" -lglut32 -lopengl32 -lglu32 -lwinmm -ldsound -lalut -lopenal32 
 INCS =  -I"D:/DEV-CPP/include" 
 CXXINCS =  -I"D:/DEV-CPP/include/c++"  -I"D:/DEV-CPP/include/c++/mingw32"  -I"D:/DEV-CPP/include/c++/backward"  -I"D:/DEV-CPP/include" 
@@ -44,7 +44,7 @@ text.o: text.c
 	$(CC) -c text.c -o text.o $(CFLAGS)
 
 font.o: font.c
-	$(CC) -c font.c -o font.o $(CFLAGS)
+	$(CC) -c font.c -o tuning.o font.o $(CFLAGS)
 
 audio.o: audio.c
 	$(CC) -c audio.c -o audio.o $(CFLAGS)
@@ -186,3 +186,6 @@ plant.o: plant.c
 
 editor.o: editor.c
 	$(CC) -c editor.c -o editor.o $(CFLAGS)
+
+tuning.o: tuning.c
+	$(CC) -c tuning.c -o tuning.o $(CFLAGS)

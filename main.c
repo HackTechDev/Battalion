@@ -694,6 +694,7 @@ void initialization()
     /* build all the objects            */
     /************************************/
 
+    loadTuning();
     makeObjects(dataPath);
 
 

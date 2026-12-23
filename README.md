@@ -169,6 +169,8 @@ Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemp
 
 Les réglages (son, musique, détail, difficulté, ville de départ, mode, mini-carte, langue et touches) sont enregistrés dans `~/.config/battalion/settings`, ou dans `$XDG_CONFIG_HOME/battalion/`.
 
+La vitesse, la résistance et la portée des monstres et des véhicules se changent sans recompiler, dans `battalion.monsters` et `battalion.vehicles` du dossier `battalion.data/data/`. Chaque fichier explique ses colonnes ; une ligne fausse est signalée au lancement et ignorée.
+
 Les villes sont décrites par des fichiers texte dans `battalion.data/data/`. Leur format est expliqué à la fin de chaque fichier.
 
 ## Licence
