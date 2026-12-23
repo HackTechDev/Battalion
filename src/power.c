@@ -13,7 +13,7 @@
 #define BLINKTIME   40	    /* steps during which the light hesitates */
 
 /* the districts in the dark, relative to the ground */
-static struct { float x, z; int since; } dark[MAXPLANTS];
+static struct { float x, z; int since, eaten; } dark[MAXPLANTS];
 static int darkCount;
 
 int isPowerPlant(struct tree * t)
@@ -81,8 +81,62 @@ void plantFalls(struct tree * t)
 	return;
     dark[darkCount].x = t->x - globalxshift;
     dark[darkCount].z = t->z - globalzshift;
+    dark[darkCount].eaten = 0;
     dark[darkCount++].since = mainCounter;
     announce(T(powerdown));
+}
+
+/* what is left in the ruins, see mutation.c */
+
+int takeWaste(float range)
+{
+    int i;
+
+    for (i = 0; i < darkCount; i++)
+	if (!dark[i].eaten && (hypot(dark[i].x + globalxshift, dark[i].z + globalzshift) < range))
+	    {
+	    dark[i].eaten = 1;
+	    return(1);
+	    }
+    return(0);
+}
+
+void drawWaste(void)
+{
+    static float yellow[4] = {0.95, 0.8, 0.1, 1}, black[4] = {0.1, 0.1, 0.1, 1};
+    float x, z, a, r;
+    int i, j;
+
+    glPushAttrib(GL_ENABLE_BIT | GL_LIGHTING_BIT | GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_CULL_FACE);
+    for (i = 0; i < darkCount; i++)
+	{
+	x = dark[i].x + globalxshift + scrollX;
+	z = dark[i].z + globalzshift + scrollZ;
+	if (dark[i].eaten || (fabs(x) > PLANESIZE) || (fabs(z) > PLANESIZE))
+	    continue;
+	/* a puddle which shines, and three barrels */
+	r = 0.65 + 0.06 * sin(mainCounter * 0.15);
+	glBegin(GL_TRIANGLE_FAN);
+	glColor3f(0.6, 1, 0.2);
+	glVertex3f(x, PLANEY + 0.03, z);
+	glColor3f(0.2, 0.7, 0.1);
+	for (j = 0; j <= 14; j++)
+	    {
+	    a = j * TWOPI / 14;
+	    glVertex3f(x + r * (1 + 0.15 * sin(3 * a)) * sin(a), PLANEY + 0.03, z + r * cos(a));
+	    }
+	glEnd();
+	for (j = 0; j < 3; j++)
+	    {
+	    glPushMatrix();
+	    glTranslatef(x + 0.35 * sin(j * 2.1), PLANEY + 0.14, z + 0.35 * cos(j * 2.1));
+	    makercube(0, 0, 0, 0.08, 0.14, 0.08, yellow);
+	    makercube(0, 0.02, 0, 0.085, 0.03, 0.085, black);
+	    glPopMatrix();
+	    }
+	}
+    glPopAttrib();
 }
 
 int darkDistricts(void)

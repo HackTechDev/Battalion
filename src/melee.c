@@ -573,6 +573,8 @@ static int fireGun(void)
 void eatHeld(void)
 {
     recordCall(CALLEAT, 0, 0, 0);
+    if ((held == NOTHING) && !Googelon.monsterIsDead && !isFlying(&Googelon) && eatWaste())
+	return;
     if (((held != HELDCOW) && (held != HELDVEHICLE)) || (eatTime > 0) || Googelon.monsterIsDead)
 	return;
     eatTime = EATTIME;

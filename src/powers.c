@@ -516,7 +516,7 @@ int itemEffect(int type)
 
 float speedFactor(void)
 {
-    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed() * rageSpeed() * wingSpeed();
+    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed() * rageSpeed() * wingSpeed() * mutantSpeed();
 }
 
 /* called before testing whether the monster dies */

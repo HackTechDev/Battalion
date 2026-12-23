@@ -88,7 +88,7 @@ float upgradeGauge(void)
 
 float beamLength(int vert, struct monsterInfo * m)
 {
-    float range = monsterTuning(m->monster)->beam * ((m == &Googelon) ? upgradeRange() : 1);
+    float range = monsterTuning(m->monster)->beam * ((m == &Googelon) ? upgradeRange() : 1) * mutantRange(m);
     float slope = sin(vert * BIG_DEG_TO_RAD);
 
     if (slope * range > 1.2)

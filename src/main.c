@@ -1118,6 +1118,7 @@ void stepGame(void)
 	             updateTutorial();
 	             updateThrow();
 	             updateGrip();
+	             updateMutation();
 	             updateCity();
 	             updateTopples();
 	             updateSlow();

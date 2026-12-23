@@ -1,0 +1,20 @@
+# Manger les déchets d'une centrale détruite
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 press b
+65 check mutation = 0
+66 build 51 0 2
+68 hit 51 20
+69 hit 51 20
+90 check dark > 0
+100 press up
+114 release up
+115 picture waste
+116 press b
+118 check mutation > 0
+122 picture mutant
+# une autre ville : il redevient lui-même
+130 city 2
+140 check mutation = 0
+141 end

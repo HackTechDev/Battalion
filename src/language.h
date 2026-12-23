@@ -462,6 +462,15 @@
     TEXT(dishtaken, "Antena arrancada: golpea para aturdir", "Antenne arrach\351e : frappez pour \351tourdir", "Dish torn off: strike to stun") \
     TEXT(gunempty, "Vac\355a: se rompe", "Plus rien : elle se casse", "Empty: it breaks") \
     TEXT(parried, "Rechazado!", "Renvoy\351 !", "Sent back!") \
+    TEXT(mutation1, "Mutaci\363n: rayo largo, piel fina", "Mutation : tir plus long, peau fine", "Mutation: longer reach, thin skin") \
+    TEXT(mutation2, "Mutaci\363n: piel de plomo, paso lento", "Mutation : peau de plomb, pas lent", "Mutation: skin of lead, slow steps") \
+    TEXT(mutation3, "Mutaci\363n: muy r\341pido, pero fr\341gil", "Mutation : tr\350s rapide, mais fragile", "Mutation: very fast, but frail") \
+    TEXT(mutation4, "Mutaci\363n: se regenera, tiro corto", "Mutation : r\351g\351n\350re, tir plus court", "Mutation: it heals, shorter reach") \
+    TEXT(mutant1, "rayo largo", "long tir", "long reach") \
+    TEXT(mutant2, "plomo", "plomb", "lead") \
+    TEXT(mutant3, "nervios", "nerfs", "nerves") \
+    TEXT(mutant4, "esponja", "\351ponge", "sponge") \
+    TEXT(waste, "Residuos: tecla de comer", "D\351chets : touche manger", "Waste: the key which eats") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \

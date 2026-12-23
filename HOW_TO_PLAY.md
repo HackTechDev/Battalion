@@ -564,6 +564,17 @@ En vol, Hydrax et Mekagon attrapent avec `G` les hélicoptères, les chasseurs e
 
 Flutter attrape aussi ce qui vole, et ses serres frappent plus loin que les autres coups de queue.
 
+### Mutation
+
+Une centrale électrique détruite laisse une flaque verte et des fûts. Mangez-les avec `B` : le monstre change jusqu'à la fin de la ville, au hasard, avec un défaut en échange.
+
+| Mutation | Avantage | Défaut |
+|---|---|---|
+| Long tir | portée +40 % | blessures +25 % |
+| Plomb | deux fois moins blessé par l'armée | 30 % plus lent |
+| Nerfs | 45 % plus rapide | blessures +40 % |
+| Éponge | regagne de l'énergie en continu | portée −25 % |
+
 ### Parade
 
 Un coup de queue donné **juste avant** qu'un obus ou une roquette ne touche le monstre le renvoie sur le véhicule le plus proche. Les rayons des masers reviennent aussi sur leur tireur. Seul le premier quart de seconde du coup compte.

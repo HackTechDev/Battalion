@@ -38,6 +38,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Armes arrachées** : le canon d'une tourelle ou l'antenne d'un radar servent quelques coups (140).
 - **Parade** : un coup donné au bon moment renvoie l'obus ou le rayon à l'armée (163).
 - **Combats aériens** : en vol, attraper les avions et piquer vers le sol (165).
+- **Mutation** : manger les déchets d'une centrale change le monstre jusqu'à la fin de la ville (141).
 
 ## Modes de jeu
 

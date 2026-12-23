@@ -1130,6 +1130,12 @@ static void showPlayerEffects(void)
 	drawTextAt(1.8, 1.6, line);
 	}
 
+    if (mutationName() != NULL)
+	{
+	glColor3f(0.4, 1, 0.2);
+	drawTextAt(1.8, 0.5, (char *) mutationName());
+	}
+
     seconds = (rageTime() + 24) / 25;
     if (seconds > 0)
 	{

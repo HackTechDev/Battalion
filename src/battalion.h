@@ -1408,6 +1408,19 @@ void  updateGeneral(void);
 
 void  startDive(int who);		    /* hydrax.c */
 
+/* the waste of the power plants, see mutation.c */
+void  resetMutation(void);
+int   mutationNow(void);
+float mutantWound(struct monsterInfo * m);
+float mutantSpeed(void);
+float mutantRange(struct monsterInfo * m);
+int   eatWaste(void);
+int   takeWaste(float range);	    /* power.c */
+void  drawWaste(void);
+const char * mutationName(void);
+void  updateMutation(void);
+void  drawMutation(float still);
+
 /* the shells which a strike sends back, see parry.c */
 void  resetParry(void);
 int   parriesMade(void);

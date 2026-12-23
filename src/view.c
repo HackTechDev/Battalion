@@ -907,6 +907,8 @@ static void drawWorld(int eyeball, float still)
     if (view != MONSTERVIEW)
 	drawRage(still);
     drawRoar(still);
+    drawWaste();
+    drawMutation(still);
 
     /**********************************/
     /* draw the special attack        */
