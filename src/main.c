@@ -1043,7 +1043,7 @@ void stepGame(void)
                  xsaverot = xrot;
              }
              
-             if (((mode == DEMOMODE) || defendGame) && !Googelon.monsterIsDead && !paused)
+             if (((mode == DEMOMODE) || (defendGame && !hiding())) && !Googelon.monsterIsDead && !paused)
                  {
                  Googelon = autopilot(0, 0, Googelon);
                  unblockMonster();

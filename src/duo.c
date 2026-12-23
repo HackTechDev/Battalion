@@ -66,7 +66,7 @@ void changePlayers(void)
 {
     if (facesFoe(gameMode))
 	players = (arenaDuo() == DUEL) ? ONEPLAYER : DUEL;
-    else if (gameMode == GAMERACE)
+    else if ((gameMode == GAMERACE) || (gameMode == GAMEHIDE))
 	players = (players == ONEPLAYER) ? DUEL : ONEPLAYER;
     else
 	players = (players + 1) % NUMDUOS;

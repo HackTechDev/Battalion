@@ -79,6 +79,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Scénarios** : l'objectif, la durée et l'armée d'une ville de l'éditeur, choisis par son auteur (170).
 - **Histoire** : dix chapitres racontés par une scientifique et par le général, chacun avec son objectif, et un dernier choix qui mène à deux fins (189).
 - **Gènes** : une expédition d'au moins trois villes rapporte un gène, deux si elle est complète ; celui que l'on choisit change le départ de la suivante (190).
+- **Cache-cache** : le monstre, conduit par l'ordinateur ou par le second joueur, a l'apparence d'un immeuble ; l'autre joueur le cherche avec les obus et la sonde de l'armée (191).
 
 ## Villes
 

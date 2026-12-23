@@ -260,6 +260,17 @@ Dix chapitres, racontés par **Mira**, la scientifique qui comprend le monstre, 
 - Si vous perdez, recommencez au chapitre atteint : `V` dans le menu choisit un chapitre déjà connu.
 - Le dernier chapitre vous laisse **choisir** : suivre Mira, ou se venger. Chaque choix a sa fin, et le menu compte celles que vous avez vues.
 
+### Cache-cache
+
+Un des bâtiments du quartier est le monstre ! Vous êtes l'armée : trouvez-le avant qu'il n'ait mangé **dix bâtiments**.
+
+- Les flèches ou la souris déplacent le viseur, `Entrée` ou un clic tire un obus. Il faut **trois touches** ; un obus sur un vrai immeuble le détruit, et compte pour le monstre.
+- `Tab` (ou un clic droit) lance la **sonde**, qui dit si le monstre est près du viseur.
+- Regardez bien : il glisse d'un endroit à l'autre, prend l'apparence de ce qu'il a mangé, et les passants le fuient.
+- Si le quartier tient deux minutes et demie, l'armée gagne aussi.
+
+Avec `T` dans le menu, un **second joueur** conduit le monstre sur le même écran : `T`, `F`, `G`, `H` pour glisser et `X` pour manger. A lui de rester discret !
+
 ### Expédition
 
 Sept villes **tirées au sort**, chacune avec son boss, et une seule vie : pas de sauvegarde, pas de coup de main. Aucune partie ne ressemble à la précédente. Après chaque ville, la carte propose deux routes, et dit ce que chacune donne :

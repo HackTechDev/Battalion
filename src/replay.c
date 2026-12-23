@@ -369,7 +369,7 @@ static int goodEvent(struct event * e, int before)
 	case CALLCONTINUE:  return(0);
 	default:	    max = INT_MAX;
 	}
-    return((e->step >= before) && (e->step <= MAXFILM) && (e->call >= 0) && (e->call <= CALLPAGE) &&
+    return((e->step >= before) && (e->step <= MAXFILM) && (e->call >= 0) && (e->call <= CALLHIDER) &&
 	   ((max == INT_MAX) || ((e->a >= ((e->call == CALLDETAIL) ? -1 : 0)) && (e->a <= max))) &&
 	   isfinite(e->x) && isfinite(e->z));
 }
@@ -478,6 +478,8 @@ static void replayCall(struct event * e)
 	case CALLFLY:	    flyKey(e->a);
 			    break;
 	case CALLMISSILE:   missileKey(e->a);
+			    break;
+	case CALLHIDER:	    setHider(e->a);
 			    break;
 	case CALLPAGE:	    takePage(e->a);
 			    break;

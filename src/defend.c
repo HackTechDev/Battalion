@@ -71,7 +71,7 @@ static GLint viewport[4];
 
 void startDefend(void)
 {
-    defendGame = ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR)) && (mode == PLAYMODE);
+    defendGame = ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR) || (gameMode == GAMEHIDE)) && (mode == PLAYMODE);
     result = 0;
 }
 
@@ -89,6 +89,8 @@ void prepareDefend(void)
     buildings = buildingsToDestroy;
     cursorX = 0;
     cursorZ = -4;
+    if (hiding())
+	hideCursor(&cursorX, &cursorZ);
     cursorSpeed = CURSORSLOW;
     miniMap = 1;
 }
@@ -132,6 +134,11 @@ float defendWound(struct monsterInfo * m)
 
 static void keepCursor(void)
 {
+    if (hiding())
+	{
+	keepInDistrict(&cursorX, &cursorZ);
+	return;
+	}
     if (cursorX > FARCITY)
 	cursorX = FARCITY;
     if (cursorX < -FARCITY)
@@ -221,6 +228,11 @@ void placeUnit(void)
     recordCall(CALLPLACE, 0, 0, 0);
     if (!defendGame || (mode != PLAYMODE) || result)
 	return;
+    if (hiding())
+	{
+	hideFire();
+	return;
+	}
     if (money < cost(unit))
 	{
 	announce(T(nomoney));
@@ -258,6 +270,11 @@ void chooseUnit(int which)
 void nextUnit(void)
 {
     recordCall(CALLNEXTUNIT, 0, 0, 0);
+    if (hiding())
+	{
+	hideProbe();
+	return;
+	}
     unit = (unit + 1) % NUMUNITS;
 }
 
@@ -325,7 +342,7 @@ static void endDefend(int won)
     if (warGoesOn(won))
 	return;
     result = won ? 1 : -1;
-    if (won)
+    if (won && !specialGame)
 	achieve(ACHDEFENSE);
 
     /* the monster which dies already ends the game */
@@ -367,10 +384,19 @@ void unblockMonster(void)
 
 void updateDefend(void)
 {
+    int won;
+
     if (!defendGame || (mode != PLAYMODE) || result)
 	return;
 
     view = OMNISCIENTVIEW;
+    if (hiding())
+	{
+	won = updateHide();
+	if (won)
+	    endDefend(won > 0);
+	return;
+	}
     spent += 1;
     if (spent % INCOMETIME == 0)
 	money += budgets[difficulty].income * warIncome();
@@ -393,14 +419,21 @@ static int shown(void)
 
 float defendDistance(void)
 {
-    return(shown() ? VIEWAWAY : 0);
+    return(hiding() ? hideDistance() : shown() ? VIEWAWAY : 0);
 }
 
 /* the cursor is in the middle of the screen */
 
 void centerDefend(void)
 {
-    if (shown())
+    float x, z;
+
+    if (hiding())
+	{
+	hideCenter(&x, &z);
+	glTranslatef(-x - scrollX, 0, -z - scrollZ);
+	}
+    else if (shown())
 	glTranslatef(-cursorX - globalxshift - scrollX, 0, -cursorZ - globalzshift - scrollZ);
 }
 
@@ -422,6 +455,11 @@ void drawCursor(void)
 	return;
 
     rememberCamera();
+    if (hiding())
+	{
+	drawHide(paused ? 1 : blend);
+	return;
+	}
     cursorPlace(&x, &z);
     x += scrollX;
     z += scrollZ;
@@ -461,6 +499,12 @@ void showShop(void)
 	return;
     glPushAttrib(GL_DEPTH_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
+    if (hiding())
+	{
+	showHide();
+	glPopAttrib();
+	return;
+	}
     showPanel(-6.7, -3.35, -1.7, 2.6, lod);
     for (i = 0; i < NUMUNITS; i++)
 	{

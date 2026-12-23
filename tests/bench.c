@@ -837,6 +837,8 @@ static double kindsNow(void)	/* bits of the special vehicles */
 	    bits |= 1 << t->kind;
     return(bits);
 }
+static double hideLivesNow(void) { return(hideLives()); }
+static double hideEatenNow(void) { return(hideEaten()); }
 static double pageNow(void) { return(pageWaits()); }
 static double chapterNow(void) { return(storyChapter()); }
 static double awayNow(void) { return(chiefAway()); }
@@ -1453,6 +1455,8 @@ static void run(char * line)
 	padMoved(atoi(a), atoi(b), atoi(c), 0);
     else if (!strcmp(cmd, "bot"))	/* bot <0 or 1>: a simulated player, see bot.h */
 	bot = atoi(a);
+    else if (!strcmp(cmd, "noitems"))	/* neither on the ground nor taken */
+	resetPowers();
     else if (!strcmp(cmd, "item"))	/* item <type> <x> <z> */
 	addItem(atof(b), atof(c), atoi(a));
     else if (!strcmp(cmd, "fillpower"))

@@ -73,7 +73,7 @@ int isOwn(int which)
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR) || (which == GAMESTORY));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR) || (which == GAMESTORY) || (which == GAMEHIDE));
 }
 
 /* those where the last building does not end the city */
@@ -190,6 +190,8 @@ char * modeResult(void)
 	snprintf(line, sizeof(line), T(bossesdone), beaten, showTime(spent));
     else if (specialGame == GAMESTORY)
 	return(storyResult());
+    else if (specialGame == GAMEHIDE)
+	return(hideResult());
     else if (specialGame == GAMETREK)
 	{
 	record = trekRecord();
@@ -463,6 +465,7 @@ void planModes(void)
 	levelStartCount += 2 * storyLength();
     startScenario();
     planStory();
+    planHide();
     if ((!specialGame && !ownGame) || !withoutArmy())
 	return;
     while ((t = tanklist->next) != NULL)

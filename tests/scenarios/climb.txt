@@ -27,6 +27,15 @@
 # remonter, et attendre que la tour s'effondre
 216 press e
 280 set energy 100
+280 noitems
+295 noitems
+310 noitems
+325 noitems
+340 noitems
+355 noitems
+370 noitems
+385 noitems
+400 noitems
 420 check rise = 0
 420 check energy < 92
 420 picture fallen

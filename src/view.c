@@ -814,7 +814,7 @@ static void drawWorld(int eyeball, float still)
 	shakeCamera(blend);
 
     if (view == OMNISCIENTVIEW)
-	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance() + slowZoom(still) + replayZoom() + freeZoom());
+	glTranslatef(hiding() ? 1.3 : 0, 0, -duoDistance() - defendDistance() - editorDistance() + slowZoom(still) + replayZoom() + freeZoom());
 
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
@@ -892,7 +892,7 @@ static void drawWorld(int eyeball, float still)
 				lod, itsChristmas, view);
 	else
 	    drawtrees(seenTrees, seenCount, mainCounter,
-				lod, itsChristmas, splitScreen() ? MAPVIEW : view);
+				lod, itsChristmas, (splitScreen() || hiding()) ? MAPVIEW : view);
 
     glPopMatrix();
 
@@ -1039,7 +1039,8 @@ static void drawWorld(int eyeball, float still)
 
     glPushMatrix();
     glRotatef(strikeAngle(0, still), 0, 1, 0);
-    drawAMonster(0, Googelon, 0, 0,view);
+    if (!isDisguised())
+	drawAMonster(0, Googelon, 0, 0,view);
     glPopMatrix();
     temptarget = secondPlayer();
     drawStrike(0, 0, 0, Googelon.headHorzRotate, still);
@@ -1288,7 +1289,7 @@ textLineWidth = 1.01;
                 if (challengeGame)
                     showMessage(challengeName(challenge), challengeRule(challenge), lod);
                 else if (!showStory())
-                    showMessage(cityName(), defendGame ? T(defendrule) : modeRule(), lod);
+                    showMessage(cityName(), hiding() ? T(hiderule) : defendGame ? T(defendrule) : modeRule(), lod);
             }
             else if (bossCount > 0)
                 showBossMessage(bossOfCity(currentLevel), lod);
@@ -1306,7 +1307,7 @@ textLineWidth = 1.01;
 	    if (currentHint() < 0)
 		showRadio();
 	    showGhostLead();
-	    if (miniMap && (view != MAPVIEW) && !newsOnAir)
+	    if (miniMap && !hiding() && (view != MAPVIEW) && !newsOnAir)
 		showMiniMap();
 	    }
 

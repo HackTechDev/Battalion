@@ -1,6 +1,7 @@
 /* variables of the bench which belong to the newest parts of the game */
 {"combo", NULL, NULL, comboNow},
 {"startcity", &startCity},
+{"reachedcity", &reachedCity},
 {"reached", &reachedCity},
 {"gamemode", &gameMode},
 {"daily", &dailyDate},
@@ -192,6 +193,8 @@
 {"storyends", &storyEnds},
 {"genes", &genes},
 {"gene", &gene},
+{"hidelives", NULL, NULL, hideLivesNow},
+{"hideeaten", NULL, NULL, hideEatenNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

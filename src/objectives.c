@@ -53,6 +53,8 @@ int timeLeft(void)
 {
     if (challengeGame)
 	return(challengeTime());
+    if (hiding())
+	return(0);
     if (defendGame && (mode == PLAYMODE))
 	return(defendTime());
     if (scenarioTime() > 0)

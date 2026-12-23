@@ -1917,7 +1917,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-4.4,  1.75,  0);	
-	DrawStr(strokeBase, ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR)) ? T(choosefoe) : (secondChooses() && (facesFoe(gameMode)) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
+	DrawStr(strokeBase, ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR) || (gameMode == GAMEHIDE)) ? T(choosefoe) : (secondChooses() && (facesFoe(gameMode)) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
 
     showSmall(3.15, 1.8, T(sheetsmenu));
@@ -2077,6 +2077,8 @@ static    float summaryBox[4][3] = {
 	{
 	 snprintf(monsterString, sizeof(monsterString), T(duelwon), winner, score, secondScore());
 	}
+    else if (specialGame == GAMEHIDE)
+	snprintf(monsterString, sizeof(monsterString), "%s", hideResult());
     else if (defendGame && (defendResult() > 0))
 	snprintf(monsterString, sizeof(monsterString), T(citysaved), savedBuildings());
     else if (defendGame)

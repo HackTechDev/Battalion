@@ -897,7 +897,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, GAMESTORY, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, GAMESTORY, GAMEHIDE, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1421,7 +1421,7 @@ int   watching(void);		/* replay.c */
 /* replay.c */
 enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
 	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,
-	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT, CALLFLY, CALLMISSILE, CALLPAGE };
+	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT, CALLFLY, CALLMISSILE, CALLPAGE, CALLHIDER };
 
 /* the attacks of two monsters together, see joint.c */
 void  resetJoint(void);
@@ -1926,6 +1926,26 @@ void  geneMeal(struct monsterInfo * m);
 void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
+
+/* hide and seek, see hide.c */
+int   hiding(void);
+int   isDisguised(void);
+int   isDisguise(struct tree * t);
+int   hideEaten(void);
+int   hideLives(void);
+void  planHide(void);
+void  hideCursor(float * x, float * z);
+void  keepInDistrict(float * x, float * z);
+void  hideFire(void);
+void  hideProbe(void);
+void  setHider(int keys);
+int   hideKey(int key, int down);
+int   updateHide(void);
+float hideDistance(void);
+void  hideCenter(float * x, float * z);
+void  drawHide(float still);
+void  showHide(void);
+char * hideResult(void);
 
 /* the story, see story.c, and its screens, see pages.c */
 #define NUMCHAPTERS 10

@@ -125,6 +125,7 @@
     TEXT(trekmode, "expedici\363n", "exp\351dition", "expedition") \
     TEXT(warmode, "campa\361a del ej\351rcito", "campagne de l'arm\351e", "army campaign") \
     TEXT(storymode, "historia", "histoire", "story") \
+    TEXT(hidemode, "escondite", "cache-cache", "hide and seek") \
     TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(chronorule, "Arr\341salo todo, r\341pido!", "Rasez tout, vite !", "Raze it all, fast!") \
     TEXT(newrecord, "r\351cord", "record", "record") \
@@ -211,6 +212,23 @@
     TEXT(endgeneral0, "Informe: el enemigo se ha retirado. Victoria total. Y devu\351lvanme la gorra.", "Rapport : l'ennemi s'est retir\351. Victoire totale. Et rendez-moi ma casquette.", "Report: the enemy has withdrawn. Total victory. And give me back my cap.") \
     TEXT(endgeneral1, "Se acab\363. D\355ganle a la doctora... que ten\355a raz\363n.", "C'est fini. Dites au docteur... qu'elle avait raison.", "It is over. Tell the doctor... that she was right.") \
     TEXT(storylost, "Historia: derrotado en el cap\355tulo %d", "Histoire : vaincu au chapitre %d", "Story: beaten in chapter %d") \
+    TEXT(hiderule, "Un edificio es el monstruo", "Un des b\342timents est le monstre", "One building is the monster") \
+    TEXT(probehot, "Est\341 muy cerca!", "Il est tout pr\350s !", "It is very near!") \
+    TEXT(probewarm, "No est\341 lejos", "Il n'est pas loin", "It is not far") \
+    TEXT(probecold, "Aqu\355 no hay nada", "Rien par ici", "Nothing here") \
+    TEXT(hidehit, "Tocado!", "Touch\351 !", "Hit!") \
+    TEXT(hidemiss, "Era un edificio de verdad!", "C'\351tait un vrai b\342timent !", "That was a real building!") \
+    TEXT(hidefound, "Impactos", "Touches", "Hits") \
+    TEXT(hideeaten, "Edificios ca\355dos", "B\342timents tomb\351s", "Fallen buildings") \
+    TEXT(hidetime, "Tiempo", "Temps", "Time") \
+    TEXT(hideshell, "Entrar: disparar", "Entr\351e : tirer", "Enter: fire") \
+    TEXT(hideprobe, "Tab: sonda", "Tab : sonde", "Tab: probe") \
+    TEXT(hidekeys, "Monstruo: t f g h, x come", "Monstre : t f g h, x mange", "Monster: t f g h, x eats") \
+    TEXT(hidefull, "Est\341 masticando", "Il m\342che", "It is chewing") \
+    TEXT(hidehungry, "Tiene hambre", "Il a faim", "It is hungry") \
+    TEXT(hidewon, "Monstruo encontrado!", "Monstre trouv\351 !", "Monster found!") \
+    TEXT(hideheld, "El barrio ha resistido", "Le quartier a tenu bon", "The district has held") \
+    TEXT(hidelost, "El monstruo se ha comido el barrio", "Le monstre a mang\351 le quartier", "The monster has eaten the district") \
     TEXT(genetitle, "Gen", "G\350ne", "Gene") \
     TEXT(genefound, "gen", "g\350ne", "gene") \
     TEXT(secondheart, "El segundo coraz\363n late!", "Le second coeur bat !", "The second heart beats!") \

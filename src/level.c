@@ -509,7 +509,7 @@ void setPlayConditions()
     killCHHs = killheros = killmechags = 0;
     killlaunchers = killfighters = killplanes = 0;
 
-    xrot = xsaverot	    = 300;
+    xrot = xsaverot	    = hiding() ? 420 : 300;
     yrot = ysaverot	    = 0;
     
     if (!netUp && !client)

@@ -51,7 +51,7 @@ void demoKeys(int key)
 			break;
 
 	/* the challenges are for one player */
-	case 't':	if (showOptions && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && !soloMode(gameMode))
+	case 't':	if (showOptions && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (!soloMode(gameMode) || (gameMode == GAMEHIDE)))
 			    changePlayers();
 			break;
 
@@ -238,6 +238,8 @@ void releaseNormalKey(unsigned char key, int x, int y)
     if (replayKey(key, 0, 0))
 	return;
     /* the original key of the first player, or nothing to do */
+    if (hideKey(key, 0))
+	return;
     if (duoKey(key, 0))
 	{
 	if (duoKey(key, 0) == 1)
@@ -571,7 +573,7 @@ void processNormalKey(unsigned char key, int x, int y)
 	return;
 	}
 
-    if (handEnter(key) || defendKey(key))
+    if (handEnter(key) || (!paused && hideKey(key, 1)) || defendKey(key))
 	return;
 
     if (duoKey(key, 1))

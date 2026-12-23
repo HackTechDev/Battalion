@@ -250,6 +250,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Story (`story.c`, `pages.c`)**: one of `modes.c`, with the general, the traps and the robot of a campaign (`storyOn()`). A chapter is a line of `chapters[]` and its four texts (`storyname`, `storyfirst`, `storysecond`, `storyradio`), in the same order. A screen which stops the game goes through `pages.c`: `pageWaits()` holds it, and only `takePage()` (recorded) leaves it.
 
+**Hide and seek (`hide.c`)**: one of `modes.c`, on top of `defend.c` (`defendGame` is set): `hiding()` changes what the cursor does. The disguise is a building of the scenery kept at the place of the monster, `isDisguise()`; the image stays on the district, so what is drawn must use `eyeX` and `eyeZ`.
+
 **Expedition (`trek.c`)**: one of `modes.c`; `trekGoesOn()` draws the two roads with `rand()`, `roadCity()` and `takeRoad()` (`campaign.c`) use them instead of the ones of the campaign.
 
 **Genes (`gene.c`)**: `genes` is how many are known, `gene` the one of the menu; `has()` is only true in an expedition.

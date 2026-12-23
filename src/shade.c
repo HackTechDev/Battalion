@@ -122,7 +122,7 @@ static void drawSolids(float still, int mirror)
     for (t = targets->next; t != NULL; t = t->next)
 	if ((t->monster.monster != VAPOUR) && !isHidden(&t->monster))
 	    drawAMonster(t->x, t->monster, t->z, 1, view);
-    if ((Googelon.monster != VAPOUR) && !isHidden(&Googelon) && (view != MONSTERVIEW))
+    if ((Googelon.monster != VAPOUR) && !isHidden(&Googelon) && !isDisguised() && (view != MONSTERVIEW))
 	{
 	glPushMatrix();
 	glRotatef(strikeAngle(0, still), 0, 1, 0);

@@ -1,0 +1,44 @@
+# Cache-cache : le monstre est un des bâtiments, l'armée le cherche avec ses obus
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 19
+4 set players 0
+5 set reachedcity 4
+5 set startcity 4
+6 press 6
+8 check special = 19
+8 check hidelives = 3
+40 picture start
+41 cursor 0 0
+60 press enter
+70 cursor 6 6
+80 check hidelives = 2
+82 picture found
+100 press enter
+101 cursor 3 0
+102 press tab
+105 picture probe
+# l'ordinateur mange
+1600 check hideeaten > 1
+1602 picture eaten
+1605 cursor 0 0
+1606 press enter
+1660 cursor 0 0
+1661 press enter
+1720 cursor 0 0
+1721 press enter
+1740 check mode = 0
+1741 picture over
+# à deux : le second joueur est le monstre
+1900 press space
+1901 set players 2
+1902 press 6
+1910 check hideeaten = 0
+1912 press f
+1940 release f
+2010 press x
+2020 release x
+2030 check hideeaten > 0
+2032 picture two
+2040 end

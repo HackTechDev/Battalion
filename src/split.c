@@ -56,11 +56,15 @@ void lookAt(int half)
     seenTrees = allTreesOnPlane;
     seenCount = numTreesOnPlane;
     eyeX = eyeZ = 0;
-    if ((half < 0) || (t == NULL) || ((half == 0) != leftIsSecond))
+    if (hiding())
+	hideCenter(&eyeX, &eyeZ);
+    else if ((half < 0) || (t == NULL) || ((half == 0) != leftIsSecond))
 	return;
-
-    eyeX = t->x;
-    eyeZ = t->z;
+    else
+	{
+	eyeX = t->x;
+	eyeZ = t->z;
+	}
     seenTrees = around;
     seenCount = 0;
     for (i = 0; (i < numTreesEverywhere) && (seenCount < MAXTREESONPLANE); i++)
