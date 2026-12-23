@@ -455,7 +455,7 @@
     TEXT(jointattack, "Ataque conjunto!", "Attaque combin\351e !", "Joint attack!") \
     TEXT(clubtaken, "Un poste en la mano! Golpea", "Un pyl\364ne en main : frappez", "A pylon in its hands: strike") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
-    TEXT(nojets, "Solo Mekagon tiene reactores", "Seul Mekagon a des r\351acteurs", "Only Mekagon has jets") \
+    TEXT(nojets, "Ni reactores ni Glove", "Ni r\351acteurs ni Glove", "Neither jets nor Glove") \
     TEXT(toostrong, "A\372n es demasiado fuerte", "Il est encore trop fort", "It is still too strong") \
     TEXT(escaped, "Se ha soltado", "Il s'est d\351gag\351", "It has broken free") \
     TEXT(guntaken, "Ca\361\363n arrancado: golpea para disparar", "Canon arrach\351 : frappez pour tirer", "Cannon torn off: strike to fire") \
@@ -481,9 +481,15 @@
     TEXT(blow8, "Savia viva!", "S\350ve vive !", "Living sap!") \
     TEXT(blow9, "Abrazo!", "\311treinte !", "Embrace!") \
     TEXT(blow10, "Tridente!", "Trident !", "Trident!") \
+    TEXT(blow11, "Pu\361os de piedra!", "Poings de pierre !", "Fists of stone!") \
     TEXT(temper1, "Un rival te desafia!", "Un rival vous d\351fie !", "A rival challenges you!") \
     TEXT(temper2, "Este rival te tiene miedo", "Ce rival a peur de vous", "This rival is afraid of you") \
     TEXT(temper3, "Un rival se une a ti!", "Un rival se joint \340 vous !", "A rival joins you!") \
+    TEXT(kongar, "Kongar-g", "Kongar-g", "Kongar-g") \
+    TEXT(kongardest, "Kongar destruyo", "Kongar a d\351truit", "Kongar destroyed") \
+    TEXT(gloveon, "El Glove: golpes dobles", "Le Glove : coups doubl\351s", "The Glove: double blows") \
+    TEXT(gloveoff, "Sin el Glove", "Sans le Glove", "Without the Glove") \
+    TEXT(noroof, "Ning\372n edificio cerca", "Aucun b\342timent \340 port\351e", "No building nearby") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \
@@ -526,6 +532,7 @@
     TEXT(second_florax, "jard\355n carn\355voro", "jardin carnivore", "carnivorous garden") \
     TEXT(second_kraken, "maremoto", "raz-de-mar\351e", "tidal wave") \
     TEXT(second_hydrax, "tres rayos", "trois rayons", "three rays") \
+    TEXT(second_kongar, "roca rodante", "rocher roulant", "rolling boulder") \
     TEXT(challenge, "Desaf\355o", "D\351fi", "Challenge") \
     TEXT(challengewon, "Desaf\355o superado", "D\351fi r\351ussi", "Challenge completed") \
     TEXT(challengelost, "Desaf\355o fallido", "D\351fi manqu\351", "Challenge failed") \
@@ -601,6 +608,7 @@
     TEXT(attack_florax, "Lianas que eligen solas", "Lianes qui visent seules", "Vines which aim by themselves") \
     TEXT(attack_kraken, "Tent\341culos, tambi\351n de los lagos", "Tentacules, m\352me depuis les lacs", "Tentacles, even out of the lakes") \
     TEXT(attack_hydrax, "Un rayo por cabeza, tres presas", "Un \351clair par t\352te, trois proies", "Three heads, three bolts") \
+    TEXT(attack_kongar, "Golpea el suelo con los pu\361os", "Martelle le sol de ses poings", "Pounds the ground with its fists") \
     TEXT(special_googelon, "Onda de choque alrededor", "Onde de choc tout autour", "Shock wave all around") \
     TEXT(special_vapour, "Tornado de fuego", "Tornade de feu", "Tornado of fire") \
     TEXT(special_techs, "Disparos en c\355rculo", "Tir tournant", "Shots in all directions") \
@@ -611,6 +619,7 @@
     TEXT(special_florax, "Zarzas hasta 5 pasos", "Ronces jusqu'\340 5 pas", "Brambles up to 5 steps") \
     TEXT(special_kraken, "Tent\341culos por todas partes", "Des tentacules tout autour", "Tentacles all around") \
     TEXT(special_hydrax, "Tormenta de rayos alrededor", "Un orage tout autour", "A thunderstorm all around") \
+    TEXT(special_kongar, "Se golpea el pecho: ondas", "Se frappe la poitrine : des ondes", "Beats its chest: waves") \
     TEXT(tip_googelon, "Equilibrado: para empezar", "Equilibr\351 : pour commencer", "Balanced: to begin with") \
     TEXT(tip_vapour, "Casi invulnerable, debe acercarse", "Presque invuln\351rable, mais de pr\350s", "Almost safe, but must come near") \
     TEXT(tip_techs, "Lento y resistente, trepa", "Lent et solide, il grimpe", "Slow and solid, can climb") \
@@ -621,6 +630,7 @@
     TEXT(tip_florax, "Quieta, echa ra\355ces y se cura", "Immobile : s'enracine et gu\351rit", "Still, it takes root and heals") \
     TEXT(tip_kraken, "Lento en tierra: busca el agua", "Lent sur terre : cherchez l'eau", "Slow on land: look for water") \
     TEXT(tip_hydrax, "Anda un poco y vuela sobre todo", "Avancez un peu : il s'envole", "Walk for a while, and it flies") \
+    TEXT(tip_kongar, "T: el Glove. Trepa a las torres", "T : le Glove. Grimpez aux tours", "T: the Glove. Climb the towers") \
     TEXT(sheet_speed, "Velocidad", "Vitesse", "Speed") \
     TEXT(sheet_resist, "Resistencia", "R\351sistance", "Resistance") \
     TEXT(sheet_reach, "Alcance", "Port\351e", "Reach") \
@@ -698,7 +708,7 @@
     TEXT(action_roar, "Rugir", "Crier", "Roar") \
     TEXT(action_eat, "Devorar", "D\351vorer", "Eat") \
     TEXT(action_dodge, "Esquivar", "Esquiver", "Dodge") \
-    TEXT(action_fly, "Volar", "Voler", "Fly") \
+    TEXT(action_fly, "Volar, Glove", "Voler, Glove", "Fly, Glove") \
 
 enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 

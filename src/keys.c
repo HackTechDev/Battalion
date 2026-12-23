@@ -115,6 +115,10 @@ void demoKeys(int key)
 				chooseMonster(HYDRAX);
 			    break;
 
+	case 'g':	if (showOptions)
+				chooseMonster(KONGAR);
+			    break;
+
 	case 'k':	if (showOptions)
 				chooseMonster(KRAKEN);
 			    break;

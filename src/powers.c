@@ -371,6 +371,13 @@ static void splitGround(float r)
     addCrater(x, z, 0.6);
 }
 
+static void updatePower(void);
+
+int specialTime(void)
+{
+    return(powerTime);
+}
+
 static void updatePower(void)
 {
     int i, step = POWERTIME - powerTime;
@@ -412,6 +419,9 @@ static void updatePower(void)
 		splitAt(radius * sin(angle), radius * cos(angle));
 		skyBolt(radius * sin(angle), radius * cos(angle));
 		}
+	    break;
+
+	case KONGAR:	beatChest(step);
 	    break;
 
 	case KRAKEN:	/* tentacles in two circles */
@@ -516,7 +526,7 @@ int itemEffect(int type)
 
 float speedFactor(void)
 {
-    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed() * rageSpeed() * wingSpeed() * mutantSpeed();
+    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed() * rageSpeed() * wingSpeed() * mutantSpeed() * gloveSpeed();
 }
 
 /* called before testing whether the monster dies */

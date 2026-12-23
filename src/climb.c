@@ -45,20 +45,41 @@ float tallHeight(int shape)
     return(0);
 }
 
+/* Kongar climbs on any building: the height of the roofs, as they are drawn */
+
+static float roofHeight(int shape)
+{
+    static const float roofs[] = {
+	0.7, 1.6, 0.75, 0, 1.0, 0.6, 0.6, 0.8, 0.6, 1.2,	/* 0 to 9; 3 is a pylon, 10 is flat */
+	0, 1.6, 0.8, 0.6, 1.6, 0.8, 0.8, 0.8, 0.7, 0.8,
+	0.8, 0.6, 1.5, 1.5, 1.5, 0.65, 0.84, 0.84, 0.7, 0.6,
+	0.6, 0, 0, 0, 0.6, 0.86, 1.0, 1.5, 0.62, 0,		/* 31 and 32 are too low, 39 is a bridge */
+	0, 0, 0.75, 1.27, 0.44, 1.1, 1.8, 2.0, 0.54, 0,		/* 40, 41, 49 to 51: see isDefense() */
+	0, 0, 0.84, 1.05, 0.59, 1.6, 1.02, 0.72};		/* 52 to 57 */
+
+    if ((shape < 0) || (shape >= (int) (sizeof(roofs) / sizeof(roofs[0]))))
+	return(0);
+    return(roofs[shape]);
+}
+
 static float towerHeight(struct tree * t)
 {
-    return(((t->type == 1) && t->intact) ? tallHeight(t->treeshape) : 0);
+    if ((t->type != 1) || !t->intact)
+	return(0);
+    return((Googelon.monster == KONGAR) ? roofHeight(t->treeshape) : tallHeight(t->treeshape));
 }
 
 static struct tree * towerAt(float x, float z, float range)
 {
     struct tree * t, * found = NULL;
-    float d;
+    float d, rank, best = 1e5;
 
     for (t = treelist->next; t != NULL; t = t->next)
-	if ((towerHeight(t) > 0) && ((d = hypot(t->x - x, t->z - z)) < range))
+	if ((towerHeight(t) > 0) && ((d = hypot(t->x - x, t->z - z)) < range) &&
+	    /* Kongar would rather take the highest one */
+	    ((rank = d - ((Googelon.monster == KONGAR) ? towerHeight(t) : 0)) < best))
 	    {
-	    range = d;
+	    best = rank;
 	    found = t;
 	    }
     return(found);
@@ -108,7 +129,7 @@ float footOf(struct monsterInfo * m)
 int canClimb(int monster)
 {
     /* the others fly, dig or have no hands */
-    return((monster == GOOGELON) || (monster == TECHS) || (monster == MEKAGON) || (monster == ARACHNA));
+    return((monster == GOOGELON) || (monster == TECHS) || (monster == MEKAGON) || (monster == KONGAR) || (monster == ARACHNA));
 }
 
 int nearTower(void)
@@ -136,7 +157,7 @@ void climbKey(void)
     t = towerAt(0, 0, CLIMBRANGE);
     if (t == NULL)
 	{
-	announce(T(notower));
+	announce((Googelon.monster == KONGAR) ? T(noroof) : T(notower));
 	return;
 	}
     state = GOINGUP;
@@ -256,7 +277,7 @@ void updateClimb(void)
 	state = GOINGDOWN;
 
     if (state == GOINGUP)
-	part += 1.0 / CLIMBTIME;
+	part += ((Googelon.monster == KONGAR) ? 2.0 : 1.0) / CLIMBTIME;	/* the best climber */
     else if (state == GOINGDOWN)
 	part -= 1.0 / CLIMBTIME;
     else

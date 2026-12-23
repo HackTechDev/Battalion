@@ -40,7 +40,7 @@ Run from the repository root:
 
 Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). A `battalion_hiscore` in the current directory (ignored by git) is only read, to initialize the user's file on the first run.
 
-`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the ten monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` lists the planned work and `FEATURES.md` what is done: move a point from one to the other, with its number, when it is finished.
+`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the eleven monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` lists the planned work and `FEATURES.md` what is done: move a point from one to the other, with its number, when it is finished.
 
 ## Architecture
 
@@ -95,6 +95,16 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 **Kraken (`kraken.c`)**: `updateTentacles()` finds its prey as the vines do, and takes the water near the prey as a starting point when it is out of reach; the places in `arms[]` are only drawn.
 
 **Hydrax (`hydrax.c`)**: it flies when it walks (`dig` from 0 to 1, as Vermis); `flyOne()` moves its `height` and `bottom`, and `climbHeight()` and `footOf()` include `flyHeight()`. The places in `bolts[]` are only drawn. Mekagon flies there too, with `flyKey()`: its `burst` tells that the jets are on. The rivals of the computer do not use them.
+
+**Kongar (`kongar.c`)**: `updatePound()` is its attack, `root` tells how much it stands up, `burst` that it wears the Glove (`gloveKey()`, called by `flyKey()`) and `dig` how far it is closed. The boulder and the rings are kept there.
+
+**Wrestling (`grip.c`, `parry.c`)**: `gripKey()` lifts a weakened rival; `updateParry()` sends the shells back at the beginning of a strike. The cannon and the dish which are torn off are in `melee.c`, the dive in `hydrax.c`.
+
+**Mutations (`mutation.c`)**: eaten at the place of a power plant (`takeWaste()`), until the end of the city; they go through `woundOf()`, `speedFactor()` and `beamLength()`.
+
+**Sequences (`signature.c`)**: `noteMove()` receives the three keys; a new monster needs its line in `blows[]` and its `blow` text.
+
+**Character of the rivals (`temper.c`)**: the field `temper` of a rival, only in an ordinary game; `friends()` knows the allies.
 
 **Leaving (`quit.c`, `xclose.c`)**: only `answer()` calls `exit()`; ask with `askQuit()`, which also offers the menu (`backToMenu()`) during a game. While `quitAsked` is set, `runStep()` does nothing. GLUT cannot refuse to close its window, so `xclose.c` takes the message of the cross away from Xlib (X11 only).
 
@@ -182,7 +192,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Vibrations (`feel.c`)**: `feelShock()` is the only door to the motor of the gamepad (evdev on Linux, `vibratePage()` in the page); nothing on Windows.
 
-**Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
+**Climbing (`climb.c`)**: `tallHeight()` gives the towers, `roofHeight()` the roofs on which Kongar can also climb (a new building shape needs its height there). `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
 **Hills (`hills.c`)**: `updateHills()` raises the monsters of `climbsHills()` with their fields `hill`, `height` and `bottom`; its slopes must stay those of `drawHills()`. `climbHeight()` and `footOf()` include `hillHeight()`.
 

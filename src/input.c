@@ -11,10 +11,10 @@ int menuMonster;	    /* line of the menu which is shown */
 
 /* the monsters, in the order of the menu: two columns, see showMonsters() */
 static const int menuOrder[NUMMONSTERS] = {
-    GOOGELON, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN};
+    GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN};
 #define LISTROWS    ((NUMMONSTERS + 1) / 2)
 #define LISTTOP	    0.95    /* first line */
-#define LISTSTEP    0.6
+#define LISTSTEP    0.52
 #define LISTRIGHT   -1.6    /* second column */
 #define LISTEND	    1.25    /* then comes the monster itself */
 #define JUSTSHOWN   100	    /* ms: a finger moves the pointer, then clicks at once */
@@ -61,7 +61,7 @@ void menuEnter(void)
 
 static int menuLine(float x, float y)
 {
-    int row = floor((LISTTOP + 0.42 - y) / LISTSTEP), line = row + ((x < LISTRIGHT - 0.1) ? 0 : LISTROWS);
+    int row = floor((LISTTOP + 0.39 - y) / LISTSTEP), line = row + ((x < LISTRIGHT - 0.1) ? 0 : LISTROWS);
 
     return(((x < -4.7) || (x > LISTEND) || (row < 0) || (row >= LISTROWS) || (line >= NUMMONSTERS)) ? -1 : line);
 }
@@ -80,7 +80,7 @@ void showMonsters(void)
 	if (i == menuMonster)
 	    {
 	    glColor3f(0.45, 0.17, 0);
-	    glRectf(x - 0.12, y - 0.14, x + ((i < LISTROWS) ? 2.7 : 2.95), y + 0.42);
+	    glRectf(x - 0.12, y - 0.12, x + ((i < LISTROWS) ? 2.7 : 2.95), y + 0.38);
 	    }
 	showName(x, y, menuOrder[i], i == menuMonster);
 	}
@@ -497,7 +497,8 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	    if ((pressed & (1 << PADSTICK)) && holding())
 		eatHeld();
 	    /* the same button for the towers and for the jets */
-	    else if ((pressed & (1 << PADSTICK)) && (Googelon.monster == MEKAGON) && !climbing() && ((Googelon.dig > 0) || !nearTower()))
+	    else if ((pressed & (1 << PADSTICK)) && ((Googelon.monster == MEKAGON) || (Googelon.monster == KONGAR)) && !climbing() &&
+		     (((Googelon.monster == MEKAGON) && (Googelon.dig > 0)) || !nearTower()))
 		flyKey(0);
 	    else if (pressed & (1 << PADSTICK))
 		climbKey();

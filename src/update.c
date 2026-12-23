@@ -241,6 +241,13 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.vine = 0;
 			break;
 			
+	case KONGAR:	Googelon.height	    = PLANEY + 1.4;
+			Googelon.width	    = 0.35;
+			Googelon.bottom	    = PLANEY;
+			Googelon.dig = Googelon.oldDig = Googelon.burst = Googelon.vine = 0;
+			Googelon.root = Googelon.oldRoot = 1;
+			break;
+			
 	case KRAKEN:	Googelon.height	    = PLANEY + 1.4;
 			Googelon.width	    = 0.35;
 			Googelon.bottom	    = PLANEY;
@@ -616,6 +623,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case VERMIS:
 		case FLORAX:
 		case KRAKEN:
+		case KONGAR:
 		case HYDRAX:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
@@ -690,6 +698,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case VERMIS:
 		case FLORAX:
 		case KRAKEN:
+		case KONGAR:
 		case HYDRAX:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))

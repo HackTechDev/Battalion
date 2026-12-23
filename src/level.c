@@ -496,6 +496,7 @@ void setPlayConditions()
     resetPlants();
     resetKraken();
     resetHydrax();
+    resetKongar();
     resetArmy();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame) ? currentLevel : 0);
     prepareDefend();

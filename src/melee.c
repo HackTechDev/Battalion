@@ -102,7 +102,7 @@ static void strike(struct monsterInfo * m, float x, float z)
     /* the heavy ones hit harder */
     if (m->monster == FLUTTER)	/* it dives with its claws forward */
 	range = FLUTTERRANGE;
-    force = ((m->monster == GOOGELON) || (m->monster == MEKAGON)) ? 2 : 1;
+    force = hasGlove(m) ? 3 : ((m->monster == GOOGELON) || (m->monster == MEKAGON) || (m->monster == KONGAR)) ? 2 : 1;
     if ((m == &Googelon) && (club > 0))
 	{
 	force += 1;
@@ -359,15 +359,16 @@ static void grab(void)
     struct tree * tree, * bestTree = NULL;
     struct tank * tank, * bestTank = NULL;
     int cow = -1, flies = isFlying(&Googelon), high = climbing() || flies;
-    float d, best = high ? TOPRANGE : GRABRANGE;
+    int ape = (Googelon.monster == KONGAR) && onTop();	/* it catches the planes from there */
+    float d, best = ape ? 3 : high ? TOPRANGE : GRABRANGE;
 
     /* the pointers are those which precede what is grabbed */
     for (tank = tanklist; tank->next != NULL; tank = tank->next)
 	{
 	d = hypot(tank->next->x, tank->next->z);
-	if ((d < best) && (tank->next->damage > 0) && (climbing() ? onTop() && (tank->next->type == HELO) && !tank->next->kind :
-	    ((flies || (Googelon.monster == FLUTTER)) && !tank->next->kind &&
-	     ((tank->next->type == HELO) || (tank->next->type == AIRPLANE) || (tank->next->type == FIGHTER))) ? 1 : flies ? 0 :
+	if ((d < best) && (tank->next->damage > 0) && ((climbing() && !ape) ? onTop() && (tank->next->type == HELO) && !tank->next->kind :
+	    ((flies || ape || (Googelon.monster == FLUTTER)) && !tank->next->kind &&
+	     ((tank->next->type == HELO) || (tank->next->type == AIRPLANE) || (tank->next->type == FIGHTER))) ? 1 : (flies || ape) ? 0 :
 	    (tank->next->type == TANK) || (tank->next->type == LAUNCHER) || (tank->next->type == MASERTANK)))
 	    {
 	    best = d;

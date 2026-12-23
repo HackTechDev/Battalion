@@ -87,6 +87,8 @@
 {"hard", &hardRoad},
 {"rise", NULL, NULL, riseNow},
 {"gripped", NULL, NULL, gripNow},
+{"glove", &Googelon.burst, NULL, NULL},
+{"boulder", NULL, NULL, boulderNow},
 {"rivaldistance", NULL, NULL, rivalDistance},
 {"blows", NULL, NULL, blowsNow},
 {"mutation", NULL, NULL, mutationValue},

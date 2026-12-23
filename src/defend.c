@@ -48,7 +48,8 @@ static const float weakness[NUMMONSTERS] = {
     0.4,	/* Vermis */
     0.4,	/* Florax */
     0.4,	/* Kraken */
-    0.4};	/* Hydrax */
+    0.4,	/* Hydrax */
+    0.4};	/* Kongar */
 
 int defendGame;		    /* the current game is a defense */
 

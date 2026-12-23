@@ -149,6 +149,21 @@ def hydrax():
     return shape(out, 0.02, 0.2)
 
 
+def kongar():
+    """rugissement grave, puis des coups sur la poitrine"""
+    growl = lowpass(tone(1.0, lambda t: 105 + 75 * math.sin(math.pi * t), SAW, 0.12, 41), 1100)
+    breath = lowpass(noise(1.0, 42), 700)
+    out = [0.0] * int(1.8 * RATE)
+    for i, s in enumerate(shape(mix((growl, 1), (breath, 0.9)), 0.08, 0.3)):
+        out[i] += s
+    beat = decay(tone(0.18, lambda t: 120 - 200 * t, [(1, 1), (2, 0.4)]), 16)
+    for start in (1.0, 1.13, 1.26, 1.39, 1.52):
+        for i, s in enumerate(beat):
+            if int(start * RATE) + i < len(out):
+                out[int(start * RATE) + i] += 0.9 * s
+    return out
+
+
 def clawstep():
     """pattes griffues"""
     taps = [0.0] * int(0.3 * RATE)
@@ -245,7 +260,7 @@ def tense():
     return track
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, calm, tense]
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, kongar, calm, tense]
 VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4, radio: 0.25, calm: 0.5, tense: 0.95}
 MUSIC = {calm: 2, tense: 1}     # une boucle calme n'a pas besoin de toute la qualité
 

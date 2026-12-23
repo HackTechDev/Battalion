@@ -1,0 +1,72 @@
+# Kongar : le gorille, ses poings, son Glove, son rocher et sa tour
+1 set tutorial 0
+2 press space
+4 picture menu
+5 press g
+8 check monster = 10
+9 set arrival 100000
+10 set energy 100
+12 army 0 0 1.4
+12 set score 0
+14 press x
+18 picture pound
+40 check score > 0
+42 release x
+44 picture stand
+# le gant : il se met, il frappe plus fort, il s'enlève
+46 press t
+48 check glove = 1
+64 picture glove
+66 set energy 100
+68 build 5 0 1.4
+70 press x
+74 picture hammer
+100 release x
+104 press left
+150 release left
+151 press up
+158 picture walk
+166 release up
+170 press t
+172 check glove = 0
+180 fillpower
+182 press c
+190 picture chest
+230 evolve 2
+330 fillpower
+332 set energy 100
+334 tank 0 0 5
+336 press v
+338 check boulder > 0
+346 picture boulder
+430 check boulder = 0
+# la tour : il y monte vite, et il attrape les avions
+431 city 0
+434 set arrival 100000
+436 army 0
+438 build 22 0 -1.1
+440 press e
+470 check rise > 1
+472 tank 6 0 2
+473 press g
+475 check held = 1
+480 picture tower
+490 press g
+# un immeuble ordinaire, puis on redescend
+500 city 0
+503 set arrival 100000
+504 army 0
+506 build 15 0 -1.1
+508 press e
+545 check rise > 0.7
+545 check rise < 0.9
+546 tank 0 1.5 0
+547 set killtanks 0
+548 press x
+552 picture roof
+570 release x
+571 check killtanks = 1
+572 press down
+610 release down
+640 check rise = 0
+641 end

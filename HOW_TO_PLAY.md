@@ -273,7 +273,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `B` | Dévorer la vache ou le véhicule attrapé |
 | `E` | Escalader la tour la plus proche, ou en descendre |
 | `R` | Crier : immobilise les véhicules proches et fait fuir la ville |
-| `T` | Voler, avec Mekagon ; encore `T` pour se poser |
+| `T` | Voler, avec Mekagon ; encore `T` pour se poser. Mettre ou enlever le Glove, avec Kongar |
 | `H` | Esquiver : un bond de côté, pour éviter un obus |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
 
@@ -478,6 +478,7 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
 | Vermis | +2,5 | −1 | 0 | −3,5 |
 | Hydrax | +2,5 | 0, puis −1,25 en vol | −1 | −3,5, puis −4,75 en vol |
+| Kongar | +2,5 | +0,25 | −0,5, puis −2,75 avec le Glove | −2,75, puis −5 avec le Glove |
 | Kraken | +2,5, puis +6 dans l'eau | +0,25 | −0,5 | −2,75 |
 | Florax | +2,5, puis +5,5 enraciné | 0 | −0,5, puis +2,5 enraciné | −3 |
 
@@ -487,7 +488,7 @@ Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que
 |---|---|
 | The Vapour | 0,2 |
 | Vermis | 0,8 |
-| Techs | 0,9 |
+| Techs, Kongar | 0,9 |
 | Kraken | 1,05 |
 | Hydrax | 1,35 |
 | Googelon, Mekagon, Florax | 1,2 (0,6 pour Florax enraciné) |
@@ -554,9 +555,17 @@ Arrêtez-vous pour vous poser : le choc abîme tout à un pas autour de lui. Au-
 
 Chaque tête lance son **éclair** sur sa propre proie, à 3,4 pas, au sol comme en vol : jusqu'à trois véhicules ou bâtiments à la fois.
 
+### Kongar (`G`)
+
+Gorille géant au dos argenté, rapide et solide. Il marche appuyé sur ses poings et se redresse pour combattre. Ses **deux poings** martèlent le sol deux fois et demie par seconde : tout ce qui est devant lui, à 2,4 pas, est touché à la fois.
+
+`T` lui fait mettre ou enlever le **Glove**, une armure mécanique jaune sur la main et l'avant-bras droits. Avec lui, chaque coup de poing frappe deux fois plus fort, et `F` abîme les bâtiments trois fois plus qu'un coup ordinaire. Mais il est lourd : Kongar marche 15 % moins vite, et attaquer lui coûte 2,25 d'énergie de plus par seconde. À la manette, appuyez sur le stick loin des tours.
+
+C'est le meilleur **grimpeur** : avec `E`, il monte sur **n'importe quel bâtiment**, pas seulement sur les tours, et deux fois plus vite que les autres. De là-haut, ses poings atteignent ce qui vole à 3 pas, et aussi les véhicules au sol depuis un toit bas, et `G` attrape les hélicoptères, les chasseurs et les bombardiers. Il monte aussi sur les collines.
+
 ### Coup de queue
 
-Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
+Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon, Mekagon et Kongar frappent deux fois plus fort que les autres.
 
 ### Combats aériens
 
@@ -580,6 +589,7 @@ Trois touches tapées vite, à moins d'une seconde l'une de l'autre et dans le b
 | Florax | prise, tir, coup | Sève vive : autour d'elle, et chaque cible la soigne |
 | Kraken | prise, coup, tir | Étreinte : attire les véhicules contre lui |
 | Hydrax | tir, prise, coup | Trident : une large ligne de 7 pas |
+| Kongar | coup, coup, prise | Poings de pierre : très fort, tout ce qui est devant lui à 3 pas |
 
 ### Mutation
 
@@ -652,7 +662,7 @@ Mais la tour se fissure toutes les 3 secondes et finit par s'effondrer : la chut
 
 Googelon, Techs, Mekagon et Arachna savent grimper ; les tours sont les grands immeubles de bureaux et celles qui ont un toit pointu.
 
-Googelon, Mekagon et Arachna montent aussi sur les collines, simplement en marchant, sans aucune touche. De là-haut, leur tir part de plus haut, et ni la lave ni une inondation ne les atteignent ; mais les chars savent viser jusque-là. Le volcan reste infranchissable.
+Googelon, Mekagon, Arachna et Kongar montent aussi sur les collines, simplement en marchant, sans aucune touche. De là-haut, leur tir part de plus haut, et ni la lave ni une inondation ne les atteignent ; mais les chars savent viser jusque-là. Le volcan reste infranchissable.
 
 ### Attaques spéciales
 
@@ -669,6 +679,7 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | Vermis | Faille : le sol s'ouvre sur 7 pas devant lui |
 | Florax | Ronces : elles percent le sol tout autour d'elle, jusqu'à 5 pas |
 | Hydrax | Orage : quatorze éclairs tombent du ciel en spirale, jusqu'à 4,8 pas |
+| Kongar | Il se frappe la poitrine : cinq ondes de plus en plus larges, jusqu'à 4,2 pas, qui étourdissent les véhicules |
 | Kraken | Seize tentacules jaillissent du sol, en deux cercles, à 1,7 et 3,4 pas |
 
 Dès que le monstre a reçu **deux améliorations**, il apprend une seconde attaque, sur la touche `V`. Elle vide la même jauge : à vous de choisir laquelle utiliser.
@@ -683,6 +694,7 @@ Dès que le monstre a reçu **deux améliorations**, il apprend une seconde atta
 | Arachna | Venin : pendant 6 secondes, il touche l'un après l'autre les véhicules les plus proches |
 | Vermis | Sables mouvants : pendant 4 secondes, ils attirent les véhicules au sol vers sa gueule ; chacun lui rend 3 d'énergie |
 | Hydrax | Trois rayons, un par tête, tournent ensemble et balaient tout jusqu'à 6 pas |
+| Kongar | Rocher roulant : il écrase tout sur 10 pas, droit devant |
 | Kraken | Raz-de-marée : une vague grandit autour de lui jusqu'à 7 pas, emporte les véhicules et abîme les bâtiments |
 | Florax | Jardin carnivore : cinq fleurs poussent autour d'elle et mangent ce qui passe pendant 8 secondes ; chaque bouchée lui rend 1 d'énergie |
 

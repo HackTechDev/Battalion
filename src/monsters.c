@@ -230,6 +230,11 @@ void updateTargets()
 				    thaMonster.energyRemaining -= 0.14;
 				    break;
 				    
+		case KONGAR:	    updatePound(temptarget->x, temptarget->z, thaMonster.headHorzRotate, &(temptarget->monster));
+				    thaMonster = temptarget->monster;
+				    thaMonster.energyRemaining -= 0.12;
+				    break;
+				    
 		case KRAKEN:	    updateTentacles(temptarget->x, temptarget->z, thaMonster.headHorzRotate, &(temptarget->monster));
 				    thaMonster = temptarget->monster;
 				    thaMonster.energyRemaining -= 0.12;
@@ -446,6 +451,11 @@ void updateTargets()
 		case HYDRAX:	    updateBolts(temptarget->x, temptarget->z, thaMonster.headHorzRotate, &(temptarget->monster));
 				    thaMonster = temptarget->monster;
 				    thaMonster.energyRemaining -= 0.14;
+				    break;
+				    
+		case KONGAR:	    updatePound(temptarget->x, temptarget->z, thaMonster.headHorzRotate, &(temptarget->monster));
+				    thaMonster = temptarget->monster;
+				    thaMonster.energyRemaining -= 0.12;
 				    break;
 				    
 		case KRAKEN:	    updateTentacles(temptarget->x, temptarget->z, thaMonster.headHorzRotate, &(temptarget->monster));
@@ -795,6 +805,7 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 	case VERMIS:
 	case FLORAX:
 	case KRAKEN:
+	case KONGAR:
 	case HYDRAX:
 	case TECHS:		
 	    if ((thaMonster.energyRemaining > 5) && (t != -1)  && (t != HERO) &&

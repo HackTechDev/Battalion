@@ -672,6 +672,19 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				    drawHydrax(monster, mainCounter, lod);
 				break;
 
+		case KONGAR:	if (monster.energyRemaining <= 0)
+				    {
+				    /* it falls on its back */
+				    glTranslatef(0, PLANEY, 0);
+				    glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
+				    glRotatef((monster.deadCount > 42) ? -84 : -monster.deadCount * 2, 1, 0, 0);
+				    glRotatef(-0.1 * monster.headHorzRotate, 0, 1, 0);
+				    glTranslatef(0, -PLANEY, 0);
+				    }
+				if (isTarget || (view != MONSTERVIEW))
+				    drawKongar(monster, mainCounter, lod);
+				break;
+
 		case KRAKEN:	if (monster.energyRemaining <= 0)
 				    {
 				    /* it goes flat */
@@ -918,6 +931,7 @@ static void drawWorld(int eyeball, float still)
     drawSecond(blend);
     drawPlants(still);
     drawKrakenArms(still);
+    drawKongarThings(still);
     drawBolts(still);
     drawJoint(still);
     drawConvoy(still);

@@ -124,6 +124,12 @@ static void playBot(void)
 	range = 3.2;
 	}
 
+    else if (Googelon.monster == KONGAR)
+	{
+	nearest = 1.5;
+	range = 2;
+	}
+
     else if (Googelon.monster == KRAKEN)
 	{
 	nearest = 2;

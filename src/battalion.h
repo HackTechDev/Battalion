@@ -156,7 +156,8 @@
 #define FLORAX		    7
 #define KRAKEN		    8
 #define HYDRAX		    9
-#define NUMMONSTERS	    10
+#define KONGAR		    10
+#define NUMMONSTERS	    11
 
 /**********************/
 /* misc stuff         */
@@ -545,8 +546,8 @@ struct monsterInfo
 	int monsterMoving;	    /* is the monster moving? */
 	int hitByPlayer;	    /* has the player hit this rival? */
 	float dig, oldDig;	    /* Vermis: 1 when it is under the ground; Hydrax and Mekagon: when it flies */
-	int burst;		    /* it is going to come out; Mekagon: its jets are on */
-	float root, oldRoot;	    /* Florax: 1 when it is rooted */
+	int burst;		    /* it is going to come out; Mekagon: its jets are on; Kongar: it wears the Glove (dig: how far) */
+	float root, oldRoot;	    /* Florax: 1 when it is rooted; Kongar: when it stands up */
 	int vine;		    /* steps before another lash */
 	float vineX, vineY, vineZ;  /* what it hits, relative to the monster */
 	int regrown, sprout;	    /* it grows again once in each city */
@@ -832,7 +833,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervboctafwkh"
+#define MENUKEYS	" ervboctafwkhg"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -1475,6 +1476,20 @@ void  quitPointer(float x, float y, int click);
 void  showQuit(void);
 void  watchClose(void);
 int   closeClicked(void);
+
+/* Kongar, see kongar.c */
+void  resetKongar(void);
+void  updateKongar(void);
+void  updatePound(float x, float z, int horz, struct monsterInfo * m);
+void  beatChest(int step);
+void  rollBoulder(void);
+int   boulderTime(void);
+int   hasGlove(struct monsterInfo * m);
+float gloveSpeed(void);
+void  gloveKey(struct monsterInfo * m);
+int   specialTime(void);	/* powers.c */
+void  drawKongar(struct monsterInfo m, int counter, int detail);
+void  drawKongarThings(float still);
 
 /* Hydrax, see hydrax.c */
 void  resetHydrax(void);

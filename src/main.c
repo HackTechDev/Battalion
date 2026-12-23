@@ -202,6 +202,7 @@ struct score W[3];
 struct score L[3];
 struct score K[3];
 struct score Y[3];
+struct score A[3];
 int multipleHighScores;
 
 struct projectile * tproj,  *deadproj;
@@ -1112,6 +1113,7 @@ void stepGame(void)
 	             updatePlants();
 	             updateKraken();
 	             updateHydrax();
+	             updateKongar();
 	             updateHills();
 	             updateChallenge();
 	             updateDefend();

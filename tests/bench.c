@@ -379,6 +379,11 @@ static double rivalDistance(void)
     return(targets->next ? hypot(targets->next->x, targets->next->z) : -1);
 }
 
+static double boulderNow(void)
+{
+    return(boulderTime());
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);

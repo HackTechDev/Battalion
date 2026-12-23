@@ -1,6 +1,6 @@
 /*
  * hills.c
- * Googelon, Mekagon and Arachna walk up the hills, which stop the others.
+ * Googelon, Mekagon, Arachna and Kongar walk up the hills, which stop the others.
  * The volcano stops them too
  */
 
@@ -12,7 +12,7 @@
 
 int climbsHills(struct monsterInfo * m)
 {
-    return((m->monster == GOOGELON) || (m->monster == MEKAGON) || (m->monster == ARACHNA));
+    return((m->monster == GOOGELON) || (m->monster == MEKAGON) || (m->monster == ARACHNA) || (m->monster == KONGAR));
 }
 
 int isHill(struct tree * t)

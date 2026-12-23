@@ -99,6 +99,7 @@ extern struct score W[3];
 extern struct score L[3];
 extern struct score K[3];
 extern struct score Y[3];
+extern struct score A[3];
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -341,6 +342,8 @@ static float energyBar[4][3] = {
 		    case FLORAX:    DrawStr(strokeBase,"Florax");
 				    break;
 		    case HYDRAX:    DrawStr(strokeBase,"Hydrax");
+				    break;
+		    case KONGAR:    DrawStr(strokeBase,"Kongar");
 				    break;
 		    case KRAKEN:    DrawStr(strokeBase,"Kraken");
 				    break;
@@ -753,6 +756,11 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	{
 	snprintf(textString, sizeof(textString), "Hydrax: %d %s", Y[0].number, Y[0].name);
 	showSmall(-0.3, -5.02, textString);
+	}
+    if (A[0].number > -1)
+	{
+	snprintf(textString, sizeof(textString), "Kongar: %d %s", A[0].number, A[0].name);
+	showSmall(3.4, -4.7, textString);
 	}
     if (K[0].number > -1)
 	{
@@ -1770,7 +1778,7 @@ void showText4()
 void showName(float x, float y, int monster, int chosen)
 {
     static const int names[NUMMONSTERS] = {TEXT_googelon, TEXT_vapour, TEXT_techs, TEXT_flutter, TEXT_mekagon,
-	TEXT_arachna, TEXT_vermis, TEXT_florax, TEXT_kraken, TEXT_hydrax};
+	TEXT_arachna, TEXT_vermis, TEXT_florax, TEXT_kraken, TEXT_hydrax, TEXT_kongar};
 
     glColor3fv(chosen ? coloryellow : colorwhite);
     glPushMatrix();
@@ -2022,6 +2030,8 @@ static    float summaryBox[4][3] = {
 	    case FLORAX:    sprintf(monsterString, "%s %s", T(floraxdest), resultString);
 			    break;
 	    case HYDRAX:    sprintf(monsterString, "%s %s", T(hydraxdest), resultString);
+			    break;
+	    case KONGAR:    sprintf(monsterString, "%s %s", T(kongardest), resultString);
 			    break;
 	    case KRAKEN:    sprintf(monsterString, "%s %s", T(krakendest), resultString);
 			    break;

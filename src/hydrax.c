@@ -108,6 +108,11 @@ void flyKey(int who)
 	}
     if ((mode != PLAYMODE) || m->monsterIsDead || (!who && (climbing() || clashing())))
 	return;
+    if (m->monster == KONGAR)
+	{
+	gloveKey(m);
+	return;
+	}
     if (m->monster != MEKAGON)
 	{
 	/* the dragon needs no key */
