@@ -5,6 +5,7 @@
  */
 
 #include "game.h"
+#include "language.h"
 
 #define HALFPART    0.3	    /* each part of a hill is a square */
 #define HILLTOP	    0.6
@@ -72,6 +73,56 @@ float hillHeight(struct monsterInfo * m, float now)
     return(m->oldHill + (m->hill - m->oldHill) * now);
 }
 
+/* a slope gives a run-up to the player: what it meets at the bottom is
+   thrown down. It ends little by little on the flat */
+
+#define RUNUP	    1.6	    /* for each unit of height */
+#define MAXRUNUP    1.4
+#define TIRED	    0.94
+#define CHARGE	    0.35    /* enough to throw down what is in front */
+#define CHARGETIME  4	    /* steps between two hits */
+#define CHARGEREACH 1.1
+
+static float runUp;
+static int chargeCount;
+
+float slopeSpeed(void)
+{
+    return(1 + 0.5 * runUp);
+}
+
+int runningDown(void)
+{
+    return(runUp > CHARGE);
+}
+
+static void updateRunUp(void)
+{
+    float fall = Googelon.oldHill - Googelon.hill;
+
+    /* only forward, and on its feet */
+    if ((mode != PLAYMODE) || Googelon.monsterIsDead || !Googelon.monsterGo || climbing() || (Googelon.dig > 0))
+	{
+	runUp = 0;
+	return;
+	}
+    if ((fall > 0) && (runUp < CHARGE) && (runUp + RUNUP * fall >= CHARGE))
+	announce(T(chargenews));
+    runUp = (fall > 0) ? runUp + RUNUP * fall : runUp * TIRED;
+    if (fall < 0)			/* another slope stops it */
+	runUp *= 0.7;
+    if (runUp > MAXRUNUP)
+	runUp = MAXRUNUP;
+
+    if (!runningDown())
+	return;
+    smokeFeet(0, 0);
+    chargeCount += 1;
+    if ((chargeCount % CHARGETIME == 0) &&
+	(sweep(0, 0, Googelon.headHorzRotate, &Googelon, CHARGEREACH, 0.9, 1.2, 3 + 4 * runUp, 1, 60) > 0))
+	shakeGround(0, 0, 0.8);
+}
+
 static void walkOne(struct monsterInfo * m, float x, float z, int away)
 {
     float wanted;
@@ -102,6 +153,7 @@ void updateHills(void)
     walkOne(&Googelon, 0, 0, climbing());
     for (r = targets->next; r != NULL; r = r->next)
 	walkOne(&r->monster, r->x, r->z, 0);
+    updateRunUp();
 }
 
 /* another city */
@@ -111,4 +163,6 @@ void resetHills(void)
     Googelon.height -= Googelon.hill;
     Googelon.bottom -= Googelon.hill;
     Googelon.hill = Googelon.oldHill = 0;
+    runUp = 0;
+    chargeCount = 0;
 }

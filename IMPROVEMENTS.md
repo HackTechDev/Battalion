@@ -4,7 +4,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Relief
 
-- **159. Glissades et charges** : prendre de l'élan dans une descente pour renverser ce qui se trouve en bas.
 - **160. Vraies montagnes** : des sommets à plusieurs étages, avec des cols, des falaises et des tunnels pour le train. Gros chantier : presque tout le jeu suppose un sol plat.
 - **161. Avalanches et éboulements** : frapper une pente fait rouler neige ou rochers sur l'armée.
 - **162. Armée des hauteurs** : des chars et des canons postés sur les collines, qu'il faut déloger.

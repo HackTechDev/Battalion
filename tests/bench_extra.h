@@ -96,6 +96,7 @@
 {"parries", NULL, NULL, parriesNow},
 {"shots", NULL, NULL, shotsNow},
 {"hill", NULL, &Googelon.hill},
+{"charging", NULL, NULL, chargingNow},
 {"hill2", NULL, NULL, hill2Now},
 {"bottom", NULL, &Googelon.bottom},
 {"held", NULL, NULL, heldNow},

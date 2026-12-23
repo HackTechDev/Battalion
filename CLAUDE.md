@@ -196,7 +196,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Climbing (`climb.c`)**: `tallHeight()` gives the towers, `roofHeight()` the roofs on which Kongar can also climb (a new building shape needs its height there). `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
-**Hills (`hills.c`)**: `updateHills()` raises the monsters of `climbsHills()` with their fields `hill`, `height` and `bottom`; its slopes must stay those of `drawHills()`. `climbHeight()` and `footOf()` include `hillHeight()`.
+**Hills (`hills.c`)**: `updateHills()` raises the monsters of `climbsHills()` with their fields `hill`, `height` and `bottom`; its slopes must stay those of `drawHills()`. `climbHeight()` and `footOf()` include `hillHeight()`. `updateRunUp()` gives the player a run-up downhill (`slopeSpeed()`), whose hits go through `sweep()`.
 
 **Missile (`missile.c`)**: at five stars, a radar (a building of shape `RADARSHAPE`, one of those of `isDefense()`) must be destroyed before `strikeGround()`.
 

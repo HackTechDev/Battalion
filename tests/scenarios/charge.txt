@@ -1,0 +1,21 @@
+# une descente donne de l'élan, qui renverse les chars d'en bas
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 bringhill 0 0
+75 check hill > 0.55
+76 check charging = 0
+77 army 0 0.7 2.4
+77 army 0 -0.7 2.4
+78 set killtanks 0
+79 press up
+96 check charging = 1
+94 picture run
+112 check killtanks = 2
+150 check charging = 0
+151 leave
+# sur le plat, rien ne change
+250 press 6
+310 press up
+330 check charging = 0
+335 end

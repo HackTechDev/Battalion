@@ -42,6 +42,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Combats aériens** : en vol, attraper les avions et piquer vers le sol (165).
 - **Mutation** : manger les déchets d'une centrale change le monstre jusqu'à la fin de la ville (141).
 - **Coups qui s'enchaînent** : trois touches dans le bon ordre donnent un coup propre à chaque monstre (164).
+- **Charge en descente** : une colline descendue droit devant soi donne de l'élan, qui renverse ce qui se trouve en bas (159).
 
 ## Modes de jeu
 

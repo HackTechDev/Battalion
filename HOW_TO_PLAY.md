@@ -677,6 +677,8 @@ Googelon, Techs, Mekagon et Arachna savent grimper ; les tours sont les grands i
 
 Googelon, Mekagon, Arachna et Kongar montent aussi sur les collines, simplement en marchant, sans aucune touche. De là-haut, leur tir part de plus haut, et ni la lave ni une inondation ne les atteignent ; mais les chars savent viser jusque-là. Le volcan reste infranchissable.
 
+En **descendant** une colline droit devant soi, le monstre prend de l'élan : il va jusqu'à 70 % plus vite et, pendant une ou deux secondes, renverse les véhicules et abîme les bâtiments qu'il rencontre en bas. L'élan se perd sur le plat, et dès qu'il s'arrête.
+
 ### Attaques spéciales
 
 La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 % par bâtiment, 4 % par véhicule. Pleine, elle devient jaune : appuyez sur `C`. L'attaque ne coûte pas d'énergie. La jauge recommence à se remplir 4 secondes plus tard.

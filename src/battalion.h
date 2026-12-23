@@ -1464,6 +1464,9 @@ int   climbsHills(struct monsterInfo * m);
 int   isHill(struct tree * t);
 float hillHeight(struct monsterInfo * m, float now);
 void  updateHills(void);
+float slopeSpeed(void);
+int   runningDown(void);
+void  smokeFeet(float x, float z);	    /* effects.c */
 void  resetHills(void);
 
 /* before leaving the game, see quit.c and xclose.c */

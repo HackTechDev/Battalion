@@ -311,6 +311,13 @@ void smokeBuilding(float x, float z, float height)
     addShake(x, z, 0.5 + 0.4 * (height - PLANEY));
 }
 
+/* the dust behind a monster which runs */
+
+void smokeFeet(float x, float z)
+{
+    addPuff(x, PLANEY + 0.05, z, 0.02, 0.006, 0.16, 0.7, 20);
+}
+
 /* a vehicle burns */
 
 /* a damaged building smokes, always from the same place */
