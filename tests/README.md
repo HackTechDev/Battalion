@@ -60,6 +60,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `heat n` | L'alerte monte comme pour n bâtiments détruits |
 | `medal ville n` | La médaille déjà gagnée dans une ville |
 | `togate d` | Le joueur, à cette distance de sa prochaine porte ; `togate2` : le second, sur la sienne |
+| `bringsummit x z` | Le sommet du mode « roi de la colline » à cette place |
 | `watch` | Suit le dernier véhicule arrivé : `check watcheddistance` |
 | `secondhill` | Pose le second joueur au sommet d'une colline |
 | `bringboss x z` | Déplace le monde pour amener le boss en x, z |

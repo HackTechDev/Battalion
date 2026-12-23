@@ -67,6 +67,15 @@ static float groundHeight(struct monsterInfo * m, float x, float z)
     struct tree * t;
     float h, highest = mountainUnder(m, x, z);
 
+    if (summiting())
+	{
+	h = summitHeight(x, z);
+	if (h > highest)
+	    highest = h;
+	}
+    if (!climbsHills(m))
+	return(summiting() ? highest : 0);
+
     for (t = treelist->next; t != NULL; t = t->next)
 	if (isHill(t) && ((h = partHeight(t->treeshape, x - t->x, z - t->z)) > highest))
 	    highest = h;
@@ -135,11 +144,11 @@ static void walkOne(struct monsterInfo * m, float x, float z, int away)
     float wanted;
 
     m->oldHill = m->hill;
-    if (!climbsHills(m))
+    if (!climbsHills(m) && (!summiting() || (m->monster == FLUTTER)))
 	return;
 
     /* in the air, the hill does not count any more */
-    wanted = away ? 0 : groundHeight(m, x, z) * (1 - ((m->monster == MEKAGON) ? m->dig : 0));
+    wanted = away ? 0 : groundHeight(m, x, z) * (1 - ((isFlying(m) || (m->monster == VERMIS)) ? m->dig : 0));
     if (wanted > m->hill + STEEP)
 	wanted = m->hill + STEEP;
     if (wanted < m->hill - STEEP)

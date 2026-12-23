@@ -1052,13 +1052,13 @@ void showEffects(void)
 	snprintf(line, sizeof(line), "par %d", golfPar());
 	drawTextAt(-0.9, 3.85, line);
 	}
-    if (specialGame == GAMELAND)
+    if (comesBack())
 	{
 	glColor3f(1, 0.85, 0.1);
-	snprintf(line, sizeof(line), "%d", territory(0));
+	snprintf(line, sizeof(line), "%d", summiting() ? summitTime(0) : territory(0));
 	drawTextAt(-0.2 - strlen(line) * CHARWIDTH, 3.85, line);
 	glColor3f(0.3, 0.7, 1);
-	snprintf(line, sizeof(line), "%d", territory(1));
+	snprintf(line, sizeof(line), "%d", summiting() ? summitTime(1) : territory(1));
 	drawTextAt(0.4, 3.85, line);
 	glColor3fv(colorwhite);
 	}

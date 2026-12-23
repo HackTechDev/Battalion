@@ -1,0 +1,38 @@
+# Roi de la colline : l'ordinateur monte, puis le joueur lui prend le sommet
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 15
+5 press k
+6 press 6
+10 check special = 15
+10 check duo > 0
+10 check tanks = 0
+300 check summit2 > 1
+302 picture foe
+303 check summit1 = 0
+304 bringsummit 0.6 0
+# les deux : personne ne marque
+325 check hill > 0.7
+330 picture both
+# un mort revient au pied de la butte
+340 set energy 0
+610 check mode = 1
+610 check energy > 10
+610 check hill < 0.5
+612 leave
+# à deux joueurs
+630 press space
+632 press t
+634 press 0
+635 press 6
+640 check duo = 2
+641 bringsummit 0 0
+670 check hill > 0.7
+890 check summit1 > 7
+892 picture alone
+894 speed 5
+1830 check victory > 0
+1832 check winner = 1
+1835 picture won
+1836 end

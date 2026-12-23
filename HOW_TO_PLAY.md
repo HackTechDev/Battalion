@@ -231,6 +231,10 @@ Douze **portes** à franchir dans l'ordre à travers la ville choisie, l'une pro
 
 Deux monstres dans la même ville, contre l'ordinateur ou contre un ami (`T` dans le menu). Chaque bâtiment détruit plante un drapeau à la couleur de son monstre, jaune ou bleu. Au bout de trois minutes, ou quand plus rien n'est debout, le plus grand nombre de drapeaux gagne. Les coups font mal : un monstre à terre perd quatre secondes, puis revient avec la moitié de son énergie. L'armée reste chez elle.
 
+### Roi de la colline
+
+Deux monstres et une butte, contre l'ordinateur ou contre un ami (`T` dans le menu). Restez **seul au sommet** pour marquer : le premier à 40 secondes gagne, ou celui qui en a le plus au bout de trois minutes. Le drapeau et le cercle prennent la couleur du roi, jaune ou bleue ; ils passent au rouge quand les deux monstres sont en haut, et personne ne marque alors. Tous les monstres peuvent gravir la butte. Un monstre à terre revient quelques secondes plus tard, en bas, avec la moitié de son énergie. Celui qui se cache sous la terre ne tient pas le sommet.
+
 ### Mode tranquille
 
 Pas d'armée, pas de boss, pas de compte à rebours, et une énergie toujours pleine : de quoi apprendre les attaques, laisser jouer un enfant ou se promener. Ces parties ne comptent ni pour les scores, ni pour les succès. À deux aussi, avec `T`.

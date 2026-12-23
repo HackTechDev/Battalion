@@ -1026,7 +1026,7 @@ void stepGame(void)
              if (!paused)
 	                mainCounter += 1;
 
-             if (Googelon.monsterIsDead && !arenaGame && (specialGame != GAMELAND))
+             if (Googelon.monsterIsDead && !arenaGame && !comesBack())
 	                mode = DEMOMODE;
              
              oldview = view;
@@ -1056,7 +1056,10 @@ void stepGame(void)
                          temptarget->monster = autopilot(temptarget->x, temptarget->z, temptarget->monster);
                      }
                  else if (temptarget->monster.human && (duoGame == VERSUS))
-                     driveFoe(temptarget);
+                     {
+                     if (!driveKing(temptarget))
+                         driveFoe(temptarget);
+                     }
                  else if (temptarget->monster.human)
                      driveSecond(&temptarget->monster);
                  else

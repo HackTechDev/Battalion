@@ -38,14 +38,21 @@ void startModes(void)
 
 int withoutArmy(void)
 {
-    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF) || (specialGame == GAMERACE)));
+    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF) || (specialGame == GAMERACE) || (specialGame == GAMEHILL)));
 }
 
 /* those where the monster has an opponent, a friend or the computer */
 
 int facesFoe(int which)
 {
-    return((which == GAMEARENA) || (which == GAMELAND));
+    return((which == GAMEARENA) || (which == GAMELAND) || (which == GAMEHILL));
+}
+
+/* those where a dead monster comes back a little later */
+
+int comesBack(void)
+{
+    return((specialGame == GAMELAND) || (specialGame == GAMEHILL));
 }
 
 /* a city drawn from the date, see daily.c */
@@ -73,7 +80,7 @@ int soloMode(int which)
 
 int endsItself(void)
 {
-    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing() || racing());
+    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing() || racing() || (specialGame == GAMEHILL));
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -183,6 +190,10 @@ char * modeResult(void)
 	snprintf(line, sizeof(line), T(bossesdone), beaten, showTime(spent));
     else if ((specialGame == GAMELAND) && victory && (winner == 0))
 	snprintf(line, sizeof(line), T(tie), lands[0], lands[1]);
+    else if ((specialGame == GAMEHILL) && victory && winner)
+	snprintf(line, sizeof(line), T(arenawon), winner, summitTime(winner - 1), summitTime(2 - winner));
+    else if ((specialGame == GAMEHILL) && victory)
+	snprintf(line, sizeof(line), T(tie), summitTime(0), summitTime(1));
     else if ((specialGame == GAMERACE) && victory && winner)
 	snprintf(line, sizeof(line), T(arenawon), winner, gatesPassed(winner - 1), gatesPassed(2 - winner));
     else if ((specialGame == GAMELAND) && victory)
@@ -323,16 +334,17 @@ void claimLand(struct tree * t, struct monsterInfo * m)
     lands[who] += 1;
 }
 
-static void wakeUp(struct monsterInfo * m)
+static int wakeUp(struct monsterInfo * m)
 {
     int score = m->monsterScore, human = m->human;
 
     if (!m->monsterIsDead || (m->timeDead < LANDREST))
-	return;
+	return(0);
     *m = resetMonsterParameters(*m);
     m->monsterScore = score;
     m->human = human;
     m->energyRemaining = MAXLIFE / 2;
+    return(1);
 }
 
 static void updateLand(void)
@@ -348,6 +360,23 @@ static void updateLand(void)
 	return;
     winner = (lands[0] > lands[1]) ? 1 : (lands[0] < lands[1]) ? 2 : 0;
     winMode();
+}
+
+static void updateHill(void)
+{
+    struct targetInfo * t = secondPlayer();
+
+    if (wakeUp(&Googelon))
+	leaveSummit(0);
+    if (t == NULL)
+	{
+	placeSecond();
+	leaveSummit(1);
+	}
+    else if (wakeUp(&t->monster))
+	leaveSummit(1);
+    if (updateSummit())
+	winMode();
 }
 
 /* a disc and a flag for each building, with the colors of drawMarks() */
@@ -400,7 +429,7 @@ char * modeRule(void)
 {
     return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
 	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) :
-	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : NULL);
+	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : (specialGame == GAMEHILL) ? T(hillrule) : NULL);
 }
 
 /* a city is loaded: its first vehicles go away */
@@ -421,6 +450,7 @@ void planModes(void)
 	}
     planGolf();
     planRace();
+    planSummit();
 }
 
 /* one step, after everything has moved */
@@ -446,6 +476,8 @@ void updateModes(void)
 	updateBosses();
     else if (specialGame == GAMELAND)
 	updateLand();
+    else if (summiting())
+	updateHill();
     else if (golfing() && updateGolf())
 	winMode();
     else if (racing() && ((winner = updateRace()) > 0))

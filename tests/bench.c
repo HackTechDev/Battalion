@@ -616,6 +616,8 @@ static double parNow(void) { return(golfPar()); }
 static double bestGolfNow(void) { return(golfBest(0)); }
 static double gatesNow(void) { return(gatesPassed(0)); }
 static double gates2Now(void) { return(gatesPassed(1)); }
+static double summit1Now(void) { return(summitTime(0)); }
+static double summit2Now(void) { return(summitTime(1)); }
 static double salvoNow(void) { return(salvoLeft()); }
 static double flyingNow(void)
 {
@@ -1053,6 +1055,13 @@ static void run(char * line)
 	    secondPlayer()->x = x;
 	    secondPlayer()->z = z;
 	    }
+	}
+    else if (!strcmp(cmd, "bringsummit"))	/* bringsummit <x> <z> */
+	{
+	float x, z;
+
+	if (summitPlace(&x, &z))
+	    scrollWorld(x - atof(a), z - atof(b));
 	}
     else if (!strcmp(cmd, "bringdam"))	/* bringdam <x> <z>: the middle of the dam */
 	{

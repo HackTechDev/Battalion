@@ -68,6 +68,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Campagne dessinée** : ses cinq villes à la suite, chacune avec une histoire écrite dans l'éditeur (128).
 - **Golf de destruction** : raser un quartier en un minimum de coups, avec un record par ville (148).
 - **Course de monstres** : douze portes à franchir à travers la ville, seul contre le fantôme du record ou à deux (168).
+- **Roi de la colline** : rester seul au sommet d'une butte, contre l'ordinateur ou un ami (169).
 
 ## Villes
 

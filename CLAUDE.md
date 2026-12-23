@@ -216,6 +216,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Race (`race.c`)**: one of `modes.c`; `planRace()` places the gates from the city, without any random number, so that the ghost and the record of a city stay right.
 
+**King of the hill (`summit.c`)**: one of `modes.c`; the mound is only drawn, its height is added by `groundHeight()` (`hills.c`), for all the monsters. `comesBack()` tells the modes where a dead monster comes back.
+
 **Arena (`arena.c`)**: in the mode `GAMEARENA`, `arenaGame` is set and `duoGame` is `DUEL` or `VERSUS`, where `driveFoe()` plays the opponent. `updateArena()` counts the rounds; `loadLevel()` is called again for each of them.
 
 **Disasters (`disaster.c`)**: `planDisaster()` draws the moment and the kind when a city is loaded, with its own random numbers (seeded once by the program, except in the city of the day).
