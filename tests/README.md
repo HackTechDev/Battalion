@@ -57,6 +57,13 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `roads 1` | Le scénario choisit lui-même sa route sur la carte de campagne (sinon, la route calme est prise aussitôt) |
 | `bringhill x z` | Déplace le monde pour amener en x, z le sommet d'une colline |
 | `bringmountain x z`, `bringdam x z`, `bringperched x z`, `bringbus x z`, `bringmonument x z`, `bringmetro x z`, `bringstation x z` | Le même, pour la montagne, le barrage, le monument, le métro, une de ses stations, un véhicule posté ou un de ceux qui évacuent |
+| `special sorte x z` | Ajoute un véhicule particulier, dans l'ordre de `enum special` (robot 4, garde 5, mécanicien 6, éclaireur 7, général 8) |
+| `notanks`, `still`, `wound n` | Enlève les véhicules, immobilise le dernier, ou blesse ceux qui sont proches |
+| `strikekind sorte n` | Frappe n fois les véhicules de cette sorte |
+| `chief`, `bringsite x z`, `work n` | Appelle le général ; amène le chantier du robot, ou avance ses travaux de n % |
+| `trap sorte x z` | Pose un piège : mine (1), filet (2) ou fosse (3) |
+| `noitems` | Enlève les bonus, posés ou pris |
+| `comeback n` | Le jeu démarre après n jours d'absence |
 | `heat n` | L'alerte monte comme pour n bâtiments détruits |
 | `medal ville n` | La médaille déjà gagnée dans une ville |
 | `togate d` | Le joueur, à cette distance de sa prochaine porte ; `togate2` : le second, sur la sienne |

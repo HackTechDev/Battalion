@@ -2,21 +2,6 @@
 
 Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 200.
 
-## Monstres et combat
-
-
-## Villes
-
-
-## Armée
-
-
-## Modes de jeu
-
-
-## Image, son et confort
-
-
 ## Technique
 
 - **13. Compilation automatique sur GitHub** : vérifier les versions avec et sans son à chaque push.
