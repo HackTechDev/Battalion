@@ -120,6 +120,8 @@ On peut les combiner, en campagne, en survie et dans sa propre ville ; le menu i
 
 Une ville tirée au sort d'après la date : elle est la même pour tous les joueurs, avec la même météo et le même boss, et change chaque jour. La partie s'arrête quand elle est détruite. Le classement est celui du jour : il est effacé le lendemain.
 
+Dès la deuxième partie, le **fantôme** de la meilleure marche à côté de vous, en bleu : il refait ce que ce monstre a fait, sans rien toucher. L'écart de score avec lui, au même moment, s'affiche en haut à droite, et il est en bleu clair sur la mini-carte.
+
 ### Défis
 
 Six missions courtes, avec chacune sa règle. Dans le menu, `B` choisit le mode « défis » et `V` le défi ; ceux que vous avez réussis portent une médaille d'or. Ils se jouent seul, et ne donnent ni score ni médaille de ville. Un défi échoue quand votre monstre meurt ou que le temps est écoulé.

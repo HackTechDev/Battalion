@@ -471,6 +471,7 @@ void setPlayConditions()
     resetArmy();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame) ? currentLevel : 0);
     prepareDefend();
+    startGhost();
     if (isWeak())
 	Googelon.energyRemaining = weakEnergy();
 

@@ -581,7 +581,8 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 	    grown = hasUpgrades(&monster, isTarget) && (isTarget || (view != MONSTERVIEW));
 	    if (grown)
 		growMonster();
-	    beginColor(isTarget ? 0 : currentColor());
+	    if (isTarget != 2)	/* the ghost has its own color */
+		beginColor(isTarget ? 0 : currentColor());
 	    switch(monster.monster){
 		case GOOGELON:  if (monster.energyRemaining <= 0)
 				    {
@@ -655,7 +656,8 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				
 				break;
 	    }
-	    endColor();
+	    if (isTarget != 2)
+		endColor();
 	    if (grown)
 		drawGrowth(monster, mainCounter);
 	    glDisable(GL_CLIP_PLANE0);
@@ -832,6 +834,7 @@ void doDrawing (int eyeball)
     drawMission(still);
     drawEgg(still);
     drawArena();
+    drawGhost(still);
     drawVolcanoFire(still);
     drawTitanMarks();
 
@@ -1101,6 +1104,7 @@ textLineWidth = 1.01;
 	    if (currentHint() >= 0)
 		showHint(currentHint(), lod);
 	    showEffects();
+	    showGhostLead();
 	    if (miniMap && (view != MAPVIEW) && !newsOnAir)
 		showMiniMap();
 	    }

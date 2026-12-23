@@ -258,6 +258,7 @@
     TEXT(modrule_tiny, "R\341pido y dif\355cil de tocar, pero fr\341gil", "Vif et difficile \340 toucher, mais fragile", "Quick and hard to hit, but weak") \
     TEXT(modspage, "Modificadores", "Modificateurs", "Modifiers") \
     TEXT(modsnorank, "Sin clasificaci\363n, medallas ni logros", "Sans classement, m\351dailles ni succ\350s", "No ranking, medals nor achievements") \
+    TEXT(ghost, "Fantasma", "Fant\364me", "Ghost") \
     TEXT(item_road, "Carretera", "Route", "Road") \
     TEXT(item_water, "Agua", "Eau", "Water") \
     TEXT(item_tree, "\301rbol", "Arbre", "Tree") \

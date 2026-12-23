@@ -141,6 +141,11 @@ void showMiniMap(void)
 	    mapPoint(x, z, 0.035);
 	    }
 
+    if (ghostPlace(&x, &z))
+	{
+	glColor3f(0.5, 0.95, 1);
+	mapPoint(x, z, 0.055);
+	}
     for (tank = tanklist->next; tank != NULL; tank = tank->next)
 	{
 	glColor3f(1, 0.25, 0.1);

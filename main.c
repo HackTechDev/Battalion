@@ -1100,6 +1100,7 @@ static void stepGame(void)
 	             updateVolcano();
 	             updateTitans();
 	             updateCranes();
+	             updateGhost();
 	             updateDisaster();
 	             updateMission();
 	             updateEgg();

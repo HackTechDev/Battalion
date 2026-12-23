@@ -865,6 +865,24 @@ void showCityDestroyed(char * name, int bonus, int detail)
 
 /* the number of the wave, in a box when it starts or below the score */
 
+/* in the city of the day, compared with the best game */
+
+void showGhostLead(void)
+{
+    char line[40];
+    int lead;
+
+    if (!ghostLead(&lead))
+	return;
+    snprintf(line, sizeof(line), "%s: %s%d", T(ghost), (lead > 0) ? "+" : "", lead);
+    if (lead >= 0)
+	glColor3f(0.5, 0.95, 1);
+    else
+	glColor3f(1, 0.7, 0.5);
+    drawTextAt(1.8, 2.7, line);
+    glColor3fv(colorwhite);
+}
+
 void showWave(int wave, int starts, int detail)
 {
     char line[40];

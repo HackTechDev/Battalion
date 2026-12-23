@@ -105,6 +105,7 @@
 {"modifiers", &modifiers},
 {"modgame", &modGame},
 {"achievements", &achievements},
+{"ghost", NULL, NULL, ghostGap},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

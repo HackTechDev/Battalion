@@ -41,6 +41,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Arène** : un combat de deux monstres sans armée, en trois manches, contre l'ordinateur ou un ami (91).
 - **Ville qui se reconstruit** : en survie, des grues relèvent les immeubles si on les laisse travailler (108).
 - **Modificateurs de partie** : gravité faible, armée géante et monstre minuscule, gagnés avec les succès (110).
+- **Fantôme de la ville du jour** : la meilleure partie se rejoue à côté du joueur (111).
 
 ## Villes
 

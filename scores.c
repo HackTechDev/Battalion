@@ -161,6 +161,7 @@ void loadModeScores(void)
 void recordScore(void)
 {
     saveStats();
+    keepGhost();
 
     /* the score of two players cannot be compared with those of one */
     if (duoGame || challengeGame || defendGame || ownGame || arenaGame || modGame)

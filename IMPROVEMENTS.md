@@ -4,7 +4,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Contenu
 
-- **111. Fantôme de la ville du jour** : la position de la meilleure partie s'affiche pendant que l'on rejoue la même ville.
 
 ## Image et confort
 

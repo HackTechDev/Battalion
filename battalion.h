@@ -1178,6 +1178,14 @@ void  lightTitans(void);
 void  bossShell(float x, float z, float centerX, float centerZ);
 void  bossRocket(struct tank * t, float up, float centerX, float centerZ, int sound);
 
+/* ghost.c */
+void  startGhost(void);
+void  updateGhost(void);
+void  keepGhost(void);
+int   ghostPlace(float * x, float * z);
+int   ghostLead(int * lead);
+void  drawGhost(float still);
+
 /* crane.c */
 #define CRANESHAPE	    50
 void  resetCranes(void);
@@ -1697,6 +1705,7 @@ void showControlsScreen(int, int, int);
 void showUpgrades(int);
 void showSettingsScreen(int, int);
 void showWave(int, int, int);
+void showGhostLead(void);
 void showModeTitle(void);
 void showEffects(void);
 void showBossMessage(int, int);

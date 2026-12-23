@@ -413,6 +413,15 @@ static double babyNow(void)
     return babyEnergy();
 }
 
+/* what the player has more than the ghost, -99999 without any */
+
+static double ghostGap(void)
+{
+    int lead;
+
+    return(ghostLead(&lead) ? lead : -99999);
+}
+
 static double cranesNow(void)
 {
     return(craneCount());

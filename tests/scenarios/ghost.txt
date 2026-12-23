@@ -1,0 +1,20 @@
+# Le fantôme de la meilleure partie dans la ville du jour
+2 set tutorial 0
+2 set gamemode 2
+4 press 6
+6 set choices 0
+40 picture start
+100 press up
+140 release up
+140 picture both
+140 check ghost < 0
+141 set score 900
+142 check ghost > 0
+300 set energy 0
+420 press space
+425 press 9
+427 set choices 0
+# la nouvelle partie est meilleure : le fantôme est maintenant Googelon
+470 picture second
+471 check ghost = 0
+500 end
