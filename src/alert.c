@@ -101,7 +101,7 @@ void updateAlert(void)
     if (hardRoad && (heat < HARDSTARS * STARHEAT))
 	heat = HARDSTARS * STARHEAT;
 
-    if (underSiege())
+    if (underSiege() || storySiege())
 	heat = STARHEAT * MAXALERT;
     stars = heat / STARHEAT;
     if (stars > MAXALERT)

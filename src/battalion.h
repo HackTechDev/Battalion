@@ -897,7 +897,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, GAMESTORY, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1421,7 +1421,7 @@ int   watching(void);		/* replay.c */
 /* replay.c */
 enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
 	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,
-	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT, CALLFLY, CALLMISSILE };
+	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT, CALLFLY, CALLMISSILE, CALLPAGE };
 
 /* the attacks of two monsters together, see joint.c */
 void  resetJoint(void);
@@ -1908,6 +1908,33 @@ void  drawPlainTank(void);
 void  breakCombo(void);
 int   armouredTrain(void);
 void  sendTrain(void);
+
+/* the story, see story.c, and its screens, see pages.c */
+#define NUMCHAPTERS 10
+extern int storyStart, storyReached, storyEnds, pageLine;
+int   storyOn(void);
+int   startStory(void);
+void  planStory(void);
+int   storyChapter(void);
+int   storyWaits(void);
+int   storyChooses(void);
+void  storyLoss(void);
+int   storySiege(void);
+void  storyAnswer(int which);
+void  updateStory(void);
+char * chapterLine(void);
+char * storyResult(void);
+char * storyMenu(void);
+void  showStoryPage(void);
+float wrapText(float x, float y, const char * text, int length);
+int   pageWaits(void);
+void  takePage(int which);
+void  pageArrow(void);
+int   pageKey(int key);
+void  clickPage(float y);
+void  showPage(void);
+void  winMode(void);
+int   chiefBeaten(void);
 
 /* the general in person, see chief.c */
 void  forgetChief(int away);

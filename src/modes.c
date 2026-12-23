@@ -73,14 +73,14 @@ int isOwn(int which)
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR) || (which == GAMESTORY));
 }
 
 /* those where the last building does not end the city */
 
 int endsItself(void)
 {
-    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing() || racing() || (specialGame == GAMEHILL));
+    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing() || racing() || (specialGame == GAMEHILL) || storyOn());
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -188,6 +188,8 @@ char * modeResult(void)
 
     if (specialGame == GAMEBOSSES)
 	snprintf(line, sizeof(line), T(bossesdone), beaten, showTime(spent));
+    else if (specialGame == GAMESTORY)
+	return(storyResult());
     else if (specialGame == GAMETREK)
 	{
 	record = trekRecord();
@@ -254,6 +256,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
     else if ((gameMode == GAMEWAR) && (warBest() > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), warBest(), battlesInAll());
+    else if ((gameMode == GAMESTORY) && storyEnds)
+	snprintf(line, sizeof(line), "%s: %d/2", T(endsseen), (storyEnds & 1) + (storyEnds >> 1));
     else if ((gameMode == GAMETREK) && (trekBestScore() > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d, %d", T(newrecord), trekBest(), trekLegs(), trekBestScore());
     else if ((gameMode == GAMERACE) && (raceBest(startCity) > 0))
@@ -279,7 +283,7 @@ void modeLost(void)
 
 /* the end of a game which is won, without its score */
 
-static void winMode(void)
+void winMode(void)
 {
     victory = 1;
     mode = DEMOMODE;
@@ -453,6 +457,7 @@ void planModes(void)
     if (ownGame && !editing)
 	levelStartCount += 2 * storyLength();
     startScenario();
+    planStory();
     if ((!specialGame && !ownGame) || !withoutArmy())
 	return;
     while ((t = tanklist->next) != NULL)

@@ -32,6 +32,11 @@ void resetChief(void)
     came = beaten = sinceCall = 0;
 }
 
+int chiefBeaten(void)
+{
+    return(beaten);
+}
+
 /* he was beaten in the previous city: nobody commands in this one */
 
 int chiefAway(void)
@@ -59,7 +64,7 @@ void callChief(void)
 
 void updateChief(void)
 {
-    if (!generalHere() || absent || came || Googelon.monsterIsDead || (buildingsToDestroy <= 0) || (currentLevel < FIRSTCHIEF))
+    if (!generalHere() || storyOn() || absent || came || Googelon.monsterIsDead || (buildingsToDestroy <= 0) || (currentLevel < FIRSTCHIEF))
 	return;
     if ((alertLevel() >= CHIEFSTARS) && !inRespite())
 	callChief();

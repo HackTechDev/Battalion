@@ -124,6 +124,7 @@
     TEXT(hillmode, "rey del cerro", "roi de la colline", "king of the hill") \
     TEXT(trekmode, "expedici\363n", "exp\351dition", "expedition") \
     TEXT(warmode, "campa\361a del ej\351rcito", "campagne de l'arm\351e", "army campaign") \
+    TEXT(storymode, "historia", "histoire", "story") \
     TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(chronorule, "Arr\341salo todo, r\341pido!", "Rasez tout, vite !", "Raze it all, fast!") \
     TEXT(newrecord, "r\351cord", "record", "record") \
@@ -140,6 +141,78 @@
     TEXT(trekover, "Expedici\363n: %d/%d ciudades, %d", "Exp\351dition : %d/%d villes, %d", "Expedition: %d/%d cities, %d") \
     TEXT(warover, "Ciudades salvadas: %d/%d %s", "Villes sauv\351es : %d/%d %s", "Cities saved: %d/%d %s") \
     TEXT(warstudy, "Investigaci\363n", "Recherche", "Research") \
+    TEXT(storyname0, "El despertar", "Le r\351veil", "The awakening") \
+    TEXT(storyname1, "La caza", "La chasse", "The hunt") \
+    TEXT(storyname2, "La trampa", "Le pi\350ge", "The trap") \
+    TEXT(storyname3, "El coloso", "Le colosse", "The colossus") \
+    TEXT(storyname4, "El taller", "Le chantier", "The yard") \
+    TEXT(storyname5, "La carrera", "La course", "The race") \
+    TEXT(storyname6, "El laboratorio", "Le laboratoire", "The laboratory") \
+    TEXT(storyname7, "El general", "Le g\351n\351ral", "The general") \
+    TEXT(storyname8, "El asedio", "Le si\350ge", "The siege") \
+    TEXT(storyname9, "La isla", "L'\356le", "The island") \
+    TEXT(storyname10, "La venganza", "La vengeance", "The revenge") \
+    TEXT(storyfirst0, "Algo dorm\355a bajo la ciudad. Nuestras perforaciones lo han despertado.", "Quelque chose dormait sous la ville. Nos forages l'ont r\351veill\351.", "Something slept under the city. Our drilling has woken it up.") \
+    TEXT(storyfirst1, "Tanques al frente. Que nadie vuelva sin su cabeza.", "Les chars devant. Que personne ne revienne sans sa t\352te.", "Tanks in front. Nobody comes back without its head.") \
+    TEXT(storyfirst2, "Lo han atra\355do aqu\355 a prop\363sito. Es una trampa!", "Ils l'ont attir\351 ici expr\350s. C'est un pi\350ge !", "They have lured it here on purpose. It is a trap!") \
+    TEXT(storyfirst3, "Suelten nuestra m\341quina m\341s grande. Yo invito al caf\351.", "L\342chez notre plus grosse machine. J'offre le caf\351.", "Release our biggest machine. The coffee is on me.") \
+    TEXT(storyfirst4, "Construyen un robot con su propio esqueleto como modelo. Hay que pararlos.", "Ils construisent un robot sur le mod\350le de son squelette. Il faut les arr\352ter.", "They are building a robot copied from its skeleton. They must be stopped.") \
+    TEXT(storyfirst5, "En dos minutos llegan los bombarderos. Que se divierta mientras tanto.", "Dans deux minutes, les bombardiers arrivent. Qu'il s'amuse en attendant.", "In two minutes the bombers arrive. Let it have fun until then.") \
+    TEXT(storyfirst6, "Me han quitado el laboratorio. Me escondo; s\363lo me queda esta radio.", "Ils ont ferm\351 mon laboratoire. Je me cache ; il ne me reste que cette radio.", "They have closed my laboratory. I am hiding; this radio is all I have.") \
+    TEXT(storyfirst7, "Cincuenta m\341quinas perdidas! Voy yo. Preparen mi tanque y mi gorra.", "Cinquante machines perdues ! J'y vais moi-m\352me. Mon char, et ma casquette.", "Fifty machines lost! I am going myself. My tank, and my cap.") \
+    TEXT(storyfirst8, "He encontrado de d\363nde vienes: una isla, al este. Te esperan los tuyos.", "J'ai trouv\351 d'o\371 tu viens : une \356le, \340 l'est. Les tiens t'y attendent.", "I have found where you come from: an island in the east. Your kind is waiting there.") \
+    TEXT(storyfirst9, "Un \372ltimo guardi\341n cierra el puerto. Despu\351s, el mar.", "Un dernier gardien ferme le port. Apr\350s, c'est la mer.", "One last guardian closes the harbour. After that, the sea.") \
+    TEXT(storyfirst10, "No lo hagas... Hay gente ah\355 abajo. A\372n puedes marcharte.", "Ne fais pas \347a... Il y a des gens, l\340-dessous. Tu peux encore partir.", "Do not do this... There are people down there. You can still leave.") \
+    TEXT(storysecond0, "Un animal grande, doctora. Lo cazaremos antes de la cena.", "Un gros animal, docteur. Nous l'aurons avant le d\356ner.", "A big animal, doctor. We will have it before dinner.") \
+    TEXT(storysecond1, "Escucha las sirenas... Le hacen da\361o. Por eso las rompe.", "Il entend les sir\350nes... Elles lui font mal. C'est pour \347a qu'il les brise.", "It hears the sirens... They hurt it. That is why it breaks them.") \
+    TEXT(storysecond2, "Por fin una buena idea, doctora: la m\355a. Cierren el c\355rculo.", "Enfin une bonne id\351e, docteur : la mienne. Refermez le cercle.", "A good idea at last, doctor: mine. Close the circle.") \
+    TEXT(storysecond3, "Esa m\341quina... usa las se\361ales que grab\351. Me robaron mi trabajo.", "Cette machine... elle utilise mes enregistrements. Ils ont vol\351 mon travail.", "That machine... it uses my recordings. They have stolen my work.") \
+    TEXT(storysecond4, "De qu\351 lado est\341 usted, doctora?", "De quel c\364t\351 \352tes-vous, docteur ?", "Whose side are you on, doctor?") \
+    TEXT(storysecond5, "Dos minutos... Corre! Abre un camino entre las casas!", "Deux minutes... Cours ! Ouvre un passage entre les immeubles !", "Two minutes... Run! Open a way between the buildings!") \
+    TEXT(storysecond6, "Encuentren a la doctora. Y a su mascota.", "Trouvez-moi le docteur. Et son animal de compagnie.", "Find me the doctor. And that pet of hers.") \
+    TEXT(storysecond7, "Sin \351l, el ej\351rcito no sabr\341 qu\351 hacer. Es ahora o nunca.", "Sans lui, l'arm\351e ne saura plus quoi faire. C'est maintenant ou jamais.", "Without him, the army will not know what to do. It is now or never.") \
+    TEXT(storysecond8, "Todo lo que rueda, vuela o flota: aqu\355, ahora mismo!", "Tout ce qui roule, vole ou flotte : ici, tout de suite !", "Everything which rolls, flies or floats: here, right now!") \
+    TEXT(storysecond9, "Se va? No... Nadie se va sin mi permiso!", "Il s'en va ? Non... Personne ne part sans ma permission !", "It is leaving? No... Nobody leaves without my permission!") \
+    TEXT(storysecond10, "Defiendan la capital. Hasta el \372ltimo ladrillo.", "D\351fendez la capitale. Jusqu'\340 la derni\350re brique.", "Defend the capital. To the last brick.") \
+    TEXT(storyradio0, "No ataca: tiene hambre!", "Il n'attaque pas : il a faim !", "It is not attacking: it is hungry!") \
+    TEXT(storyradio1, "Mis tanques! Manden m\341s!", "Mes chars ! Envoyez-en d'autres !", "My tanks! Send some more!") \
+    TEXT(storyradio2, "Aguanta un poco m\341s...", "Tiens bon encore un peu...", "Hold on a little longer...") \
+    TEXT(storyradio3, "V\351ncelo, coloso!", "Ecrase-le, colosse !", "Crush it, colossus!") \
+    TEXT(storyradio4, "El taller est\341 fuera de la ciudad.", "Le chantier est \340 l'\351cart de la ville.", "The yard is away from the city.") \
+    TEXT(storyradio5, "El tiempo pasa, lagarto.", "Le temps passe, l\351zard.", "Time is running out, lizard.") \
+    TEXT(storyradio6, "Los atraes t\372, para que yo pase. Gracias.", "Tu les attires pour que je passe. Merci.", "You draw them away so that I can pass. Thank you.") \
+    TEXT(storyradio7, "Ya me ves? Yo tambi\351n te veo.", "Tu me vois ? Moi aussi, je te vois.", "Do you see me? I can see you too.") \
+    TEXT(storyradio8, "Sobrevive. El barco llega.", "Survis. Le bateau arrive.", "Survive. The boat is coming.") \
+    TEXT(storyradio9, "Ya se oyen las olas.", "On entend d\351j\340 les vagues.", "You can already hear the waves.") \
+    TEXT(storyradio10, "Ya no hay nadie en mi despacho. Ni despacho.", "Il n'y a plus personne dans mon bureau. Ni de bureau.", "There is nobody left in my office. Nor any office.") \
+    TEXT(storymira, "Mira, cient\355fica", "Mira, scientifique", "Mira, scientist") \
+    TEXT(storygeneral, "El general", "Le g\351n\351ral", "The general") \
+    TEXT(storychoice, "10. La elecci\363n", "10. Le choix", "10. The choice") \
+    TEXT(choicemira, "El barco est\341 en el puerto. Ven: te llevo a casa.", "Le bateau est au port. Viens : je te ram\350ne chez toi.", "The boat is in the harbour. Come: I am taking you home.") \
+    TEXT(choicegeneral, "Huye, monstruo! La capital se reir\341 de ti toda la noche!", "Fuis, monstre ! La capitale va rire de toi toute la nuit !", "Run away, monster! The capital will laugh at you all night!") \
+    TEXT(choicefollow, "Seguir a Mira hasta la isla", "Suivre Mira jusqu'\340 l'\356le", "Follow Mira to the island") \
+    TEXT(choicerevenge, "Arrasar la capital", "Raser la capitale", "Raze the capital") \
+    TEXT(goalraze, "Destruye %d edificios", "D\351truisez %d b\342timents", "Destroy %d buildings") \
+    TEXT(goalhunt, "Destruye %d veh\355culos", "D\351truisez %d v\351hicules", "Destroy %d vehicles") \
+    TEXT(goalsurvive, "Sobrevive %d segundos", "Survivez %d secondes", "Survive for %d seconds") \
+    TEXT(goalboss, "Vence al coloso del ej\351rcito", "Battez le colosse de l'arm\351e", "Beat the colossus of the army") \
+    TEXT(goalyard, "Destruye el taller del robot", "Rasez le chantier du robot", "Raze the yard of the robot") \
+    TEXT(goalchief, "Destruye el tanque del general", "D\351truisez le char du g\351n\351ral", "Destroy the tank of the general") \
+    TEXT(shortraze, "Edificios", "B\342timents", "Buildings") \
+    TEXT(shorthunt, "Veh\355culos", "V\351hicules", "Vehicles") \
+    TEXT(shortsurvive, "Segundos", "Secondes", "Seconds") \
+    TEXT(chapterdone, "Cap\355tulo terminado", "Chapitre termin\351", "Chapter completed") \
+    TEXT(chaptertime, "Demasiado tarde!", "Trop tard !", "Too late!") \
+    TEXT(theend, "Fin", "Fin", "The end") \
+    TEXT(endname0, "la isla", "l'\356le", "the island") \
+    TEXT(endname1, "las cenizas", "les cendres", "the ashes") \
+    TEXT(endmira0, "Se sumergi\363 sin mirar atr\341s. A veces, de noche, algo canta en alta mar.", "Il a plong\351 sans se retourner. Parfois, la nuit, quelque chose chante au large.", "It dived without looking back. Sometimes, at night, something sings out at sea.") \
+    TEXT(endmira1, "La ciudad ha ca\355do, y \351l se ha quedado solo entre las ruinas. No era eso lo que buscaba.", "La ville est tomb\351e, et il est rest\351 seul dans les ruines. Ce n'est pas ce qu'il cherchait.", "The city has fallen, and it is alone in the ruins. That was not what it was looking for.") \
+    TEXT(endgeneral0, "Informe: el enemigo se ha retirado. Victoria total. Y devu\351lvanme la gorra.", "Rapport : l'ennemi s'est retir\351. Victoire totale. Et rendez-moi ma casquette.", "Report: the enemy has withdrawn. Total victory. And give me back my cap.") \
+    TEXT(endgeneral1, "Se acab\363. D\355ganle a la doctora... que ten\355a raz\363n.", "C'est fini. Dites au docteur... qu'elle avait raison.", "It is over. Tell the doctor... that she was right.") \
+    TEXT(storylost, "Historia: derrotado en el cap\355tulo %d", "Histoire : vaincu au chapitre %d", "Story: beaten in chapter %d") \
+    TEXT(endsseen, "Finales", "Fins", "Endings") \
+    TEXT(pagehelp, "Entrar: seguir   Esc: salir", "Entr\351e : continuer   Echap : quitter", "Enter: go on   Esc: leave") \
     TEXT(study_money, "M\341s presupuesto", "Budget augment\351", "Greater budget") \
     TEXT(study_shells, "Obuses m\341s fuertes", "Obus plus puissants", "Stronger shells") \
     TEXT(study_armor, "Blindaje", "Blindage", "Armour") \

@@ -270,6 +270,8 @@ static void clickScreen(int px, int py)
 	    settingsChange((x > 1.2) || (x < 0.8) ? 1 : -1);
 	    }
 	}
+    else if (pageWaits())
+	clickPage(y);
     else if ((mode == PLAYMODE) && newsOnAir)
 	stopNews();
     else if ((mode == PLAYMODE) && offering)

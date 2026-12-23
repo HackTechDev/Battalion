@@ -66,7 +66,7 @@ struct event { int step, call, a; float x, z; };
 
 /* what changes a game among the settings: the other ones stay as they are */
 static int * const choices[] = {&lod, &difficulty, &gameMode, &tutorial, &players, &failedCity,
-    &defeats, &monsterColor, &modifiers, &ownSlot, &challenge, &challengesDone, &startCity, &reachedCity, &achievements,
+    &defeats, &monsterColor, &modifiers, &ownSlot, &challenge, &challengesDone, &startCity, &reachedCity, &achievements, &storyStart, &storyReached,
     &builds[0], &builds[1], &builds[2], &builds[3], &builds[4], &builds[5], &builds[6], &builds[7], &builds[8], &builds[9], &builds[10], &builds[11], &builds[12], &builds[13]};
 #define NUMCHOICES ((int) (sizeof(choices) / sizeof(choices[0])))
 
@@ -272,7 +272,7 @@ static void recordStep(void)
 
 static const struct { int min, max; } ranges[NUMCHOICES] = {
     {-1, 2}, {0, MAXDIFFICULTY}, {0, NUMGAMEMODES - 1}, {0, 1}, {0, NUMDUOS - 1}, {-1, 99},
-    {0, 1000000}, {0, NUMCOLORS - 1}, {0, INT_MAX}, {0, 0}, {0, NUMCHALLENGES - 1}, {0, INT_MAX}, {0, 99}, {0, 99}, {INT_MIN, INT_MAX},
+    {0, 1000000}, {0, NUMCOLORS - 1}, {0, INT_MAX}, {0, 0}, {0, NUMCHALLENGES - 1}, {0, INT_MAX}, {0, 99}, {0, 99}, {INT_MIN, INT_MAX}, {0, NUMCHAPTERS - 1}, {0, NUMCHAPTERS - 1},
     {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD},
     {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}};
 
@@ -354,6 +354,7 @@ static int goodEvent(struct event * e, int before)
 	case CALLFLY:
 	case CALLMISSILE:
 	case CALLPAUSE:
+	case CALLPAGE:
 	case CALLHAND:	    max = 1;
 			    break;
 	case CALLDETAIL:    max = 2;
@@ -368,7 +369,7 @@ static int goodEvent(struct event * e, int before)
 	case CALLCONTINUE:  return(0);
 	default:	    max = INT_MAX;
 	}
-    return((e->step >= before) && (e->step <= MAXFILM) && (e->call >= 0) && (e->call <= CALLMISSILE) &&
+    return((e->step >= before) && (e->step <= MAXFILM) && (e->call >= 0) && (e->call <= CALLPAGE) &&
 	   ((max == INT_MAX) || ((e->a >= ((e->call == CALLDETAIL) ? -1 : 0)) && (e->a <= max))) &&
 	   isfinite(e->x) && isfinite(e->z));
 }
@@ -477,6 +478,8 @@ static void replayCall(struct event * e)
 	case CALLFLY:	    flyKey(e->a);
 			    break;
 	case CALLMISSILE:   missileKey(e->a);
+			    break;
+	case CALLPAGE:	    takePage(e->a);
 			    break;
 	case CALLJOINT:	    startSecondSpecial();
 			    break;

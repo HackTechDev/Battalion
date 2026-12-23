@@ -252,6 +252,14 @@ Deux monstres dans la même ville, contre l'ordinateur ou contre un ami (`T` dan
 
 Deux monstres et une butte, contre l'ordinateur ou contre un ami (`T` dans le menu). Restez **seul au sommet** pour marquer : le premier à 40 secondes gagne, ou celui qui en a le plus au bout de trois minutes. Le drapeau et le cercle prennent la couleur du roi, jaune ou bleue ; ils passent au rouge quand les deux monstres sont en haut, et personne ne marque alors. Tous les monstres peuvent gravir la butte. Un monstre à terre revient quelques secondes plus tard, en bas, avec la moitié de son énergie. Celui qui se cache sous la terre ne tient pas le sommet.
 
+### Histoire
+
+Dix chapitres, racontés par **Mira**, la scientifique qui comprend le monstre, et par **le général** qui le chasse. Chacun a sa ville et son objectif : détruire des bâtiments ou des véhicules, survivre, battre un boss, raser le chantier du robot, vaincre le général... Une page présente le chapitre (`Entrée` pour commencer), et l'avancement s'affiche en jaune pendant la partie.
+
+- Après chaque chapitre, votre monstre reprend de l'énergie et gagne une amélioration.
+- Si vous perdez, recommencez au chapitre atteint : `V` dans le menu choisit un chapitre déjà connu.
+- Le dernier chapitre vous laisse **choisir** : suivre Mira, ou se venger. Chaque choix a sa fin, et le menu compte celles que vous avez vues.
+
 ### Expédition
 
 Sept villes **tirées au sort**, chacune avec son boss, et une seule vie : pas de sauvegarde, pas de coup de main. Aucune partie ne ressemble à la précédente. Après chaque ville, la carte propose deux routes, et dit ce que chacune donne :

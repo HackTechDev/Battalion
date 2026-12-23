@@ -479,7 +479,7 @@ void setPlayConditions()
     forgetEgg();
     countGame();
     warGame = 0;
-    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : trekking() ? startTrek() : (gameMode == GAMEWAR) ? startWar() : (specialGame == GAMEBOSSES) ? 0 : startCity;
+    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : trekking() ? startTrek() : storyOn() ? startStory() : (gameMode == GAMEWAR) ? startWar() : (specialGame == GAMEBOSSES) ? 0 : startCity;
     forgetFusion();
     startDuo();
     startMods();

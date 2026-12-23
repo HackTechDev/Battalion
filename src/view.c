@@ -1233,6 +1233,8 @@ textLineWidth = 1.01;
 	    showSettingsScreen(settingsLine, lod);
 	else if (showControls)
 	    showControlsScreen(controlsLine, controlsWaiting, lod);
+	else if (pageWaits())
+	    showPage();
 	else if ((mode == PLAYMODE) && newsOnAir)
 	    showNews();
 	else if ((mode == PLAYMODE) && offering)

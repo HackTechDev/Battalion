@@ -248,6 +248,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **King of the hill (`summit.c`)**: one of `modes.c`; the mound is only drawn, its height is added by `groundHeight()` (`hills.c`), for all the monsters. `comesBack()` tells the modes where a dead monster comes back.
 
+**Story (`story.c`, `pages.c`)**: one of `modes.c`, with the general, the traps and the robot of a campaign (`storyOn()`). A chapter is a line of `chapters[]` and its four texts (`storyname`, `storyfirst`, `storysecond`, `storyradio`), in the same order. A screen which stops the game goes through `pages.c`: `pageWaits()` holds it, and only `takePage()` (recorded) leaves it.
+
 **Expedition (`trek.c`)**: one of `modes.c`; `trekGoesOn()` draws the two roads with `rand()`, `roadCity()` and `takeRoad()` (`campaign.c`) use them instead of the ones of the campaign.
 
 **Army campaign (`war.c`)**: `warGame` is set with `defendGame`, whose code it uses; `warGoesOn()` loads the next city. Its researches are chosen on the screen of the improvements: `chooseUpgrade()` writes in `research[]` instead of `upgrades[]`.

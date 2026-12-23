@@ -34,6 +34,8 @@ void demoKeys(int key)
 			    {
 			    if (gameMode == GAMECHALLENGE)
 				challenge = (challenge + 1) % NUMCHALLENGES;
+			    else if (gameMode == GAMESTORY)
+				storyStart = (storyStart + 1) % (storyReached + 1);
 			    else
 				startCity = (startCity + 1) % (reachedCity + 1);
 			    saveSettings();
@@ -371,6 +373,12 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if (pageWaits())
+	{
+	pageArrow();
+	return;
+	}
+
     if ((mode == PLAYMODE) && newsOnAir)
 	return;
 
@@ -507,6 +515,9 @@ void processNormalKey(unsigned char key, int x, int y)
 	}
 
     if (pauseKey(key))
+	return;
+
+    if (pageWaits() && !paused && pageKey(key))
 	return;
 
     if ((mode == PLAYMODE) && newsOnAir && (key != 27))

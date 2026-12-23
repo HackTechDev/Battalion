@@ -33,7 +33,7 @@ static int steps, losses, lastRemark, seenBoss, warned, mourned;
 
 int generalHere(void)
 {
-    return((mode == PLAYMODE) && !specialGame && !challengeGame && !defendGame && !arenaGame && !ownGame && !editing);
+    return((mode == PLAYMODE) && (!specialGame || storyOn()) && !challengeGame && !defendGame && !arenaGame && !ownGame && !editing);
 }
 
 /* the armour comes first, as it is the easiest to understand */

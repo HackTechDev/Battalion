@@ -61,6 +61,7 @@ void noteLoss(int type)
 	{
 	losses[type] += 1;
 	generalLoses();
+	storyLoss();
 	}
 }
 

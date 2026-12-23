@@ -33,7 +33,7 @@ void startCampaign(int hard)
 
 int onHold(void)
 {
-    return((mode == PLAYMODE) && (offering || newsOnAir || choosingRoad || (choicesLeft > 0)));
+    return((mode == PLAYMODE) && (offering || pageWaits() || newsOnAir || choosingRoad || (choicesLeft > 0)));
 }
 
 /* the last city has only two ways to be reached: one of them is guarded */

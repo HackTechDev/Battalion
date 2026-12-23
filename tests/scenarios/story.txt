@@ -1,0 +1,72 @@
+# Histoire : les pages, des objectifs, le choix du dernier chapitre et les deux fins
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 18
+5 picture menu
+6 press 6
+8 check special = 18
+8 check page = 1
+9 picture page
+10 press enter
+11 check page = 0
+20 picture play
+30 raze
+110 check page = 1
+111 check chapter = 1
+112 check storyreached = 1
+113 press enter
+115 check choices > 0
+116 set choices 0
+118 check page = 0
+120 set energy 0
+# le général
+300 press space
+301 set storyreached 9
+302 set storystart 7
+303 press 6
+305 press enter
+306 set choices 0
+310 check chapter = 7
+430 check kinds > 255
+432 set energy 100
+434 strikekind 8 20
+520 check page = 1
+522 check chapter = 8
+523 press enter
+524 set choices 0
+526 set energy 0
+# suivre Mira
+700 press space
+701 set storystart 9
+702 press 6
+704 picture choice
+705 press 1
+706 check chapter = 9
+706 check page = 1
+707 press enter
+708 set choices 0
+800 set energy 100
+840 set energy 100
+842 killboss
+910 check page = 1
+912 picture end1
+913 press enter
+916 check victory > 0
+917 check storyends = 1
+925 picture over
+# se venger
+950 press space
+952 press 6
+954 press 2
+956 check chapter = 10
+957 press enter
+958 set choices 0
+960 raze
+1040 check page = 1
+1042 picture end2
+1043 press enter
+1045 check storyends = 3
+1050 press space
+1052 picture menu2
+1060 end

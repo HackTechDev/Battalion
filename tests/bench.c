@@ -837,6 +837,8 @@ static double kindsNow(void)	/* bits of the special vehicles */
 	    bits |= 1 << t->kind;
     return(bits);
 }
+static double pageNow(void) { return(pageWaits()); }
+static double chapterNow(void) { return(storyChapter()); }
 static double awayNow(void) { return(chiefAway()); }
 static double lightNow(void) { return(inTheLight()); }
 /* what is left to the last ordinary vehicle */

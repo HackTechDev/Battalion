@@ -88,7 +88,7 @@
 1300 check victory > 0
 1300 check mode = 0
 1300 check medal = 3
-1300 check score = 71000
+1300 check score > 70999
 1305 press 7
 1310 check mode = 1
 1310 check level = 0

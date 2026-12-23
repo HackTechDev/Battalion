@@ -1122,6 +1122,12 @@ void showEffects(void)
 	glColor3fv(colorwhite);
 	}
 
+    if ((chapterLine() != NULL) && !onHold())
+	{
+	glColor3fv(coloryellow);
+	drawTextAt(-4.8, bigText ? 3.2 : 3.1, chapterLine());
+	glColor3fv(colorwhite);
+	}
     if ((missionText() != NULL) && !onHold())
 	{
 	glColor3fv(coloryellow);
@@ -1935,6 +1941,8 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(owncity), T(edit));
     else if (gameMode == GAMECHALLENGE)
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
+    else if (gameMode == GAMESTORY)
+	snprintf(textline, sizeof(textline), "v-%s", storyMenu());
     else if ((gameMode == GAMEBOSSES) || (gameMode == GAMETREK) || (gameMode == GAMEWAR))
 	textline[0] = '\0';
     else
