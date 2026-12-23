@@ -367,7 +367,7 @@ void applyMouse(void)
 
 #define PADTHRESHOLD 400    /* of the stick, from 0 to 1000 */
 
-enum pad { PADA, PADB, PADX, PADY, PADL, PADR, PADBACK, PADSTART, PADSTICK, PADCRY, PADDODGE };
+enum pad { PADA, PADB, PADX, PADY, PADL, PADR, PADBACK, PADSTART, PADSTICK, PADCRY, PADDODGE, PADMISSILE };
 
 static int padButtons, padStick;
 static int padUsed;	    /* a badly adjusted stick alone does nothing */
@@ -488,7 +488,10 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	    keycontrol = (keycontrol & ~(before & ~bits)) | (bits & ~before);
 	    if (pressed & (1 << PADA))
 		clashPush(0);
-	    if (pressed & (1 << PADX))
+	    /* in the air there is nothing to grab */
+	    if ((pressed & (1 << PADX)) && (Googelon.monster == MEKAGON) && (Googelon.dig > 0))
+		missileKey(0);
+	    else if (pressed & (1 << PADX))
 		grabOrThrow();
 	    if (pressed & (1 << PADY))
 		startPower();
@@ -509,6 +512,8 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	    startStrike(twoHumans());
 	if ((pressed & (1 << PADDODGE)) && !defendGame)
 	    startDodge(twoHumans(), turningNow(stick));
+	if ((pressed & (1 << PADMISSILE)) && !defendGame)
+	    missileKey(twoHumans());
 	if (pressed & (1 << PADSTART))
 	    paused = 1;
 	}

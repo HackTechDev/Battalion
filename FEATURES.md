@@ -44,6 +44,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Coups qui s'enchaînent** : trois touches dans le bon ordre donnent un coup propre à chaque monstre (164).
 - **Charge en descente** : une colline descendue droit devant soi donne de l'élan, qui renverse ce qui se trouve en bas (159).
 - **Avalanches et éboulements** : un coup sur une colline fait rouler ses rochers, ou sa neige, sur ce qui se trouve en bas (161).
+- **Salve de missiles** : Mekagon lance quatre missiles avec sa propre touche, `Y`, séparément de son rayon.
 
 ## Modes de jeu
 

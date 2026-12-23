@@ -1006,8 +1006,10 @@ void doUpdate()
 				break;
 				
 	    case MEKAGON:	updateBeam(&Googelon, targets, 0, 0, tanklist, allTreesOnPlanePtrs, numTreesOnPlane, &Googelon);
-				updateMissiles(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate, mainCounter, &Googelon);
-				Googelon.energyRemaining -= 0.18;
+				/* the player has a key for them, see salvo.c */
+				if ((mode != PLAYMODE) || defendGame)
+				    updateMissiles(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate, mainCounter, &Googelon);
+				Googelon.energyRemaining -= ((mode != PLAYMODE) || defendGame) ? 0.18 : 0.12;
 				break;
 				
 	    case TECHS:		updateGun(0, 0, Googelon.headHorzRotate, Googelon.headVertRotate, mainCounter, &Googelon);

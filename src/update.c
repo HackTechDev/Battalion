@@ -297,17 +297,21 @@ void updateGun(float xhead, float zhead, int horz, int vert, int counter, struct
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
-/* mekagon is launching a missile, from each hand in turn        */
+/* the computer's mekagon launches a missile, from each hand in turn; the players have a key, see salvo.c */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void updateMissiles(float x, float z, int horz, int vert, int counter, struct monsterInfo *m)
     {
-    float xdir, zdir, side;
+    if ((counter % 8) == 0)
+	launchMissile(x, z, horz, vert, (counter % 16) ? 0.3 : -0.3, m);
+    }
 
-    if (counter % 8)
-	return;
+/* side: of the hand which launches it */
 
-    side = (counter % 16) ? 0.3 : -0.3;
+void launchMissile(float x, float z, int horz, int vert, float side, struct monsterInfo * m)
+    {
+    float xdir, zdir;
+
     xdir = sin(horz * BIG_DEG_TO_RAD);
     zdir = cos(horz * BIG_DEG_TO_RAD);
 

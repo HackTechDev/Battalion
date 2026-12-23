@@ -404,7 +404,7 @@ int duoHelp(void)
 int duoKey(int key, int down)
 {
     static const struct { int key, original; } first[] = {
-	{13, 'x'}, {'i', 'a'}, {'k', 'z'}, {'l', 'f'}, {'j', 'g'}, {'o', 'c'}, {'u', 'v'}, {'y', 'e'}, {',', 'h'}, {';', 't'}, {0, 0}};
+	{13, 'x'}, {'i', 'a'}, {'k', 'z'}, {'l', 'f'}, {'j', 'g'}, {'o', 'c'}, {'u', 'v'}, {'y', 'e'}, {',', 'h'}, {';', 't'}, {':', 'y'}, {'.', 'y'}, {0, 0}};
     static const struct { int key, bit; } other[] = {
 	{'t', KEY_FORW}, {'g', KEY_BACK}, {'f', KEY_LEFT}, {'h', KEY_RIGHT},
 	{'e', KEY_UP}, {'d', KEY_DOWN}, {'x', KEY_FIRE}, {0, 0}};
@@ -443,6 +443,12 @@ int duoKey(int key, int down)
 	{
 	if (down && !paused)
 	    flyKey(1);
+	return(1);
+	}
+    if (key == 'z')
+	{
+	if (down && !paused)
+	    missileKey(1);
 	return(1);
 	}
     if (key == 'b')

@@ -1,0 +1,30 @@
+# Mekagon : une touche lance une salve de quatre missiles
+1 window 800 600
+2 set tutorial 0
+3 press 0
+4 set arrival 100000
+5 set energy 100
+10 press x
+40 check salvo = 0
+41 release x
+60 set energy 100
+61 press y
+62 check salvo > 1
+62 check energy < 100
+70 picture salvo
+76 check salvo = 0
+# pas avant d'avoir rechargé
+77 press y
+78 check salvo = 0
+100 press y
+101 check salvo > 1
+150 press t
+190 press y
+200 picture flying
+220 press t
+260 leave
+# un autre monstre n'en a pas
+300 press 3
+310 press y
+312 check salvo = 0
+314 end

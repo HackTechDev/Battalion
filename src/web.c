@@ -197,7 +197,7 @@ static void readPad(void)
     /* the fingers, see tools/web.html */
     static int touched;
     /* the buttons of the browser, in the order of enum pad (input.c) */
-    static const int order[] = {0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 7};
+    static const int order[] = {0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 7, 6};
     static int plugged;
     EmscriptenGamepadEvent pad;
     int i, j, x, y, buttons = 0;

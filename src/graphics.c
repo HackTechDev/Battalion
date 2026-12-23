@@ -4820,6 +4820,17 @@ void drawProjectiles(struct projectile * allProjs, int counter,
 				
 		case PROJTECHS: glPushMatrix();		/* techs shell */
 				    glTranslatef(x,  y,  z);
+				    if ((temp->mine != NULL) && (temp->mine->monster == MEKAGON))
+					{
+					drawRocket(temp->xv, temp->yv, temp->zv, (int) (fabs(temp->x + temp->z) * 10));
+					glPopMatrix();
+					if (detail > 0)
+					    {
+					    glColor4fv(colorblack);
+					    drawShadow (x, z, 0.05, 0.05);
+					    }
+					break;
+					}
 				    glRotatef(floatRatio, 1, 0, 0);
 				    glRotatef(floatRatio, 0, 1, 0);
 				    if ((temp->mine != NULL) && (temp->mine->monster == VERMIS))

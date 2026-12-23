@@ -311,6 +311,7 @@ void loadLevel(int level)
     resetHills();
     resetGrip();
     resetParry();
+    resetSalvos();
     resetMutation();
     resetKongar();
     resetMorphax();

@@ -165,6 +165,7 @@
 {"arms", NULL, NULL, armsNow},
 {"bolts", NULL, NULL, boltsNow},
 {"flying", NULL, NULL, flyingNow},
+{"salvo", NULL, NULL, salvoNow},
 {"swimming", NULL, NULL, swimmingNow},
 {"wheels", NULL, NULL, wheelsNow},
 {"storm", NULL, NULL, stormNow},

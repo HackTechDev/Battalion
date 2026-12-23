@@ -455,6 +455,7 @@
     TEXT(jointattack, "Ataque conjunto!", "Attaque combin\351e !", "Joint attack!") \
     TEXT(clubtaken, "Un poste en la mano! Golpea", "Un pyl\364ne en main : frappez", "A pylon in its hands: strike") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
+    TEXT(nomissiles, "Solo Mekagon tiene misiles", "Seul Mekagon a des missiles", "Only Mekagon has missiles") \
     TEXT(nojets, "Ni reactores ni Glove", "Ni r\351acteurs ni Glove", "Neither jets nor Glove") \
     TEXT(toostrong, "A\372n es demasiado fuerte", "Il est encore trop fort", "It is still too strong") \
     TEXT(escaped, "Se ha soltado", "Il s'est d\351gag\351", "It has broken free") \
@@ -729,6 +730,7 @@
     TEXT(action_eat, "Devorar", "D\351vorer", "Eat") \
     TEXT(action_dodge, "Esquivar", "Esquiver", "Dodge") \
     TEXT(action_fly, "Volar, Glove", "Voler, Glove", "Fly, Glove") \
+    TEXT(action_missile, "Misiles", "Missiles", "Missiles") \
 
 enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 

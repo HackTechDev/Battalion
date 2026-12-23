@@ -205,9 +205,10 @@ void updateTargets()
 				    
 		case MEKAGON:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
 					    numTreesEverywhere, &thaMonster);
-				    updateMissiles(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
-					    thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
-				    thaMonster.energyRemaining -= 0.18;
+				    if (!thaMonster.human || !twoHumans())
+					updateMissiles(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
+						thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
+				    thaMonster.energyRemaining -= (thaMonster.human && twoHumans()) ? 0.12 : 0.18;
 				    break;
 				    
 		case TECHS:	    updateGun(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
@@ -433,9 +434,10 @@ void updateTargets()
 				    
 		case MEKAGON:	    updateBeam(&Googelon, targets, temptarget->x, temptarget->z, tanklist, allTreesEverywherePtrs,
 					    numTreesEverywhere, &thaMonster);
-				    updateMissiles(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
-					    thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
-				    thaMonster.energyRemaining -= 0.18;
+				    if (!thaMonster.human || !twoHumans())
+					updateMissiles(temptarget->x, temptarget->z, thaMonster.headHorzRotate,
+						thaMonster.headVertRotate, mainCounter, &(temptarget->monster));
+				    thaMonster.energyRemaining -= (thaMonster.human && twoHumans()) ? 0.12 : 0.18;
 				    break;
 				    
 		case TECHS:	    updateGun(temptarget->x, temptarget->z, thaMonster.headHorzRotate,

@@ -824,7 +824,7 @@ enum action
 	ACTFIRE, ACTSPECIAL, ACTSECOND, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
-	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR, ACTEAT, ACTDODGE, ACTFLY,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR, ACTEAT, ACTDODGE, ACTFLY, ACTMISSILE,
 	NUMACTIONS
 	};
 
@@ -1299,7 +1299,7 @@ int   watching(void);		/* replay.c */
 /* replay.c */
 enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
 	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,
-	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT, CALLFLY };
+	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT, CALLFLY, CALLMISSILE };
 
 /* the attacks of two monsters together, see joint.c */
 void  resetJoint(void);
@@ -1560,6 +1560,13 @@ void  drawSandbags(void);
 /* those whose fall does something, see monuments.c */
 void  placeMonument(int city);
 int   isMonument(struct tree * t);
+void  resetSalvos(void);	    /* salvo.c */
+void  missileKey(int who);
+void  updateSalvos(void);
+int   salvoLeft(void);
+int   missileRest(void);
+void  drawRocket(float xv, float yv, float zv, int counter);
+void  launchMissile(float x, float z, int horz, int vert, float side, struct monsterInfo * m);	/* update.c */
 int   cityRemembers(int city);	    /* crane.c */
 void  rebuildCity(int city);
 void  monumentFalls(struct tree * t);

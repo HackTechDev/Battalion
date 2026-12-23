@@ -596,6 +596,7 @@ static double boltsNow(void)
     return(boltsOut());
 }
 
+static double salvoNow(void) { return(salvoLeft()); }
 static double flyingNow(void)
 {
     return(isFlying(&Googelon));

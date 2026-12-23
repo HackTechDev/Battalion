@@ -106,7 +106,8 @@ static struct
 	{"key_roar",	  'r', 'r'},
 	{"key_eat",	  'b', 'b'},
 	{"key_dodge",	  'h', 'h'},
-	{"key_fly",	  't', 't'}};
+	{"key_fly",	  't', 't'},
+	{"key_missile",	  'y', 'y'}};
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create the missing directories of a path, one level at a time    */

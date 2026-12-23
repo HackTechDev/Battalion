@@ -247,6 +247,7 @@ Dans le menu, `T` choisit entre **1 joueur**, **équipe**, **duel** et **allié*
 | Viser plus haut, plus bas | `I` `K` | `E` `D` |
 | Esquiver | `,` | `V` |
 | Voler (Mekagon) | `;` | `A` |
+| Missiles (Mekagon) | `:` ou `.` | `Z` |
 | Attraper et lancer | `J` | |
 | Attaque spéciale | `O` | `B` |
 | Seconde attaque spéciale | `U` | |
@@ -274,6 +275,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `E` | Escalader la tour la plus proche, ou en descendre |
 | `R` | Crier : immobilise les véhicules proches et fait fuir la ville |
 | `T` | Voler, avec Mekagon ; encore `T` pour se poser. Mettre ou enlever le Glove, avec Kongar |
+| `Y` | Lancer une salve de missiles, avec Mekagon |
 | `H` | Esquiver : un bond de côté, pour éviter un obus |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
 
@@ -325,7 +327,7 @@ Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu
 | Manche gauche | Avancer, reculer, tourner | Choisir le monstre |
 | 1 (`A`) | Attaquer | Valider |
 | 2 (`B`) | Coup de queue | Retour |
-| 3 (`X`) | Attraper et lancer | Ville ou défi |
+| 3 (`X`) | Attraper et lancer ; avec Mekagon en vol, lancer les missiles | Ville ou défi |
 | 4 (`Y`) | Attaque spéciale | Mode |
 | 5, 6 (gâchettes hautes) | Viser plus haut, plus bas | |
 | 7 | Seconde attaque spéciale | |
@@ -333,6 +335,7 @@ Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu
 | 9 (appui sur le manche) | Escalader, ou dévorer ce qui est attrapé ; avec Mekagon, voler s'il n'y a pas de tour | |
 | 10 (appui sur l'autre manche) | Crier | |
 | 11 (gâchette basse droite dans le navigateur) | Esquiver | |
+| 12 (gâchette basse gauche dans le navigateur) | Lancer les missiles, avec Mekagon | |
 
 À deux joueurs, la manette dirige le second monstre.
 
@@ -521,7 +524,7 @@ Vole et tire le même type de rayon que Googelon. Rapide, elle survole les maiso
 
 ### Mekagon (`0`)
 
-Robot géant qui attaque avec deux armes à la fois : un rayon multicolore tiré des yeux et des missiles lancés par les mains, qui portent plus loin que le rayon. C'est le monstre le mieux armé, et l'un des plus solides, mais il est lent et son attaque est la plus coûteuse.
+Robot géant qui a deux armes, à utiliser ensemble ou séparément : `X` tire un rayon multicolore de ses yeux, et `Y` lance une **salve de quatre missiles**, une main après l'autre, qui portent plus loin que le rayon. Une salve coûte 1,5 d'énergie, et il faut un peu plus d'une seconde pour recharger. C'est le monstre le mieux armé, et l'un des plus solides, mais il est lent et ses attaques sont coûteuses.
 
 `T` allume ses **réacteurs** : il s'élève au-dessus des immeubles, des chars et des lacs, va jusqu'à 40 % plus vite, et peut rester sur place, en tirant comme au sol. Encore `T`, et il se pose en abîmant ce qui se trouve à un pas. Voler coûte 2,5 d'énergie par seconde : sous 5 d'énergie, les réacteurs s'éteignent. L'armée envoie alors davantage d'hélicoptères et d'avions. En vol, il ne peut ni escalader, ni saisir, ni donner de coup de queue.
 

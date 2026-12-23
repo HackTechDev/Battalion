@@ -1096,6 +1096,7 @@ void stepGame(void)
 	             updateClash();
 	             updateDodge();
 	             updateParry();
+	             updateSalvos();
 	             holdCocoon(&Googelon);
 	             doUpdate();
 	             updatePowers();

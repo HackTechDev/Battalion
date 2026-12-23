@@ -723,6 +723,9 @@ void playNoPauseKeys(int key)
     case 't':	flyKey(0);
 			    break;
 
+    case 'y':	missileKey(0);
+			    break;
+
     case 'c':	startPower();
 			    break;
 

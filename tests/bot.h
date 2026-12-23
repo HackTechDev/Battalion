@@ -196,6 +196,8 @@ static void playBot(void)
     if ((Googelon.monster == VERMIS) && Googelon.monsterGo)
 	Googelon.beamOn = 0;
 
+    if ((Googelon.monster == MEKAGON) && Googelon.beamOn && (missileRest() == 0))
+	missileKey(0);
     if ((r < 1.3) && (left < 450) && (Googelon.monster != VAPOUR))
 	startStrike(0);
     if ((r < 3) && !botRests)
