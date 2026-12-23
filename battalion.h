@@ -1039,6 +1039,7 @@ void  showMapName(float x, float y, char * name);
 /* turrets and shields, see defense.c */
 #define TURRETSHAPE	    40
 #define GENERATORSHAPE	    41
+#define RADARSHAPE	    49	/* see missile.c */
 /* those of landmarks.c */
 #define HUTSHAPE	42
 #define TEMPLESHAPE	43
@@ -1079,6 +1080,16 @@ int   climbing(void);
 int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
+
+/* the last weapon of the army, see missile.c */
+void  resetMissile(void);
+int   missileTime(void);
+int   radarPlace(float * x, float * z);
+void  prepareMissile(void);
+void  radarFalls(struct tree * t);
+void  updateMissile(void);
+void  drawRadar(int counter);
+void  drawMissile(float still);
 
 /* the egg and the little monster, see egg.c */
 void  forgetEgg(void);

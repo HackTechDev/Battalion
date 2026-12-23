@@ -1017,6 +1017,14 @@ void showEffects(void)
 	glColor3fv(colorwhite);
 	}
 
+    if (missileTime() > 0)
+	{
+	snprintf(line, sizeof(line), T(missilein), missileTime());
+	glColor3f(1, (missileTime() < 10) && (missileTime() % 2) ? 1 : 0.2, 0.1);
+	drawTextAt(strlen(line) * CHARWIDTH * -0.5, 2.3, line);
+	glColor3fv(colorwhite);
+	}
+
     if (breathLeft() > 0)
 	{
 	snprintf(line, sizeof(line), "%s %d%%", T(air), breathLeft());

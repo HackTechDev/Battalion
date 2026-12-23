@@ -1,0 +1,20 @@
+# Un missile tombe si on ne détruit pas son radar
+2 set tutorial 0
+3 press 6
+4 press 2
+70 missile
+71 check missile > 20
+72 bring 49 0 -2.5
+73 picture radar
+74 hit 49 3
+80 check missile = 0
+80 check score > 499
+100 missile
+101 check missile > 20
+700 picture falling
+722 set energy 100
+724 picture near
+726 check missile = 0
+728 check energy < 50
+732 picture flash
+790 end

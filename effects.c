@@ -6,6 +6,7 @@
 
 #include "battalion.h"
 
+extern int mainCounter;
 extern int mode;
 extern struct tank * tanklist;
 extern struct tree * treelist;
@@ -119,6 +120,12 @@ void showMiniMap(void)
 	{
 	glColor3f(1, 0.75, 0);
 	mapPoint(x, z, 0.07);
+	}
+
+    if (radarPlace(&x, &z) && (mainCounter % 20 < 12))
+	{
+	glColor3f(1, 0.1, 0.1);
+	mapPoint(x, z, 0.1);
 	}
 
     if (eggPlace(&x, &z))

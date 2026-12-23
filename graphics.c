@@ -3299,6 +3299,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case GENERATORSHAPE: drawGenerator(counter);
 					break;
+			    case RADARSHAPE: drawRadar(counter);
+					break;
 			    case HUTSHAPE:
 			    case TEMPLESHAPE:
 			    case IGLOOSHAPE:

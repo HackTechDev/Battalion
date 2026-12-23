@@ -301,6 +301,10 @@
     TEXT(egglost, "El huevo est\341 roto", "L'oeuf est cass\351", "The egg is broken") \
     TEXT(eggborn, "Ha nacido !", "Il est n\351 !", "It is born!") \
     TEXT(babylost, "El peque\361o ha ca\355do", "Le petit est tomb\351", "The little one has fallen") \
+    TEXT(missile, "Misil ! Destruye su radar", "Missile ! D\351truisez son radar", "Missile! Destroy its radar") \
+    TEXT(missilein, "Misil: %d s", "Missile : %d s", "Missile: %d s") \
+    TEXT(radardown, "Radar destruido ! +500", "Radar d\351truit ! +500", "Radar destroyed! +500") \
+    TEXT(missilehid, "A salvo !", "\300 l'abri !", "Safe!") \
     TEXT(quake, "Terremoto !", "S\351isme !", "Earthquake!") \
     TEXT(tornado, "Tornado !", "Tornade !", "Tornado!") \
     TEXT(eruption, "Entra en erupci\363n !", "\311ruption !", "Eruption!") \

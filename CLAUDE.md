@@ -138,6 +138,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
+**Missile (`missile.c`)**: at five stars, a radar (a building of shape `RADARSHAPE`, one of those of `isDefense()`) must be destroyed before `strikeGround()`.
+
 **Egg (`egg.c`)**: the egg and the little monster are neither in `targets` nor in a list. `updateTanks()` asks `eggHunted()`, which gives a false `monsterInfo` to aim at; `takeShots()` counts the shells. Its energy is kept in `saved`.
 
 **Missions (`missions.c`)**: a new one needs a line in its `enum`, in `seconds[]`, in `progress()` and in the `mission_` texts, in the same order.

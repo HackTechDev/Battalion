@@ -317,6 +317,7 @@ void loadLevel(int level)
     planDisaster(level);
     planMission(level);
     planEgg(level);
+    resetMissile();
     forgetThrow();
     startObjectives(buildingsToDestroy);
     loadSky(level);

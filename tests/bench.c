@@ -413,6 +413,11 @@ static double babyNow(void)
     return babyEnergy();
 }
 
+static double missileNow(void)
+{
+    return missileTime();
+}
+
 static double rageNow(void)
 {
     return rageTime();
@@ -762,6 +767,8 @@ static void run(char * line)
 	ageEgg(atoi(a));
     else if (!strcmp(cmd, "baby"))	/* baby <energy> */
 	giveBaby(atoi(a));
+    else if (!strcmp(cmd, "missile"))
+	prepareMissile();
     else if (!strcmp(cmd, "killboss"))
 	{
 	for (tank = tanklist->next; tank != NULL; tank = tank->next)

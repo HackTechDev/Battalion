@@ -956,6 +956,7 @@ void doDrawing (int eyeball)
 	}
 
     drawDisaster(still);
+    drawMissile(still);
 
     /* smoke is transparent: it comes after everything else */
     if (lod >= 1)

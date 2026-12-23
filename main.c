@@ -1101,6 +1101,7 @@ static void stepGame(void)
 	             updateDisaster();
 	             updateMission();
 	             updateEgg();
+	             updateMissile();
 	             updateObjectives();
 	             updateStats();
              }

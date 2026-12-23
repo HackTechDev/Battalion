@@ -479,6 +479,12 @@ Les étoiles, en haut au milieu, montrent à quel point l'armée vous prend au s
 
 Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile toutes les 10 secondes, et deux fois plus vite si aucun véhicule n'est à moins de 8 pas. Elle repart de zéro dans chaque ville.
 
+### Missile
+
+Après 3 secondes à cinq étoiles, l'armée installe un **radar** et lance un compte à rebours de 25 secondes. Le radar est le gros point rouge qui clignote sur la mini-carte : détruisez-le pour annuler la frappe et gagner **500 points**.
+
+Sinon, un missile vous suit et tombe sur vous : il enlève 55 d'énergie et souffle tout à 2,5 pas à la ronde, y compris l'armée. Plongé dans un lac, ou sous terre avec Vermis, vous êtes à l'abri. Une autre frappe n'est possible qu'après 1 min 20.
+
 ### Terrain destructible
 
 - **Cratères** : les grosses explosions, l'onde de choc de Googelon et les obus des boss creusent le sol. Les véhicules qui traversent un cratère roulent trois fois moins vite, et une route touchée est coupée : les voitures font demi-tour.

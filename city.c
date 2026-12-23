@@ -28,6 +28,7 @@ int buildingStrength(int shape)
 
 	case BASESHAPE:	return(12);
 	case TURRETSHAPE:
+	case RADARSHAPE:
 	case GENERATORSHAPE:	return(3);
 
 	case 0:

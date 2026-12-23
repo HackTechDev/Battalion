@@ -38,6 +38,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `bringcow x z` | Déplace le monde pour amener en x, z la vache la plus proche |
 | `tovolcano x z` | Déplace le monde pour amener le volcan en x, z |
 | `egg`, `hatch n`, `baby énergie` | Pose un œuf, le vieillit de n pas, ou donne un petit |
+| `missile` | L'armée prépare un missile (radar : forme 49) |
 | `mission n` | Donne une mission : train (1), immeuble (2), chasse (3), vaches (4), combo (5) |
 | `disaster n` | Déclenche un séisme (1), une tornade (2) ou une éruption (3) |
 | `boss x z`, `killboss` | Déplace le boss, ou le détruit |
