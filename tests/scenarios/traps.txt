@@ -1,0 +1,31 @@
+# Une mine, un filet et une fosse ; un piège touché de loin est détruit
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 check traps = 0
+6 city 3
+7 army 0
+8 check traps > 4
+9 set minimap 0
+70 trap 1 0.9 0.5
+71 picture mine
+72 trap 1 0 0.05
+74 check energy < 96
+76 trap 2 0.9 0.5
+77 picture snare
+78 trap 2 0 0
+80 check net > 0
+82 press ,
+83 trap 3 0.9 0.5
+84 release ,
+85 picture pit
+180 check net = 0
+200 trap 3 0 0
+203 check pit > 0
+208 picture inside
+209 press up
+240 check moved < 0.05
+300 check pit = 0
+330 check moved > 0.3
+331 release up
+340 end

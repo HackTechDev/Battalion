@@ -353,6 +353,7 @@ void loadLevel(int level)
     planMission(level);
     planEgg(level);
     placeRobot(level);
+    placeTraps(level);
     resetMissile();
     planHand(level);
     forgetThrow();

@@ -558,7 +558,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 			int isTarget, int view)
     {
     static const GLdouble ground[4] = {0, 1, 0, -PLANEY};
-    float deep = swimDepth(&monster, isTarget, x, z, blend) + digDepth(&monster, blend);
+    float deep = swimDepth(&monster, isTarget, x, z, blend) + digDepth(&monster, blend) + (isTarget ? 0 : pitDepth(blend));
     int grown;
 
     if ((fabs(x) <= PLANESIZE) && (fabs(z) <= PLANESIZE))
@@ -843,6 +843,7 @@ static void drawWorld(int eyeball, float still)
     drawMud();
     drawRunway();
     drawCraters();
+    drawTraps();
     drawMetroGround(still);
     drawShade(still);
 

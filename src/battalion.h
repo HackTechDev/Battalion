@@ -1907,6 +1907,16 @@ void  breakCombo(void);
 int   armouredTrain(void);
 void  sendTrain(void);
 
+/* mines, nets and pits, see traps.c */
+void  placeTraps(int city);
+void  putTrap(int which, float x, float z);
+int   trapsLeft(void);
+int   inPit(void);
+float pitDepth(float now);
+void  updateTraps(void);
+void  drawTraps(void);
+void  catchInNet(void);
+
 /* the giant of the army, see robot.c */
 void  placeRobot(int city);
 void  siteFalls(struct tree * t);

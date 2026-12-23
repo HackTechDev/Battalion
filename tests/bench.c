@@ -837,6 +837,8 @@ static double kindsNow(void)	/* bits of the special vehicles */
 	    bits |= 1 << t->kind;
     return(bits);
 }
+static double trapsNow(void) { return(trapsLeft()); }
+static double pitNow(void) { return(inPit()); }
 static double robotNow(void) { return(robotWork()); }
 
 static double cranesNow(void)
@@ -1133,6 +1135,8 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "watch"))	/* watch: the last vehicle, for watcheddistance */
 	watchedTank = tanklist->next ? tanklist->next->number : -1;
+    else if (!strcmp(cmd, "trap"))	/* trap <1 mine | 2 net | 3 pit> <x> <z> */
+	putTrap(atoi(a), atof(b), atof(c));
     else if (!strcmp(cmd, "work"))	/* work <percent>: more of the robot of the army */
 	addWork(atoi(a));
     else if (!strcmp(cmd, "bringsite"))	/* bringsite <x> <z>: its yard */

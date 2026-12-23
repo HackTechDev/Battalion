@@ -267,6 +267,9 @@
     TEXT(general_losses2, "Me tomo esto como algo personal.", "J'en fais une affaire personnelle.", "This is personal now.") \
     TEXT(general_kill, "Est\341 herido. Ac\341benlo!", "Il est bless\351. Achevez-le !", "It is wounded. Finish it!") \
     TEXT(net, "Atrapado! Gira a los lados", "Pris au filet ! Tournez \340 gauche et \340 droite", "Netted! Turn left and right") \
+    TEXT(mine, "Una mina!", "Une mine !", "A mine!") \
+    TEXT(pit, "En un foso! Gira a los lados", "Dans une fosse ! Tournez \340 gauche et \340 droite", "In a pit! Turn left and right") \
+    TEXT(trapgone, "Trampa destruida", "Pi\350ge d\351truit", "Trap destroyed") \
     TEXT(sitedown, "Taller destruido!", "Chantier d\351truit !", "Yard destroyed!") \
     TEXT(robotsoon, "El robot est\341 casi listo", "Le robot est presque pr\352t", "The robot is almost ready") \
     TEXT(robotdown, "Robot destruido!", "Robot d\351truit !", "Robot destroyed!") \

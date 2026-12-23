@@ -199,6 +199,13 @@ int numFakes(void)
     return(NUMFAKES);
 }
 
+void catchInNet(void)
+{
+    netTime = NETTIME;
+    side = 0;
+    announce(T(net));
+}
+
 static void updateNet(void)
 {
     int turning = Googelon.headHorzRotate - lastHead;
@@ -215,9 +222,7 @@ static void updateNet(void)
 	if ((net.flight == 0) && !Googelon.monsterIsDead && !isHidden(&Googelon) && !climbing() &&
 	    (hypot(net.x + globalxshift, net.z + globalzshift) < NETSIZE))
 	    {
-	    netTime = NETTIME;
-	    side = 0;
-	    announce(T(net));
+	    catchInNet();
 	    }
 	return;
 	}

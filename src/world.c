@@ -925,7 +925,7 @@ void doUpdate()
 	/* update position of everything else  */
 	/***************************************/
 	
-	if (!blocked && !underNet() && !cliffStops(&Googelon, 0, 0, mAngle))
+	if (!blocked && !underNet() && !inPit() && !cliffStops(&Googelon, 0, 0, mAngle))
 	    {
 	    zv = cos(mAngle) * Googelon.speed * speedFactor() * swimSpeed() * modSpeed() * stormSpeed();
 	    xv = sin(mAngle) * Googelon.speed * speedFactor() * swimSpeed() * modSpeed() * stormSpeed();

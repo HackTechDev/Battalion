@@ -180,6 +180,8 @@
 {"split", NULL, NULL, splitNow},
 {"kinds", NULL, NULL, kindsNow},
 {"robot", NULL, NULL, robotNow},
+{"traps", NULL, NULL, trapsNow},
+{"pit", NULL, NULL, pitNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

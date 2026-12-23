@@ -123,6 +123,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Caractère des rivaux** : l'un défie, l'autre fuit, un troisième s'allie au joueur (166).
 - **Armée des hauteurs** : des chars et des masers postés sur les collines, qui voient plus loin et qu'il faut déloger (162).
 - **Robot piloté** : à partir de la troisième ville, l'armée assemble son propre géant dans un chantier ; le raser, ou couper son électricité, l'en empêche ou le retarde (185).
+- **Pièges** : dès la deuxième ville, des mines qui clignotent, des filets sous des feuilles et des fosses sous des branches ; on les évite, ou on les détruit de loin (186).
 
 ## Score et progression
 

@@ -886,6 +886,16 @@ Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile tou
 - Détruire la **centrale** voisine ou la **base** ralentit le travail.
 - S'il sort, il tient 16 coups, tire deux roquettes puissantes et frappe des poings de près. Le détruire rapporte 250 points de plus.
 
+### Les pièges
+
+À partir de la deuxième ville, l'armée cache des pièges dans le sol. On les voit si l'on regarde bien :
+
+- une **mine** : un petit disque de terre, dont le voyant rouge clignote toutes les deux secondes. Elle blesse le monstre qui marche dessus ;
+- un **filet** sous un tapis de feuilles, le même que celui du dirigeable ;
+- une **fosse** sous des branches : votre monstre y tombe et n'en sort qu'au bout de 3 secondes et demie, ou plus tôt en tournant à gauche et à droite.
+
+Tirez dessus de loin pour les détruire. Les monstres qui volent, flottent ou creusent ne risquent rien, et une esquive passe par-dessus. Un piège est toujours à la même place dans une ville.
+
 ### Missile
 
 Après 3 secondes à cinq étoiles, l'armée installe un **radar** et lance un compte à rebours de 25 secondes. Le radar est le gros point rouge qui clignote sur la mini-carte : détruisez-le pour annuler la frappe et gagner **500 points**.
