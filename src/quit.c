@@ -1,26 +1,40 @@
 /*
  * quit.c
  * nobody leaves the game by mistake: the key Escape and the cross of the
- * window ask first
+ * window ask first. From a game, they also lead back to the menu
  */
 
 #include "game.h"
 #include "language.h"
 #include <ctype.h>
 
-#define BOXX	3.6
 #define BOXTOP	1.4
 #define BOXLOW	-1.4
-#define ANSWERX	1.7	/* Yes on the left, No on the right */
-#define ANSWERY	-0.85
+#define ANSWERY	-0.85	    /* line of the answers, side by side */
+#define HALFWIDTH   1.45    /* of an answer, */
+#define ANSWERSTEP  3.1	    /* and from one to the next */
+
+enum answer { TOMENU, LEAVE, STAY };
 
 int quitAsked;		    /* the question is on the screen, nothing moves */
-static int yes;
+static int chosen;
+static int answers[3], count;	/* those which are offered now */
 
 void askQuit(void)
 {
-    if (!quitAsked)
-	yes = 0;
+    if (quitAsked)
+	return;
+    count = 0;
+    if ((mode == PLAYMODE) && !editing)
+	answers[count++] = TOMENU;
+#ifndef __EMSCRIPTEN__
+    /* a page cannot close itself */
+    answers[count++] = LEAVE;
+#endif
+    if (count == 0)
+	return;
+    chosen = count;
+    answers[count++] = STAY;
     quitAsked = 1;
 }
 
@@ -32,10 +46,39 @@ void updateQuit(void)
 	askQuit();
 }
 
-static void answer(int leave)
+/* the game stops, and the menu comes back */
+
+static void backToMenu(void)
 {
+    if (replaying())
+	{
+	endReplay();
+	return;
+	}
+    endPhoto();
+    saveScoreAtExit();
+    keycontrol = paused = 0;
+    forgetKeys();
+    forgetChoice();
+    mode = DEMOMODE;
+    view = OMNISCIENTVIEW;
+    showOptions = 1;
+    runStep();		/* the end of what is recorded, before anything changes */
+    setPlayConditions();
+}
+
+static void answer(int which)
+{
+    int i;
+
+    for (i = 0; (i < count) && (answers[i] != which); i++)
+	;
+    if (i == count)
+	return;
     quitAsked = 0;
-    if (!leave)
+    if (which == TOMENU)
+	backToMenu();
+    if (which != LEAVE)
 	return;
     goto1d();
     clearAll();
@@ -49,29 +92,43 @@ static void answer(int leave)
 void quitKey(int key)
 {
     key = tolower(key);
-    if ((key == 27) || (key == 'n'))
-	answer(0);
-    else if ((key == 'y') || (key == 'o') || (key == 's'))	/* yes, oui, si */
-	answer(1);
+    if ((key == 27) || (key == 'n') || (key == 'c'))
+	answer(STAY);
+    else if (key == 'm')
+	answer(TOMENU);
+    else if ((key == 'y') || (key == 'o') || (key == 's') || (key == 'q'))	/* yes, oui, si */
+	answer(LEAVE);
     else if ((key == 13) || (key == ' '))
-	answer(yes);
+	answer(answers[chosen]);
 }
 
 void quitArrow(int key)
 {
-    if ((key == GLUT_KEY_LEFT) || (key == GLUT_KEY_RIGHT))
-	yes = !yes;
+    if (key == GLUT_KEY_LEFT)
+	chosen = (chosen + count - 1) % count;
+    else if (key == GLUT_KEY_RIGHT)
+	chosen = (chosen + 1) % count;
+}
+
+static float answerPlace(int i)
+{
+    return(ANSWERSTEP * (i - 0.5 * (count - 1)));
 }
 
 /* the mouse shows an answer, and a click takes it */
 
 void quitPointer(float x, float y, int click)
 {
-    if ((fabs(y - ANSWERY - 0.13) > 0.45) || (fabs(fabs(x) - ANSWERX) > 1.1))
-	return;
-    yes = x < 0;
-    if (click)
-	answer(yes);
+    int i;
+
+    for (i = 0; i < count; i++)
+	if ((fabs(y - ANSWERY - 0.13) < 0.45) && (fabs(x - answerPlace(i)) < HALFWIDTH))
+	    {
+	    chosen = i;
+	    if (click)
+		answer(answers[i]);
+	    return;
+	    }
 }
 
 static void centered(float x, float y, float size, char * line)
@@ -85,30 +142,33 @@ static void centered(float x, float y, float size, char * line)
 
 void showQuit(void)
 {
-    float x;
+    static const int names[3] = {TEXT_quitmenu, TEXT_quitleave, TEXT_quitstay};
+    float x, half = answerPlace(count - 1) + HALFWIDTH + 0.25;
     int i;
 
     glPushAttrib(GL_DEPTH_BUFFER_BIT | GL_ENABLE_BIT);
     glDisable(GL_DEPTH_TEST);
     glDisable(GL_CULL_FACE);
-    showPanel(-BOXX, BOXX, BOXLOW, BOXTOP, lod);
+    if (half < 3.6)
+	half = 3.6;
+    showPanel(-half, half, BOXLOW, BOXTOP, lod);
     glColor3f(1, 1, 1);
-    showTitle(0.75, T(quitask));
-    if (mode == PLAYMODE)
-	centered(0, 0.1, 0.7, T(quitlose));
-    for (i = 0; i < 2; i++)
+    centered(0, 0.75, 1, (answers[0] == TOMENU) ? T(quitgame) : T(quitask));
+    if (answers[0] == TOMENU)
+	centered(0, 0.1, 0.7, replaying() ? T(quitfilm) : isSaved() ? T(quitkeep) : T(quitlose));
+    for (i = 0; i < count; i++)
 	{
-	x = i ? ANSWERX : -ANSWERX;
-	if (yes != i)
+	x = answerPlace(i);
+	if (i == chosen)
 	    glColor3f(0.45, 0.17, 0);
 	else
 	    glColor3f(0.7, 0.33, 0.05);
-	glRectf(x - 1.1, ANSWERY - 0.25, x + 1.1, ANSWERY + 0.5);
-	if (yes != i)
+	glRectf(x - HALFWIDTH, ANSWERY - 0.25, x + HALFWIDTH, ANSWERY + 0.5);
+	if (i == chosen)
 	    glColor3f(1, 0.9, 0.1);
 	else
 	    glColor3f(1, 1, 1);
-	centered(x, ANSWERY, 1, i ? T(quitno) : T(quityes));
+	centered(x, ANSWERY, 0.95, texts[names[answers[i]]][language]);
 	}
     glPopAttrib();
     glColor3f(1, 1, 1);

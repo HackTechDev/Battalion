@@ -114,7 +114,7 @@ Le menu et les commandes sont ceux de la section suivante, avec ces différences
 - sur un téléphone ou une tablette, un stick et des boutons apparaissent sur l'image ;
 - les scores, les réglages, la campagne et votre ville sont gardés par le navigateur, à part de ceux de la version pour ordinateur : le bouton en forme de disquette les exporte et les importe ;
 - le score d'une partie en cours est perdu si vous fermez la page ;
-- `Échap` ne quitte pas le jeu : fermez l'onglet ;
+- `Échap` ramène au menu mais ne quitte pas le jeu : fermez l'onglet ;
 - le bouton en haut à gauche, ou `F11`, passe en plein écran.
 
 La licence interdit de mettre cette version en ligne sans l'accord de l'auteur : voir [Licence](#licence).
@@ -161,7 +161,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `D` | Changer le niveau de détail |
 | `S` / `M` | Activer ou couper le son / la musique |
 | `P` | Pause |
-| `Échap` | Quitter, après confirmation (sauf dans la version web) |
+| `Échap` | Revenir au menu, quitter ou continuer |
 
 ## Configuration
 

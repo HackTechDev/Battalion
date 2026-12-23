@@ -300,7 +300,7 @@ La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments 
 | `P` | Pause |
 | `D` | Niveau de détail (vectoriel, bas, moyen, haut) ; la fumée n'apparaît qu'en moyen et en haut |
 | `S` / `M` | Son / musique |
-| `Échap`, ou la croix de la fenêtre | Quitter le jeu, après confirmation : `←` / `→` puis `Entrée`, ou `O` pour oui, `N` ou `Échap` pour non |
+| `Échap`, ou la croix de la fenêtre | Une fenêtre propose le **menu** (`M`), de **quitter** (`Q`) ou de **continuer** (`Échap`) ; `←` / `→` puis `Entrée` choisissent aussi. Le score est enregistré, et une campagne reprend au début de la ville où vous étiez |
 
 ### Souris
 

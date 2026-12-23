@@ -110,7 +110,7 @@ static int driving(void)
 
 int driveState(void)
 {
-    return(driving() ? 1 : ((mode == PLAYMODE) && !editing && (replaying() || paused)) ? 2 : 0);
+    return(driving() ? 1 : ((mode == PLAYMODE) && !editing && !quitAsked && (replaying() || paused)) ? 2 : 0);
 }
 
 static void hidePointer(int hide)
@@ -221,6 +221,12 @@ static void clickScreen(int px, int py)
     float x, y;
     int line;
 
+    /* without a keyboard, a pause is the way to the menu */
+    if ((mode == PLAYMODE) && paused && !defendGame && !onHold() && !photoMode)
+	{
+	askQuit();
+	return;
+	}
     textPlace(px, py, &x, &y);
     if (showFilms)
 	clickFilms(x, y);
@@ -380,6 +386,11 @@ static void padMenu(int pressed, int stick)
 	{
 	if (pressed & ((1 << PADA) | (1 << PADB)))
 	    quitKey((pressed & (1 << PADA)) ? 13 : 27);
+	return;
+	}
+    if ((pressed & (1 << PADB)) && (mode == PLAYMODE) && paused && !defendGame && !onHold() && !photoMode)
+	{
+	askQuit();
 	return;
 	}
     if (pressed & (1 << PADB))

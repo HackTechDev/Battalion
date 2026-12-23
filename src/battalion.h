@@ -1408,6 +1408,7 @@ void  updateGeneral(void);
 /* before leaving the game, see quit.c and xclose.c */
 extern int quitAsked;
 void  askQuit(void);
+int   isSaved(void);		    /* savegame.c */
 void  updateQuit(void);
 void  quitKey(int key);
 void  quitArrow(int key);

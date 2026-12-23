@@ -457,9 +457,13 @@
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(nojets, "Solo Mekagon tiene reactores", "Seul Mekagon a des r\351acteurs", "Only Mekagon has jets") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
+    TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \
-    TEXT(quityes, "S\355", "Oui", "Yes") \
-    TEXT(quitno, "No", "Non", "No") \
+    TEXT(quitkeep, "La campa\361a seguir\341 en esta ciudad", "La campagne reprendra dans cette ville", "The campaign will go on in this city") \
+    TEXT(quitfilm, "La repetici\363n se para aqu\355", "La rediffusion s'arr\352tera l\340", "The replay will stop here") \
+    TEXT(quitmenu, "Men\372", "Menu", "Menu") \
+    TEXT(quitleave, "Salir", "Quitter", "Quit") \
+    TEXT(quitstay, "Seguir", "Continuer", "Continue") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
     TEXT(mission, "Misi\363n !", "Mission !", "Mission!") \
     TEXT(missionwon, "Misi\363n cumplida ! +1000", "Mission r\351ussie ! +1000", "Mission accomplished! +1000") \

@@ -90,6 +90,13 @@ void saveGame(void)
     fclose(f);
 }
 
+/* can the game which is played now be continued later? */
+
+int isSaved(void)
+{
+    return(current && available);
+}
+
 /* a new game starts: the saved one stays until this one is saved too */
 
 void leaveSave(void)

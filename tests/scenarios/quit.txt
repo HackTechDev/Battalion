@@ -10,13 +10,44 @@
 82 picture quit
 83 press right
 84 press right
+85 press right
 90 press enter
 91 check quit = 0
 # à la souris
 100 cross
 140 check quit = 1
-146 click 0 650 580
+146 click 0 740 580
 147 check quit = 0
 150 press up
 175 check moved > 0.3
-180 end
+180 release up
+# retour au menu
+200 press escape
+202 press m
+204 check quit = 0
+204 check mode = 0
+204 check menu = 1
+205 picture menu
+206 press 0
+# d'un clic pendant la pause
+300 press p
+302 click 0 500 500
+303 check quit = 1
+304 press left
+305 press left
+306 press enter
+308 check menu = 1
+308 check mode = 0
+310 press escape
+311 picture demo
+312 press escape
+# la partie quittée peut être revue, et la rediffusion quittée aussi
+320 press w
+330 check replay = 1
+330 check replaybroken = 0
+350 check replaybroken = 0
+352 press escape
+353 press m
+355 check replay = 0
+355 check menu = 1
+360 end

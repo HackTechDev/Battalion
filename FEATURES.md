@@ -120,6 +120,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 
 - **Choix du monstre** : une liste, avec le monstre désigné en grand, ses forces, son attaque et un conseil.
 - **Confirmation avant de quitter**, avec `Échap` comme avec la croix de la fenêtre sous Linux (156).
+- **Retour au menu** pendant une partie, avec `Échap`, ou d'un clic pendant la pause, sauf en défense de la ville (157).
 - **Souris et manette** (9).
 - **Touches configurables** (29).
 - **Réglages mémorisés** : son, musique, détail et difficulté (28).

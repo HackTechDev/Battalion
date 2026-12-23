@@ -634,10 +634,6 @@ void processNormalKey(unsigned char key, int x, int y)
 //ESCAPE
 	case 27:	    
 
-#ifdef __EMSCRIPTEN__
-	/* a page cannot close itself */
-	break;
-#endif
 	askQuit();
 	break;
 	}
