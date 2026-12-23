@@ -376,6 +376,9 @@ void settingsChange(int change)
 {
     int * value = options[settingsLine].value;
 
+    /* that of a game does not change on the way */
+    if ((settingsLine == OPTDIFFICULTY) && (mode == PLAYMODE))
+	return;
     *value += change;
     if (*value > options[settingsLine].max)
 	*value = options[settingsLine].min;

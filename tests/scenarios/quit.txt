@@ -31,7 +31,7 @@
 206 press 0
 # d'un clic pendant la pause
 300 press p
-302 click 0 500 500
+302 click 0 500 680
 303 check quit = 1
 304 press left
 305 press left

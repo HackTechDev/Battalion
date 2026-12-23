@@ -2,13 +2,11 @@
 
 Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 175.
 
-
 ## Image, son et confort
 
 - **149. Album** : les photos et les meilleurs moments rangés par ville, à revoir dans le jeu.
 - **150. Musique par monstre** : un thème court pour chacun, mêlé à la musique de tension.
 - **151. Accessibilité, suite** : jeu à une main et éclairs atténués. Les couleurs, le grand texte et les tremblements sont déjà réglables (68).
-- **171. Vrai menu de pause** : continuer, recommencer la ville, options, touches, menu principal.
 - **172. Caméra libre en jeu** : la tourner et la rapprocher à la souris, avec retour automatique derrière le monstre.
 - **173. Plusieurs sauvegardes** : trois campagnes en parallèle, avec le monstre, la ville et le score affichés.
 

@@ -35,7 +35,7 @@
 # la souris place le véhicule sous le pointeur, sauf pendant la pause
 82 press 1
 90 press p
-91 click 0 620 620
+91 click 0 620 920
 92 check vehicles = 2
 120 press p
 131 click 0 620 620

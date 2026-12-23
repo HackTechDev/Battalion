@@ -546,6 +546,14 @@
     TEXT(morphaxdest, "Morphax destruyo", "Morphax a d\351truit", "Morphax destroyed") \
     TEXT(cocoon, "Morphax teje su capullo", "Morphax tisse son cocon", "Morphax spins its cocoon") \
     TEXT(butterfly, "La mariposa sale !", "Le papillon s'envole !", "The butterfly comes out!") \
+    TEXT(pausetitle, "Pausa", "Pause", "Paused") \
+    TEXT(pause_goon, "Seguir", "Continuer", "Continue") \
+    TEXT(pause_again, "Repetir la ciudad", "Recommencer la ville", "Begin the city again") \
+    TEXT(pause_options, "Opciones", "Options", "Options") \
+    TEXT(pause_keys, "Teclas", "Touches", "Keys") \
+    TEXT(pause_leave, "Men\372 principal", "Menu principal", "Main menu") \
+    TEXT(pausewhole, "Repetir la partida", "Recommencer la partie", "Begin the game again") \
+    TEXT(pausesure, "Seguro? Una vez m\341s", "S\373r ? Encore une fois", "Sure? Once more") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \

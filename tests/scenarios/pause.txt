@@ -1,0 +1,61 @@
+# Le menu de la pause : continuer, recommencer, options, touches, menu principal
+2 set tutorial 0
+3 press space
+4 press 6
+100 press up
+140 release up
+140 check moved > 0.3
+150 press p
+151 check drive = 2
+152 picture menu
+# continuer
+153 press enter
+155 check drive = 1
+# les options, puis retour à la pause
+200 press p
+201 press down
+201 release down
+202 press down
+202 release down
+203 press enter
+204 picture options
+205 press escape
+206 check drive = 2
+# les touches, à la souris
+207 press down
+207 release down
+208 press enter
+209 picture keys
+210 press escape
+# recommencer demande deux fois
+212 press up
+212 release up
+213 press up
+213 release up
+214 press enter
+215 picture sure
+215 check mode = 1
+215 check drive = 2
+# changer de ligne annule
+216 press down
+217 press up
+218 press enter
+219 check drive = 2
+220 set score 500
+221 check score > 0
+222 press enter
+224 check mode = 1
+224 check drive = 1
+224 check score = 0
+# le menu principal passe par la question
+380 press p
+381 press up
+382 press enter
+383 check quit = 1
+384 press m
+386 check menu = 1
+# la partie recommencée est bien enregistrée
+388 press w
+395 check replay = 1
+410 check replaybroken = 0
+411 end

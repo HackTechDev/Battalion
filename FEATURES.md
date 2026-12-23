@@ -163,6 +163,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Vibrations** de la manette et du téléphone (133).
 - **Rediffusion exportée** dans un fichier, ou en vidéo dans le navigateur (131).
 - **Glossaire en jeu** : les véhicules et les boss rencontrés, avec leur point faible une fois touché (134).
+- **Menu de pause** : continuer, recommencer la ville, options, touches et menu principal (171).
 
 ## Version web
 

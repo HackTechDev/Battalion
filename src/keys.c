@@ -371,6 +371,9 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if (pauseArrow(key))
+	return;
+
     if ((mode == DEMOMODE) && showOptions)
 	{
 	menuArrow(key);
@@ -463,6 +466,9 @@ void processNormalKey(unsigned char key, int x, int y)
 	    showSettings = 0;
 	return;
 	}
+
+    if (pauseKey(key))
+	return;
 
     if ((mode == PLAYMODE) && newsOnAir && (key != 27))
 	{

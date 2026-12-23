@@ -108,6 +108,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Character of the rivals (`temper.c`)**: the field `temper` of a rival, only in an ordinary game; `friends()` knows the allies.
 
+**Menu of the pause (`pause.c`)**: `pauseMenu()` tells when it is open; the options and the keys may be shown over a game, which then stays paused. `beginAgain()` ends the recording, then calls `continueGame()` or starts the same game.
+
 **Leaving (`quit.c`, `xclose.c`)**: only `answer()` calls `exit()`; ask with `askQuit()`, which also offers the menu (`backToMenu()`) during a game. While `quitAsked` is set, `runStep()` does nothing. GLUT cannot refuse to close its window, so `xclose.c` takes the message of the cross away from Xlib (X11 only).
 
 **Big wheel (`funfair.c`)**: what rolls once a building of shape `WHEELSHAPE` is destroyed. The sandstorms (`stormForce()`) are in `climate.c`; a new sky goes before `NUMSKIES`, in `skies[]`, in the table of `shade.c` and in the `sky_` texts, but the city of the day only draws those up to `SKYASH`.

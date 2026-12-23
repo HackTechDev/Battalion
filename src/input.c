@@ -138,6 +138,12 @@ void mouseMoved(int x, int y)
 	quitPointer(px, py, 0);
 	return;
 	}
+    if (!hidden && pauseMenu())
+	{
+	textPlace(x, y, &px, &py);
+	pausePointer(px, py, 0);
+	return;
+	}
     if (editing)
 	{
 	editorDrag(x, y);
@@ -221,13 +227,9 @@ static void clickScreen(int px, int py)
     float x, y;
     int line;
 
-    /* without a keyboard, a pause is the way to the menu */
-    if ((mode == PLAYMODE) && paused && !defendGame && !onHold() && !photoMode)
-	{
-	askQuit();
-	return;
-	}
     textPlace(px, py, &x, &y);
+    if (pausePointer(x, y, 1))
+	return;
     if (showFilms)
 	clickFilms(x, y);
     else if (showSheets)
@@ -388,9 +390,9 @@ static void padMenu(int pressed, int stick)
 	    quitKey((pressed & (1 << PADA)) ? 13 : 27);
 	return;
 	}
-    if ((pressed & (1 << PADB)) && (mode == PLAYMODE) && paused && !defendGame && !onHold() && !photoMode)
+    if ((pressed & (1 << PADB)) && pauseMenu())
 	{
-	askQuit();
+	paused = 0;
 	return;
 	}
     if (pressed & (1 << PADB))

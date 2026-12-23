@@ -1181,6 +1181,8 @@ textLineWidth = 1.01;
 	    showQuit();
 	else if (editing || photoMode)
 	    ;
+	else if (pauseMenu())
+	    showPause();
 	else if (showFilms)
 	    showFilmScreen();
 	else if (showSheets)
@@ -1251,7 +1253,7 @@ textLineWidth = 1.01;
             else if (waveCount > 0)
                 showWave(wave, 1, lod);
 
-	if ((mode == PLAYMODE) && !editing && !photoMode)
+	if ((mode == PLAYMODE) && !editing && !photoMode && !showSettings && !showControls)
 	    {
 	    if (duoHelp())
 		showDuoHelp(lod);

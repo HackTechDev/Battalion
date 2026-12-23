@@ -356,7 +356,7 @@ La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments 
 
 | Touche | Action |
 |---|---|
-| `P` | Pause |
+| `P` | Pause, avec son menu : continuer, **recommencer la ville**, options, touches, menu principal |
 | `D` | Niveau de détail (vectoriel, bas, moyen, haut) ; la fumée n'apparaît qu'en moyen et en haut |
 | `S` / `M` | Son / musique |
 | `Échap`, ou la croix de la fenêtre | Une fenêtre propose le **menu** (`M`), de **quitter** (`Q`) ou de **continuer** (`Échap`) ; `←` / `→` puis `Entrée` choisissent aussi. Le score est enregistré, et une campagne reprend au début de la ville où vous étiez |
@@ -373,7 +373,7 @@ Dans les menus, cliquez sur un monstre, une ligne ou une amélioration ; un clic
 | Bouton du milieu | Attaque spéciale |
 | Molette vers le haut / vers le bas | Coup de queue / attraper et lancer |
 
-Le pointeur est caché pendant la partie ; la pause le rend.
+Le pointeur est caché pendant la partie ; la pause le rend, et on clique dans son menu.
 
 ### Manette
 
@@ -388,13 +388,15 @@ Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu
 | 4 (`Y`) | Attaque spéciale | Mode |
 | 5, 6 (gâchettes hautes) | Viser plus haut, plus bas | |
 | 7 | Seconde attaque spéciale | |
-| 8 | Pause | Options |
+| 8 | Pause : `A` valide, `B` continue | Options |
 | 9 (appui sur le manche) | Escalader, ou dévorer ce qui est attrapé ; avec Mekagon, voler s'il n'y a pas de tour | |
 | 10 (appui sur l'autre manche) | Crier | |
 | 11 (gâchette basse droite dans le navigateur) | Esquiver | |
 | 12 (gâchette basse gauche dans le navigateur) | Lancer les missiles, avec Mekagon | |
 
 À deux joueurs, la manette dirige le second monstre.
+
+**Recommencer** se demande deux fois, pour éviter une erreur. En campagne, la ville reprend comme à votre arrivée : même score, même énergie, mêmes améliorations. Dans les autres modes, c'est la partie entière qui recommence. La difficulté ne se change pas pendant une partie.
 
 Sauf les chiffres et `Échap`, toutes ces touches se changent : dans le menu, appuyez sur `R`, choisissez une action avec les flèches, validez avec `Entrée`, puis appuyez sur la nouvelle touche. Vous pouvez aussi donner des touches à l'avance, au recul et à la rotation, en plus des flèches. Les tableaux ci-dessus donnent les touches d'origine.
 

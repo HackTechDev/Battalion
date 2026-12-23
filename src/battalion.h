@@ -1265,7 +1265,14 @@ char * scenarioScore(void);
 int   scenarioPeace(void);
 float scenarioArrival(void);
 int   scenarioSends(int type);
-extern int warGame, research[];	    /* war.c */
+int   pauseMenu(void);		    /* pause.c */
+int   pauseKey(int key);
+int   pauseArrow(int key);
+int   pausePointer(float x, float y, int click);
+void  showPause(void);
+extern int mode, showSettings, showControls;
+extern int warGame, research[];
+int   warFirst(void);	    /* war.c */
 int   startWar(void);
 int   battleNow(void);
 int   battlesWon(void);

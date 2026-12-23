@@ -470,7 +470,7 @@ static float energyBar[4][3] = {
     glPopMatrix();
 #endif
 
-    if (paused)
+    if (paused && !pauseMenu() && !showSettings && !showControls)
 	{
 	glPushMatrix();
 	    glTranslatef(-0.7,  4.6,  0);	
@@ -1298,7 +1298,10 @@ void showSettingsScreen(int selected, int detail)
 
     for (i = 0; i < NUMOPTIONS; i++)
 	{
-	glColor3fv((i == selected) ? coloryellow : colorwhite);
+	if ((i == OPTDIFFICULTY) && (mode == PLAYMODE))
+	    glColor3fv(colorgrey2);
+	else
+	    glColor3fv((i == selected) ? coloryellow : colorwhite);
 	drawTextAt(-4.5, OPTIONTOP - OPTIONSTEP * i, texts[TEXT_option_difficulty + i][language]);
 	snprintf(line, sizeof(line), (i == selected) ? "< %s >" : "  %s", optionText(i));
 	drawTextAt(0.8, OPTIONTOP - OPTIONSTEP * i, line);

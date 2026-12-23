@@ -53,6 +53,11 @@ int startWar(void)
     return(cities[0]);
 }
 
+int warFirst(void)
+{
+    return(foes[0]);
+}
+
 int battleNow(void)
 {
     return(battle);
