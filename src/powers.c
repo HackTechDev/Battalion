@@ -36,6 +36,7 @@ int comboPoints(int points)
 {
     comboCount += 1;
     comboTime = COMBOTIME;
+    noteMoment(MOMENTCOMBO, comboCount);
 
     return(points * (comboFactor() - 1));
 }

@@ -1154,6 +1154,7 @@ void doDrawing (int eyeball)
 	    drawBorder();
 
 	applyFilter();
+	keepMoment();
 
 	textLineWidth = (viewR-viewL) / 300.0;
 	if (textLineWidth < 1)
@@ -1183,6 +1184,8 @@ textLineWidth = 1.01;
 	    ;
 	else if (pauseMenu())
 	    showPause();
+	else if (showAlbum)
+	    showAlbumScreen();
 	else if (showSaves)
 	    showSaveScreen();
 	else if (showFilms)
@@ -1271,7 +1274,7 @@ textLineWidth = 1.01;
 	    }
 
 	/* it stays under the summary of the game */
-	if (survivalGame && !showOptions && !showControls && !showSettings && !showTrophies && !showSheets && !showFilms && !showSaves)
+	if (survivalGame && !showOptions && !showControls && !showSettings && !showTrophies && !showSheets && !showFilms && !showSaves && !showAlbum)
 	    showWave(wave, 0, lod);
 	
 	    glPopMatrix();

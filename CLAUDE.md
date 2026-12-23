@@ -128,6 +128,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Photo mode (`photo.c`)**: the free camera of the replay, on a stopped game; it changes the sky with `setSky()` and gives it back, and its filters work on the pixels.
 
+**Album (`album.c`)**: the captures and the moments (`noteMoment()`, small pictures in `album/`, the best of each kind for each city), sorted by the code of the city at the end of their names. A new kind goes in `enum moments` with its `moment_` text, in the same order. `readPng()` only reads what `writePng()` writes.
+
 **Split screen (`split.c`)**: `drawWorld()` (`view.c`) is called once for each half, after `lookAt()`. What is drawn uses `seenTrees` (not `allTreesOnPlane`), and `eyeX`, `eyeZ` when it needs the middle of the image.
 
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles. The three of the last cities are in `titans.c`, called when `isTitan()`.

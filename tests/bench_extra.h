@@ -141,6 +141,8 @@
 {"achievements", &achievements},
 {"ghost", NULL, NULL, ghostGap},
 {"capture", NULL, NULL, captureSize},
+{"album", NULL, NULL, albumNow},
+{"albumcity", NULL, NULL, albumCityNow},
 {"calm", NULL, NULL, calmNow},
 {"tense", NULL, NULL, tenseNow},
 {"defeats", &defeats},

@@ -817,6 +817,7 @@ void stepGame(void)
 
     rememberStep();
     updateMood();
+    updateAlbum();
 
     if (editing)
 	{

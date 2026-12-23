@@ -102,7 +102,7 @@ static int hidden;	    /* the pointer is hidden, and kept in the middle */
 
 static int driving(void)
 {
-    return((mode == PLAYMODE) && !quitAsked && !replaying() && !editing && !paused && !photoMode && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms && !showSaves);
+    return((mode == PLAYMODE) && !quitAsked && !replaying() && !editing && !paused && !photoMode && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms && !showSaves && !showAlbum);
 }
 
 /* what the controls on the screen of a phone are for: 0 = nothing, */
@@ -151,7 +151,7 @@ void mouseMoved(int x, int y)
 	editorDrag(x, y);
 	return;
 	}
-    if (!hidden && (mode == DEMOMODE) && showOptions && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms && !showSaves)
+    if (!hidden && (mode == DEMOMODE) && showOptions && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms && !showSaves && !showAlbum)
 	hoverMenu(x, y);
     if (!hidden)
 	return;
@@ -204,6 +204,8 @@ static void clickMenu(float x, float y)
 
     if ((y >= 2.35) && (y < 2.9) && (x > 1) && canReplay())
 	demoKeys('w');
+    else if ((y >= 2.35) && (y < 2.9) && (x > -4.6) && (x < 1))
+	(x < -1.2) ? openFilms() : openAlbum();
     else if ((y >= 1.6) && (y < 2.3) && (x > 2.6))
 	demoKeys('f');
     /* a click on the one which is already shown, or on its picture */
@@ -232,7 +234,9 @@ static void clickScreen(int px, int py)
     textPlace(px, py, &x, &y);
     if (pausePointer(x, y, 1))
 	return;
-    if (showSaves)
+    if (showAlbum)
+	clickAlbum(x, y);
+    else if (showSaves)
 	clickSaves(x, y);
     else if (showFilms)
 	clickFilms(x, y);
@@ -411,6 +415,8 @@ static void padMenu(int pressed, int stick)
 	    showSettings = 0;
 	else if (showTrophies)
 	    showTrophies = 0;
+	else if (showAlbum)
+	    albumKey(27);
 	else if (showSaves)
 	    showSaves = 0;
 	else if (showFilms)
@@ -421,7 +427,7 @@ static void padMenu(int pressed, int stick)
 	    showOptions = 0;
 	return;
 	}
-    if ((mode == PLAYMODE) || showControls || showSettings || showTrophies || showSheets || showFilms || showSaves)
+    if ((mode == PLAYMODE) || showControls || showSettings || showTrophies || showSheets || showFilms || showSaves || showAlbum)
 	{
 	if ((pressed & (1 << PADSTART)) && (mode == PLAYMODE) && !onHold())
 	    paused = !paused;

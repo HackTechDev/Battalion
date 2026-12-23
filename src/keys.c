@@ -295,6 +295,10 @@ void processSpKey(int key, int x, int y)
 	{
 	if (photoMode)
 	    endPhoto();
+	else if (showAlbum)
+	    albumArrow(key);
+	else if ((mode == DEMOMODE) && !replaying())
+	    openAlbum();
 	else
 	    startPhoto();
 	return;
@@ -302,6 +306,12 @@ void processSpKey(int key, int x, int y)
     if (editing)
 	{
 	editorArrow(key);
+	return;
+	}
+
+    if (showAlbum)
+	{
+	albumArrow(key);
 	return;
 	}
 
@@ -437,6 +447,12 @@ void processNormalKey(unsigned char key, int x, int y)
     if (editing)
 	{
 	editorKey(key);
+	return;
+	}
+
+    if (showAlbum)
+	{
+	albumKey(key);
 	return;
 	}
 

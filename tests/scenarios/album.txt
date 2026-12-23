@@ -1,0 +1,30 @@
+# L'album : les photos et les meilleurs moments, rangés par ville
+2 set tutorial 0
+2 set language 1
+3 press f3
+4 check album = 0
+5 picture empty
+6 press f3
+7 check album = -1
+8 press 6
+10 check mode = 1
+20 raze
+60 killboss
+76 press f2
+90 press escape
+92 press m
+94 press f3
+96 check album = 3
+96 picture list
+96 check albumcity = 0
+97 press right
+97 release right
+98 press right
+98 release right
+99 press enter
+100 picture large
+101 press escape
+102 check album = 3
+103 press escape
+104 check album = -1
+106 end

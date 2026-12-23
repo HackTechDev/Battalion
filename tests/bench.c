@@ -552,6 +552,16 @@ static double ghostGap(void)
     return(ghostLead(&lead) ? lead : -99999);
 }
 
+static double albumNow(void)
+{
+    return(albumCount());
+}
+
+static double albumCityNow(void)
+{
+    return(albumShown());
+}
+
 /* the size of the last picture of the key F2, in kilobytes */
 
 static double captureSize(void)

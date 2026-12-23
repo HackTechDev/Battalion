@@ -1378,6 +1378,19 @@ void showSmall(float x, float y, char * line)
     glPopMatrix();
 }
 
+/* narrower if it is too long */
+
+void showFittedSmall(float x, float y, float width, char * line)
+{
+    float full = 0.7 * strlen(line) * CHARWIDTH;
+
+    glPushMatrix();
+	glTranslatef(x, y, 0);
+	glScalef(0.7 * ((full > width) ? width / full : 1), 0.7, 1);
+	DrawStr(strokeBase, line);
+    glPopMatrix();
+}
+
 /* centered, and small enough for its neighbours */
 
 void showMapName(float x, float y, char * name)
@@ -1888,6 +1901,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     showSmall(3.15, 1.8, T(sheetsmenu));
     glColor3f(0.8, 0.8, 0.8);
     showSmall(-4.4, 2.5, T(filmsmenu));
+    showSmall(-0.8, 2.5, T(albummenu));
     glColor3fv(colorwhite);
     if (canReplay())
 	{

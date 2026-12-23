@@ -415,6 +415,19 @@
     TEXT(modspage, "Modificadores", "Modificateurs", "Modifiers") \
     TEXT(modsnorank, "Sin clasificaci\363n, medallas ni logros", "Sans classement, m\351dailles ni succ\350s", "No ranking, medals nor achievements") \
     TEXT(ghost, "Fantasma", "Fant\364me", "Ghost") \
+    TEXT(albumtitle, "\301lbum", "Album", "Album") \
+    TEXT(albummenu, "F3-\301lbum", "F3-Album", "F3-Album") \
+    TEXT(albumempty, "Ninguna foto todav\355a", "Pas encore de photo", "No picture yet") \
+    TEXT(albumhow, "F2 y F3 durante una partida", "F2 et F3 pendant une partie", "F2 and F3 during a game") \
+    TEXT(albumbad, "No se puede leer", "Image illisible", "Cannot be read") \
+    TEXT(albumown, "Mi ciudad", "Ma ville", "My city") \
+    TEXT(albumdaily, "Ciudad del d\355a", "Ville du jour", "City of the day") \
+    TEXT(albumother, "Otras", "Autres", "Others") \
+    TEXT(albumhelp, "Arriba, abajo: ciudad   Izq., der.: foto   Intro: grande   Esc: volver", "Haut, bas : ville   Gauche, droite : photo   Entr\351e : en grand   Echap : retour", "Up, down: city   Left, right: picture   Enter: large   Esc: back") \
+    TEXT(moment_combo, "Mejor serie", "Meilleure s\351rie", "Best combo") \
+    TEXT(moment_monument, "Monumento destruido", "Monument d\351truit", "Monument destroyed") \
+    TEXT(moment_razed, "Ciudad arrasada", "Ville ras\351e", "City razed") \
+    TEXT(moment_boss, "Jefe vencido", "Boss vaincu", "Boss defeated") \
     TEXT(captured, "Captura", "Capture", "Picture") \
     TEXT(nocapture, "No se puede escribir la captura", "Impossible d'\351crire la capture", "The picture cannot be written") \
     TEXT(item_road, "Carretera", "Route", "Road") \

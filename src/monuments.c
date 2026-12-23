@@ -70,6 +70,7 @@ void monumentFalls(struct tree * t)
     if (mode != PLAYMODE)
 	return;
     Googelon.monsterScore += MONUMENTSCORE;
+    noteMoment(MOMENTMONUMENT, Googelon.monsterScore);
     switch (t->treeshape)
 	{
 	case CLOCKSHAPE:    stopTime = STOPPED;

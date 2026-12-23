@@ -142,6 +142,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Mode photo** : caméra libre, heure, filtres, et image sans texte (130).
 - **Commentateur** à la radio pendant l'action (132).
 - **Un thème par monstre** : un air court pour chacun, joué avec la musique de tension (150).
+- **Album** : les photos et les meilleurs moments, rangés par ville, à revoir dans le jeu (149).
 
 ## Confort
 

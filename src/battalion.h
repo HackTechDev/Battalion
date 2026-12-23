@@ -1483,11 +1483,29 @@ void  setMood(float calm, float tense);
 /* capture.c */
 void  askCapture(void);
 char * lastCapture(void);
+int   writePng(char * path, const unsigned char * pixels, int width, int height);
+unsigned char * readPng(const char * path, int * width, int * height);
+unsigned char * shrinkPicture(const unsigned char * pixels, int * width, int * height, int widest);
 void  capture(void);
 void  besideScores(char * path, int size, const char * name);
 #ifdef __EMSCRIPTEN__
 void  giveFile(const char * path, const char * name);	/* web.c */
 #endif
+
+/* album.c; the kinds are in the order of the moment_ texts, the best at the end */
+enum moments { MOMENTCOMBO, MOMENTMONUMENT, MOMENTRAZED, MOMENTBOSS, NUMMEMORIES };
+int   albumPlace(void);
+void  noteMoment(int kind, long value);
+void  updateAlbum(void);
+void  keepMoment(void);
+void  openAlbum(void);
+int   albumCount(void);
+int   albumShown(void);
+void  albumKey(int key);
+void  albumArrow(int key);
+void  clickAlbum(float x, float y);
+void  showAlbumScreen(void);
+void  showFittedSmall(float x, float y, float width, char * line);
 
 /* ghost.c */
 void  startGhost(void);
@@ -1766,7 +1784,7 @@ void  aimPhoto(void);
 void  releaseCamera(void);
 
 /* the replay in a file, see replay.c and film.c */
-extern int showFilms, showSaves;
+extern int showFilms, showSaves, showAlbum;
 void  continueAgain(void);	    /* savegame.c */
 void  savesKey(int key);
 void  savesArrow(int key);

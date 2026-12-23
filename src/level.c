@@ -740,6 +740,7 @@ int bossGone(void)
 	{
 	bossState = 2;
 	bossBonus = BOSSBONUS;
+	noteMoment(MOMENTBOSS, Googelon.monsterScore);
 	}
 
     return(bossState == 2);
