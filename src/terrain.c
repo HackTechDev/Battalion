@@ -47,7 +47,7 @@ int craterCount(void)
 
 /* the pieces of road around a place, in local coordinates */
 
-static void cutRoads(float x, float z, float halfX, float halfZ)
+void cutRoads(float x, float z, float halfX, float halfZ)
 {
     int i;
 

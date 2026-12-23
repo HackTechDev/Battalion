@@ -391,6 +391,21 @@ static double stoppedNow(void)
     return(busesStopped());
 }
 
+static double holesNow(void)
+{
+    return(metroHoles());
+}
+
+static double troopsNow(void)
+{
+    return(metroTroops());
+}
+
+static double metroNow(void)
+{
+    return(metroRuns());
+}
+
 static double floodNow(void)
 {
     return(floodFront());
@@ -1009,6 +1024,13 @@ static void run(char * line)
 
 	while (n-- > 0)
 	    raiseAlert(1);
+	}
+    else if (!strcmp(cmd, "bringmetro") || !strcmp(cmd, "bringstation"))	/* <x> <z>: the middle of the line, or a station */
+	{
+	float x, z;
+
+	if (!strcmp(cmd, "bringmetro") ? metroThere(&x, &z) : (metroStation(0, &x, &z) || metroStation(1, &x, &z)))
+	    scrollWorld(x - atof(a), z - atof(b));
 	}
     else if (!strcmp(cmd, "bringdam"))	/* bringdam <x> <z>: the middle of the dam */
 	{

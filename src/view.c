@@ -816,6 +816,7 @@ static void drawWorld(int eyeball, float still)
 		itsChristmas || groundIsWhite(), view);
     glTranslatef(-eyeX, 0, -eyeZ);
     drawCraters();
+    drawMetroGround(still);
     drawShade(still);
 
     if (lod != -1)   
@@ -949,6 +950,7 @@ static void drawWorld(int eyeball, float still)
     drawFunfair(still);
     drawSlides(still);
     drawFlood(still);
+    drawMetro(still);
     drawNote(still);
     if (getWave(still, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
 	drawWave(waveX + scrollX, waveZ + scrollZ, waveRadius, waveDirection, waveAngle, lod);

@@ -1,0 +1,43 @@
+# le métro sous les rues : on l'éventre, il déraille
+1 window 800 600
+2 set tutorial 0
+3 press 6
+6 city 10
+9 set arrival 100000
+10 check metro = 1
+10 check holes = 0
+88 bringmetro 0 1.6
+90 picture street
+90 bringstation 0.3 1.5
+94 picture station
+100 bringmetro 0 0
+103 check holes > 0
+106 bringmetro 0.8 1.3
+110 picture hole
+400 set energy 100
+500 check metro = 0
+500 bringmetro 0 1.6
+503 picture wreck
+505 leave
+# dès deux étoiles, il amène des chars, tant que ses stations sont là
+600 press 6
+602 city 7
+604 set arrival 100000
+605 heat 12
+606 check alert > 1
+606 check troops = 0
+608 bringstation 0 5
+700 set energy 100
+800 set energy 100
+900 set energy 100
+905 heat 12
+1000 set energy 100
+1005 heat 12
+1100 set energy 100
+1100 check troops > 0
+# une station écrasée n'en laisse plus sortir
+1101 bringstation 0 0
+1104 bringstation 0 0
+1106 bringstation 0 3
+1108 picture closed
+1110 end

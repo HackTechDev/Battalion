@@ -1561,6 +1561,16 @@ void  drawSandbags(void);
 void  placeMonument(int city);
 int   isMonument(struct tree * t);
 void  resetSalvos(void);	    /* salvo.c */
+void  cutRoads(float x, float z, float halfX, float halfZ);	/* terrain.c */
+void  placeMetro(int city);	    /* metro.c */
+int   metroThere(float * x, float * z);
+int   metroStation(int which, float * x, float * z);
+int   metroHoles(void);
+int   metroRuns(void);
+int   metroTroops(void);
+void  updateMetro(void);
+void  drawMetroGround(float still);
+void  drawMetro(float still);
 void  missileKey(int who);
 void  updateSalvos(void);
 int   salvoLeft(void);

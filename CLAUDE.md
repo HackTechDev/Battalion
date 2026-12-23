@@ -226,6 +226,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Salvos (`salvo.c`)**: `missileKey()` launches the missiles of a player's Mekagon; the one of the computer launches them with its beam, by `updateMissiles()`. Any `PROJTECHS` of a Mekagon is drawn by `drawRocket()`. Not to be confused with `missile.c`.
 
+**Metro (`metro.c`)**: `placeMetro()` finds the line in the roads of the cities of `metroCity()`; its cells are kept there, because `cutRoads()` moves the pieces of road away. `drawMetroGround()` is drawn without the depth, with the craters.
+
 **Cows (`herd.c`)**: drawn like the traffic, with their own random numbers. `grab()` can take one, and `eatHeld()` (`melee.c`) eats what is held.
 
 **Cry (`roar.c`)**: the field `dazed` of a vehicle stops its movements and its shots; `frightened()` doubles the distance from which the inhabitants run away.

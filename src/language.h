@@ -500,6 +500,9 @@
     TEXT(stadiumnews, "\241La afici\363n te anima: ataque especial listo!", "Le stade vous acclame : jauge pleine !", "The crowd cheers you: gauge full!") \
     TEXT(operanews, "\241La \372ltima nota lo agrieta todo!", "La derni\350re note fissure tout !", "The last note cracks everything!") \
     TEXT(remembers, "La ciudad se acuerda: m\341s torretas", "La ville se souvient : plus de tourelles", "The city remembers: more turrets") \
+    TEXT(metroopen, "El metro est\341 al descubierto", "Le m\351tro est \351ventr\351 !", "The subway is torn open!") \
+    TEXT(metroderail, "\241El metro descarrila!", "Le m\351tro d\351raille !", "The subway train derails!") \
+    TEXT(metrotroops, "\241Refuerzos por el metro!", "Des renforts arrivent par le m\351tro !", "Troops come out of the subway!") \
     TEXT(gloveon, "El Glove: golpes dobles", "Le Glove : coups doubl\351s", "The Glove: double blows") \
     TEXT(gloveoff, "Sin el Glove", "Sans le Glove", "Without the Glove") \
     TEXT(noroof, "Ning\372n edificio cerca", "Aucun b\342timent \340 port\351e", "No building nearby") \

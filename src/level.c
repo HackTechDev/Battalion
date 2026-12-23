@@ -328,6 +328,7 @@ void loadLevel(int level)
     placeDefenses(level);
     placeMonument(level);
     placePerched(level);
+    placeMetro(level);
     placePlants(level);
     planBlazes(level);
     placeHerds(level);

@@ -155,6 +155,8 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
 | `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
 | `B` | Dévorer ce qui est attrapé, pour reprendre de l'énergie (pas les arbres) |
+| `T` | Voler, avec Mekagon ; mettre ou enlever le Glove, avec Kongar |
+| `Y` | Lancer une salve de missiles, avec Mekagon |
 | `R` | Crier : les véhicules proches s'arrêtent 3 secondes, et la ville s'enfuit |
 | `A` / `Z` | Incliner la tête |
 | `1` / `2` / `3` / `4` | Vue monstre / aérienne / armée / carte |

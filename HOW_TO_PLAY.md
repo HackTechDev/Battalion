@@ -809,6 +809,13 @@ Andyville, Monstropolis, Sablonia et Luna-Park ont un barrage, long mur gris dev
 
 En campagne, une ville où vous avez déjà gagné une médaille n'a pas oublié votre visite : cinq de ses bâtiments sont en **chantier**, sous une grue, et elle a deux tourelles de plus. Les chantiers ne comptent pas, mais chacun devient un bâtiment à détruire quand il est fini, le premier après 11 secondes, puis un toutes les 10 secondes. Un coup suffit pour casser la grue, et vous en débarrasser.
 
+### Métro
+
+À Port-Vapeur, Monstropolis, Neopolis et Luna-Park, un métro circule sous une longue rue. Ses **grilles s'éclairent** au passage de la rame, et le sol tremble un peu.
+
+- Marchez sur cette rue : le sol cède, et la rame **déraille** en arrivant au trou, ce qui rapporte 300 points et donne un coup aux bâtiments voisins. Un monstre qui vole ou qui grimpe ne casse rien.
+- À partir de deux étoiles, chaque rame amène **deux véhicules** à la station du bout de la ligne. Écrasez l'entrée verte d'une station (50 points) pour la fermer ; une fois la rame déraillée, plus rien n'arrive.
+
 ### Incendies
 
 Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, montré par une flèche au bord de la mini-carte, pousse alors les flammes vers ce qui est à portée : les immeubles perdent un coup à chaque passage, et les points sont pour vous si le feu est le vôtre. Un incendie saute trois fois au plus. La pluie l'empêche de prendre, et la neige le freine.
