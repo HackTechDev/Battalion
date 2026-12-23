@@ -6,7 +6,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 - **146. Campagne de l'armée** : la défense, avec un budget, des recherches et un monstre différent à chaque ville.
 - **147. Expédition** : villes et améliorations tirées au sort, une seule vie, un parcours nouveau à chaque partie.
-- **148. Golf de destruction** : raser un quartier en un minimum de coups.
 - **168. Course de monstres** : des portes à franchir à travers la ville, seul contre un fantôme ou à deux.
 - **169. Roi de la colline** : tenir un sommet le plus longtemps possible, à deux joueurs ou contre l'ordinateur.
 - **170. Scénarios dans l'éditeur** : objectif, durée et renforts choisis par l'auteur de la ville.

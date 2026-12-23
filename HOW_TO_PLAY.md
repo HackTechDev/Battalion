@@ -209,6 +209,18 @@ Le mode **chrono** ne demande qu'une chose : raser la ville choisie avec `V` le 
 
 Tous les boss à la file, chacun dans sa ville, du MechaG géant au robot de néon. Il n'y a ni armée, ni tourelle, mais **l'énergie n'est pas rendue** entre deux combats : vous choisissez seulement une amélioration. Les immeubles servent à se cacher, et leurs bonus à tenir. Le menu garde votre record : le plus de boss vaincus, puis le meilleur temps.
 
+### Golf
+
+Un cercle jaune entoure un quartier de la ville choisie : rasez-le en aussi peu de **coups** que possible, sans armée et sans souci d'énergie. Le par est le nombre de bâtiments ; votre record est gardé pour chaque ville, et affiché dans le menu.
+
+| Attaque | Coups |
+|---|---|
+| Rayon, flammes, canon… | 1 toutes les demi-secondes |
+| Coup de queue, piqué, lancer, salve de missiles | 1 |
+| Attaque spéciale, première ou seconde | 3 |
+
+Marcher, crier, charger dans une pente ou laisser une tour tomber sur ses voisines ne compte pas : les réactions en chaîne sont vos meilleures alliées.
+
 ### Territoire
 
 Deux monstres dans la même ville, contre l'ordinateur ou contre un ami (`T` dans le menu). Chaque bâtiment détruit plante un drapeau à la couleur de son monstre, jaune ou bleu. Au bout de trois minutes, ou quand plus rien n'est debout, le plus grand nombre de drapeaux gagne. Les coups font mal : un monstre à terre perd quatre secondes, puis revient avec la moitié de son énergie. L'armée reste chez elle.

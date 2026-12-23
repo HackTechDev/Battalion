@@ -75,6 +75,8 @@ void startStrike(int who)
 
     strikeTime[who] = 1;
     noteStrike();
+    if (who == 0)
+	golfStroke(1);
 #ifdef SOUND
     doSoundAt(getFreeSource(), SWIPE, AL_FALSE, who ? second->x : 0, 0, who ? second->z : 0);
 #endif
@@ -484,6 +486,7 @@ void grabOrThrow(void)
     if (thrown.what != NOTHING)
 	return;
 
+    golfStroke(1);
     thrown.what = held;
     thrown.shape = heldShape;
     dropClub();

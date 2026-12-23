@@ -228,6 +228,7 @@ int startPower(void)
 	return(0);
 
     powerTime = POWERTIME;
+    golfStroke(3);
     powerAngle = Googelon.headHorzRotate;
 
     if (Googelon.monster == GOOGELON)

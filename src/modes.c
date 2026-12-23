@@ -38,7 +38,7 @@ void startModes(void)
 
 int withoutArmy(void)
 {
-    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND)));
+    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF)));
 }
 
 /* those where the monster has an opponent, a friend or the computer */
@@ -66,7 +66,14 @@ int isOwn(int which)
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF));
+}
+
+/* those where the last building does not end the city */
+
+int endsItself(void)
+{
+    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing());
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -107,7 +114,7 @@ int bestTime(int city)
     return(((city >= 0) && (city < MAXCITIES)) ? times[city] : 0);
 }
 
-static void writeTime(int city, int steps)
+void writeTime(int city, int steps)
 {
     char path[MAXPATH + 32];
     int times[MAXCITIES], i;
@@ -178,6 +185,11 @@ char * modeResult(void)
 	snprintf(line, sizeof(line), T(tie), lands[0], lands[1]);
     else if ((specialGame == GAMELAND) && victory)
 	snprintf(line, sizeof(line), T(arenawon), winner, lands[winner - 1], lands[2 - winner]);
+    else if ((specialGame == GAMEGOLF) && victory)
+	{
+	record = golfRecord();
+	snprintf(line, sizeof(line), T(golfdone), golfStrokes(), golfPar());
+	}
     else if ((specialGame == GAMECHRONO) && victory)
 	snprintf(line, sizeof(line), T(citytime), levelNames[currentLevel], showTime(spent));
     else
@@ -222,6 +234,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
     else if ((gameMode == GAMEBOSSES) && (bestTime(COUNTPLACE) > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
+    else if ((gameMode == GAMEGOLF) && (golfBest(startCity) > 0))
+	snprintf(line, sizeof(line), "%s: %d", T(newrecord), golfBest(startCity));
     else if (gameMode == GAMEWEEK)
 	return(modNames(weekMods()));
     else
@@ -381,7 +395,8 @@ void drawLand(void)
 char * modeRule(void)
 {
     return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
-	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) : NULL);
+	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) :
+	   (specialGame == GAMEGOLF) ? T(golfrule) : NULL);
 }
 
 /* a city is loaded: its first vehicles go away */
@@ -400,6 +415,7 @@ void planModes(void)
 	tanklist->next = t->next;
 	free(t);
 	}
+    planGolf();
 }
 
 /* one step, after everything has moved */
@@ -425,4 +441,6 @@ void updateModes(void)
 	updateBosses();
     else if (specialGame == GAMELAND)
 	updateLand();
+    else if (golfing() && updateGolf())
+	winMode();
 }

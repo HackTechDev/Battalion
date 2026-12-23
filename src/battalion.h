@@ -890,7 +890,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1245,6 +1245,17 @@ int   withoutArmy(void);
 char * modeRule(void);
 int   soloMode(int which);
 int   bestTime(int city);
+void  writeTime(int city, int steps);
+int   endsItself(void);
+int   golfing(void);		    /* golf.c */
+void  planGolf(void);
+void  golfStroke(int n);
+int   golfStrokes(void);
+int   golfPar(void);
+int   golfBest(int city);
+int   golfRecord(void);
+int   updateGolf(void);
+void  drawGolf(void);
 char * showTime(int steps);
 int   modeClock(void);
 int   modeRecord(void);

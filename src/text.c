@@ -1040,6 +1040,13 @@ void showEffects(void)
 	}
     if (modeClock() >= 0)
 	drawTextAt(-0.7, 4.4, showTime(modeClock()));
+    if (golfing())
+	{
+	snprintf(line, sizeof(line), T(golfscore), golfStrokes());
+	drawTextAt(-0.9, 4.4, line);
+	snprintf(line, sizeof(line), "par %d", golfPar());
+	drawTextAt(-0.9, 3.85, line);
+	}
     if (specialGame == GAMELAND)
 	{
 	glColor3f(1, 0.85, 0.1);

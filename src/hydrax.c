@@ -137,6 +137,8 @@ void startDive(int who)
     if (!isFlying(m) || overWater(who ? secondPlayer()->x : 0, who ? secondPlayer()->z : 0))
 	return;
     dives[who] = 1;
+    if (who == 0)
+	golfStroke(1);
 #ifdef SOUND
     doSoundAt(getFreeSource(), CRY + m->monster, AL_FALSE, 0, 0, 0);
 #endif

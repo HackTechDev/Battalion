@@ -611,6 +611,9 @@ static double boltsNow(void)
     return(boltsOut());
 }
 
+static double strokesNow(void) { return(golfStrokes()); }
+static double parNow(void) { return(golfPar()); }
+static double bestGolfNow(void) { return(golfBest(0)); }
 static double salvoNow(void) { return(salvoLeft()); }
 static double flyingNow(void)
 {

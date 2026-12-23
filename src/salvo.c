@@ -55,6 +55,8 @@ void missileKey(int who)
     if ((rest[who] > 0) || isHidden(m) || clashing() || (m->energyRemaining <= SALVOCOST + 1))
 	return;
     left[who] = SALVO;
+    if (who == 0)
+	golfStroke(1);
     rest[who] = RELOAD;
     m->energyRemaining -= SALVOCOST;
 }

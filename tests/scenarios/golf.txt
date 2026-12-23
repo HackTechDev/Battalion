@@ -1,0 +1,29 @@
+# Golf de destruction : raser un quartier en un minimum de coups
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 13
+5 press 6
+10 check special = 13
+10 check tanks = 0
+10 check par > 4
+10 check strokes = 0
+12 press f
+14 check strokes = 1
+40 press x
+66 release x
+70 check strokes > 2
+70 check strokes < 6
+90 picture quarter
+91 check strokes < 6
+92 set energy 5
+94 check energy > 90
+95 raze
+100 check victory = 0
+150 check victory > 0
+160 picture done
+# le record est gardé
+300 press space
+302 check bestgolf > 0
+305 picture menu
+306 end

@@ -69,6 +69,7 @@ void startSecond(void)
     recordCall(CALLSECONDPOWER, 0, 0, 0);
     if (!secondReady() || (timeLeft2 > 0) || !spendPower())
 	return;
+    golfStroke(3);
 
     timeLeft2 = durations[Googelon.monster];
     if (Googelon.monster == VAPOUR)
