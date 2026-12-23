@@ -55,6 +55,8 @@ void startStrike(int who)
     struct monsterInfo * m = &Googelon;
 
     recordCall(CALLSTRIKE, who, 0, 0);
+    if (who == 0)
+	noteMove(MOVESTRIKE);
     if (who == 1)
 	{
 	if (second == NULL)
@@ -465,6 +467,7 @@ void grabOrThrow(void)
     float angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
 
     recordCall(CALLGRAB, 0, 0, 0);
+    noteMove(MOVEGRAB);
     if (Googelon.monsterIsDead || (eatTime > 0))
 	return;
 

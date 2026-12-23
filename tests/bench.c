@@ -369,6 +369,11 @@ static double mutationValue(void)
     return(mutationNow());
 }
 
+static double blowsNow(void)
+{
+    return(signaturesMade());
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);

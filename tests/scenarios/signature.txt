@@ -1,0 +1,29 @@
+# Trois touches dans le bon ordre : le coup de Googelon, puis celui de Kraken
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 tank 0 0 3
+65 press f
+70 press f
+75 press x
+77 release x
+78 picture thunder
+80 check blows = 1
+80 check killtanks = 1
+# trop lentement, ou dans le désordre : rien
+300 press f
+340 press f
+345 press x
+347 release x
+350 check blows = 1
+351 leave
+360 press k
+420 tank 0 3 3
+421 press g
+426 press f
+431 press x
+432 release x
+434 picture embrace
+436 check blows = 1
+436 check dazed > 0
+440 end

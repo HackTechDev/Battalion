@@ -909,6 +909,7 @@ static void drawWorld(int eyeball, float still)
     drawRoar(still);
     drawWaste();
     drawMutation(still);
+    drawSignature(still);
 
     /**********************************/
     /* draw the special attack        */

@@ -1408,6 +1408,14 @@ void  updateGeneral(void);
 
 void  startDive(int who);		    /* hydrax.c */
 
+/* three keys in the right order, see signature.c */
+enum move { MOVESTRIKE, MOVEGRAB, MOVEFIRE };
+void  resetSignature(void);
+int   signaturesMade(void);
+void  noteMove(int move);
+void  updateSignature(void);
+void  drawSignature(float still);
+
 /* the waste of the power plants, see mutation.c */
 void  resetMutation(void);
 int   mutationNow(void);

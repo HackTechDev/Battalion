@@ -5,7 +5,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Monstres et combat
 
 - **138. Un monstre qui se transforme** : une chenille lente qui tisse un cocon, puis un papillon géant aux ailes de poudre.
-- **164. Coups qui s'enchaînent** : frappe, saisie et tir dans un certain ordre donnent une attaque propre à chaque monstre.
 - **166. Caractère des rivaux** : l'un fuit, l'autre provoque, un troisième s'allie au joueur contre l'armée.
 
 ## Relief

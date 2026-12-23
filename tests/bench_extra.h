@@ -87,6 +87,7 @@
 {"hard", &hardRoad},
 {"rise", NULL, NULL, riseNow},
 {"gripped", NULL, NULL, gripNow},
+{"blows", NULL, NULL, blowsNow},
 {"mutation", NULL, NULL, mutationValue},
 {"parries", NULL, NULL, parriesNow},
 {"shots", NULL, NULL, shotsNow},

@@ -471,6 +471,16 @@
     TEXT(mutant3, "nervios", "nerfs", "nerves") \
     TEXT(mutant4, "esponja", "\351ponge", "sponge") \
     TEXT(waste, "Residuos: tecla de comer", "D\351chets : touche manger", "Waste: the key which eats") \
+    TEXT(blow1, "Trueno!", "Coup de tonnerre !", "Thunderclap!") \
+    TEXT(blow2, "Aliento ardiente!", "Souffle br\373lant !", "Burning breath!") \
+    TEXT(blow3, "R\341faga cruzada!", "Rafale crois\351e !", "Crossfire!") \
+    TEXT(blow4, "Barrena!", "Vrille !", "Corkscrew!") \
+    TEXT(blow5, "Pu\361o cohete!", "Poing-fus\351e !", "Rocket fist!") \
+    TEXT(blow6, "Hilo tenso!", "Fil tendu !", "Tight thread!") \
+    TEXT(blow7, "Mand\355bulas!", "M\342choires !", "Jaws!") \
+    TEXT(blow8, "Savia viva!", "S\350ve vive !", "Living sap!") \
+    TEXT(blow9, "Abrazo!", "\311treinte !", "Embrace!") \
+    TEXT(blow10, "Tridente!", "Trident !", "Trident!") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \

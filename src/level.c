@@ -312,6 +312,7 @@ void loadLevel(int level)
     resetGrip();
     resetParry();
     resetMutation();
+    resetSignature();
     resetAlert();
     resetClimate();
     resetSwim();

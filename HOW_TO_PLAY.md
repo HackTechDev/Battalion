@@ -564,6 +564,23 @@ En vol, Hydrax et Mekagon attrapent avec `G` les hélicoptères, les chasseurs e
 
 Flutter attrape aussi ce qui vole, et ses serres frappent plus loin que les autres coups de queue.
 
+### Coups qui s'enchaînent
+
+Trois touches tapées vite, à moins d'une seconde l'une de l'autre et dans le bon ordre, déclenchent un coup propre à chaque monstre. Il coûte 6 d'énergie, et il faut attendre 8 secondes avant le suivant. **Coup** = `F`, **prise** = `G`, **tir** = `Entrée` ou `X`.
+
+| Monstre | Enchaînement | Coup |
+|---|---|---|
+| Googelon | coup, coup, tir | Coup de tonnerre : tout ce qui est devant lui, à 3,5 pas |
+| Techs | tir, coup, tir | Rafale croisée : une ligne droite de 8 pas |
+| The Vapour | coup, tir, tir | Souffle brûlant : autour de lui, et chaque cible lui rend de l'énergie |
+| Flutter | tir, tir, coup | Vrille : large et loin, elle étourdit les véhicules |
+| Mekagon | coup, tir, coup | Poing-fusée : une ligne de 6 pas, très puissante |
+| Arachna | coup, prise, tir | Fil tendu : étourdit tout à 5 pas |
+| Vermis | tir, coup, coup | Mâchoires : tout près, très fort, et il se nourrit |
+| Florax | prise, tir, coup | Sève vive : autour d'elle, et chaque cible la soigne |
+| Kraken | prise, coup, tir | Étreinte : attire les véhicules contre lui |
+| Hydrax | tir, prise, coup | Trident : une large ligne de 7 pas |
+
 ### Mutation
 
 Une centrale électrique détruite laisse une flaque verte et des fûts. Mangez-les avec `B` : le monstre change jusqu'à la fin de la ville, au hasard, avec un défaut en échange.
