@@ -104,6 +104,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Wrestling (`grip.c`, `parry.c`)**: `gripKey()` lifts a weakened rival; `updateParry()` sends the shells back at the beginning of a strike. The cannon and the dish which are torn off are in `melee.c`, the dive in `hydrax.c`.
 
+**Shield, finishing move and fusion (`wall.c`, `finish.c`, `fusion.c`)**: the wall is one of the things held in `melee.c`; its shells are stopped by `updateWall()`, before `doUpdate()`, and the rays by `takeRay()`. `finishKey()` comes first in `grabOrThrow()`; `finishPose()` lays the boss down when it is drawn. The fusion starts in `tryJoint()`: `monsterSize()` includes `fusionSize()`, and `rideHeight()` raises the second monster as `hillHeight()` does.
+
 **Mutations (`mutation.c`)**: eaten at the place of a power plant (`takeWaste()`), until the end of the city; they go through `woundOf()`, `speedFactor()` and `beamLength()`.
 
 **Sequences (`signature.c`)**: `noteMove()` receives the three keys; a new monster needs its line in `blows[]` and its `blow` text.

@@ -45,6 +45,9 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Charge en descente** : une colline descendue droit devant soi donne de l'élan, qui renverse ce qui se trouve en bas (159).
 - **Avalanches et éboulements** : un coup sur une colline fait rouler ses rochers, ou sa neige, sur ce qui se trouve en bas (161).
 - **Salve de missiles** : Mekagon lance quatre missiles avec sa propre touche, `Y`, séparément de son rayon.
+- **Fusion** : deux monstres affaiblis deviennent un géant pendant 20 secondes, l'un marche, l'autre tire (177).
+- **Bouclier de fortune** : un pan d'immeuble arrête les obus qui viennent de face, puis se lance (178).
+- **Coup de grâce** : un boss à bout se soulève et s'écrase au sol, au ralenti (179).
 
 ## Modes de jeu
 

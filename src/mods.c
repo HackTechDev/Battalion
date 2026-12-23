@@ -101,7 +101,9 @@ float gravity(void)
 
 float monsterSize(struct monsterInfo * m)
 {
-    return((has(TINYMONSTER) && (m == &Googelon)) ? TINYSIZE : 1);
+    if (m != &Googelon)
+	return(1);
+    return((has(TINYMONSTER) ? TINYSIZE : 1) * fusionSize());
 }
 
 float modSpeed(void)

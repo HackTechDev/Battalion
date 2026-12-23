@@ -231,7 +231,7 @@ void drawStrike(int who, float x, float z, int heading, float still)
 #define COWFOOD	    20	    /* energy which it gives */
 #define VEHICLEFOOD 12
 
-enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON, HELDGUN, HELDDISH, SHELL };
+enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON, HELDGUN, HELDDISH, SHELL, HELDWALL };
 
 static int held;	    /* what is in its hands */
 static int heldShape;	    /* shape of the tree, or type of the vehicle */
@@ -282,6 +282,14 @@ int gunShots(void)
 static void dropClub(void)
 {
     club = shots = 0;
+    held = NOTHING;
+    forgetWall();
+}
+
+/* what it held has just been broken */
+
+void loseHeld(void)
+{
     held = NOTHING;
 }
 
@@ -348,6 +356,7 @@ void forgetThrow(void)
 {
     held = thrown.what = NOTHING;
     club = shots = 0;
+    forgetWall();
     memset(rolling, 0, sizeof(rolling));
     eatTime = cowMeals = 0;
 }
@@ -456,6 +465,18 @@ static void grab(void)
 	forgetTank(tank);
 	free(tank);
 	}
+    else if (!high)
+	{
+	for (tree = treelist->next; tree != NULL; tree = tree->next)
+	    if (givesWall(tree) && (hypot(tree->x, tree->z) < GRABRANGE))
+		break;
+	if (tree == NULL)
+	    return;
+	held = HELDWALL;
+	heldShape = 0;
+	takeWall();
+	announce(T(walltaken));
+	}
     else
 	return;
 
@@ -475,6 +496,8 @@ void grabOrThrow(void)
     if (Googelon.monsterIsDead || (eatTime > 0))
 	return;
 
+    if (finishKey())
+	return;
     if ((held == NOTHING) && gripKey())
 	return;
     if (held == NOTHING)
@@ -488,7 +511,7 @@ void grabOrThrow(void)
 
     golfStroke(1);
     thrown.what = held;
-    thrown.shape = heldShape;
+    thrown.shape = (held == HELDWALL) ? wallLeft() : heldShape;
     dropClub();
     thrown.x = 0.4 * sin(angle) - globalxshift;
     thrown.y = PLANEY + 1.3 * monsterSize(&Googelon) + footOf(&Googelon);
@@ -717,6 +740,11 @@ static void drawThing(int what, int shape)
 	andysphdraw(ball, 3);
 	return;
 	}
+    if (what == HELDWALL)
+	{
+	drawWall(shape);
+	return;
+	}
     if ((what == HELDGUN) || (what == HELDDISH))
 	glScalef(0.7, 0.7, 0.7);
     glTranslatef(0, -PLANEY, 0);
@@ -766,7 +794,10 @@ void drawThrow(float still)
 	    glRotatef(90, 1, 0, 0);
 	    }
 	else
-	    glTranslatef(0, PLANEY + ((held == HELDPYLON) ? 1.2 : 1.75) + climbHeight(still), (held == HELDTREE) ? -0.5 : (held == HELDPYLON) ? 0.35 : 0);
+	    if (held == HELDWALL)
+		glTranslatef(0, PLANEY + 0.72 * monsterSize(&Googelon) + climbHeight(still), 0.62);
+	    else
+		glTranslatef(0, PLANEY + ((held == HELDPYLON) ? 1.2 : 1.75) + climbHeight(still), (held == HELDTREE) ? -0.5 : (held == HELDPYLON) ? 0.35 : 0);
 	if (held == HELDTREE)
 	    glRotatef(90, 1, 0, 0);
 
@@ -780,7 +811,7 @@ void drawThrow(float still)
 	    }
 	if (held == HELDCOW)
 	    glTranslatef(0, PLANEY, 0);
-	drawThing(held, heldShape);
+	drawThing(held, (held == HELDWALL) ? wallLeft() : heldShape);
 	glPopMatrix();
 	}
 

@@ -1523,6 +1523,40 @@ void  clickAlbum(float x, float y);
 void  showAlbumScreen(void);
 void  showFittedSmall(float x, float y, float width, char * line);
 
+/* wall.c */
+void  forgetWall(void);
+void  takeWall(void);
+int   wallLeft(void);
+int   wallBlocks(void);
+int   givesWall(struct tree * t);
+int   wallStops(struct monsterInfo * m, float x, float z, float energy);
+void  updateWall(void);
+void  drawWall(int hits);
+void  loseHeld(void);			/* melee.c */
+
+/* finish.c */
+void  resetFinish(void);
+int   finishing(void);
+int   bossesFinished(void);
+int   finishKey(void);
+void  holdFinish(void);
+void  updateFinish(void);
+void  finishPose(struct tank * t);
+void  slowScene(float x, float z, int steps);	/* slow.c */
+
+/* fusion.c */
+int   fusionLeft(void);
+int   fusionsMade(void);
+float fusionSize(void);
+float fusionWound(struct monsterInfo * m);
+float rideHeight(struct monsterInfo * m, float now);
+void  resetFusion(void);
+void  forgetFusion(void);
+int   startFusion(struct targetInfo * t);
+void  holdFusion(void);
+void  updateFusion(void);
+void  drawFusion(float still);
+
 /* ghost.c */
 void  startGhost(void);
 void  updateGhost(void);

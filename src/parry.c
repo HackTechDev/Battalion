@@ -50,6 +50,8 @@ static void noteParry(int who)
 
 void takeRay(struct monsterInfo * m, struct tank * t, float energy)
 {
+    if (wallStops(m, t->x, t->z, energy))
+	return;
     if (!parrying(m))
 	{
 	m->energyRemaining -= woundOf(m, energy);

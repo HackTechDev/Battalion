@@ -508,6 +508,11 @@
     TEXT(nojets, "Ni reactores ni Glove", "Ni r\351acteurs ni Glove", "Neither jets nor Glove") \
     TEXT(toostrong, "A\372n es demasiado fuerte", "Il est encore trop fort", "It is still too strong") \
     TEXT(escaped, "Se ha soltado", "Il s'est d\351gag\351", "It has broken free") \
+    TEXT(walltaken, "Escudo improvisado! De cara a los obuses", "Bouclier de fortune ! Face aux obus", "A shield! Face the shells") \
+    TEXT(wallbroken, "El escudo se rompe", "Le bouclier se brise", "The shield breaks") \
+    TEXT(finishready, "Jefe agotado: ag\341rralo!", "Boss \340 bout : saisissez-le !", "The boss is weak: grab it!") \
+    TEXT(finishmove, "Golpe de gracia!", "Coup de gr\342ce !", "Finishing move!") \
+    TEXT(fusion, "Fusi\363n!", "Fusion !", "Fusion!") \
     TEXT(guntaken, "Ca\361\363n arrancado: golpea para disparar", "Canon arrach\351 : frappez pour tirer", "Cannon torn off: strike to fire") \
     TEXT(dishtaken, "Antena arrancada: golpea para aturdir", "Antenne arrach\351e : frappez pour \351tourdir", "Dish torn off: strike to stun") \
     TEXT(gunempty, "Vac\355a: se rompe", "Plus rien : elle se casse", "Empty: it breaks") \

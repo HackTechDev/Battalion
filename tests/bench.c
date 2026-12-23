@@ -559,6 +559,13 @@ static double mySpeedNow(void)
     return(floor(1000 * Googelon.speed + 0.5));
 }
 
+static double wallNow(void) { return(wallLeft()); }
+static double blockedNow(void) { return(wallBlocks()); }
+static double finishedNow(void) { return(bossesFinished()); }
+static double fusionNow(void) { return(fusionLeft()); }
+static double fusionsNow(void) { return(fusionsMade()); }
+static double sizeNow(void) { return(floor(100 * monsterSize(&Googelon) + 0.5)); }
+
 static double albumNow(void)
 {
     return(albumCount());
@@ -1269,6 +1276,12 @@ static void run(char * line)
 		tank->x = atof(a);
 		tank->z = atof(b);
 		}
+	}
+    else if (!strcmp(cmd, "tireboss"))	/* tireboss <n>: what is left to it */
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if (tank->strength > 0)
+		tank->damage = atoi(a);
 	}
     else if (!strcmp(cmd, "bringboss"))	/* bringboss <x> <z>: the world moves so that the boss is there */
 	{

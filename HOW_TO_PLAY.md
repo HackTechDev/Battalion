@@ -727,6 +727,18 @@ Les défenses de l'armée s'arrachent de la même façon :
 - le **canon** d'une tourelle tire six obus, avec `F`, droit devant et très loin ;
 - l'**antenne** d'un radar, quatre fois, fait taire les véhicules à moins de 5 pas pendant 4 secondes et abat les hélicoptères et les avions. Arracher le radar annule aussi la frappe du missile.
 
+### Bouclier de fortune
+
+Près d'un grand immeuble **déjà abîmé**, sans rien d'autre à saisir, `G` arrache un pan de mur que le monstre tient devant lui. Il arrête les obus et les rayons qui viennent **de face** : dix obus, dont chacun d'un boss compte pour trois, et il perd des morceaux. Dans le dos, il ne protège de rien. `G` encore le lance.
+
+### Coup de grâce
+
+Quand un boss n'a presque plus d'énergie (15 %), « Boss à bout » s'affiche : approchez-vous et appuyez sur `G`. Votre monstre le soulève et l'écrase au sol, ou met en pièces ceux qui sont trop gros. Rien ne peut vous blesser pendant ce temps, et vous gagnez **1 000 points** de plus.
+
+### Fusion
+
+À deux ou avec un allié, si les deux monstres ont **moins de 40 d'énergie** quand ils lancent leur attaque combinée, ils deviennent un géant pendant 20 secondes. Le premier marche et écrase tout sous ses pas, le second tire depuis ses épaules. Le géant ne prend qu'un tiers des dégâts, et chacun repart avec au moins 45 d'énergie. Le cercle au sol montre le temps qui reste.
+
 ### Attraper et lancer
 
 `G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.

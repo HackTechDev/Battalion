@@ -40,6 +40,14 @@ static void start(float x, float z, int steps)
     placeZ = z;
 }
 
+/* what happens there is worth a look */
+
+void slowScene(float x, float z, int steps)
+{
+    if (!twoHumans())
+	start(x - globalxshift, z - globalzshift, steps);
+}
+
 /* a tower falls: relative to the monster */
 
 void slowTower(float x, float z)

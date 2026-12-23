@@ -3803,6 +3803,7 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 		    
 	    glPushMatrix();
 	    scaleVehicle(&cTank);
+	    finishPose(&cTank);
 
 	    if (cTank.perched)
 		{

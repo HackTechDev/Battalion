@@ -571,7 +571,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 		glClipPlane(GL_CLIP_PLANE0, ground);
 		glEnable(GL_CLIP_PLANE0);
 		}
-	    glTranslatef(x, (isTarget ? flyHeight(&monster, blend) + hillHeight(&monster, blend) + gripHeight(&monster, blend) : climbHeight(blend)) - deep + ((!isTarget || monster.human) && (isTarget != 2) ? dodgeHeight(isTarget, blend) : 0), z);
+	    glTranslatef(x, (isTarget ? flyHeight(&monster, blend) + hillHeight(&monster, blend) + gripHeight(&monster, blend) + ((isTarget == 1) ? rideHeight(&monster, blend) : 0) : climbHeight(blend)) - deep + ((!isTarget || monster.human) && (isTarget != 2) ? dodgeHeight(isTarget, blend) : 0), z);
 	    /* lying over the head of the player */
 	    if ((isTarget == 1) && (gripHeight(&monster, blend) > 0))
 		{
@@ -912,7 +912,7 @@ static void drawWorld(int eyeball, float still)
 	if ((temptarget->monster.beamOn) && hasBeam(temptarget->monster.monster))
 	    {
 	    glPushMatrix();
-	    glTranslatef(0, flyHeight(&temptarget->monster, blend) + hillHeight(&temptarget->monster, blend), 0);
+	    glTranslatef(0, flyHeight(&temptarget->monster, blend) + hillHeight(&temptarget->monster, blend) + rideHeight(&temptarget->monster, blend), 0);
 	    drawBeam(temptarget->x, temptarget->z,
 			temptarget->monster.headHorzRotate,
 			temptarget->monster.headVertRotate,
@@ -954,6 +954,7 @@ static void drawWorld(int eyeball, float still)
     drawKongarThings(still);
     drawBolts(still);
     drawJoint(still);
+    drawFusion(still);
     drawConvoy(still);
     drawFunfair(still);
     drawSlides(still);

@@ -123,7 +123,7 @@ float climbHeight(float now)
 
 float footOf(struct monsterInfo * m)
 {
-    return(((m == &Googelon) ? rise : 0) + flyHeight(m, 1) + hillHeight(m, 1));
+    return(((m == &Googelon) ? rise : rideHeight(m, 1)) + flyHeight(m, 1) + hillHeight(m, 1));
 }
 
 int canClimb(int monster)

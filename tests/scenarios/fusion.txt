@@ -1,0 +1,28 @@
+# Deux monstres affaiblis, une attaque combinée : un géant
+2 set tutorial 0
+4 press space
+5 press t
+6 press 6
+8 press 0
+11 set arrival 100000
+62 fillpower
+63 fill2
+64 set energy 30
+64 weaken 30
+65 press o
+70 press b
+72 check fusion > 400
+100 check size = 170
+100 picture giant
+101 build 22 0 1.4
+102 press up
+103 press e
+130 picture fires
+140 check buildings < 58
+150 release up
+150 check energy > 20
+572 check fusion = 0
+600 check size = 100
+600 check fusions = 1
+600 picture two
+601 end

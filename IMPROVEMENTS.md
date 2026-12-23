@@ -6,9 +6,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 - **175. Monstre méduse** : il flotte, électrise le métal et prend le contrôle des chars qu'il touche.
 - **176. Monstre de pierre** : lent, il ramasse les ruines pour grossir et perd des morceaux quand on le frappe.
-- **177. Fusion** : à deux, deux monstres abîmés deviennent un géant pendant 20 secondes, l'un marche et l'autre attaque.
-- **178. Bouclier de fortune** : tenir un pan d'immeuble devant soi pour arrêter les obus.
-- **179. Coup de grâce** : une prise finale, filmée de près, contre un boss presque vaincu.
 
 ## Villes
 

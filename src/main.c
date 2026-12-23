@@ -1099,9 +1099,12 @@ void stepGame(void)
 	             updateClimb();
 	             updateClash();
 	             updateDodge();
+	             updateWall();
 	             updateParry();
 	             updateSalvos();
 	             holdCocoon(&Googelon);
+	             holdFinish();
+	             holdFusion();
 	             doUpdate();
 	             updatePowers();
 	             updateFeel();
@@ -1129,6 +1132,8 @@ void stepGame(void)
 	             updateTutorial();
 	             updateThrow();
 	             updateGrip();
+	             updateFinish();
+	             updateFusion();
 	             updateMutation();
 	             updateSignature();
 	             updateCity();

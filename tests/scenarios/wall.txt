@@ -1,0 +1,33 @@
+# Un pan d'immeuble abîmé arrête les obus qui viennent de face
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 build 22 1.1 0
+65 press f
+80 press g
+82 check wall = 10
+83 set energy 90
+84 picture shield
+85 shell 0 3
+110 check blocked = 1
+110 check energy > 90
+110 check wall = 9
+110 check held = 1
+# par derrière, il ne sert à rien
+111 shell 0 -3
+135 check blocked = 1
+# plusieurs, puis il se brise
+140 shell 0 3
+150 shell 0 3
+160 shell 0 3
+170 shell 0 3
+180 shell 0 3
+190 picture broken
+190 shell 0 3
+200 shell 0 3
+210 shell 0 3
+220 shell 0 3
+245 check blocked = 10
+245 check wall = 0
+245 check held = 0
+246 end

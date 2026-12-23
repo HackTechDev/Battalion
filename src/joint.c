@@ -87,10 +87,12 @@ static void tryJoint(void)
     if ((lastFirst > SECONDTIME) || (lastSecond > SECONDTIME) || (hypot(t->x, t->z) > JOINRANGE))
 	return;
     lastFirst = lastSecond = 1000;
+    bond = 40;
+    if (startFusion(t))
+	return;
     startRing(t->x / 2, t->z / 2, 1);
     addCrater(t->x / 2, t->z / 2, 1);
     addShake(t->x / 2, t->z / 2, 2);
-    bond = 40;
     jointCount += 1;
     announce(T(jointattack));
 #ifdef SOUND

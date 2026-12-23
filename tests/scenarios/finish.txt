@@ -1,0 +1,28 @@
+# Le coup de grâce : un boss à bout se soulève et s'écrase
+2 set tutorial 0
+3 press 6
+6 raze
+9 boss 0 2
+60 boss 0 2
+61 press g
+63 check finished = 0
+70 tireboss 9
+70 boss 0 2
+72 press g
+74 picture seized
+90 picture lifted
+106 picture thrown
+118 check finished = 1
+118 check score > 1000
+150 picture end
+# un géant ne se soulève pas
+200 set choices 0
+201 city 9
+203 raze
+259 set choices 0
+270 bringboss 0 2.4
+271 tireboss 9
+272 press g
+290 picture torn
+325 check finished = 1
+327 end
