@@ -1,0 +1,107 @@
+# Un scénario dans l'éditeur : l'objectif, la durée et l'armée choisis par l'auteur
+2 set tutorial 0
+2 set gamemode 5
+4 press space
+7 press v
+9 check editing = 1
+# détruire 25 véhicules, deux minutes, nombreuse
+10 press o
+11 press o
+12 press d
+13 press d
+14 press a
+15 press a
+16 press a
+18 picture editor
+20 press escape
+22 check editing = 0
+24 press 6
+26 check mode = 1
+30 picture rule
+120 check goaltime > 100
+120 check goaltime < 121
+120 picture play
+# raser la ville ne suffit pas
+130 raze
+220 check mode = 1
+220 check victory = 0
+# trop tard
+230 set energy 100
+290 set energy 100
+350 set energy 100
+410 set energy 100
+470 set energy 100
+530 set energy 100
+590 set energy 100
+650 set energy 100
+710 set energy 100
+770 set energy 100
+830 set energy 100
+890 set energy 100
+950 set energy 100
+1010 set energy 100
+1070 set energy 100
+1130 set energy 100
+1190 set energy 100
+1250 set energy 100
+1310 set energy 100
+1370 set energy 100
+1430 set energy 100
+1490 set energy 100
+1550 set energy 100
+1610 set energy 100
+1670 set energy 100
+1730 set energy 100
+1790 set energy 100
+1850 set energy 100
+1910 set energy 100
+1970 set energy 100
+2030 set energy 100
+2090 set energy 100
+2150 set energy 100
+2210 set energy 100
+2270 set energy 100
+2330 set energy 100
+2390 set energy 100
+2450 set energy 100
+2510 set energy 100
+2570 set energy 100
+2630 set energy 100
+2690 set energy 100
+2750 set energy 100
+2810 set energy 100
+2870 set energy 100
+2930 set energy 100
+2990 set energy 100
+3050 set energy 100
+3075 check mode = 1
+3095 check energy < 1
+3095 picture late
+3500 check mode = 0
+# tenir, trois minutes si rien n'est choisi, sans armée
+3510 press space
+3512 press v
+3514 press o
+3515 press o
+3516 press o
+3517 press d
+3517 press d
+3517 press d
+3517 press d
+3518 press a
+3518 press a
+3518 press a
+3518 press a
+3520 picture hold
+3522 press escape
+3524 press 6
+3526 check vehicles = 0
+3600 check goaltime > 170
+3600 raze
+5000 set energy 100
+5000 check vehicles = 0
+5000 check mode = 1
+8000 check mode = 1
+8250 check mode = 0
+8250 check victory > 0
+8260 end

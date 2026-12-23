@@ -2,9 +2,6 @@
 
 Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 175.
 
-## Modes de jeu
-
-- **170. Scénarios dans l'éditeur** : objectif, durée et renforts choisis par l'auteur de la ville.
 
 ## Image, son et confort
 

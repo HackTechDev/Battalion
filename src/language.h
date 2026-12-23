@@ -144,6 +144,24 @@
     TEXT(study_shells, "Obuses m\341s fuertes", "Obus plus puissants", "Stronger shells") \
     TEXT(study_armor, "Blindaje", "Blindage", "Armour") \
     TEXT(study_price, "Precios m\341s bajos", "Prix r\351duits", "Lower prices") \
+    TEXT(goal, "Objetivo", "Objectif", "Goal") \
+    TEXT(goal_raze, "arrasar todo", "tout raser", "raze it all") \
+    TEXT(goal_hold, "resistir", "tenir", "hold out") \
+    TEXT(goal_hunt, "25 veh\355culos", "25 v\351hicules", "25 vehicles") \
+    TEXT(goal_defenses, "las defensas", "les d\351fenses", "the defenses") \
+    TEXT(goalrule_raze, "Arrasa la ciudad", "Rasez la ville", "Raze the city") \
+    TEXT(goalrule_hold, "Resiste hasta el final", "Tenez jusqu'au bout", "Hold out until the end") \
+    TEXT(goalrule_hunt, "Destruye 25 veh\355culos", "D\351truisez 25 v\351hicules", "Destroy 25 vehicles") \
+    TEXT(goalrule_defenses, "Torretas, escudos y central", "Tourelles, boucliers et centrale", "Turrets, shields and power") \
+    TEXT(duration, "Duraci\363n", "Dur\351e", "Time") \
+    TEXT(nolimit, "libre", "libre", "free") \
+    TEXT(army, "Ej\351rcito", "Arm\351e", "Army") \
+    TEXT(army_usual, "normal", "normale", "usual") \
+    TEXT(army_none, "ninguno", "aucune", "none") \
+    TEXT(army_few, "escaso", "r\351duite", "few") \
+    TEXT(army_many, "numeroso", "nombreuse", "many") \
+    TEXT(army_sky, "a\351reo", "a\351rienne", "from the air") \
+    TEXT(army_ground, "terrestre", "au sol", "on the ground") \
     TEXT(tie, "Empate: %d a %d", "Egalit\351 : %d \340 %d", "A draw: %d to %d") \
     TEXT(story, "Historia", "Histoire", "Story") \
     TEXT(round, "Asalto", "Manche", "Round") \

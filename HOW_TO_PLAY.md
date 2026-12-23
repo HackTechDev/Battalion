@@ -190,10 +190,21 @@ Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ;
 | `I` | Importer le fichier d'une autre ville, à la place de celle-ci |
 | `U` | Annuler, jusqu'à 60 fois |
 | `K` | Choisir le boss, ou le laisser au jeu |
+| `O`, `D`, `A` | Objectif, durée et armée : voir plus bas |
 | `N`, deux fois | Tout effacer |
 | `Échap` | Garder la ville et revenir au menu |
 
 Il y a 28 éléments : routes, eau, arbres, collines, volcan, 18 bâtiments, dont ceux des nouvelles villes, et quatre qu'il n'est pas nécessaire de détruire : le pont, long de trois cases du nord au sud, la tourelle, la centrale électrique, qui l'alimente, et le générateur de bouclier (deux au plus), qui protège ce qui est à moins de 3,5 pas de lui. Le carré orange, au milieu, est réservé à l'arrivée du monstre : seule une route peut y passer. « Place » indique la part de la ville déjà remplie.
+
+**Écrire un scénario** : trois touches changent la règle de la partie, et le choix s'affiche en haut à droite.
+
+| Touche | Choix |
+|---|---|
+| `O` | Objectif : tout raser (et le boss), tenir jusqu'au bout, détruire 25 véhicules, ou détruire les défenses (tourelles, boucliers et centrales) |
+| `D` | Durée : libre, ou 1, 2, 3, 5 ou 8 minutes. Trop tard, c'est perdu ; pour l'objectif « tenir », c'est le temps à tenir, 3 minutes si vous n'avez rien choisi |
+| `A` | Armée : normale, aucune, réduite, nombreuse, aérienne ou au sol |
+
+L'objectif s'affiche au début de la ville, sous votre histoire, et il voyage avec elle dans le fichier et dans le lien. Un objectif impossible, comme détruire des véhicules sans armée, redevient « tout raser ». En duel, seules comptent les règles du duel.
 
 **Partager une ville** : `E` écrit un petit fichier `.city` dans le dossier `~/.local/share/battalion/cities/`. Envoyez-le ; votre ami le met dans le même dossier chez lui, puis choisit `I` dans l'éditeur, sur un emplacement libre.
 

@@ -422,7 +422,7 @@ void updateDifficulty(void)
     if (firingDelay < 43)
 	firingDelay = 43;
 
-    arrivalTime *= difficulties[level].arrival * alertArrival() * baseArrival() * handArrival() * tacticArrival();
+    arrivalTime *= difficulties[level].arrival * alertArrival() * baseArrival() * handArrival() * tacticArrival() * scenarioArrival();
     accuracy    *= difficulties[level].accuracy;
     firingDelay *= difficulties[level].firing;
 }

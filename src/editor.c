@@ -286,6 +286,7 @@ static void defaultCity(void)
     clearGrid();
     ownSkyNumber = SKYDAY;
     bossChoice = 0;
+    clearScenario();
     ownName[0] = '\0';
     for (i = -10; i <= 10; i++)
 	{
@@ -354,6 +355,9 @@ static void readCityFile(FILE * f)
 	    story[i] = row[i];
 	    story[i + 1] = '\0';
 	    }
+    clearScenario();
+    if (fgets(row, sizeof(row), f) != NULL)
+	readScenario(row);
 }
 
 static signed char startCells[GRIDSIZE][GRIDSIZE];	/* those of a city which has no file */
@@ -394,8 +398,10 @@ static void writeCityFile(FILE * f)
 	    putc((cellAt(i, j) == EMPTY) ? '.' : items[cellAt(i, j)].letter, f);
 	putc('\n', f);
 	}
-    if (story[0])
+    if (story[0] || hasScenario())
 	fprintf(f, "%s\n", story);
+    if (hasScenario())
+	writeScenario(f);
 }
 
 static void saveOwnCity(void)
@@ -403,7 +409,7 @@ static void saveOwnCity(void)
     char path[MAXPATH + 8];
     FILE * f;
 
-    if (isNew && !ownName[0] && !story[0] && (ownSkyNumber == SKYDAY) && (bossChoice == 0) &&
+    if (isNew && !ownName[0] && !story[0] && !hasScenario() && (ownSkyNumber == SKYDAY) && (bossChoice == 0) &&
 	!memcmp(startCells, cells, sizeof(cells)))
 	return;
     isNew = 0;
@@ -481,6 +487,7 @@ void receiveCity(const char * path)
     clearGrid();
     ownName[0] = story[0] = '\0';
     ownSkyNumber = bossChoice = 0;
+    clearScenario();
     readCityFile(f);
     fclose(f);
     saveOwnCity();
@@ -592,7 +599,7 @@ int showStory(void)
 	return(0);
     glPushAttrib(GL_DEPTH_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
-    showPanel(-4.6, 4.6, -2, 2, lod);
+    showPanel(-4.6, 4.6, (scenarioRule() != NULL) ? -2.4 : -2, 2, lod);
     glColor3f(1, 0.9, 0.1);
     showTitle(1.3, ownCityName());
     glColor3f(1, 1, 1);
@@ -600,6 +607,11 @@ int showStory(void)
 	{
 	at = storyLine(at, line);
 	showTitle(0.6 - 0.5 * i, line);
+	}
+    if (scenarioRule() != NULL)
+	{
+	glColor3f(1, 0.7, 0.1);
+	showTitle(-2.05, scenarioRule());
 	}
     glPopAttrib();
     return(1);
@@ -1072,6 +1084,12 @@ void editorKey(int key)
 			break;
 	case 'k':	bossChoice = (bossChoice + 1) % NUMOWNBOSSES;
 			break;
+	case 'o':	changeScenario(SCENARIOGOAL);
+			break;
+	case 'd':	changeScenario(SCENARIOTIME);
+			break;
+	case 'a':	changeScenario(SCENARIOARMY);
+			break;
 	case 'e':	exportCity();
 			break;
 	case 'i':	listFiles();
@@ -1349,6 +1367,8 @@ void showEditor(void)
     showSmall(3.2, 4.4, line);
     snprintf(line, sizeof(line), "K-%s: %s", T(editboss), (ownBoss() < 0) ? T(automatic) : texts[TEXT_bossname + ownBoss()][language]);
     showSmall(3.2, 3.9, line);
+    for (i = 0; i < NUMSCENARIO; i++)
+	showSmall(3.2, 3.4 - 0.5 * i, scenarioText(i));
     showPanel(-6.7, 6.7, -5.15, -3.3, lod);
     glColor3f(1, 1, 1);
     showSmall(-6.5, -3.68, T(editorhelp));

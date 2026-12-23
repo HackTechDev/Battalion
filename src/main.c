@@ -1219,7 +1219,7 @@ void stepGame(void)
           }		
           
           /* is the city destroyed? */
-          if( buildingsToDestroy <= 0 && 
+          if( (otherGoal() ? goalReached() : (buildingsToDestroy <= 0)) &&
               !challengeGame &&
               !arenaGame &&
               !endsItself() &&
@@ -1228,7 +1228,7 @@ void stepGame(void)
               !victory &&
               !choosingRoad &&
               levelEndCount == 0 &&
-              bossGone())
+              (otherGoal() || bossGone()))
           {
              levelEndCount = 80;
 

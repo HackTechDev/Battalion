@@ -153,6 +153,8 @@ const tests = {
         await p.key('h');
         for (const letter of 'Un & deux.') await p.key(letter === ' ' ? SPACE : letter, 30);
         await p.key('Enter');
+        // the scenario: hold out, two minutes
+        for (const letter of 'odd') await p.key(letter, 30);
         await p.page.mouse.move(300, 440);
         await p.page.mouse.down();
         await p.page.mouse.move(420, 440, { steps: 8 });
@@ -176,6 +178,7 @@ const tests = {
         await p.is('own', buildings);
         const got = await p.page.evaluate(() => FS.readFile('/home/web_user/.local/share/battalion/battalion_city6', { encoding: 'utf8' }));
         p.check(got === drawn, 'la ville reçue est différente');
+        p.check(/\n@1 2 0\n$/.test(got), 'le scénario est perdu');
         p.check(!(await p.page.evaluate(() => location.hash)), 'le lien reste dans l’adresse');
         await p.key('6');
         await p.is('mode', 1);

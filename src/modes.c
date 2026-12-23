@@ -38,7 +38,7 @@ void startModes(void)
 
 int withoutArmy(void)
 {
-    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF) || (specialGame == GAMERACE) || (specialGame == GAMEHILL)));
+    return((mode == PLAYMODE) && (scenarioPeace() || defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF) || (specialGame == GAMERACE) || (specialGame == GAMEHILL)));
 }
 
 /* those where the monster has an opponent, a friend or the computer */
@@ -438,7 +438,7 @@ void drawLand(void)
 
 char * modeRule(void)
 {
-    return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
+    return((scenarioRule() != NULL) ? scenarioRule() : (specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
 	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) :
 	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : (specialGame == GAMEHILL) ? T(hillrule) : ((specialGame == GAMETREK) && (trekDone() == 0)) ? T(trekrule) : NULL);
 }
@@ -452,7 +452,8 @@ void planModes(void)
     /* the time to read what the player has written */
     if (ownGame && !editing)
 	levelStartCount += 2 * storyLength();
-    if (!specialGame || !withoutArmy())
+    startScenario();
+    if ((!specialGame && !ownGame) || !withoutArmy())
 	return;
     while ((t = tanklist->next) != NULL)
 	{
@@ -470,6 +471,7 @@ void updateModes(void)
 {
     struct targetInfo * t = secondPlayer();
 
+    updateScenario();
     if (!specialGame || (mode != PLAYMODE) || victory)
 	return;
 

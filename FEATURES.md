@@ -71,6 +71,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Roi de la colline** : rester seul au sommet d'une butte, contre l'ordinateur ou un ami (169).
 - **Expédition** : sept villes et leurs améliorations tirées au sort, une seule vie (147).
 - **Campagne de l'armée** : la défense de six villes contre des monstres différents, avec un budget gardé et des recherches ; le mode défense est rééquilibré (146).
+- **Scénarios** : l'objectif, la durée et l'armée d'une ville de l'éditeur, choisis par son auteur (170).
 
 ## Villes
 

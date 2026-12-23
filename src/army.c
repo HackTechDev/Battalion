@@ -103,12 +103,14 @@ int chooseVehicle(int age)
 
     for (i = 0; i < NUMTYPES; i++)
 	{
-	weights[i] = (types[i].age <= age) ? types[i].share * tacticShare(i) : 0;
+	weights[i] = (types[i].age <= age) ? types[i].share * tacticShare(i) * scenarioSends(i) : 0;
 	if ((i != MECHAG) && (i != HERO) && (i != CHH))
 	    weights[i] *= interest(i);
 	total += weights[i];
 	}
 
+    if (total <= 0)
+	return(scenarioSends(TANK) ? TANK : HELO);
     draw = total * (rand() % 10000) / 10000.0;
     for (i = 0; i < NUMTYPES; i++)
 	{

@@ -1247,6 +1247,24 @@ int   soloMode(int which);
 int   bestTime(int city);
 void  writeTime(int city, int steps);
 int   endsItself(void);
+enum { SCENARIOGOAL, SCENARIOTIME, SCENARIOARMY, NUMSCENARIO };	    /* scenario.c */
+void  clearScenario(void);
+int   hasScenario(void);
+void  changeScenario(int which);
+void  readScenario(const char * line);
+void  writeScenario(FILE * f);
+char * scenarioText(int which);
+void  startScenario(void);
+int   scenarioTime(void);
+int   otherGoal(void);
+int   goalReached(void);
+void  scenarioKill(void);
+void  updateScenario(void);
+char * scenarioRule(void);
+char * scenarioScore(void);
+int   scenarioPeace(void);
+float scenarioArrival(void);
+int   scenarioSends(int type);
 extern int warGame, research[];	    /* war.c */
 int   startWar(void);
 int   battleNow(void);

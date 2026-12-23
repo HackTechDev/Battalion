@@ -86,7 +86,9 @@ function cityToLink(text) {
     });
     // what follows the cells is the story
     return location.href.split('#')[0] + '#city=' + first[1] + '.' + encodeURIComponent(first[2]) + '.' + cells +
-        (lines[CITYSIDE + 1] ? '&' + encodeURIComponent(lines[CITYSIDE + 1]) : '');
+        (lines[CITYSIDE + 1] || lines[CITYSIDE + 2] ? '&' + encodeURIComponent(lines[CITYSIDE + 1]) : '') +
+        // the scenario: three numbers after @
+        (lines[CITYSIDE + 2] ? '&' + lines[CITYSIDE + 2].slice(1).replace(/ /g, '.') : '');
 }
 
 // null if it is not a city
@@ -98,7 +100,8 @@ function linkToCity(hash) {
         return (linkLetters[letter] || letter).repeat(count === '' ? 1 : +count);
     }).slice(0, CITYSIDE * CITYSIDE).padEnd(CITYSIDE * CITYSIDE, '.');
     for (i = 0; i < CITYSIDE; i++) rows.push(cells.substr(i * CITYSIDE, CITYSIDE));
-    return parts[1] + ' ' + name.replace(/[^ -~]/g, '').slice(0, 40) + '\n' + rows.join('\n') + '\n' + story.replace(/[^ -~]/g, '').slice(0, 140) + (story && '\n');
+    var scenario = /^\d{1,2}\.\d{1,2}\.\d{1,2}$/.test(halves[2]) ? '@' + halves[2].replace(/\./g, ' ') + '\n' : '';
+    return parts[1] + ' ' + name.replace(/[^ -~]/g, '').slice(0, 40) + '\n' + rows.join('\n') + '\n' + story.replace(/[^ -~]/g, '').slice(0, 140) + (story || scenario ? '\n' : '') + scenario;
 }
 
 Module.preRun.push(function () {

@@ -55,6 +55,8 @@ int timeLeft(void)
 	return(challengeTime());
     if (defendGame && (mode == PLAYMODE))
 	return(defendTime());
+    if (scenarioTime() > 0)
+	return(scenarioTime());
     if (!watched() || (spent >= limit) || (buildingsToDestroy <= 0))
 	return(0);
     return((limit - spent) * STEPTIME / 1000 + 1);

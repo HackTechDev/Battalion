@@ -1040,6 +1040,8 @@ void showEffects(void)
 	}
     if (modeClock() >= 0)
 	drawTextAt(-0.7, 4.4, showTime(modeClock()));
+    if (scenarioScore() != NULL)
+	drawTextAt(-0.7, 3.3, scenarioScore());
     if (trekking())
 	{
 	snprintf(line, sizeof(line), "%d/%d", trekDone() + 1, trekLegs());
