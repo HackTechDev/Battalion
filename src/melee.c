@@ -223,6 +223,9 @@ void drawStrike(int who, float x, float z, int heading, float still)
 /* grabbing a tree or a vehicle, then throwing it                   */
 
 #define GRABRANGE   1.4
+#define PLANERANGE  1.9	    /* for an airliner, which is longer */
+#define PLANEPOINTS 100
+#define PLANEBLAST  2.1
 #define THROWSPEED  0.32
 #define THROWBLAST  1.3
 #define THROWPOWER  20	    /* energy taken from what it hits */
@@ -231,7 +234,7 @@ void drawStrike(int who, float x, float z, int heading, float still)
 #define COWFOOD	    20	    /* energy which it gives */
 #define VEHICLEFOOD 12
 
-enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON, HELDGUN, HELDDISH, SHELL, HELDWALL };
+enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON, HELDGUN, HELDDISH, SHELL, HELDWALL, HELDPLANE };
 
 static int held;	    /* what is in its hands */
 static int heldShape;	    /* shape of the tree, or type of the vehicle */
@@ -372,6 +375,7 @@ static void grab(void)
     struct tank * tank, * bestTank = NULL;
     int cow = -1, flies = isFlying(&Googelon), high = climbing() || flies;
     int ape = (Googelon.monster == KONGAR) && onTop();	/* it catches the planes from there */
+    float planeX, planeY, planeZ;
     float d, best = ape ? 3 : high ? TOPRANGE : GRABRANGE;
 
     /* the pointers are those which precede what is grabbed */
@@ -412,7 +416,16 @@ static void grab(void)
 	    }
 	}
 
-    if (!high && ((d = nearestCow(&cow)) < best))
+    if (planePlace(&planeX, &planeY, &planeZ) && (hypot(planeX, planeZ) < ((flies || onTop()) ? 2.4 : PLANERANGE)) &&
+	((flies || onTop()) ? fabs(planeY - Googelon.bottom) < 1.5 : !climbing() && (planeY < PLANEY + 1.2)))
+	{
+	held = HELDPLANE;
+	heldShape = 0;
+	takePlane();
+	Googelon.monsterScore += PLANEPOINTS;
+	announce(T(planetaken));
+	}
+    else if (!high && ((d = nearestCow(&cow)) < best))
 	{
 	held = HELDCOW;
 	heldShape = cow % 3;
@@ -696,6 +709,16 @@ static void crash(float x, float y, float z)
 		addScore(MONSTER, &Googelon);
 	    }
 
+    /* an airliner is full of fuel */
+    if (thrown.what == HELDPLANE)
+	{
+	sweep(x, z, 0, &Googelon, PLANEBLAST, PI, 3, THROWPOWER, 3, 25);
+	addCrater(x, z, 0.8);
+	addShake(x, z, 1);
+	for (i = 0; i < 8; i++)
+	    addBoom(x + PLANEBLAST * 0.6 * sin(i * PI / 4), y + 0.2, z + PLANEBLAST * 0.6 * cos(i * PI / 4), &Googelon);
+	}
+
     /* the vehicle which was thrown is destroyed too */
     if (thrown.what == HELDVEHICLE)
 	addScore(thrown.shape, &Googelon);
@@ -738,6 +761,11 @@ static void drawThing(int what, int shape)
 
 	glColor3f(1, 0.75, 0.2);
 	andysphdraw(ball, 3);
+	return;
+	}
+    if (what == HELDPLANE)
+	{
+	drawAirliner();
 	return;
 	}
     if (what == HELDWALL)

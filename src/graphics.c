@@ -3340,6 +3340,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case DAMSHAPE: drawDamPart();
 					break;
+			    case TOWERSHAPE: drawControlTower(hasPower(allTreesOnPlane[treeCounter].x, allTreesOnPlane[treeCounter].z) ? counter : -1);
+					break;
 			    case RADARSHAPE: drawRadar(counter);
 					break;
 			    case HUTSHAPE:

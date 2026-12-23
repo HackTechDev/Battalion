@@ -100,6 +100,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Monuments à effet** : la chute de l'horloge arrête l'armée, celle du stade remplit la jauge, celle de l'opéra fissure le quartier (167).
 - **Villes qui se souviennent** : une ville déjà rasée est en chantier, et mieux défendue (145).
 - **Métro** : une rame sous les rues, que l'on éventre en marchant dessus, et qui amène des renforts (142).
+- **Aéroport** : des avions de ligne se posent et décollent dans quatre villes ; on les saisit, on bloque ou on coupe la piste (183).
 
 ## Armée et boss
 

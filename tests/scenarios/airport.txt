@@ -1,0 +1,32 @@
+# L'aéroport : on saisit un avion, on l'empêche de se poser, on coupe la piste
+2 set tutorial 0
+3 press 6
+4 check airport = 0
+9 city 1
+10 set choices 0
+11 check airport = 1
+11 check buildings = 95
+12 set arrival 100000
+80 toairport 0 1.8
+81 airliner 0
+84 picture parked
+86 press g
+88 check planes = 1
+88 check held = 1
+90 picture held
+92 press g
+120 check held = 0
+130 picture thrown
+# la piste est occupée
+150 toairport 0 0
+152 airliner 1
+290 picture approach
+400 check planes = 1
+# il percute le monstre
+500 toairport 0 -6
+510 airliner 0
+520 set energy 80
+521 toairport 0 0
+526 check planes = 2
+526 check energy < 80
+540 end

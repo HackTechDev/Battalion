@@ -138,6 +138,8 @@
 {"bigtext", &bigText},
 {"shaking", &shaking},
 {"modgame", &modGame},
+{"airport", NULL, NULL, airportNow},
+{"planes", NULL, NULL, planesNow},
 {"wall", NULL, NULL, wallNow},
 {"blocked", NULL, NULL, blockedNow},
 {"finished", NULL, NULL, finishedNow},

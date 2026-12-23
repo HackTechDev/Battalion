@@ -37,6 +37,7 @@ int buildingStrength(int shape)
 	case TURRETSHAPE:
 	case RADARSHAPE:
 	case DAMSHAPE:
+	case TOWERSHAPE:
 	case CLOCKSHAPE:
 	case STADIUMSHAPE:
 	case OPERASHAPE:

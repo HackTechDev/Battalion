@@ -1140,6 +1140,7 @@ void  showMapName(float x, float y, char * name);
 #define CLOCKSHAPE	59	/* see monuments.c */
 #define STADIUMSHAPE	60
 #define OPERASHAPE	61
+#define TOWERSHAPE	62	/* see airport.c */
 #define VOLCANOSHAPE	20
 #define SLOPESHAPE	21
 #define MOUNTAINSHAPE	22	/* and its rocks, see mountain.c */
@@ -1562,6 +1563,25 @@ void  drawFusion(float still);
 void  openWall(struct tree * t, struct monsterInfo * m);
 void  drawInside(struct tree * t, float x, float y, float z);
 int   buildingWalls(int shape, float * x, float * z, int * rows, float * first, float * step);	/* lights.c */
+
+/* airport.c */
+void  placeAirport(int city);
+int   airportCities(void);		/* tuning.c, one bit each */
+int   onRunway(float x, float z, float room);
+int   airportHere(float * x, float * z);
+int   planesLost(void);
+void  towerFalls(struct tree * t);
+float airShare(int type);
+int   planePlace(float * x, float * y, float * z);
+void  takePlane(void);
+void  updateAirport(void);
+void  callPlane(int landing);
+void  drawRunway(void);
+void  drawAirliner(void);
+void  drawAirport(float still);
+void  drawControlTower(int counter);
+void  lightAirport(float still);
+int   craterNear(float x, float z, float room);	/* terrain.c */
 
 /* ghost.c */
 void  startGhost(void);

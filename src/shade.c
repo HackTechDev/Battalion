@@ -118,6 +118,7 @@ static void drawSolids(float still, int mirror)
     if (tanklist->next != NULL)
 	drawTanks(tanklist, mainCounter, Googelon, targets, 1, view, viewW);
     drawTopples(still);
+    drawAirport(still);
     for (t = targets->next; t != NULL; t = t->next)
 	if ((t->monster.monster != VAPOUR) && !isHidden(&t->monster))
 	    drawAMonster(t->x, t->monster, t->z, 1, view);

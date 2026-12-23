@@ -99,6 +99,18 @@ void addCrater(float x, float z, float radius)
     cutRoads(x, z, 0.7 * radius, 0.7 * radius);
 }
 
+/* a hole which touches this place, relative to the ground */
+
+int craterNear(float x, float z, float room)
+{
+    int i;
+
+    for (i = 0; i < MAXCRATERS; i++)
+	if ((craters[i].radius > 0) && (hypot(craters[i].x - x, craters[i].z - z) < room + 0.6 * craters[i].radius))
+	    return(1);
+    return(0);
+}
+
 float terrainSpeed(struct tank * t)
 {
     int i;

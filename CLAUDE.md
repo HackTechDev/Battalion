@@ -254,6 +254,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Metro (`metro.c`)**: `placeMetro()` finds the line in the roads of the cities of `metroCity()`; its cells are kept there, because `cutRoads()` moves the pieces of road away. `drawMetroGround()` is drawn without the depth, with the craters.
 
+**Airport (`airport.c`)**: in the cities of `airportCities()` (`tuning.c`), a strip where nothing is built, kept free by `freePlace()`; one airliner, with its own random numbers. `TOWERSHAPE` is one of `isDefense()`; `airShare()` makes the planes of the army rarer.
+
 **Cows (`herd.c`)**: drawn like the traffic, with their own random numbers. `grab()` can take one, and `eatHeld()` (`melee.c`) eats what is held.
 
 **Cry (`roar.c`)**: the field `dazed` of a vehicle stops its movements and its shots; `frightened()` doubles the distance from which the inhabitants run away.

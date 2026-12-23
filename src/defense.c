@@ -41,7 +41,7 @@ static int is(struct tree * t, int shape)
 
 int isDefense(struct tree * t)
 {
-    return(is(t, TURRETSHAPE) || is(t, GENERATORSHAPE) || is(t, RADARSHAPE) || is(t, CRANESHAPE) || is(t, DAMSHAPE) || isMonument(t) || isPowerPlant(t));
+    return(is(t, TURRETSHAPE) || is(t, GENERATORSHAPE) || is(t, RADARSHAPE) || is(t, CRANESHAPE) || is(t, DAMSHAPE) || is(t, TOWERSHAPE) || isMonument(t) || isPowerPlant(t));
 }
 
 static int counts(struct tree * t)
@@ -244,6 +244,7 @@ void defenseFalls(struct tree * t)
 
     radarFalls(t);
     craneFalls(t);
+    towerFalls(t);
     plantFalls(t);
     for (i = 0; i < MAXGENERATORS; i++)
 	if (generators[i].tree == t)

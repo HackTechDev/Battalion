@@ -727,6 +727,10 @@ Les défenses de l'armée s'arrachent de la même façon :
 - le **canon** d'une tourelle tire six obus, avec `F`, droit devant et très loin ;
 - l'**antenne** d'un radar, quatre fois, fait taire les véhicules à moins de 5 pas pendant 4 secondes et abat les hélicoptères et les avions. Arracher le radar annule aussi la frappe du missile.
 
+### Aéroport
+
+Andyville, Monstropolis, Base-Polaire et Sablonia ont une piste, une tour de contrôle et des avions de ligne qui atterrissent, attendent puis repartent. `G` en saisit un, au sol ou au passage (les monstres volants aussi) : lancé, il explose bien plus fort que le reste. Restez sur la piste, et l'avion renonce à se poser ; s'il roule déjà, il vous percute (8 d'énergie). Une piste **trouée** ou une tour **détruite** ferme l'aéroport, et l'armée envoie beaucoup moins d'avions.
+
 ### Bouclier de fortune
 
 Près d'un grand immeuble **déjà abîmé**, sans rien d'autre à saisir, `G` arrache un pan de mur que le monstre tient devant lui. Il arrête les obus et les rayons qui viennent **de face** : dix obus, dont chacun d'un boss compte pour trois, et il perd des morceaux. Dans le dos, il ne protège de rien. `G` encore le lance.

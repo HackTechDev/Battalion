@@ -513,6 +513,10 @@
     TEXT(finishready, "Jefe agotado: ag\341rralo!", "Boss \340 bout : saisissez-le !", "The boss is weak: grab it!") \
     TEXT(finishmove, "Golpe de gracia!", "Coup de gr\342ce !", "Finishing move!") \
     TEXT(fusion, "Fusi\363n!", "Fusion !", "Fusion!") \
+    TEXT(towerdown, "Torre de control destruida", "Tour de contr\364le d\351truite", "Control tower destroyed") \
+    TEXT(runwaycut, "Pista cortada: menos aviones", "Piste coup\351e : moins d'avions", "Runway cut: fewer planes") \
+    TEXT(goingaround, "El avi\363n no puede aterrizar", "L'avion ne peut pas se poser", "The plane cannot land") \
+    TEXT(planetaken, "Un avi\363n de l\355nea! G lo lanza", "Un avion de ligne ! G le lance", "An airliner! G throws it") \
     TEXT(guntaken, "Ca\361\363n arrancado: golpea para disparar", "Canon arrach\351 : frappez pour tirer", "Cannon torn off: strike to fire") \
     TEXT(dishtaken, "Antena arrancada: golpea para aturdir", "Antenne arrach\351e : frappez pour \351tourdir", "Dish torn off: strike to stun") \
     TEXT(gunempty, "Vac\355a: se rompe", "Plus rien : elle se casse", "Empty: it breaks") \

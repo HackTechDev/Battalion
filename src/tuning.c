@@ -101,3 +101,11 @@ void loadTuning(void)
     readTuning(VEHICLEFILE, vehicleNames, NUMVEHICLES, &vehicles[0].speed,
 	       sizeof(vehicles[0]) / sizeof(float), vehicleLimits);
 }
+
+/* the cities which have an airport, see airport.c */
+
+int airportCities(void)
+{
+    /* Andyville, Monstropolis, Base-Polaire and Sablonia */
+    return((1 << 1) | (1 << 4) | (1 << 6) | (1 << 9));
+}

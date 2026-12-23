@@ -243,6 +243,7 @@ void drawLights(float scrollX, float scrollZ)
     lightBlazes();
     lightTitans();
     lightTraffic(paused ? 1 : blend);
+    lightAirport(paused ? 1 : blend);
 
     for (tank = tanklist->next; tank != NULL; tank = tank->next)
 	{

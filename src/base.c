@@ -26,7 +26,7 @@ int freePlace(float x, float z, float room)
     struct tree * t;
     int i;
 
-    if (fabs(z - globalzshift - railwayPlace()) < room)
+    if ((fabs(z - globalzshift - railwayPlace()) < room) || onRunway(x, z, room - 0.4))
 	return(0);
     for (t = treelist->next; t != NULL; t = t->next)
 	if ((fabs(t->x - x) < room) && (fabs(t->z - z) < room))

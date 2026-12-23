@@ -559,6 +559,8 @@ static double mySpeedNow(void)
     return(floor(1000 * Googelon.speed + 0.5));
 }
 
+static double airportNow(void) { float x, z; return(airportHere(&x, &z)); }
+static double planesNow(void) { return(planesLost()); }
 static double wallNow(void) { return(wallLeft()); }
 static double blockedNow(void) { return(wallBlocks()); }
 static double finishedNow(void) { return(bossesFinished()); }
@@ -1300,6 +1302,15 @@ static void run(char * line)
 	if (cowPlace(&x, &z))
 	    scrollWorld(x - atof(a), z - atof(b));
 	}
+    else if (!strcmp(cmd, "toairport"))	/* toairport <x> <z>: the world moves so that the runway is there */
+	{
+	float x, z;
+
+	if (airportHere(&x, &z))
+	    scrollWorld(x - atof(a), z - atof(b));
+	}
+    else if (!strcmp(cmd, "airliner"))	/* 1: it lands, 0: it waits in the middle of the runway */
+	callPlane(atoi(a));
     else if (!strcmp(cmd, "tovolcano"))	/* tovolcano <x> <z>: the world moves so that it is there */
 	{
 	for (t = treelist->next; t != NULL; t = t->next)
