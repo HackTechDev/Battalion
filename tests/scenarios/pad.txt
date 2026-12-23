@@ -6,10 +6,8 @@
 5 pad 0 0 0
 6 pad 0 1000 0
 7 pad 0 0 0
-8 pad 0 0 1000
-9 pad 0 0 0
-10 picture menu
-# Vapeur est sous Googelon
+9 picture menu
+# Vapeur est à droite de Googelon
 11 pad 1 0 0
 12 check mode = 1
 12 check monster = 1

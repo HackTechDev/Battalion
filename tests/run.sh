@@ -57,9 +57,10 @@ jobs=$(( $(nproc) > 1 ? $(nproc) - 1 : 1 ))
 wrap="-Wl,--wrap=glutSwapBuffers,--wrap=glutIdleFunc,--wrap=clock_gettime,--wrap=gameSrand,--wrap=doUpdate,--wrap=doDisplay"
 build() {
     local dir="$work/$1"; shift
-    mkdir "$dir"
-    cp "$root"/*.c "$root"/*.h "$root/Makefile" "$root"/tests/bench.c "$root"/tests/bench_extra.h "$root"/tests/bot.h "$dir"
-    ( cd "$dir" && make -j"$jobs" EXTRAOBJ=bench.o LIBFLAGS="$wrap -fsanitize=address" \
+    mkdir -p "$dir/src"
+    cp "$root/Makefile" "$dir"
+    cp "$root"/src/*.c "$root"/src/*.h "$root"/tests/bench.c "$root"/tests/bench_extra.h "$root"/tests/bot.h "$dir/src"
+    ( cd "$dir" && make -j"$jobs" EXTRAOBJ=src/bench.o LIBFLAGS="$wrap -fsanitize=address" \
         CC="${BATTALION_TEST_CC:-cc} -fsanitize=address -fno-omit-frame-pointer" "$@" ) >"$dir/build.log" 2>&1
     if [ ! -x "$dir/battalion" ] || grep -q 'warning:' "$dir/build.log"; then
         echo "ÉCHEC compilation $(basename "$dir")"

@@ -1,0 +1,34 @@
+# Le dirigeable lance un filet, le camion gonfle de faux chars, le train est blindé
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 army 0
+6 set energy 100
+7 special 1 0 3
+100 show net
+130 picture airship
+131 check net > 0
+132 picture net
+133 press ,
+136 release ,
+260 check net = 0
+262 special 2 1 2.5
+300 set energy 100
+400 check fakes > 1
+402 picture truck
+403 show fakes
+404 bomb 3
+408 picture popped
+410 sendtrain
+420 check armour = 6
+500 set energy 100
+600 set energy 100
+700 set energy 100
+800 set energy 100
+820 picture train
+821 show score
+822 bomb 2
+824 check armour = 5
+840 bomb 2
+842 check armour = 4
+845 end

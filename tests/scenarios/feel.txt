@@ -1,0 +1,12 @@
+# Les coups reçus font vibrer la manette, sauf si l'option est coupée
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 army 0
+10 check shocks = 0
+20 set energy 90
+22 check shocks = 1
+30 set vibration 0
+31 set energy 70
+34 check shocks = 1
+35 end

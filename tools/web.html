@@ -38,7 +38,7 @@ canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: n
 <dialog id="saves">
 <p id="savestext"></p>
 <button id="savesout" type="button"></button><button id="savesin" type="button"></button><button id="savesclose" type="button"></button>
-<input id="savesfile" type="file" accept=".tar" hidden>
+<input id="savesfile" type="file" accept=".tar,.film" hidden>
 </dialog>
 <div id="touch" hidden>
 <div id="stick"><i></i></div>
@@ -58,7 +58,7 @@ full.onclick = function () {
 // GLUT would keep the function keys (F5, F11...) except F2, the picture, and the keys of the buttons
 ['keydown', 'keyup'].forEach(function (type) {
     window.addEventListener(type, function (event) {
-        if ((/^F\d+$/.test(event.key) && event.key !== 'F2') || event.target.closest && event.target.closest('button, dialog'))
+        if ((/^F\d+$/.test(event.key) && event.key !== 'F2' && event.key !== 'F3') || event.target.closest && event.target.closest('button, dialog'))
             event.stopImmediatePropagation();
     }, true);
 });
@@ -146,13 +146,16 @@ function startTouch() {
 var saveWords = {
     fr: ['Sauvegardes', 'Scores, réglages, campagne et villes tiennent dans un fichier, à importer dans un autre navigateur.',
          'Exporter', 'Importer', 'Fermer', 'Remplacer toutes les sauvegardes de ce navigateur par celles du fichier ?',
-         'Ce fichier ne contient pas de sauvegardes de Battalion.'],
+         'Ce fichier ne contient pas de sauvegardes de Battalion.',
+         'Replay ajouté : Maj+W dans le menu du jeu.'],
     es: ['Partidas guardadas', 'Puntuaciones, ajustes, campaña y ciudades caben en un archivo, para importarlo en otro navegador.',
          'Exportar', 'Importar', 'Cerrar', '¿Reemplazar todos los datos de este navegador por los del archivo?',
-         'Este archivo no contiene partidas de Battalion.'],
+         'Este archivo no contiene partidas de Battalion.',
+         'Repetición añadida: Shift+W en el menú del juego.'],
     en: ['Saved games', 'Scores, settings, campaign and cities fit in one file, to import in another browser.',
          'Export', 'Import', 'Close', 'Replace everything saved in this browser with the content of the file?',
-         'This file holds no saved game of Battalion.'] };
+         'This file holds no saved game of Battalion.',
+         'Replay added: Shift+W in the menu of the game.'] };
 
 function startSaves() {
     var said = saveWords[navigator.language.slice(0, 2)] || saveWords.en;
@@ -170,7 +173,13 @@ function startSaves() {
     get('savesin').onclick = function () { file.value = ''; file.click(); };
     file.onchange = function () {
         if (!file.files[0]) return;
+        var name = file.files[0].name;
         file.files[0].arrayBuffer().then(function (data) {
+            if (/\.film$/.test(name) && data.byteLength < 8 << 20) {
+                addFilm(name, new Uint8Array(data));
+                alert(said[7]);
+                return;
+            }
             var found = unpackSaves(new Uint8Array(data));
             if (!found.length) alert(said[6]);
             else if (confirm(said[5])) replaceSaves(found);

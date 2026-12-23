@@ -5,8 +5,8 @@ CPP  = g++.exe
 CC   = gcc.exe
 WINDRES = windres.exe
 RES  = 
-OBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o blaze.o joint.o font.o tgaload.o $(RES)
-LINKOBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o blaze.o joint.o font.o tgaload.o $(RES)
+OBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o blaze.o joint.o feel.o film.o photo.o radio.o general.o convoy.o glossary.o funfair.o kraken.o hydrax.o font.o tgaload.o $(RES)
+LINKOBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o blaze.o joint.o feel.o film.o photo.o radio.o general.o convoy.o glossary.o funfair.o kraken.o hydrax.o font.o tgaload.o $(RES)
 LIBS =  -L"D:/DEV-CPP/lib" -lglut32 -lopengl32 -lglu32 -lwinmm -ldsound -lalut -lopenal32 
 INCS =  -I"D:/DEV-CPP/include" 
 CXXINCS =  -I"D:/DEV-CPP/include/c++"  -I"D:/DEV-CPP/include/c++/mingw32"  -I"D:/DEV-CPP/include/c++/backward"  -I"D:/DEV-CPP/include" 
@@ -25,248 +25,278 @@ clean: clean-custom
 $(BIN): $(OBJ)
 	$(CC) $(LINKOBJ) -o "battalion2004_en.exe" $(LIBS)
 
-main.o: main.c
-	$(CC) -c main.c -o main.o $(CFLAGS)
+main.o: src/main.c
+	$(CC) -c src/main.c -o main.o $(CFLAGS)
 
-objects.o: objects.c
-	$(CC) -c objects.c -o objects.o $(CFLAGS)
+objects.o: src/objects.c
+	$(CC) -c src/objects.c -o objects.o $(CFLAGS)
 
-graphics.o: graphics.c
-	$(CC) -c graphics.c -o graphics.o $(CFLAGS)
+graphics.o: src/graphics.c
+	$(CC) -c src/graphics.c -o graphics.o $(CFLAGS)
 
-gprim.o: gprim.c
-	$(CC) -c gprim.c -o gprim.o $(CFLAGS)
+gprim.o: src/gprim.c
+	$(CC) -c src/gprim.c -o gprim.o $(CFLAGS)
 
-update.o: update.c
-	$(CC) -c update.c -o update.o $(CFLAGS)
+update.o: src/update.c
+	$(CC) -c src/update.c -o update.o $(CFLAGS)
 
-text.o: text.c
-	$(CC) -c text.c -o text.o $(CFLAGS)
+text.o: src/text.c
+	$(CC) -c src/text.c -o text.o $(CFLAGS)
 
-font.o: font.c
-	$(CC) -c font.c -o font.o $(CFLAGS)
+font.o: src/font.c
+	$(CC) -c src/font.c -o font.o $(CFLAGS)
 
-audio.o: audio.c
-	$(CC) -c audio.c -o audio.o $(CFLAGS)
+audio.o: src/audio.c
+	$(CC) -c src/audio.c -o audio.o $(CFLAGS)
 
-tgaload.o: tgaload.c
-	$(CC) -c tgaload.c -o tgaload.o $(CFLAGS)
+tgaload.o: src/tgaload.c
+	$(CC) -c src/tgaload.c -o tgaload.o $(CFLAGS)
 
-settings.o: settings.c
-	$(CC) -c settings.c -o settings.o $(CFLAGS)
+settings.o: src/settings.c
+	$(CC) -c src/settings.c -o settings.o $(CFLAGS)
 
-powers.o: powers.c
-	$(CC) -c powers.c -o powers.o $(CFLAGS)
+powers.o: src/powers.c
+	$(CC) -c src/powers.c -o powers.o $(CFLAGS)
 
-effects.o: effects.c
-	$(CC) -c effects.c -o effects.o $(CFLAGS)
+effects.o: src/effects.c
+	$(CC) -c src/effects.c -o effects.o $(CFLAGS)
 
-view.o: view.c
-	$(CC) -c view.c -o view.o $(CFLAGS)
+view.o: src/view.c
+	$(CC) -c src/view.c -o view.o $(CFLAGS)
 
-level.o: level.c
-	$(CC) -c level.c -o level.o $(CFLAGS)
+level.o: src/level.c
+	$(CC) -c src/level.c -o level.o $(CFLAGS)
 
-scores.o: scores.c
-	$(CC) -c scores.c -o scores.o $(CFLAGS)
+scores.o: src/scores.c
+	$(CC) -c src/scores.c -o scores.o $(CFLAGS)
 
-tanks.o: tanks.c
-	$(CC) -c tanks.c -o tanks.o $(CFLAGS)
+tanks.o: src/tanks.c
+	$(CC) -c src/tanks.c -o tanks.o $(CFLAGS)
 
-world.o: world.c
-	$(CC) -c world.c -o world.o $(CFLAGS)
+world.o: src/world.c
+	$(CC) -c src/world.c -o world.o $(CFLAGS)
 
-monsters.o: monsters.c
-	$(CC) -c monsters.c -o monsters.o $(CFLAGS)
+monsters.o: src/monsters.c
+	$(CC) -c src/monsters.c -o monsters.o $(CFLAGS)
 
-keys.o: keys.c
-	$(CC) -c keys.c -o keys.o $(CFLAGS)
+keys.o: src/keys.c
+	$(CC) -c src/keys.c -o keys.o $(CFLAGS)
 
-city.o: city.c
-	$(CC) -c city.c -o city.o $(CFLAGS)
+city.o: src/city.c
+	$(CC) -c src/city.c -o city.o $(CFLAGS)
 
-lights.o: lights.c
-	$(CC) -c lights.c -o lights.o $(CFLAGS)
+lights.o: src/lights.c
+	$(CC) -c src/lights.c -o lights.o $(CFLAGS)
 
-evolution.o: evolution.c
-	$(CC) -c evolution.c -o evolution.o $(CFLAGS)
+evolution.o: src/evolution.c
+	$(CC) -c src/evolution.c -o evolution.o $(CFLAGS)
 
-bosses.o: bosses.c
-	$(CC) -c bosses.c -o bosses.o $(CFLAGS)
+bosses.o: src/bosses.c
+	$(CC) -c src/bosses.c -o bosses.o $(CFLAGS)
 
-objectives.o: objectives.c
-	$(CC) -c objectives.c -o objectives.o $(CFLAGS)
+objectives.o: src/objectives.c
+	$(CC) -c src/objectives.c -o objectives.o $(CFLAGS)
 
-melee.o: melee.c
-	$(CC) -c melee.c -o melee.o $(CFLAGS)
+melee.o: src/melee.c
+	$(CC) -c src/melee.c -o melee.o $(CFLAGS)
 
-traffic.o: traffic.c
-	$(CC) -c traffic.c -o traffic.o $(CFLAGS)
+traffic.o: src/traffic.c
+	$(CC) -c src/traffic.c -o traffic.o $(CFLAGS)
 
-daily.o: daily.c
-	$(CC) -c daily.c -o daily.o $(CFLAGS)
+daily.o: src/daily.c
+	$(CC) -c src/daily.c -o daily.o $(CFLAGS)
 
-savegame.o: savegame.c
-	$(CC) -c savegame.c -o savegame.o $(CFLAGS)
+savegame.o: src/savegame.c
+	$(CC) -c src/savegame.c -o savegame.o $(CFLAGS)
 
-tutorial.o: tutorial.c
-	$(CC) -c tutorial.c -o tutorial.o $(CFLAGS)
+tutorial.o: src/tutorial.c
+	$(CC) -c src/tutorial.c -o tutorial.o $(CFLAGS)
 
-duo.o: duo.c
-	$(CC) -c duo.c -o duo.o $(CFLAGS)
+duo.o: src/duo.c
+	$(CC) -c src/duo.c -o duo.o $(CFLAGS)
 
-growth.o: growth.c
-	$(CC) -c growth.c -o growth.o $(CFLAGS)
+growth.o: src/growth.c
+	$(CC) -c src/growth.c -o growth.o $(CFLAGS)
 
-alert.o: alert.c
-	$(CC) -c alert.c -o alert.o $(CFLAGS)
+alert.o: src/alert.c
+	$(CC) -c src/alert.c -o alert.o $(CFLAGS)
 
-climate.o: climate.c
-	$(CC) -c climate.c -o climate.o $(CFLAGS)
+climate.o: src/climate.c
+	$(CC) -c src/climate.c -o climate.o $(CFLAGS)
 
-army.o: army.c
-	$(CC) -c army.c -o army.o $(CFLAGS)
+army.o: src/army.c
+	$(CC) -c src/army.c -o army.o $(CFLAGS)
 
-base.o: base.c
-	$(CC) -c base.c -o base.o $(CFLAGS)
+base.o: src/base.c
+	$(CC) -c src/base.c -o base.o $(CFLAGS)
 
-swim.o: swim.c
-	$(CC) -c swim.c -o swim.o $(CFLAGS)
+swim.o: src/swim.c
+	$(CC) -c src/swim.c -o swim.o $(CFLAGS)
 
-terrain.o: terrain.c
-	$(CC) -c terrain.c -o terrain.o $(CFLAGS)
+terrain.o: src/terrain.c
+	$(CC) -c src/terrain.c -o terrain.o $(CFLAGS)
 
-second.o: second.c
-	$(CC) -c second.c -o second.o $(CFLAGS)
+second.o: src/second.c
+	$(CC) -c src/second.c -o second.o $(CFLAGS)
 
-worm.o: worm.c
-	$(CC) -c worm.c -o worm.o $(CFLAGS)
+worm.o: src/worm.c
+	$(CC) -c src/worm.c -o worm.o $(CFLAGS)
 
-challenge.o: challenge.c
-	$(CC) -c challenge.c -o challenge.o $(CFLAGS)
+challenge.o: src/challenge.c
+	$(CC) -c src/challenge.c -o challenge.o $(CFLAGS)
 
-input.o: input.c
-	$(CC) -c input.c -o input.o $(CFLAGS)
+input.o: src/input.c
+	$(CC) -c src/input.c -o input.o $(CFLAGS)
 
-clash.o: clash.c
-	$(CC) -c clash.c -o clash.o $(CFLAGS)
+clash.o: src/clash.c
+	$(CC) -c src/clash.c -o clash.o $(CFLAGS)
 
-rage.o: rage.c
-	$(CC) -c rage.c -o rage.o $(CFLAGS)
+rage.o: src/rage.c
+	$(CC) -c src/rage.c -o rage.o $(CFLAGS)
 
-climb.o: climb.c
-	$(CC) -c climb.c -o climb.o $(CFLAGS)
+climb.o: src/climb.c
+	$(CC) -c src/climb.c -o climb.o $(CFLAGS)
 
-defense.o: defense.c
-	$(CC) -c defense.c -o defense.o $(CFLAGS)
+defense.o: src/defense.c
+	$(CC) -c src/defense.c -o defense.o $(CFLAGS)
 
-campaign.o: campaign.c
-	$(CC) -c campaign.c -o campaign.o $(CFLAGS)
+campaign.o: src/campaign.c
+	$(CC) -c src/campaign.c -o campaign.o $(CFLAGS)
 
-weak.o: weak.c
-	$(CC) -c weak.c -o weak.o $(CFLAGS)
+weak.o: src/weak.c
+	$(CC) -c src/weak.c -o weak.o $(CFLAGS)
 
-defend.o: defend.c
-	$(CC) -c defend.c -o defend.o $(CFLAGS)
+defend.o: src/defend.c
+	$(CC) -c src/defend.c -o defend.o $(CFLAGS)
 
-stats.o: stats.c
-	$(CC) -c stats.c -o stats.o $(CFLAGS)
+stats.o: src/stats.c
+	$(CC) -c src/stats.c -o stats.o $(CFLAGS)
 
-tv.o: tv.c
-	$(CC) -c tv.c -o tv.o $(CFLAGS)
+tv.o: src/tv.c
+	$(CC) -c src/tv.c -o tv.o $(CFLAGS)
 
-landmarks.o: landmarks.c
-	$(CC) -c landmarks.c -o landmarks.o $(CFLAGS)
+landmarks.o: src/landmarks.c
+	$(CC) -c src/landmarks.c -o landmarks.o $(CFLAGS)
 
-colors.o: colors.c
-	$(CC) -c colors.c -o colors.o $(CFLAGS)
+colors.o: src/colors.c
+	$(CC) -c src/colors.c -o colors.o $(CFLAGS)
 
-plant.o: plant.c
-	$(CC) -c plant.c -o plant.o $(CFLAGS)
+plant.o: src/plant.c
+	$(CC) -c src/plant.c -o plant.o $(CFLAGS)
 
-editor.o: editor.c
-	$(CC) -c editor.c -o editor.o $(CFLAGS)
+editor.o: src/editor.c
+	$(CC) -c src/editor.c -o editor.o $(CFLAGS)
 
-tuning.o: tuning.c
-	$(CC) -c tuning.c -o tuning.o $(CFLAGS)
+tuning.o: src/tuning.c
+	$(CC) -c src/tuning.c -o tuning.o $(CFLAGS)
 
-roar.o: roar.c
-	$(CC) -c roar.c -o roar.o $(CFLAGS)
+roar.o: src/roar.c
+	$(CC) -c src/roar.c -o roar.o $(CFLAGS)
 
-herd.o: herd.c
-	$(CC) -c herd.c -o herd.o $(CFLAGS)
+herd.o: src/herd.c
+	$(CC) -c src/herd.c -o herd.o $(CFLAGS)
 
-volcano.o: volcano.c
-	$(CC) -c volcano.c -o volcano.o $(CFLAGS)
+volcano.o: src/volcano.c
+	$(CC) -c src/volcano.c -o volcano.o $(CFLAGS)
 
-disaster.o: disaster.c
-	$(CC) -c disaster.c -o disaster.o $(CFLAGS)
+disaster.o: src/disaster.c
+	$(CC) -c src/disaster.c -o disaster.o $(CFLAGS)
 
-arena.o: arena.c
-	$(CC) -c arena.c -o arena.o $(CFLAGS)
+arena.o: src/arena.c
+	$(CC) -c src/arena.c -o arena.o $(CFLAGS)
 
-missions.o: missions.c
-	$(CC) -c missions.c -o missions.o $(CFLAGS)
+missions.o: src/missions.c
+	$(CC) -c src/missions.c -o missions.o $(CFLAGS)
 
-egg.o: egg.c
-	$(CC) -c egg.c -o egg.o $(CFLAGS)
+egg.o: src/egg.c
+	$(CC) -c src/egg.c -o egg.o $(CFLAGS)
 
-missile.o: missile.c
-	$(CC) -c missile.c -o missile.o $(CFLAGS)
+missile.o: src/missile.c
+	$(CC) -c src/missile.c -o missile.o $(CFLAGS)
 
-titans.o: titans.c
-	$(CC) -c titans.c -o titans.o $(CFLAGS)
+titans.o: src/titans.c
+	$(CC) -c src/titans.c -o titans.o $(CFLAGS)
 
-crane.o: crane.c
-	$(CC) -c crane.c -o crane.o $(CFLAGS)
+crane.o: src/crane.c
+	$(CC) -c src/crane.c -o crane.o $(CFLAGS)
 
-mods.o: mods.c
-	$(CC) -c mods.c -o mods.o $(CFLAGS)
+mods.o: src/mods.c
+	$(CC) -c src/mods.c -o mods.o $(CFLAGS)
 
-ghost.o: ghost.c
-	$(CC) -c ghost.c -o ghost.o $(CFLAGS)
+ghost.o: src/ghost.c
+	$(CC) -c src/ghost.c -o ghost.o $(CFLAGS)
 
-capture.o: capture.c
-	$(CC) -c capture.c -o capture.o $(CFLAGS)
+capture.o: src/capture.c
+	$(CC) -c src/capture.c -o capture.o $(CFLAGS)
 
-sheet.o: sheet.c
-	$(CC) -c sheet.c -o sheet.o $(CFLAGS)
+sheet.o: src/sheet.c
+	$(CC) -c src/sheet.c -o sheet.o $(CFLAGS)
 
-mood.o: mood.c
-	$(CC) -c mood.c -o mood.o $(CFLAGS)
+mood.o: src/mood.c
+	$(CC) -c src/mood.c -o mood.o $(CFLAGS)
 
-hand.o: hand.c
-	$(CC) -c hand.c -o hand.o $(CFLAGS)
+hand.o: src/hand.c
+	$(CC) -c src/hand.c -o hand.o $(CFLAGS)
 
-topple.o: topple.c
-	$(CC) -c topple.c -o topple.o $(CFLAGS)
+topple.o: src/topple.c
+	$(CC) -c src/topple.c -o topple.o $(CFLAGS)
 
-slow.o: slow.c
-	$(CC) -c slow.c -o slow.o $(CFLAGS)
+slow.o: src/slow.c
+	$(CC) -c src/slow.c -o slow.o $(CFLAGS)
 
-shade.o: shade.c
-	$(CC) -c shade.c -o shade.o $(CFLAGS)
+shade.o: src/shade.c
+	$(CC) -c src/shade.c -o shade.o $(CFLAGS)
 
-replay.o: replay.c
-	$(CC) -c replay.c -o replay.o $(CFLAGS)
+replay.o: src/replay.c
+	$(CC) -c src/replay.c -o replay.o $(CFLAGS)
 
-split.o: split.c
-	$(CC) -c split.c -o split.o $(CFLAGS)
+split.o: src/split.c
+	$(CC) -c src/split.c -o split.o $(CFLAGS)
 
-dodge.o: dodge.c
-	$(CC) -c dodge.c -o dodge.o $(CFLAGS)
+dodge.o: src/dodge.c
+	$(CC) -c src/dodge.c -o dodge.o $(CFLAGS)
 
-hurt.o: hurt.c
-	$(CC) -c hurt.c -o hurt.o $(CFLAGS)
+hurt.o: src/hurt.c
+	$(CC) -c src/hurt.c -o hurt.o $(CFLAGS)
 
-modes.o: modes.c
-	$(CC) -c modes.c -o modes.o $(CFLAGS)
+modes.o: src/modes.c
+	$(CC) -c src/modes.c -o modes.o $(CFLAGS)
 
-power.o: power.c
-	$(CC) -c power.c -o power.o $(CFLAGS)
+power.o: src/power.c
+	$(CC) -c src/power.c -o power.o $(CFLAGS)
 
-blaze.o: blaze.c
-	$(CC) -c blaze.c -o blaze.o $(CFLAGS)
+blaze.o: src/blaze.c
+	$(CC) -c src/blaze.c -o blaze.o $(CFLAGS)
 
-joint.o: joint.c
-	$(CC) -c joint.c -o joint.o $(CFLAGS)
+joint.o: src/joint.c
+	$(CC) -c src/joint.c -o joint.o $(CFLAGS)
+
+feel.o: src/feel.c
+	$(CC) -c src/feel.c -o feel.o $(CFLAGS)
+
+film.o: src/film.c
+	$(CC) -c src/film.c -o film.o $(CFLAGS)
+
+photo.o: src/photo.c
+	$(CC) -c src/photo.c -o photo.o $(CFLAGS)
+
+radio.o: src/radio.c
+	$(CC) -c src/radio.c -o radio.o $(CFLAGS)
+
+general.o: src/general.c
+	$(CC) -c src/general.c -o general.o $(CFLAGS)
+
+convoy.o: src/convoy.c
+	$(CC) -c src/convoy.c -o convoy.o $(CFLAGS)
+
+glossary.o: src/glossary.c
+	$(CC) -c src/glossary.c -o glossary.o $(CFLAGS)
+
+funfair.o: src/funfair.c
+	$(CC) -c src/funfair.c -o funfair.o $(CFLAGS)
+
+kraken.o: src/kraken.c
+	$(CC) -c src/kraken.c -o kraken.o $(CFLAGS)
+
+hydrax.o: src/hydrax.c
+	$(CC) -c src/hydrax.c -o hydrax.o $(CFLAGS)

@@ -1,0 +1,33 @@
+# Le mode photo : rien ne bouge, et la partie reprend comme elle était
+2 set tutorial 0
+3 press 6
+60 press up
+100 release up
+101 press f3
+102 check photo = 1
+104 press right
+110 release right
+111 press h
+112 press h
+113 press h
+113 check sky = 2
+114 picture night
+115 press f
+116 check filter = 1
+117 press h
+118 press h
+119 press h
+120 press h
+121 picture sepia
+122 press f
+123 press f
+124 picture comic
+125 press f
+126 picture film
+130 press enter
+132 check capture > 100
+140 press escape
+141 check photo = 0
+141 check sky = 0
+141 check paused = 0
+145 end

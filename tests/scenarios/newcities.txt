@@ -3,7 +3,7 @@
 2 press 2
 4 press space
 5 press 6
-7 check levels = 8
+7 check levels = 11
 10 city 5
 12 check sky = 5
 12 check buildings > 50

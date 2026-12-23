@@ -6,6 +6,9 @@ night
 ash
 snow
 night
+sunset
+sand
+night
 
 One word for each city, in the order of battalion.levels: day, sunset, night,
-rain, snow or ash. A city without a word, or with an unknown one, has day.
+rain, snow, ash or sand. A city without a word, or with an unknown one, has day.

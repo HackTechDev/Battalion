@@ -462,6 +462,80 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double filterNow(void)
+{
+    return(photoFilter());
+}
+
+static double metNow(void)
+{
+    int i, count = 0;
+
+    for (i = 0; i < 31; i++)
+	count += (metOnes >> i) & 1;
+    return(count);
+}
+
+static double boltsNow(void)
+{
+    return(boltsOut());
+}
+
+static double flyingNow(void)
+{
+    return(isFlying(&Googelon));
+}
+
+static double armsNow(void)
+{
+    return(armsOut());
+}
+
+static double swimmingNow(void)
+{
+    return(isSwimming());
+}
+
+static double wheelsNow(void)
+{
+    return(wheelsRolling());
+}
+
+static double stormNow(void)
+{
+    return(stormForce());
+}
+
+static double fakesNow(void)
+{
+    return(fakeCount());
+}
+
+static double netNow(void)
+{
+    return(underNet());
+}
+
+static double armourNow(void)
+{
+    return(armouredTrain());
+}
+
+static double tacticValue(void)
+{
+    return(tacticNow());
+}
+
+static double radioNow(void)
+{
+    return(radioCount());
+}
+
+static double shocksNow(void)
+{
+    return(shocksFelt());
+}
+
 static double clubNow(void)
 {
     return(clubLeft());
@@ -743,7 +817,7 @@ static int keyCode(const char * s)
 static int arrowCode(const char * s)
 {
     return(!strcmp(s, "left") ? GLUT_KEY_LEFT : !strcmp(s, "right") ? GLUT_KEY_RIGHT :
-	   !strcmp(s, "f2") ? GLUT_KEY_F2 : !strcmp(s, "up") ? GLUT_KEY_UP : !strcmp(s, "down") ? GLUT_KEY_DOWN : 0);
+	   !strcmp(s, "f2") ? GLUT_KEY_F2 : !strcmp(s, "f3") ? GLUT_KEY_F3 : !strcmp(s, "up") ? GLUT_KEY_UP : !strcmp(s, "down") ? GLUT_KEY_DOWN : 0);
 }
 
 static void finish(void)
@@ -817,11 +891,32 @@ static void run(char * line)
 	    tanklist->next->range = 0;
 	    }
 	}
+    else if (!strcmp(cmd, "special"))	/* special <1 airship | 2 truck> <x> <z> */
+	{
+	addNewTank(targets, atof(b), atof(c), (atoi(a) == AIRSHIP) ? HELO : LAUNCHER, tanklist, treelist, mainCounter, firingDelay, &Googelon);
+	if (tanklist->next != NULL)
+	    makeSpecial(tanklist->next, atoi(a));
+	}
+    else if (!strcmp(cmd, "boat"))	/* boat <x> <z>: a patrol boat which stays there */
+	{
+	addNewTank(targets, atof(a), atof(b), LAUNCHER, tanklist, treelist, mainCounter, firingDelay, &Googelon);
+	if (tanklist->next != NULL)
+	    {
+	    tanklist->next->boat = 1;
+	    tanklist->next->goalx = atof(a) - globalxshift;
+	    tanklist->next->goalz = atof(b) - globalzshift;
+	    }
+	}
+    else if (!strcmp(cmd, "sendtrain"))	/* sendtrain: an armoured one */
+	sendTrain();
     else if (!strcmp(cmd, "bomb"))	/* bomb <0 car | 1 passer-by | 2 train> */
 	{
 	float x = 99, z = 99;
 
-	trafficCount(atoi(a), &x, &z);
+	if (atoi(a) == 3)	/* 3 = a false tank */
+	    fakePlace(0, &x, &z);
+	else
+	    trafficCount(atoi(a), &x, &z);
 	if (x < 99)
 	    addBoom(x, PLANEY + 0.1, z, NULL);
 	else

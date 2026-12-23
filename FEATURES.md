@@ -12,6 +12,8 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Couleurs à débloquer** : gagnées avec les médailles et les défis (81).
 - **La Vapeur renforcée** : son attaque souffle devant elle une langue de feu ; elle atteint 22 000 points avec le joueur simulé, au lieu de 11 700 (89).
 - **Blessures visibles** : un monstre affaibli boite, perd des écailles ou des étincelles, puis fume (116).
+- **Hydrax** : un dragon doré à trois têtes, qui vole au-dessus de tout et lance un éclair par tête, touche `H` (154).
+- **Le Kraken** : un neuvième monstre, lent sur la terre, rapide dans l'eau, dont les tentacules sortent de n'importe quel lac et noient les patrouilleurs (113).
 
 ## Attaques et pouvoirs
 
@@ -34,7 +36,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 
 ## Modes de jeu
 
-- **Campagne** : huit villes, une carte pour choisir sa route (75), le choix de la ville de départ (22) et une partie sauvegardée (49).
+- **Campagne** : onze villes, une carte pour choisir sa route (75), le choix de la ville de départ (22) et une partie sauvegardée (49).
 - **Survie** : une ville sans fin, des vagues de plus en plus dures et un classement à part (21).
 - **Ville du jour** : tirée au sort à partir de la date, la même pour tous (43).
 - **Défis** : des missions courtes avec une contrainte (60).
@@ -70,6 +72,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Réseau électrique** : la chute d'une centrale éteint son quartier, ses tourelles et ses néons (120).
 - **Incendies** poussés par le vent, et pompiers à arrêter (121).
 - **Jour qui avance** : le soir puis la nuit tombent pendant la partie, avec leurs effets (119).
+- **Lacustria, Sablonia et Luna-Park** : une ville sur pilotis, une cité du désert avec ses tempêtes de sable, un parc d'attractions dont la grande roue se détache et roule (118).
 
 ## Armée et boss
 
@@ -81,6 +84,8 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Climat actif** : la pluie éteint les incendies, la neige ralentit les véhicules et la nuit réduit la vue de l'armée (51).
 - **Missile à cinq étoiles** : un compte à rebours, un radar à détruire, ou un lac où plonger (94).
 - **Boss des nouvelles villes** : golem de lave, brise-glace et robot de néon (98).
+- **Général adverse** : un nom, des remarques à la radio et une tactique par ville (123).
+- **Nouveaux véhicules** : un train blindé, un dirigeable lance-filets et un camion qui gonfle de faux chars (122).
 
 ## Score et progression
 
@@ -107,9 +112,12 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Immeubles qui basculent** du côté opposé au coup, et écrasent ce qui s'y trouve (85).
 - **Ralenti et caméra rapprochée** à la chute d'un boss ou d'une grande tour, que l'on peut couper dans les options (65).
 - **Ombres portées** selon le ciel, et **reflets** dans l'eau, que l'on peut couper dans les options (66).
+- **Mode photo** : caméra libre, heure, filtres, et image sans texte (130).
+- **Commentateur** à la radio pendant l'action (132).
 
 ## Confort
 
+- **Choix du monstre** : une liste, avec le monstre désigné en grand, ses forces, son attaque et un conseil.
 - **Souris et manette** (9).
 - **Touches configurables** (29).
 - **Réglages mémorisés** : son, musique, détail et difficulté (28).
@@ -123,6 +131,9 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Difficulté adaptée** : un coup de pouce, que l'on peut refuser, après trois échecs dans la même ville (112).
 - **Revoir la partie** avec une caméra libre, une pause et quatre vitesses (83).
 - **Écran partagé** à deux quand les monstres s'éloignent, jusqu'à 16 pas au lieu de 8 (64).
+- **Vibrations** de la manette et du téléphone (133).
+- **Rediffusion exportée** dans un fichier, ou en vidéo dans le navigateur (131).
+- **Glossaire en jeu** : les véhicules et les boss rencontrés, avec leur point faible une fois touché (134).
 
 ## Version web
 
@@ -141,7 +152,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Tests automatiques** : un banc d'essai joue des scénarios et vérifie leur résultat (30).
 - **Équilibrage mesuré** : des parties automatiques comparent le score et la survie des monstres (69).
 - **Générateur de villes** : `tools/makeCity.py` (31).
-- **Code découpé** : `main.c`, qui dépassait 6 000 lignes, est réparti en plusieurs fichiers (50).
+- **Code découpé** : `main.c`, qui dépassait 6 000 lignes, est réparti en plusieurs fichiers (50), réunis dans `src/`.
 - **Prototypes** : toutes les fonctions sont déclarées, et le code se compile sans `-std=gnu89` (12).
 - **Compilation qui suit les changements** : un en-tête ou une option modifiés font recompiler ce qui en dépend, sans `make clean` (86).
 - **Monstres et véhicules réglables** : vitesse, résistance et portée se changent dans deux fichiers texte, sans recompiler (87).

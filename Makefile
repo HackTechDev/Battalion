@@ -49,7 +49,7 @@ AUDIODEF = -I/usr/include/AL -DSOUND
 
 # STEP 6: CHOOSE ANY OPTIMIZATIONS OR ADD ANY SPECIAL INCLUSIONS
 # ------------------------------------------------------------
-CFLAGS     = -g -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -I/usr/local/X11/include  -I. $(AUDIODEF) $(LANGUAGEDEF)
+CFLAGS     = -g -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -I/usr/local/X11/include  -I$(SRC) $(AUDIODEF) $(LANGUAGEDEF)
 
 
 # STEP 7: ADD ANY SPECIAL LIBRARY PATHS
@@ -63,7 +63,11 @@ LIBFLAGS     =
 
 TARGET 	= battalion
 
-OBJ 	= main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o blaze.o joint.o font.o tgaload.o 
+# the sources are all in this directory
+SRC	= src
+NAMES	= main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o blaze.o joint.o feel.o film.o photo.o radio.o general.o convoy.o glossary.o funfair.o kraken.o hydrax.o font.o tgaload.o
+OBJ	= $(addprefix $(SRC)/,$(NAMES))
+
 # more objects to link, used by the tests
 EXTRAOBJ =
 
@@ -97,8 +101,8 @@ clean:
 
 EMCC	= emcc
 GL4ES	= $(HOME)/battalion-web/gl4es
-WEBOBJ	= $(OBJ:%.o=web/%.o) web/web.o
-WEBFLAGS = -O2 -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -Wno-absolute-value -Wno-parentheses-equality -Wno-literal-conversion -Wno-sometimes-uninitialized -DSOUND -Itools/web -I. -I$(GL4ES)/include $(LANGUAGEDEF)
+WEBOBJ	= $(NAMES:%.o=web/obj/%.o) web/obj/web.o
+WEBFLAGS = -O2 -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -Wno-absolute-value -Wno-parentheses-equality -Wno-literal-conversion -Wno-sometimes-uninitialized -DSOUND -Itools/web -I$(SRC) -I$(GL4ES)/include $(LANGUAGEDEF)
 
 web:	web/index.html
 
@@ -106,7 +110,8 @@ web/.flags: FORCE
 	@mkdir -p web
 	@echo '$(EMCC) $(WEBFLAGS)' | cmp -s - $@ || echo '$(EMCC) $(WEBFLAGS)' > $@
 
-web/%.o: %.c web/.flags
+web/obj/%.o: $(SRC)/%.c web/.flags
+	@mkdir -p web/obj
 	$(EMCC) $(WEBFLAGS) -MMD -MP -c $< -o $@
 
 -include $(WEBOBJ:.o=.d)

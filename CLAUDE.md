@@ -24,6 +24,7 @@ make clean                    # removes the .o files, not the binary
 ```
 
 - The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
+- The sources and headers are all in `src/`: the names of files below are relative to it. A new source goes in `NAMES` of the `Makefile`, and in `Makefile.win` and the two `.dev` files.
 - The Makefile follows the headers (`.d` files) and the flags (`.flags`): no need for `make clean`.
 - Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
 - Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`: first language, instead of the one of the system), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
@@ -40,7 +41,7 @@ Run from the repository root:
 
 Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). A `battalion_hiscore` in the current directory (ignored by git) is only read, to initialize the user's file on the first run.
 
-`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the eight monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` lists the planned work and `FEATURES.md` what is done: move a point from one to the other, with its number, when it is finished.
+`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the ten monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` lists the planned work and `FEATURES.md` what is done: move a point from one to the other, with its number, when it is finished.
 
 ## Architecture
 
@@ -50,7 +51,7 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 **Interpolation**: `doDisplay()` calls `blendStep()`, which temporarily moves entities and view angles between the previous and the current step, then `restoreStep()`. `rememberStep()` saves the previous step. An entity created elsewhere must call `setMotion()`, and anything that teleports the world (new level, new game) must call `rememberStep()`. Counters such as `moveCount` are not interpolated.
 
-**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 3-9 and 0 pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
+**Modes**: the game starts in `DEMOMODE` (computer-played, also the menu). Keys 3-9, 0, `k` and `h` (in the menu) pick a monster and start `PLAYMODE`; the monster's death returns to demo mode. Razing the last city sets `victory`, which freezes the simulation behind the summary until a new game or a timeout. `updateDifficulty()` derives arrival rate, fire rate and accuracy from the elapsed time and the chosen `difficulty`.
 
 **Coordinates**: the player's monster (`Googelon`, whichever type is chosen) always stays at the origin and the world scrolls around it (`globalxshift` / `globalzshift`). Rival monsters are in the `targets` list. Monster and view angles are in tenths of a degree (0-3600); use `BIG_DEG_TO_RAD`.
 
@@ -64,9 +65,9 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, `buildingStrength()` in `city.c`, and the level files.
 
-The shapes 42 to 48 (`landmarks.c`) are drawn there without any display list, as are the palm tree (tree shape 2) and the volcano (hill shape 20, whose slopes are added by `addScenery()`). A new city also needs its line in `battalion.skies`, `defenses[]` (`defense.c`) and `bosses[]` (`bosses.c`); a road tile of type 0 at the center would end its file.
+The shapes 42 to 48 and 52 to 57 (`landmarks.c`) are drawn there without any display list, as are the palm tree (tree shape 2) and the volcano (hill shape 20, whose slopes are added by `addScenery()`). A new city also needs its line in `battalion.skies`, `defenses[]` (`defense.c`) and `bosses[]` (`bosses.c`); a road tile of type 0 at the center would end its file.
 
-Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the tables of `tuning.c`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, the menus, scores and summary in `text.c`, its sheet (`order[]` and `reach[]` in `sheet.c`, texts `attack_`, `special_` and `tip_`), and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
+Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the tables of `tuning.c`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, `showName()`, scores and summary in `text.c`, `menuOrder[]` in `input.c`, its sheet (`order[]` and `reach[]` in `sheet.c`, texts `attack_`, `special_` and `tip_`), and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
 **Campaign, survival and city of the day**: `gameMode` and `startCity` are the choices of the menu, `survivalGame` and `dailyGame` tell the mode of the current game. `daily.c` builds the city of the day from the date with its own random numbers: changing the order of the draws changes every city. Show the name of the city with `cityName()`. In a campaign, `bossGone()` brings the boss (a `MECHAG` with `strength > 0`) when the last building falls, and the city ends when it is gone. In survival mode `addWave()` ages the enemies through `danger()`, the city is loaded again when razed, and the scores go to `battalion_survival`. Record scores with `recordScore()`.
 
@@ -89,6 +90,24 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 **Shadows and reflections (`shade.c`)**: `drawShade()` draws again what is near, in the stencil buffer, just after the ground. Something new which stands on the ground goes in `drawSolids()`. The water is drawn there, by `drawLakes()`, when `shadeOn()`. The test bench turns `shadows` off, except where a scenario sets it.
 
 **Replay (`replay.c`)**: a game is recorded as the calls of the players (`recordCall()` at the beginning of each function which they can call, `keycontrol` at each step) and played again from the same state. So: `rand()` is `gameRand()`, whose state is kept, and what is only drawn uses `drawRand()`; a static variable of the game must be reset when a game starts, or be kept in `struct choices`; a new function called by a key needs its `CALL`. `replaying()` guards what is written in the files. A replay which differs stops by itself (`replaybroken` in the test bench).
+
+**Replay in a file (`film.c`)**: `writeFilm()` and `readFilm()` (`replay.c`) keep the state of the beginning as words of four bytes. What is read comes from anybody: a new value in `struct choices` needs its range, a new `CALL` which takes an index its limit in `goodEvent()`; change `FILMVERSION` with the rules of the game.
+
+**Kraken (`kraken.c`)**: `updateTentacles()` finds its prey as the vines do, and takes the water near the prey as a starting point when it is out of reach; the places in `arms[]` are only drawn.
+
+**Hydrax (`hydrax.c`)**: it flies when it walks (`dig` from 0 to 1, as Vermis); `flyOne()` moves its `height` and `bottom`, and `climbHeight()` and `footOf()` include `flyHeight()`. The places in `bolts[]` are only drawn.
+
+**Big wheel (`funfair.c`)**: what rolls once a building of shape `WHEELSHAPE` is destroyed. The sandstorms (`stormForce()`) are in `climate.c`; a new sky goes before `NUMSKIES`, in `skies[]`, in the table of `shade.c` and in the `sky_` texts, but the city of the day only draws those up to `SKYASH`.
+
+**Glossary (`glossary.c`)**: the types of vehicles, then the special ones, then the bosses, with one bit each in `metOnes` (kept with the statistics): a new vehicle goes after the bosses, so that the files stay right, with its `glossattack_` and `glosstip_` texts.
+
+**Special vehicles (`convoy.c`)**: the airship and the decoy truck are a `HELO` and a `LAUNCHER` whose field `kind` is set, like the boats; the false tanks are in no list. The armoured train is in `traffic.c`.
+
+**General (`general.c`)**: `tacticNow()` gives the tactic from the city and the difficulty, so nothing is saved; it goes through `chooseVehicle()` and `arrivalTime`.
+
+**Radio (`radio.c`)**: a new moment goes in `enum moment` and `happens()`, with its two `radio_` texts in the same order; no `rand()`.
+
+**Photo mode (`photo.c`)**: the free camera of the replay, on a stopped game; it changes the sky with `setSky()` and gives it back, and its filters work on the pixels.
 
 **Split screen (`split.c`)**: `drawWorld()` (`view.c`) is called once for each half, after `lookAt()`. What is drawn uses `seenTrees` (not `allTreesOnPlane`), and `eyeX`, `eyeZ` when it needs the middle of the image.
 
@@ -160,6 +179,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Electricity (`power.c`)**: a building of shape `POWERSHAPE`, one of those of `isDefense()`; when it falls, `hasPower()` is false around it: ask it for what is lit or armed.
 
+**Vibrations (`feel.c`)**: `feelShock()` is the only door to the motor of the gamepad (evdev on Linux, `vibratePage()` in the page); nothing on Windows.
+
 **Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
 **Missile (`missile.c`)**: at five stars, a radar (a building of shape `RADARSHAPE`, one of those of `isDefense()`) must be destroyed before `strikeGround()`.
@@ -188,7 +209,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Beams which meet (`clash.c`)**: `updateClash()` runs before `doUpdate()` and holds both monsters while they push each other; `clashPush()` must be called by whatever presses the fire key. `beamOf()` gives the length of a beam, instead of `beamLength()`. `provoke()` makes a rival answer.
 
-**Mouse and gamepad (`input.c`)**: they set the same bits of `keycontrol` and call the same functions as the keys. `clickMenu()` knows the places of the texts of `doOptions()`: change both together.
+**Mouse and gamepad (`input.c`)**: they set the same bits of `keycontrol` and call the same functions as the keys. `clickMenu()` knows the places of the texts of `doOptions()`: change both together. The list of the monsters is in `showMonsters()`, the one on its right in `showPreview()` (`sheet.c`).
 
 **Browser (`web.c`)**: compiled only by `make web`. It holds the functions of GLU, GLUT and ALUT which Emscripten lacks (ALUT is declared in `tools/web/AL/alut.h`): a new one used by the game must be added there. The main loop is `id()` called by the browser, so nothing may wait or call `exit()`; guard what differs with `#ifdef __EMSCRIPTEN__`. The page is `tools/web.html`; `tools/web.js` keeps the home directory in IndexedDB, by itself, whenever a file is written. The fingers (`touchPad` in the page) are read by `readPad()` as a gamepad, in the order of `enum pad` (`input.c`); `driveState()` tells when to show them. `tools/web/sw.js` keeps the files for the days without connection: a new file of the page goes in its list and in `WEBPAGE` (`Makefile`). The functions of `tools/web.js` which only the page calls must be put in `window` at its end, or the compiler removes them; a new directory of saved files goes in `saveDirs`. The music is turned into MP3 files by `make web` and back into WAV files by the page: a new one goes in `musicFiles` (`tools/web.js`) and in the list of `sw.js`. No comma outside parentheses in `EM_ASM`.
 

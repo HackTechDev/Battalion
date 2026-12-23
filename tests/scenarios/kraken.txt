@@ -1,0 +1,52 @@
+# Le Kraken : tentacules, eau, bateaux, attaques spéciales
+1 set tutorial 0
+2 press space
+4 picture menu
+5 press k
+8 check monster = 8
+9 set arrival 100000
+10 set energy 100
+12 army 0 0.3 2
+12 set score 0
+14 press x
+18 picture lash
+40 check score > 0
+40 release x
+41 picture stand
+50 fillpower
+52 press c
+70 picture arms
+75 check arms > 5
+110 release c
+# dans l'eau : il va vite et reprend des forces
+120 city 3
+122 set arrival 100000
+125 water 11
+130 set energy 40
+135 check swimming = 1
+140 picture swim
+160 check energy > 42
+165 army 0 0.5 4
+166 set score 0
+167 press x
+175 picture seaarms
+200 release x
+200 check score > 0
+202 set energy 100
+205 evolve 2
+206 fillpower
+208 press v
+240 picture tide
+290 release v
+# un patrouilleur coulé est un repas
+291 army 0
+292 boat 0 3
+293 set energy 50
+294 check boats = 1
+295 press x
+298 check boats = 0
+298 check energy > 56
+299 release x
+300 set energy 0
+330 picture dead
+335 end

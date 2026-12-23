@@ -1,0 +1,19 @@
+# Le général puis le journaliste parlent ; le boss interrompt le journaliste
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 army 0
+6 check radio = 0
+105 check radio = 1
+320 set energy 100
+328 build 2 0 1
+330 press f
+340 check radio = 2
+342 picture first
+345 raze
+355 check radio = 3
+620 set energy 100
+640 set energy 15
+645 check radio > 3
+650 picture weak
+655 end

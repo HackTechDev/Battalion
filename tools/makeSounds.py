@@ -102,6 +102,12 @@ def siren():
     return shape(tone(1.4, pitch, [(1, 1), (2, 0.4), (3, 0.25)]), 0.08, 0.7)
 
 
+def radio():
+    """le grésillement d'une radio qui s'ouvre, puis un bip"""
+    crackle = [s * (0.25 + 0.75 * (int(i / RATE * 60) % 3 == 0)) for i, s in enumerate(lowpass(noise(0.16, 41), 3000))]
+    return shape(crackle + tone(0.09, lambda t: 1150, [(1, 0.5), (2, 0.1)]), 0.005, 0.03)
+
+
 def arachna():
     """sifflement et claquements d'araignée"""
     hiss = lowpass(noise(1.2, 8), lambda t: 7000 - 2500 * t)
@@ -121,6 +127,26 @@ def florax():
     creak = [v * (1 if math.sin(40 * (i / RATE) ** 2 + 30 * i / RATE) > 0.2 else 0.15) for i, v in enumerate(tone(1.4, lambda t: 95 + 70 * t, SAW, 0.08, 17))]
     hiss = lowpass(noise(1.4, 13), lambda t: 900 + 2600 * math.sin(math.pi * t / 1.4))
     return shape(mix((creak, 0.6), (hiss, 0.7)), 0.06, 0.5)
+
+
+def kraken():
+    """grondement des profondeurs, avec des bulles"""
+    deep = lowpass(tone(1.7, lambda t: 70 + 45 * math.sin(math.pi * t / 1.7) ** 2, SAW, 0.1, 23), 700)
+    bubbles = tone(1.7, lambda t: 180 + 260 * ((t * 7) % 1), [(1, 1), (2, 0.2)])
+    bubbles = [s * (0.6 if (i / RATE * 7) % 1 < 0.5 else 0.1) for i, s in enumerate(bubbles)]
+    return shape(mix((deep, 1), (bubbles, 0.35)), 0.12, 0.5)
+
+
+def hydrax():
+    """trois cris qui se répondent, presque un rire"""
+    def cry(base, seed):
+        return lowpass(tone(0.55, lambda t: base * (1 + 0.5 * math.sin(math.pi * t / 0.55) + 0.06 * math.sin(70 * t)), SAW, 0.06, seed), 2600)
+    out = [0.0] * int(1.7 * RATE)
+    for start, base, seed in ((0, 340, 31), (0.3, 430, 32), (0.55, 300, 33), (0.95, 380, 34)):
+        for i, s in enumerate(shape(cry(base, seed), 0.04, 0.2)):
+            if int(start * RATE) + i < len(out):
+                out[int(start * RATE) + i] += 0.5 * s
+    return shape(out, 0.02, 0.2)
 
 
 def clawstep():
@@ -219,8 +245,8 @@ def tense():
     return track
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, vermis, florax, calm, tense]
-VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4, calm: 0.5, tense: 0.95}
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, calm, tense]
+VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4, radio: 0.25, calm: 0.5, tense: 0.95}
 MUSIC = {calm: 2, tense: 1}     # une boucle calme n'a pas besoin de toute la qualité
 
 

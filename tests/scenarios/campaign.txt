@@ -53,14 +53,32 @@
 700 press 3
 701 raze
 705 killboss
-800 check victory > 0
-800 check mode = 0
-800 check medal = 3
-800 check score = 33500
-805 press 7
-810 check mode = 1
-810 check level = 0
-810 check score = 0
-810 check monster = 2
-810 check maxenergy = 100
-810 end
+800 check level = 8
+800 press 1
+800 press 2
+800 press 3
+801 raze
+805 killboss
+900 check level = 9
+900 press 1
+900 press 2
+900 press 3
+901 raze
+905 killboss
+1000 check level = 10
+1000 press 1
+1000 press 2
+1000 press 3
+1001 raze
+1005 killboss
+1100 check victory > 0
+1100 check mode = 0
+1100 check medal = 3
+1100 check score = 54500
+1105 press 7
+1110 check mode = 1
+1110 check level = 0
+1110 check score = 0
+1110 check monster = 2
+1110 check maxenergy = 100
+1110 end

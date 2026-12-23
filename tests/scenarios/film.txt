@@ -1,0 +1,36 @@
+# La rediffusion s'exporte, se retrouve dans la liste et se rejoue à l'identique
+2 set tutorial 0
+61 press 6
+70 press up
+110 release up
+112 press left
+120 release left
+121 press x
+160 release x
+165 press f
+200 press c
+260 leave
+265 check canreplay = 1
+266 press w
+268 check replay = 1
+270 press e
+272 press m
+274 picture export
+275 press enter
+278 check replay = 0
+# une autre partie prend la place de la première
+280 press 0
+340 leave
+345 press W
+346 check films = 1
+347 picture list
+348 press enter
+350 check replay = 1
+350 check monster = 0
+520 check replaybroken = 0
+521 picture watched
+640 check films = 1
+641 check replaybroken = 0
+642 press escape
+643 check films = 0
+644 end

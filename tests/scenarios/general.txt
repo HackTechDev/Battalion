@@ -1,0 +1,18 @@
+# Le général change de tactique à chaque ville et parle à la radio
+2 set tutorial 0
+3 press 6
+5 check tactic = 0
+50 check radio = 0
+100 check radio = 1
+102 picture speaks
+110 city 3
+112 check tactic = 3
+113 army 0
+113 set energy 100
+114 show tanks
+565 show tanks
+567 check tanks > 2
+570 city 4
+572 check tactic = 4
+580 set gamemode 9
+581 end

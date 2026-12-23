@@ -172,6 +172,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 
 Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour le menu, puis jouez comme dans la version normale ([HOW_TO_PLAY.md](HOW_TO_PLAY.md)).
 
+- `./buildBattalion.sh --web --run` fait la même chose en une commande : il active Emscripten lui-même et vérifie que les outils sont là. `EMSDK`, `GL4ES` et `PORT` changent leurs chemins et le port.
 - Le résultat est dans `web/`, que git ignore. `make webclean` l'efface.
 - Si gl4es est ailleurs : `make web GL4ES=/chemin/vers/gl4es`.
 - `tests/web/run.sh` vérifie la page dans un navigateur : voir [tests/README.md](tests/README.md).

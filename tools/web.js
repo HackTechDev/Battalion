@@ -120,8 +120,8 @@ function shareCity(path) {
 // All that is kept, in a tar file: on a computer, "tar xf file -C ~" puts it at
 // the place where the other version of the game looks for it, and the opposite is
 // "tar cf file -C ~ .config/battalion .local/share/battalion".
-var HOMEDIR = '/home/web_user/', saveDirs = ['.config/battalion', '.local/share/battalion', '.local/share/battalion/cities'];
-var saveName = /^(?:\.\/)?((?:\.config\/battalion|\.local\/share\/battalion(?:\/cities)?)\/[\w-][\w .-]*)$/;
+var HOMEDIR = '/home/web_user/', saveDirs = ['.config/battalion', '.local/share/battalion', '.local/share/battalion/cities', '.local/share/battalion/films'];
+var saveName = /^(?:\.\/)?((?:\.config\/battalion|\.local\/share\/battalion(?:\/cities|\/films)?)\/[\w-][\w .-]*)$/;
 var MAXSAVES = 8 << 20;
 
 function listSaves() {
@@ -191,8 +191,57 @@ function replaceSaves(found) {
     });
 }
 
+// A replay as a video: what the canvas shows and what is heard, until the next call
+var recorder = null;
+
+function recordVideo(on) {
+    if (!on) {
+        if (recorder && recorder.state !== 'inactive') recorder.stop();
+        recorder = null;
+        return;
+    }
+    if (!window.MediaRecorder || !Module.canvas.captureStream) return;
+    var stream = Module.canvas.captureStream(30), parts = [], ears = null, sound = AL.currentCtx;
+    if (sound) {
+        ears = sound.audioCtx.createMediaStreamDestination();
+        sound.gain.connect(ears);
+        ears.stream.getAudioTracks().forEach(function (track) { stream.addTrack(track); });
+    }
+    var type = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
+    recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 5000000 });
+    recorder.ondataavailable = function (event) { if (event.data.size) parts.push(event.data); };
+    recorder.onstop = function () {
+        if (ears) sound.gain.disconnect(ears);
+        document.title = document.title.replace(/^\u25cf /, '');
+        stream.getTracks().forEach(function (track) { track.stop(); });
+        giveBytes(new Blob(parts, { type: type }), 'battalion.' + (type.indexOf('mp4') > 0 ? 'mp4' : 'webm'));
+    };
+    recorder.start(1000);
+    document.title = '\u25cf ' + document.title;
+}
+
+// a replay received from somebody goes in the list of the game
+function addFilm(name, data) {
+    var dir = HOMEDIR + '.local/share/battalion/films';
+    FS.mkdirTree(dir);
+    FS.writeFile(dir + '/' + name.replace(/[^\w.-]/g, '-').replace(/^[.-]+/, '').slice(-55), data);
+}
+
+// the gamepad with a motor, or the phone when the fingers play
+function vibratePage(strength, time) {
+    if (touchPad.active) {
+        if (navigator.vibrate) navigator.vibrate(Math.round(time * Math.max(0.3, strength)));
+        return;
+    }
+    Array.from(navigator.getGamepads ? navigator.getGamepads() : []).forEach(function (pad) {
+        if (pad && pad.vibrationActuator && pad.vibrationActuator.playEffect)
+            pad.vibrationActuator.playEffect('dual-rumble', { duration: time, strongMagnitude: strength, weakMagnitude: strength * 0.6 }).catch(function () {});
+    });
+}
+
 // used by the page only: the compiler would remove or rename them
 window.giveBytes = giveBytes;
 window.packSaves = packSaves;
 window.unpackSaves = unpackSaves;
 window.replaceSaves = replaceSaves;
+window.addFilm = addFilm;

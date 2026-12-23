@@ -12,7 +12,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
 5. Choisissez avec `B` la campagne, le mode survie, la ville du jour, les défis, la défense, votre propre ville ou l'arène.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
-7. Ou choisissez votre monstre avec `3`, `4`, `5`, `6`, `7`, `8`, `9` ou `0`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt.
+7. Ou choisissez votre monstre avec `3`, `4`, `5`, `6`, `7`, `8`, `9`, `0`, `K` ou `H`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt. Le monstre désigné par les flèches ou la souris s'affiche à droite de la liste, avec ses forces, son attaque et un conseil ; au doigt, un premier appui le montre et un second le choisit.
 
 Pendant les premières parties, des conseils s'affichent en bas à gauche. Chacun disparaît quand vous l'avez suivi, ou au bout de 12 secondes. Pour les couper ou les revoir : `Espace`, `O`, puis la ligne « Conseils ».
 
@@ -30,19 +30,28 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | Volcania | 54 | Ciel de cendres |
 | Base-Polaire | 77 | Neige |
 | Neopolis | 87 | Nuit |
+| Lacustria | 79 | Coucher de soleil |
+| Sablonia | 62 | Désert, tempêtes de sable |
+| Luna-Park | 71 | Nuit |
 
 Volcania est une île : la mer l'entoure, et une digue la relie à la terre au sud. On ne traverse pas son volcan, sauf avec la Vapeur ou Vermis.
 
 Ce volcan se réveille si vous restez 5 secondes près de lui, ou plus vite si votre rayon le touche ; le sol tremble avant. Pendant 12 secondes, il lance des roches sur la ville, l'armée et vous, et quatre coulées de lave brûlent ce qui marche dessus ou s'y trouve construit. Attirez-y l'armée, puis éloignez-vous.
 
+**Lacustria** est bâtie sur pilotis, dans quatre bassins où l'on nage et plonge entre les maisons ; les chars doivent rester sur les digues.
+
+**Sablonia** connaît une tempête de sable de 22 secondes toutes les minutes. L'armée n'y voit plus à la moitié de sa distance habituelle, même si vous tirez, et ce qui vole avance deux fois moins vite. Vous marchez un peu plus lentement aussi.
+
+À **Luna-Park**, une grande roue détruite se détache et roule droit devant vous : elle écrase les bâtiments et les véhicules sur son chemin, et chaque bâtiment la ralentit. Placez-vous bien avant de frapper.
+
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
 - Une maison tombe du premier coup, un petit immeuble au deuxième et une tour au troisième. Un bâtiment touché noircit, penche et brûle. Les attaques spéciales détruisent tout d'un coup.
 - Les réservoirs de gaz (boules blanches), les usines et les tours de refroidissement explosent en tombant. L'explosion touche les bâtiments, les véhicules et les monstres voisins, et peut en déclencher d'autres. Elle vous coûte 4 d'énergie si vous êtes trop près.
 - Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.
-- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 4000 pour la huitième.
+- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 5500 pour la onzième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
 - Entre deux villes, vous choisissez votre route (voir plus bas).
-- Neopolis est la dernière ville : une fois rasée, vous avez gagné.
+- Luna-Park est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
 
 ### Journal télévisé
@@ -58,7 +67,7 @@ Après chaque ville, une carte propose deux routes : choisissez avec les flèche
 | **Calme** (verte) | La ville suivante | 1 amélioration à la fin de la ville |
 | **Gardée** (rouge) | La ville d'après, plus difficile | 2 améliorations, et les points gagnés dans la ville comptent double |
 
-Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais sous deux étoiles. La ville que vous sautez est perdue, avec ses points et sa médaille. Avant Neopolis, les deux routes y mènent. Il n'y a pas de carte en mode survie, ni pour la ville du jour ou les défis.
+Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais sous deux étoiles. La ville que vous sautez est perdue, avec ses points et sa médaille. Avant Luna-Park, les deux routes y mènent. Il n'y a pas de carte en mode survie, ni pour la ville du jour ou les défis.
 
 ### Effets de la météo
 
@@ -174,7 +183,7 @@ Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ;
 | `Tab` ou `B`, `V`, molette | Élément suivant ou précédent ; on peut aussi cliquer dans la liste |
 | Clic du milieu | Amener la caméra à cet endroit |
 | `+`, `-` | Zoom |
-| `S` | Ciel : jour, couchant, nuit, pluie, neige ou cendres |
+| `S` | Ciel : jour, couchant, nuit, pluie, neige, cendres ou sable |
 | `R` | Donner un nom à la ville, 20 lettres au plus, puis `Entrée` |
 | `C` | Garder la ville et passer à la suivante |
 | `E` | Copier la ville dans un fichier à donner |
@@ -277,6 +286,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `I` `J` `K` `L` | Faire pivoter la vue aérienne |
 | `Q` / `W` | Rapprocher / éloigner la carte |
 | `N` | Mini-carte |
+| `F3` | Mode photo |
 | `F2` | Capture d'écran : un fichier PNG dans `~/.local/share/battalion/captures/`, ou un téléchargement dans le navigateur |
 
 La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments restants (gris), les véhicules (rouge), le MechaG géant (gros carré rouge), les monstres rivaux (violet), les bonus (vert) et votre monstre (jaune). Ce qui est trop loin s'affiche sur son bord.
@@ -334,6 +344,7 @@ Trois lignes servent à l'accessibilité :
 - **Grand texte** : traits plus épais partout, et textes plus grands pendant la partie ;
 - **Tremblements** : normaux, faibles, ou aucun.
 - **Ombres, reflets** : les immeubles, les véhicules et les monstres font de l'ombre quand le ciel est clair et se reflètent dans l'eau (à partir du détail « moyen »). À couper en premier si le jeu est lent : la ville est dessinée deux fois.
+- **Vibrations** : la manette vibre quand le monstre est touché, quand le sol tremble et quand il lance son attaque spéciale ; dans le navigateur, le téléphone aussi. Il faut une manette à moteur reconnue par Linux ou par le navigateur, et le téléphone ne vibre pas sous iOS. Avec un clavier, l'option ne change rien.
 - **Ralenti** : la chute d'un boss et celle d'une grande tour (de temps en temps) passent au ralenti, vues de plus près. Il peut être coupé.
 
 ## Musique
@@ -344,7 +355,43 @@ Elle suit l'action : une boucle calme quand votre monstre est caché (sous terre
 
 Après **trois échecs** de suite dans la même ville de la campagne, le jeu propose de vous aider : un tiers de dégâts en moins et des renforts plus lents, pour cette ville seulement. La médaille d'or n'est alors plus possible. Si vous refusez, il ne redemande qu'après trois autres échecs.
 
+## Le général
+
+En campagne et en survie, l'armée a un chef, selon la difficulté : le général Moustache, le général Volkov ou la colonelle Acier. Son nom s'affiche en rouge à la radio, et il **change de tactique à chaque ville** (toutes les trois vagues en survie) :
+
+| Tactique | Ce qui arrive |
+|---|---|
+| Les blindés devant | Surtout des chars et des lanceurs |
+| Du ciel | Hélicoptères, chasseurs et bombardiers |
+| De loin | Surtout des masers |
+| En meute | Rien pendant longtemps, puis quatre véhicules à la fois |
+| Le piège | Presque personne pendant 36 secondes, puis des renforts plus fréquents |
+
+Il annonce sa tactique au début de la ville. L'armée continue en plus de s'adapter à votre façon de jouer.
+
+## La radio
+
+En bas à gauche, un journaliste raconte la partie à sa façon : le premier immeuble, la tour qui tombe, le train qui n'arrivera pas, le boss qui entre en ville. Il ne parle pas dans les défis, l'arène et la défense.
+
+## Mode photo
+
+`F3` fige le jeu, en pleine partie ou pendant une rediffusion, et libère la caméra :
+
+| Touche | Effet |
+|---|---|
+| Flèches | Tourner autour, monter, descendre |
+| `A` `Z` | S'approcher, s'éloigner |
+| `I` `J` `K` `L` | Déplacer le point visé |
+| `H` | Heure et temps : jour, couchant, nuit, pluie, neige, cendres, sable |
+| `F` | Filtre : sépia, noir et blanc, bande dessinée, vieux film, vision nocturne |
+| `Entrée` | Garder l'image, sans les textes |
+| `F3`, `Échap` | Reprendre la partie, où rien n'a changé |
+
 ## Revoir la partie
+
+Pendant la rediffusion, `E` l'écrit dans un **fichier** à envoyer (`~/.local/share/battalion/films/`, ou un téléchargement dans le navigateur). Celui qui le reçoit le met dans le même dossier, ou l'ajoute par le bouton en forme de disquette de la page web, puis `Maj+W` dans le menu ouvre la liste. Il faut la même version du jeu, et la ville du jour ne se rejoue que ce jour-là. Une partie jouée dans votre propre ville ou reprise d'une sauvegarde ne s'exporte pas.
+
+Dans le navigateur, `M` enregistre aussi une **vidéo** avec le son (WebM ou MP4), sans les textes d'aide ; appuyez encore pour l'arrêter et la télécharger.
 
 Après une partie, `W` dans le menu (ou un clic sur « Revoir la partie ») la rejoue exactement, jusqu'au départ de la suivante. Les pauses et les écrans de choix sont sautés.
 
@@ -363,6 +410,8 @@ La relecture ne compte ni pour les scores, ni pour les succès. Elle est oublié
 ## Fiches des monstres
 
 Dans le menu, `F` montre la fiche de chaque monstre : vitesse, résistance, portée, endurance, ses trois attaques et un conseil. Les flèches passent au suivant, et `Entrée` lance la partie avec lui.
+
+Depuis ces fiches, `G` (ou un clic en bas du panneau) ouvre le **glossaire** : les treize véhicules de l'armée et les huit boss, avec leur attaque, leur résistance, leurs points et un conseil. Une page reste vide tant que vous n'avez pas croisé celui dont elle parle, et le point faible d'un boss s'y inscrit quand vous l'avez touché une première fois.
 
 ## Médailles
 
@@ -426,6 +475,8 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Mekagon | +2,5 | 0 | −2 | −4,5 |
 | Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
 | Vermis | +2,5 | −1 | 0 | −3,5 |
+| Hydrax | +2,5 | 0, puis −1,25 en vol | −1 | −3,5, puis −4,75 en vol |
+| Kraken | +2,5, puis +6 dans l'eau | +0,25 | −0,5 | −2,75 |
 | Florax | +2,5, puis +5,5 enraciné | 0 | −0,5, puis +2,5 enraciné | −3 |
 
 Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que leur retire un obus de char, ou un débris d'immeuble qui les touche :
@@ -435,6 +486,8 @@ Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que
 | The Vapour | 0,2 |
 | Vermis | 0,8 |
 | Techs | 0,9 |
+| Kraken | 1,05 |
+| Hydrax | 1,35 |
 | Googelon, Mekagon, Florax | 1,2 (0,6 pour Florax enraciné) |
 | Arachna | 3,3 |
 | Flutter | 4,8 |
@@ -480,6 +533,22 @@ Plante carnivore géante, lente. Dès qu'elle s'arrête, ses **racines** s'enfon
 Ses **lianes** fouettent trois fois par seconde et trouvent seules leur proie devant elle, à 2,6 pas, ou 4,6 pas quand elle est enracinée : d'abord les véhicules et les rivaux, même en l'air, puis les bâtiments, et les arbres en dernier.
 
 Si elle meurt enracinée, elle **repousse** avec 40 % de son énergie. Cela n'arrive qu'une fois par ville.
+
+### Kraken (`K`)
+
+Pieuvre géante, la plus lente de tous sur la terre, mais chez elle dans l'eau : elle y nage près de deux fois plus vite que Googelon, y reprend des forces deux fois plus vite et y frappe plus fort.
+
+Ses **tentacules** trouvent seuls leur proie devant elle, deux fois et demie par seconde : à 2,2 pas sur la terre, à 4,8 pas et deux proies à la fois dans l'eau. Ils sortent aussi **de n'importe quel lac** : ce qui se trouve à moins d'un pas et demi d'une rive est à sa portée jusqu'à 7 pas. Un patrouilleur coulé lui rend 8 d'énergie.
+
+Port-Vapeur, Volcania et Lacustria sont ses meilleures villes.
+
+### Hydrax (`H`)
+
+Dragon doré à trois têtes et deux queues. Avancez pendant une demi-seconde : il **s'envole**, une fois et demie plus vite, et passe au-dessus des immeubles, des chars et des lacs. Les obus des chars l'atteignent rarement là-haut, mais l'armée envoie davantage d'hélicoptères et d'avions, et voler lui coûte de l'énergie.
+
+Arrêtez-vous pour vous poser : le choc abîme tout à un pas autour de lui. Au-dessus de l'eau, il reste en l'air. En vol, il ne peut ni saisir ni donner de coup de queue.
+
+Chaque tête lance son **éclair** sur sa propre proie, à 3,4 pas, au sol comme en vol : jusqu'à trois véhicules ou bâtiments à la fois.
 
 ### Coup de queue
 
@@ -546,6 +615,8 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | Arachna | Toile : elle immobilise pendant 8 secondes les véhicules au sol et les hélicoptères, et abat ce qui est près de son centre |
 | Vermis | Faille : le sol s'ouvre sur 7 pas devant lui |
 | Florax | Ronces : elles percent le sol tout autour d'elle, jusqu'à 5 pas |
+| Hydrax | Orage : quatorze éclairs tombent du ciel en spirale, jusqu'à 4,8 pas |
+| Kraken | Seize tentacules jaillissent du sol, en deux cercles, à 1,7 et 3,4 pas |
 
 Dès que le monstre a reçu **deux améliorations**, il apprend une seconde attaque, sur la touche `V`. Elle vide la même jauge : à vous de choisir laquelle utiliser.
 
@@ -558,6 +629,8 @@ Dès que le monstre a reçu **deux améliorations**, il apprend une seconde atta
 | Mekagon | Dôme électrique : plus aucun dégât pendant 8 secondes, et les véhicules qui s'approchent grillent |
 | Arachna | Venin : pendant 6 secondes, il touche l'un après l'autre les véhicules les plus proches |
 | Vermis | Sables mouvants : pendant 4 secondes, ils attirent les véhicules au sol vers sa gueule ; chacun lui rend 3 d'énergie |
+| Hydrax | Trois rayons, un par tête, tournent ensemble et balaient tout jusqu'à 6 pas |
+| Kraken | Raz-de-marée : une vague grandit autour de lui jusqu'à 7 pas, emporte les véhicules et abîme les bâtiments |
 | Florax | Jardin carnivore : cinq fleurs poussent autour d'elle et mangent ce qui passe pendant 8 secondes ; chaque bouchée lui rend 1 d'énergie |
 
 L'onde de choc et la bourrasque retirent 15 points d'énergie aux monstres rivaux et 15 points de résistance aux MechaG, Hunter et héros. La faille leur en retire 5 à chacune des ouvertures qui les touchent.
@@ -606,7 +679,7 @@ Les lacs ne vous arrêtent plus : votre monstre y nage, un peu moins vite que su
 - son énergie remonte deux fois plus vite ;
 - il tient 12 secondes, puis remonte respirer. La réserve d'air s'affiche à gauche.
 
-Avancer ou attaquer le fait remonter. Dès la première étoile d'alerte, des **patrouilleurs** surveillent les grands lacs : ils tirent des roquettes, et leurs grenades sous-marines vous touchent même sous l'eau. La Vapeur et Flutter passent au-dessus de l'eau sans plonger.
+Avancer ou attaquer le fait remonter. Dès la première étoile d'alerte, des **patrouilleurs** surveillent les grands lacs : ils tirent des roquettes, et leurs grenades sous-marines vous touchent même sous l'eau. La Vapeur, Flutter et Hydrax passent au-dessus de l'eau sans plonger.
 
 ### Base militaire
 
@@ -646,6 +719,9 @@ Dans une ville au ciel clair, le soir tombe après une minute environ, puis la n
 | Volcania | 3 | 1 |
 | Base-Polaire | 4 | 2 |
 | Neopolis | 6 | 2 |
+| Lacustria | 4 | 2 |
+| Sablonia | 5 | 2 |
+| Luna-Park | 6 | 2 |
 
 Les défis n'ont pas de défenses fixes.
 
@@ -684,6 +760,12 @@ De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plu
 | Hunter | Roquettes et rayon | 20 | 1 min 20 | 3 par coup |
 | Héros (*Hero*) | Rayon ou rafale de projectiles | 100 | 2 min | 5 par coup |
 
+Trois véhicules spéciaux s'y mêlent quand l'armée s'inquiète :
+
+- Le **dirigeable** (résistance 3, 60 points de plus) avance lentement et lance un filet là où vous êtes : bougez pour l'éviter. Sous le filet, vous ne pouvez plus marcher pendant 3 secondes ; tournez à gauche et à droite pour en sortir plus vite, ou frappez pour le déchirer.
+- Le **camion leurre** (résistance 2) ne tire pas : il gonfle de faux chars autour de lui. Ils apparaissent sur la mini-carte comme les vrais, ne rapportent rien, et en crever un **casse votre combo**. Ils se dégonflent si le camion est détruit.
+- Le **train blindé** remplace un train sur deux à partir de deux étoiles d'alerte, dans les villes qui ont une voie ferrée. Il roule lentement, ses wagons tirent des obus, et il faut le toucher 6 fois. Il vaut **300 points**.
+
 - Chaque obus, roquette, missile ou bombe qui vous touche coûte **3 points d'énergie**. Les rayons vous drainent tant qu'ils durent.
 - Toucher un véhicule l'écrase, mais coûte 0,75 point d'énergie.
 
@@ -701,6 +783,8 @@ Chaque ville a le sien :
 | Volcania | Golem de lave | Lance des rochers, puis une boule qui laisse une mare de lave là où vous êtes : un cercle sombre prévient, sortez-en |
 | Base-Polaire | Brise-glace | Tourne en tirant, puis fonce tout droit à travers la glace : écartez-vous |
 | Neopolis | Robot de néon | Court, tire en éventail et saute d'un coup de l'autre côté de vous |
+
+Le Cuirassé revient à Lacustria, le Golem de lave à Sablonia et la Soucoupe volante à Luna-Park, plus résistants.
 
 Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 

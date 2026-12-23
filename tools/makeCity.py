@@ -8,6 +8,9 @@ Exemples, depuis la racine du dépôt :
     tools/makeCity.py volcano --number 5     (la ville Volcania)
     tools/makeCity.py polar --number 6       (la ville Base-Polaire)
     tools/makeCity.py future --number 7      (la ville Neopolis)
+    tools/makeCity.py lagoon --number 8      (la ville Lacustria)
+    tools/makeCity.py desert --number 9      (la ville Sablonia)
+    tools/makeCity.py funfair --number 10    (la ville Luna-Park)
 
 Il reste ensuite à ajouter le nom de la ville, sans espace, dans
 battalion.data/data/battalion.levels, et à augmenter le nombre au début. L'heure et la météo se choisissent dans
@@ -45,6 +48,12 @@ TREE_HELP = read_help('tree02.data', 'line of all 0s', 'nother possible') + (
     '\n				46  neon tower'
     '\n				47  spire'
     '\n				48  garden under glass'
+    '\n				52  house on stilts'
+    '\n				53  pyramid'
+    '\n				54  adobe house'
+    '\n				55  big wheel'
+    '\n				56  circus tent'
+    '\n				57  carousel'
     '\nother types:			0 2  palm tree, 3 20  volcano\n')
 ROAD_HELP = 'row of 0s ends the actual data\n\nhorz line	0\nvert line	1\nno line		2\ngrey		3\n'
 TANK_HELP = read_help('tank02.data', 'line of all 0s') + '\nlauncher	7\nfighter		8\n'
@@ -283,6 +292,102 @@ def future(seed):
     return c
 
 
+STILTS, PYRAMID, ADOBE, WHEEL, TENT, CAROUSEL = range(52, 58)
+
+
+def lagoon(seed):
+    """Lacustria : quatre bassins couverts de maisons sur pilotis, autour d'une croisée de digues."""
+    c = City(seed)
+    c.h(0, -13, 13); c.v(0, -12, 14); c.h(10, -12, 12); c.h(-9, -12, 12)
+    c.grey(-1, 1, -13, -12.5)
+    c.lake(-3, -16.9, 21, 5)                        # la mer, où croise le cuirassé
+    c.section('')
+    for x0 in (-8, 2):
+        for z0 in (-6.6, 1.8):
+            c.lake(x0, z0, 11, 8)
+            for i in range(4):
+                for j in range(3):
+                    c.put(x0 + .6 + 1.6 * i, z0 + .5 + 1.6 * j, 1, 9 if (i, j) == (1, 1) and x0 > 0 else STILTS, force=True)
+            c.section('')
+    for x in (-10, -8, -6, -4, -2, 2, 4, 6, 8, 10):
+        c.put(x, 11.2, 1, c.rnd.choice((5, 13, 6, 28, STILTS)))
+        c.put(x, -10.2, 1, 10 if x in (-6, 6) else c.rnd.choice((8, 30, STILTS)))
+    for x, z, sh in ((0, 15.2, 14), (-2.5, 13.2, 29), (2.5, 13.2, 7), (-14, 0, 31), (14.5, 0, 32), (-13, 4, 12), (13.5, 4, 35),
+                     (-13, -5, 34), (13.5, -5, 36), (-5, 13.2, 22), (5, 13.2, 24)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    c.trees(20, -14, 14, 12.2, 17)
+    c.k = [(x, 22, 0) for x in (-6, -2, 2, 6)] + [(-3, 26, 7), (3, 26, 7), (22, 2, 1), (-22, 2, 1), (-14, -26, 2), (-5, -28, 2),
+                                                (5, -28, 2), (14, -26, 2), (-22, 12, 4), (24, 14, 2), (0, 30, 5)]
+    return c
+
+
+def desert(seed):
+    """Sablonia : une ville de terre autour d'une oasis, et trois pyramides."""
+    c = City(seed)
+    c.h(0, -14, 14); c.v(0, -9, 9); c.v(-8, -9, 9); c.v(8, -9, 9); c.h(9, -8, 8); c.h(-9, -8, 8)
+    for x, z in ((-4, -13), (0, -14.5), (4.5, -13)):
+        c.put(x, z, 1, PYRAMID)
+    c.section('')
+    c.lake(2.4, 2.6, 6, 6)                            # l'oasis
+    for i in range(16):
+        a = i * math.pi / 8
+        c.put(3.9 + 2.5 * math.sin(a), 4.1 + 2.5 * math.cos(a), 0, 2, .5)
+    c.section('')
+    for x0 in (-8, 0):
+        for z0 in (-9, 0):
+            if (x0, z0) == (0, 0):
+                continue
+            for i in range(4):
+                for j in range(4):
+                    if c.rnd.random() < .85:
+                        c.put(x0 + 1.2 + 1.85 * i, z0 + 1.4 + 2.05 * j, 1, c.rnd.choice((ADOBE, ADOBE, ADOBE, ADOBE, HUT, 10, 28)))
+    c.section('')
+    for x, z, sh in ((-10, -5, ADOBE), (-10, -3, ADOBE), (-10, 3, ADOBE), (-10, 5, ADOBE), (10, -5, ADOBE), (10, -3, ADOBE),
+                     (10, 3, ADOBE), (10, 5, ADOBE), (-12, -4, ADOBE), (12, -4, ADOBE), (12, 4, ADOBE), (-12, 4, 9),
+                     (-16, 0, 31), (16, 0, 32), (13, 8, 35), (14.5, 8, 35), (13, 10, 12), (-13, 9, 4), (-3, 11, 6),
+                     (3, 11, TEMPLE), (0, 12, 22)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    for x, z in ((-15, -8), (15, -9), (-16, 7), (9, 14)):
+        c.put(x, z, 3, 13)                          # des dunes
+    for _ in range(26):
+        c.put(c.rnd.uniform(-17, 17), c.rnd.uniform(-17, 17), 0, 2, .6)
+    c.k = [(x, 24, 0) for x in (-8, -4, 0, 4, 8)] + [(x, -26, 7) for x in (-6, 0, 6)] + [(24, z, 1) for z in (-5, 0, 5)] + \
+          [(-24, z, 1) for z in (-5, 0, 5)] + [(-18, -24, 2), (18, -24, 2), (0, 28, 3), (20, 20, 5)]
+    return c
+
+
+def funfair(seed):
+    """Luna-Park : les manèges au milieu, les hôtels et les parkings autour."""
+    c = City(seed)
+    for a in (-9, 0, 9):
+        c.h(a, -13, 13); c.v(a, -13, 13)
+    for x, z in ((-4.5, -4.5), (4.5, -4.5), (4.5, 4.5)):
+        c.put(x, z, 1, WHEEL)
+    c.section('')
+    c.lake(-5.7, 3.3, 5, 5)                           # l'étang aux cygnes
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for x, z, sh in ((2, 2, CAROUSEL), (7, 7, TENT), (2, 7, 28), (7, 2, 6), (4.5, 1.6, TENT), (1.6, 4.5, CAROUSEL),
+                             (4.5, 7.4, 10), (7.4, 4.5, CAROUSEL)):
+                c.put(sx * x, sz * z, 1, sh)
+    c.section('')
+    for a in (-7, -5, -3, 3, 5, 7):
+        for side in (-1, 1):
+            c.put(a, side * 10.6, 1, c.rnd.choice((24, 22, 37, 18, 2, 36)))
+            c.put(side * 10.6, a, 1, c.rnd.choice((24, 23, 37, 34, 6, 36)))
+    for x, z, sh in ((-11, -11, WHEEL), (11, 11, WHEEL), (11, -11, 14), (-11, 11, SPIRE), (-15, 0, 31), (15, 0, 32), (0, -15, 12),
+                     (2, -15, 4), (-2, -15, 35), (0, 15, 7), (-3, 14.5, TENT), (3, 14.5, TENT)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    c.trees(30, -8, 8, -8, 8); c.trees(35, -17, 17, -17, 17)
+    c.k = [(x, 26, 0) for x in (-8, -4, 0, 4, 8)] + [(x, -26, 7) for x in (-6, -2, 2, 6)] + [(26, z, 1) for z in (-6, 0, 6)] + \
+          [(-26, z, 1) for z in (-6, 0, 6)] + [(-20, -24, 2), (20, -24, 2), (-20, 24, 2), (20, 24, 2), (24, 14, 4),
+                                             (-24, -14, 4), (0, 30, 3), (-28, 0, 3), (17, 20, 5), (-17, -20, 5)]
+    return c
+
+
 def random_city(seed):
     """Un damier irrégulier, avec un thème tiré au sort pour chaque quartier."""
     c = City(seed)
@@ -338,7 +443,8 @@ def random_city(seed):
 
 
 CITIES = {'port': (port, 3), 'metropolis': (metropolis, 4), 'volcano': (volcano, 5), 'polar': (polar, 6),
-          'future': (future, 7), 'random': (random_city, None)}
+          'future': (future, 7), 'lagoon': (lagoon, 8),
+          'desert': (desert, 9), 'funfair': (funfair, 10), 'random': (random_city, None)}
 
 
 def main():

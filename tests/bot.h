@@ -118,6 +118,18 @@ static void playBot(void)
 	}
 
     /* the vines are short, but longer when it stands */
+    else if (Googelon.monster == HYDRAX)
+	{
+	nearest = 2.6;
+	range = 3.2;
+	}
+
+    else if (Googelon.monster == KRAKEN)
+	{
+	nearest = 2;
+	range = 2.1;
+	}
+
     else if (Googelon.monster == FLORAX)
 	{
 	nearest = 2;

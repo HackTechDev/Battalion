@@ -1,0 +1,45 @@
+# Lacustria, Sablonia et Luna-Park ; la grande roue se détache et roule
+1 set tutorial 0
+2 press 2
+4 press space
+5 press 6
+7 check levels = 11
+10 city 8
+12 check sky = 1
+12 check buildings > 50
+40 picture stilts
+41 press 4
+43 picture map1
+44 press 2
+50 bring 52 1.2 -1.5
+52 picture house
+100 city 9
+102 check sky = 6
+102 check buildings > 50
+105 bring 53 1.5 -2
+110 picture desert
+111 press 4
+113 picture map2
+114 press 2
+120 set energy 100
+300 set energy 100
+500 set energy 100
+700 set energy 100
+760 check storm = 1
+762 picture storm
+800 city 10
+802 check sky = 2
+802 check buildings > 50
+805 bring 55 1.5 -1.5
+810 picture park
+811 press 4
+813 picture map3
+814 press 2
+820 bring 57 1 -2
+822 picture rides
+825 bring 55 0 2
+826 hit 55 9
+828 check wheels > 0
+845 picture rolling
+990 check wheels = 0
+995 end

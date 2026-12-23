@@ -1,0 +1,90 @@
+# Le glossaire du menu, puis ce qu'on y ajoute en jouant
+2 set metones 2097150
+2 set language 1
+3 press space
+5 press f
+6 press g
+8 check glossary = 1
+9 picture unknown
+11 press right
+11 release right
+12 picture maser
+14 press right
+14 release right
+15 picture helo
+17 press right
+17 release right
+18 picture mechag
+20 press right
+20 release right
+21 picture hunter
+23 press right
+23 release right
+24 picture hero
+26 press right
+26 release right
+27 picture bomber
+29 press right
+29 release right
+30 picture launcher
+32 press right
+32 release right
+33 picture fighter
+35 press right
+35 release right
+36 picture boat
+38 press right
+38 release right
+39 picture airship
+41 press right
+41 release right
+42 picture decoy
+44 press right
+44 release right
+45 picture train
+47 press right
+47 release right
+48 picture boss0
+50 press right
+50 release right
+51 picture boss1
+53 press right
+53 release right
+54 picture boss2
+56 press right
+56 release right
+57 picture boss3
+59 press right
+59 release right
+60 picture boss4
+62 press right
+62 release right
+63 picture boss5
+65 press right
+65 release right
+66 picture boss6
+68 press right
+68 release right
+69 picture boss7
+75 press g
+76 check glossary = 0
+77 press escape
+78 check sheets = 0
+79 set metones 0
+80 set tutorial 0
+81 press 6
+82 set arrival 100000
+90 army 0 1 3
+91 army 1 -1 3
+92 army 2 2 3
+93 army 7 3 3
+94 army 8 1 5
+95 special 1 0 4
+96 special 2 2 2
+100 set energy 100
+112 check met > 6
+115 raze
+125 bringboss 0 4
+130 set energy 100
+135 check met > 7
+140 end

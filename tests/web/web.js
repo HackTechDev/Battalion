@@ -9,7 +9,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'applic
                 '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png',
                 '.mp3': 'audio/mpeg' };
 const state = ['mode', 'monster', 'moved', 'difficulty', 'gamemode', 'own', 'keys', 'menu', 'editing', 'heading',
-               'counter', 'width', 'height', 'drive'];
+               'counter', 'width', 'height', 'drive', 'replay', 'broken'];
 const SPACE = ' ';
 
 let failures = 0;
@@ -101,7 +101,7 @@ const tests = {
         await p.open();
         await p.key(SPACE);
         await p.key('o');
-        await p.page.mouse.click(585, 363);
+        await p.page.mouse.click(585, 349);
         await p.wait(300);
         await p.key('Escape');
         await p.key('6');
@@ -225,6 +225,33 @@ const tests = {
         await other.close();
     },
 
+    // a replay received from somebody, sent again, then kept as a video. If the format has changed,
+    // sample.film is the file which tests/run.sh --keep film leaves in its directory films/
+    async film(p) {
+        await p.open();
+        p.page.on('dialog', d => d.accept());
+        await p.key(SPACE);
+        await p.page.setInputFiles('#savesfile', path.join(__dirname, 'sample.film'));
+        await p.until(() => p.page.evaluate(() => FS.analyzePath('/home/web_user/.local/share/battalion/films/sample.film').exists), 'le fichier est gardé');
+        await p.key('Shift+W');
+        await p.key('Enter');
+        await p.until(async () => (await p.get('replay')) > 10, 'la rediffusion commence');
+        const [file] = await Promise.all([p.page.waitForEvent('download'), p.key('e')]);
+        const same = fs.readFileSync(await file.path(), 'utf8') === fs.readFileSync(path.join(__dirname, 'sample.film'), 'utf8');
+        p.check(same && /^\d+-\d+-googelon\.film$/.test(file.suggestedFilename()), 'fichier exporté : ' + file.suggestedFilename());
+        await p.key('m');
+        await p.wait(2500);
+        const [video] = await Promise.all([p.page.waitForEvent('download'), p.key('m')]);
+        const head = fs.readFileSync(await video.path());
+        p.check(head.length > 20000 && (head.readUInt32BE(0) === 0x1a45dfa3 || head.toString('latin1', 4, 8) === 'ftyp'),
+                `vidéo : ${video.suggestedFilename()}, ${head.length} octets`);
+        if (process.env.FILM_VIDEO) fs.copyFileSync(await video.path(), process.env.FILM_VIDEO);
+        for (let i = 0; i < 2; i++) await p.key('v');
+        await p.until(async () => (await p.get('replay')) === 0, 'la rediffusion finit');
+        if (process.env.FILM_VIDEO) console.log('step: ' + await p.get('replay'));
+        if (process.env.FILM_VIDEO) console.log('step broken: ' + await p.get('broken'));
+    },
+
     async sound(p) {
         await p.page.addInitScript(() => {
             window.Sound = { starts: 0 };
@@ -316,8 +343,7 @@ const tests = {
         await press([]);
         await tap(0);
         await p.is('menu', 1);
-        await tap(15);
-        await tap(15);
+        await tap(13);
         await tap(0);
         await p.is('mode', 1);
         await p.is('monster', 4);
@@ -336,7 +362,11 @@ const tests = {
         await p.page.touchscreen.tap(390, 180);
         await p.wait(300);
         await p.is('menu', 1);
-        await p.page.touchscreen.tap(270, 150);
+        // the first one shows a monster, the second one takes it
+        await p.page.touchscreen.tap(270, 188);
+        await p.wait(300);
+        await p.is('mode', 0);
+        await p.page.touchscreen.tap(270, 188);
         await p.until(async () => (await p.get('mode')) === 1, 'un monstre est choisi du doigt');
         await p.until(() => visible('#stick'), 'les commandes apparaissent');
         const fingers = await p.page.context().newCDPSession(p.page);

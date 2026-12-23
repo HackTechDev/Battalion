@@ -1,0 +1,54 @@
+# Hydrax : trois têtes, trois éclairs, et il vole
+1 set tutorial 0
+2 press space
+4 picture menu
+5 press h
+8 check monster = 9
+9 set arrival 100000
+10 set energy 100
+12 army 0 0.6 2
+12 set score 0
+14 press x
+16 check bolts > 1
+15 picture bolts
+40 check score > 0
+40 release x
+44 picture stand
+# un petit pas : il reste au sol
+50 press up
+56 release up
+60 check flying = 0
+# il décolle, et rien ne l'arrête
+70 press up
+95 check flying = 1
+100 picture fly
+104 press x
+108 picture flyfire
+112 release x
+120 release up
+150 check flying = 0
+# au-dessus de l'eau, il ne se pose pas
+160 water 9
+161 press up
+180 release up
+230 check flying = 1
+231 picture water
+240 city 5
+242 set arrival 100000
+244 set energy 100
+250 fillpower
+252 press c
+270 check bolts > 0
+270 picture storm
+300 release c
+305 evolve 2
+400 fillpower
+401 set energy 100
+402 set score 0
+403 press v
+412 picture spin
+470 release v
+471 check score > 0
+480 set energy 0
+500 picture dead
+590 end

@@ -12,7 +12,7 @@ La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Gar
 
 | | |
 |---|---|
-| ![Menu avec les huit monstres](captures/menu.jpg)<br>Le choix du monstre | ![Googelon et son rayon sous la neige](captures/rayon.jpg)<br>Googelon à Port-Vapeur, sous la neige |
+| ![Menu du choix du monstre](captures/menu.jpg)<br>Le choix du monstre | ![Googelon et son rayon sous la neige](captures/rayon.jpg)<br>Googelon à Port-Vapeur, sous la neige |
 | ![Arachna au centre de sa toile](captures/toile.jpg)<br>La toile d'Arachna immobilise les véhicules | ![Googelon face au héros géant](captures/boss.jpg)<br>Chaque ville a son boss |
 | ![Googelon et Flutter dans la même ville](captures/deux-joueurs.jpg)<br>À deux sur le même clavier | |
 
@@ -34,14 +34,17 @@ Compilation avec le script fourni :
 
 | Option | Effet |
 |---|---|
+| `--web` | Compile la version pour le navigateur, dans `web/`, une fois les outils installés ([INSTALL_WEB.md](INSTALL_WEB.md)) |
 | `--no-sound` | Compile sans le son (OpenAL et ALUT inutiles) |
 | `--spanish` | Démarre en espagnol |
 | `--french` | Démarre en français |
-| `--run` | Lance le jeu après la compilation |
-| `--clean` | Supprime les fichiers compilés, sans compiler |
+| `--run` | Lance le jeu après la compilation ; avec `--web`, le sert sur <http://127.0.0.1:8000/> |
+| `--clean` | Supprime les fichiers compilés, sans compiler ; avec `--web`, le dossier `web/` |
 | `--help` | Affiche l'aide |
 
 Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-sound --run`. Le script ne recompile que ce qui a changé et signale les bibliothèques manquantes.
+
+Le code source est dans `src/`, les données du jeu dans `battalion.data/`, et les outils qui préparent les villes, les sons et la page web dans `tools/`.
 
 Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans le son).
 
@@ -132,6 +135,8 @@ Le jeu démarre en mode démonstration. Appuyez sur `Espace` pour afficher le me
 | `5` | Arachna |
 | `4` | Vermis |
 | `3` | Florax |
+| `K` | Kraken |
+| `H` | Hydrax |
 
 Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer à la suivante. Se déplacer et attaquer consomme de l'énergie, qui se régénère peu à peu ; à zéro, votre monstre meurt. Le jeu démarre dans la langue du système. Dans le menu, `O` ouvre les options (langue, volume, détail, mini-carte…), `E` règle la difficulté, `V` la ville de départ, `B` le mode (campagne, survie, ville du jour, défis, défense ou ma ville, avec son éditeur) et `R` les touches.
 
@@ -167,7 +172,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, de la partie sauvegardée `battalion_save`, des statistiques `battalion_stats` et de votre ville `battalion_city` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
 | `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
 
-Cinq villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, Monstropolis, une métropole en damier, Volcania, une île volcanique, Base-Polaire, une station dans la neige, et Neopolis, une ville de néon.
+Huit villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, Monstropolis, une métropole en damier, Volcania, une île volcanique, Base-Polaire, une station dans la neige, Neopolis, une ville de néon, Lacustria, sur pilotis, Sablonia, dans le désert, et Luna-Park, un parc d'attractions.
 
 Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
 
