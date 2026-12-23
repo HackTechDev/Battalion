@@ -6,6 +6,10 @@
 
 #include "game.h"
 #include "language.h"
+#include <dirent.h>
+#ifdef WIN32
+    #include <direct.h>
+#endif
 
 #define HALFGRID    15	    /* cells on each side of the middle */
 #define GRIDSIZE    (2 * HALFGRID + 1)
@@ -28,6 +32,17 @@ int ownSlot;		    /* the one which is chosen, a setting */
 
 static char ownName[NAMELENGTH + 1];	/* empty = none */
 static int naming;	    /* the keys write the name */
+
+/* the files of the other players, see importKey() */
+
+#define SHAREDIR    "cities"
+#define SHAREEND    ".city"
+#define MAXFILES    100
+#define FILELENGTH  40
+#define FILELINES   12
+
+static char files[MAXFILES][FILELENGTH + 1];
+static int fileCount, fileLine, importing;
 
 /* The letters are those of the file: do not change them. The radius is in */
 /* cells, and the parts are the pieces of scenery which addScenery() makes */
@@ -441,7 +456,7 @@ void openEditor(void)
     cameraX = cameraZ = wantedX = wantedZ = 0;
     held = heldTime = stroke = wantsNew = messageTime = 0;
     keycontrol = 0;
-    naming = 0;
+    naming = importing = 0;
     isolateTrees();
 }
 
@@ -485,6 +500,14 @@ static int arrowBit(int key)
 
 void editorArrow(int key)
 {
+    if (importing)
+	{
+	if ((key == GLUT_KEY_UP) && (fileLine > 0))
+	    fileLine -= 1;
+	if ((key == GLUT_KEY_DOWN) && (fileLine < fileCount - 1))
+	    fileLine += 1;
+	return;
+	}
     held |= arrowBit(key);
     heldTime = 0;
     moveCell(arrowBit(key));
@@ -504,6 +527,115 @@ static void changeZoom(float change)
 {
     zoom += change;
     zoom = (zoom < NEARVIEW) ? NEARVIEW : (zoom > FARVIEW) ? FARVIEW : zoom;
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* sharing: a city is a small file, in the directory "cities" which is  */
+/* next to the scores                                                   */
+
+static void shareDirectory(char * path, int size)
+{
+    char * end;
+
+    snprintf(path, size, "%s", cityFullPath);
+    end = strrchr(path, '/');
+    snprintf((end == NULL) ? path : end + 1, size - ((end == NULL) ? 0 : end + 1 - path), "%s", SHAREDIR);
+#ifdef WIN32
+    _mkdir(path);
+#else
+    mkdir(path, 0755);
+#endif
+}
+
+static int compareFiles(const void * a, const void * b)
+{
+    return(strcmp(a, b));
+}
+
+static void listFiles(void)
+{
+    char path[MAXPATH + 16];
+    struct dirent * entry;
+    DIR * dir;
+    int n;
+
+    fileCount = fileLine = 0;
+    shareDirectory(path, sizeof(path));
+    dir = opendir(path);
+    if (dir == NULL)
+	return;
+    while ((fileCount < MAXFILES) && ((entry = readdir(dir)) != NULL))
+	{
+	n = strlen(entry->d_name) - strlen(SHAREEND);
+	if ((n < 1) || (n > FILELENGTH) || strcmp(entry->d_name + n, SHAREEND))
+	    continue;
+	memcpy(files[fileCount], entry->d_name, n);
+	files[fileCount++][n] = '\0';
+	}
+    closedir(dir);
+    qsort(files, fileCount, sizeof(files[0]), compareFiles);
+}
+
+/* the name of the file is the one of the city, without what a system refuses */
+
+static void exportCity(void)
+{
+    static char said[120];
+    char path[MAXPATH + 80], name[NAMELENGTH + 24];
+    FILE * f;
+    int i;
+
+    snprintf(name, sizeof(name), "%s", ownCityName());
+    for (i = 0; name[i] != '\0'; i++)
+	if (!(((name[i] >= '0') && (name[i] <= '9')) || ((name[i] >= 'a') && (name[i] <= 'z')) || ((name[i] >= 'A') && (name[i] <= 'Z'))))
+	    name[i] = '-';
+    shareDirectory(path, MAXPATH + 16);
+    snprintf(path + strlen(path), sizeof(path) - strlen(path), "/%s%s", name, SHAREEND);
+    f = fopen(path, "w");
+    if (f == NULL)
+	{
+	tell(T(noexport));
+	return;
+	}
+    writeCityFile(f);
+    fclose(f);
+    snprintf(said, sizeof(said), "%s: %s/%s%s", T(exported), SHAREDIR, name, SHAREEND);
+    tell(said);
+}
+
+static void importCity(void)
+{
+    char path[MAXPATH + 80];
+    FILE * f;
+    int number;
+
+    shareDirectory(path, MAXPATH + 16);
+    snprintf(path + strlen(path), sizeof(path) - strlen(path), "/%s%s", files[fileLine], SHAREEND);
+    f = fopen(path, "r");
+    if ((f == NULL) || (fscanf(f, "%d", &number) != 1))
+	{
+	if (f != NULL)
+	    fclose(f);
+	tell(T(nocity));
+	return;
+	}
+    rewind(f);
+    readCityFile(f);
+    fclose(f);
+    rebuild();
+    loadSky(0);
+    tell(T(imported));
+}
+
+static void importKey(int key)
+{
+    if ((key == 27) || (key == 'i'))
+	importing = 0;
+    else if ((key == 13) && (fileCount > 0))
+	{
+	importing = 0;
+	importCity();
+	}
 }
 
 static void nameKey(int key)
@@ -528,6 +660,11 @@ void editorKey(int key)
     if (naming)
 	{
 	nameKey(key);
+	return;
+	}
+    if (importing)
+	{
+	importKey(key);
 	return;
 	}
     if ((key >= 'A') && (key <= 'Z'))
@@ -558,6 +695,12 @@ void editorKey(int key)
 			break;
 	case 's':	ownSkyNumber = (ownSkyNumber + 1) % (SKYASH + 1);
 			loadSky(0);
+			break;
+	case 'e':	exportCity();
+			break;
+	case 'i':	listFiles();
+			importing = 1;
+			messageTime = 0;
 			break;
 	case 'r':	naming = 1;
 			messageTime = 0;
@@ -633,7 +776,7 @@ void editorButton(int button, int down, int px, int py)
     int which;
 
     stroke = 0;
-    if (!down)
+    if (!down || importing)
 	return;
     if (button == GLUT_LEFT_BUTTON)
 	{
@@ -755,6 +898,36 @@ static int messageBlink(void)
     return(mainCounter % 20 < 10);
 }
 
+static void showImport(void)
+{
+    char line[80];
+    int i, first = fileLine - FILELINES / 2;
+
+    if (first > fileCount - FILELINES)
+	first = fileCount - FILELINES;
+    if (first < 0)
+	first = 0;
+    showPanel(-3.2, 4.4, -3.4, 3.2, lod);
+    glColor3f(1, 1, 1);
+    showSmall(-2.7, 2.6, T(importtitle));
+    if (fileCount == 0)
+	{
+	showTitle(0.6, T(nofile));
+	snprintf(line, sizeof(line), "%s/", SHAREDIR);
+	showTitle(0, line);
+	}
+    for (i = first; (i < fileCount) && (i < first + FILELINES); i++)
+	{
+	if (i == fileLine)
+	    glColor3f(1, 0.9, 0.1);
+	else
+	    glColor3f(1, 1, 1);
+	showSmall(-2.7, 1.9 - 0.4 * (i - first), files[i]);
+	}
+    glColor3f(1, 1, 1);
+    showSmall(-2.7, -3.2, T(importhelp));
+}
+
 void showEditor(void)
 {
     char line[80];
@@ -797,6 +970,8 @@ void showEditor(void)
     showSmall(-6.5, -4.05, T(editorhelp));
     showSmall(-6.5, -4.48, T(editorhelp2));
     showSmall(-6.5, -4.91, T(editorhelp3));
+    if (importing)
+	showImport();
     if (messageTime > 0)
 	{
 	glColor3f(1, 0.7, 0.1);

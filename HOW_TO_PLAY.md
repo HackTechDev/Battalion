@@ -157,10 +157,14 @@ Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ;
 | `S` | Ciel : jour, couchant, nuit, pluie, neige ou cendres |
 | `R` | Donner un nom à la ville, 20 lettres au plus, puis `Entrée` |
 | `C` | Garder la ville et passer à la suivante |
+| `E` | Copier la ville dans un fichier à donner |
+| `I` | Importer le fichier d'une autre ville, à la place de celle-ci |
 | `N`, deux fois | Tout effacer |
 | `Échap` | Garder la ville et revenir au menu |
 
 Il y a 24 éléments : routes, eau, arbres, collines, volcan et 18 bâtiments, dont ceux des nouvelles villes. Le carré orange, au milieu, est réservé à l'arrivée du monstre : seule une route peut y passer. « Place » indique la part de la ville déjà remplie.
+
+**Partager une ville** : `E` écrit un petit fichier `.city` dans le dossier `~/.local/share/battalion/cities/`. Envoyez-le ; votre ami le met dans le même dossier chez lui, puis choisit `I` dans l'éditeur, sur un emplacement libre.
 
 L'armée, la base militaire, les tourelles et le train sont ajoutés par le jeu. Plus la ville a de bâtiments, plus son boss est redoutable : MechaG, puis héros géant à partir de 25, train blindé à partir de 50 et soucoupe volante à partir de 90. Ces parties ne donnent ni score, ni médaille, ni succès.
 

@@ -233,9 +233,16 @@
     TEXT(cityfull, "La ciudad est\341 llena", "La ville est pleine", "The city is full") \
     TEXT(usedroom, "Espacio", "Place", "Room") \
     TEXT(editorhelp, "Clic, Intro: poner    Clic derecho, Z: borrar    Tab, B, V: elemento", "Clic, Entr\351e : poser    Clic droit, Z : effacer    Tab, B, V : \351l\351ment", "Click, Enter: place    Right click, Z: erase    Tab, B, V: item") \
-    TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom", "Fl\350ches, clic central : se d\351placer    + - : zoom", "Arrows, middle click: move    + -: zoom") \
+    TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom   E: exportar   I: importar", "Fl\350ches, clic central : se d\351placer    + - : zoom   E : exporter   I : importer", "Arrows, middle click: move    + -: zoom   E: export   I: import") \
     TEXT(editorhelp3, "S: cielo  R: nombre  C: otra ciudad  N: borrar todo    Esc: guardar y salir", "S : ciel  R : nom  C : autre ville  N : tout effacer    Echap : garder et sortir", "S: sky  R: name  C: other city  N: clear all    Esc: save and leave") \
     TEXT(name, "Nombre", "Nom", "Name") \
+    TEXT(exported, "Ciudad copiada", "Ville copi\351e", "City copied") \
+    TEXT(noexport, "No se puede escribir el archivo", "Impossible d'\351crire le fichier", "The file cannot be written") \
+    TEXT(imported, "Ciudad importada", "Ville import\351e", "City imported") \
+    TEXT(nocity, "No es una ciudad", "Ce n'est pas une ville", "This is not a city") \
+    TEXT(importtitle, "Importar una ciudad", "Importer une ville", "Import a city") \
+    TEXT(nofile, "Pon los archivos .city en", "Placez les fichiers .city dans", "Put the .city files in") \
+    TEXT(importhelp, "Flechas, Intro: importar   Esc: volver", "Fl\350ches, Entr\351e : importer   Echap : retour", "Arrows, Enter: import   Esc: back") \
     TEXT(item_road, "Carretera", "Route", "Road") \
     TEXT(item_water, "Agua", "Eau", "Water") \
     TEXT(item_tree, "\301rbol", "Arbre", "Tree") \

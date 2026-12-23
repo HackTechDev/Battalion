@@ -52,6 +52,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Catastrophes** : une fois par ville, un séisme, une tornade ou une éruption frappe les immeubles, l'armée et les monstres (79).
 - **Missions secondaires** : une fois par ville, un objectif surprise, comme arrêter le train ou garder un immeuble pour la fin (92).
 - **Cinq villes dessinées**, chacune avec son nom (95).
+- **Partager une ville** : l'éditeur l'écrit dans un fichier, et importe celui d'une autre personne (96).
 
 ## Armée et boss
 

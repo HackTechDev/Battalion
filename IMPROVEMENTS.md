@@ -4,7 +4,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Contenu
 
-- **96. Partager une ville** : un menu pour importer le fichier d'une ville dessinée par quelqu'un d'autre.
 - **97. Éditeur plus complet** : annuler, ponts, tourelles, générateurs et choix du boss.
 - **98. Boss des nouvelles villes** : un golem de lave, un brise-glace et un robot de néon.
 - **108. Ville qui se reconstruit** : en survie, des grues relèvent les immeubles si on les laisse travailler.

@@ -1,0 +1,24 @@
+# Copier sa ville dans un fichier, et en importer une autre
+2 set tutorial 0
+2 set gamemode 5
+4 press space
+7 press v
+9 check buildings = 16
+10 press e
+12 picture copied
+# trois fichiers : celui du joueur, la ville d'un autre et un faux
+13 press i
+14 picture list
+16 press enter
+18 check buildings = 3
+18 check sky = 1
+19 picture imported
+20 press i
+21 press down
+21 release down
+22 press down
+22 release down
+23 press enter
+25 check buildings = 3
+25 picture wrong
+30 end
