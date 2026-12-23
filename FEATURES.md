@@ -34,6 +34,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Esquive** : un bond de côté qui évite un obus, touche `H`, toutes les 3 secondes (115).
 - **Attaques combinées** : deux attaques spéciales lancées ensemble par une équipe se renforcent (114).
 - **Se servir du décor** : un pylône pour massue, un réservoir à faire rouler (117).
+- **Prises entre monstres** : saisir un rival affaibli, le soulever et le jeter sur un immeuble (139).
 
 ## Modes de jeu
 

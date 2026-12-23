@@ -5,7 +5,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Monstres et combat
 
 - **138. Un monstre qui se transforme** : une chenille lente qui tisse un cocon, puis un papillon géant aux ailes de poudre.
-- **139. Prises entre monstres** : saisir un rival, le soulever et le jeter sur un immeuble.
 - **140. Armes arrachées** : prendre le canon d'une tourelle ou l'antenne d'un radar, et s'en servir quelques coups.
 - **141. Mutation** : avaler les déchets d'une centrale change une attaque jusqu'à la fin de la ville, avec un défaut en échange.
 - **163. Parade** : un appui au bon moment renvoie l'obus ou le rayon à son tireur.

@@ -349,6 +349,11 @@ static double hill2Now(void)
     return((secondPlayer() != NULL) ? secondPlayer()->monster.hill : -1);
 }
 
+static double gripNow(void)
+{
+    return(gripping());
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);
@@ -1107,6 +1112,11 @@ static void run(char * line)
 	targets->next->monster.speed = targets->next->monster.xspeed = 0;
 	targets->next->x = atof(b);
 	targets->next->z = atof(c);
+	}
+    else if (!strcmp(cmd, "weaken"))	/* weaken <energy>: what is left to the last rival */
+	{
+	if (targets->next != NULL)
+	    targets->next->monster.energyRemaining = atof(a);
 	}
     else if (!strcmp(cmd, "roads"))	/* roads 1: the player chooses its road */
 	easyRoads = !atoi(a);

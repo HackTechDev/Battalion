@@ -1,0 +1,25 @@
+# Soulever un rival affaibli, et le jeter sur un immeuble
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 rival 2 0 1.2
+66 press g
+68 check gripped = 0
+69 weaken 30
+70 press g
+72 check gripped = 1
+85 picture lifted
+86 build 22 0 5
+90 press g
+91 check gripped = 0
+100 picture tossed
+120 check rivalenergy < 16
+120 check rivalenergy > 0
+120 check score > 60
+# il se dégage si l'on attend
+200 rival 4 0 1.2
+201 weaken 30
+202 press g
+204 check gripped = 1
+310 check gripped = 0
+311 end

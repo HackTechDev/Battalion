@@ -309,6 +309,7 @@ void loadLevel(int level)
     resetJoint();
     resetClimb();
     resetHills();
+    resetGrip();
     resetAlert();
     resetClimate();
     resetSwim();

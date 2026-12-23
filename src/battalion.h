@@ -1406,6 +1406,15 @@ void  resetGeneral(void);
 void  generalLoses(void);
 void  updateGeneral(void);
 
+/* a rival lifted and thrown, see grip.c */
+void  resetGrip(void);
+int   gripping(void);
+int   isGripped(struct monsterInfo * m);
+float gripHeight(struct monsterInfo * m, float now);
+int   gripKey(void);
+void  updateGrip(void);
+int   holding(void);
+
 /* the hills under the monsters, see hills.c */
 int   climbsHills(struct monsterInfo * m);
 int   isHill(struct tree * t);

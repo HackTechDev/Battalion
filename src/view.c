@@ -571,7 +571,16 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 		glClipPlane(GL_CLIP_PLANE0, ground);
 		glEnable(GL_CLIP_PLANE0);
 		}
-	    glTranslatef(x, (isTarget ? flyHeight(&monster, blend) + hillHeight(&monster, blend) : climbHeight(blend)) - deep + ((!isTarget || monster.human) && (isTarget != 2) ? dodgeHeight(isTarget, blend) : 0), z);
+	    glTranslatef(x, (isTarget ? flyHeight(&monster, blend) + hillHeight(&monster, blend) + gripHeight(&monster, blend) : climbHeight(blend)) - deep + ((!isTarget || monster.human) && (isTarget != 2) ? dodgeHeight(isTarget, blend) : 0), z);
+	    /* lying over the head of the player */
+	    if ((isTarget == 1) && (gripHeight(&monster, blend) > 0))
+		{
+		glTranslatef(0, PLANEY + 0.5, 0);
+		glRotatef(0.1 * Googelon.headHorzRotate, 0, 1, 0);
+		glRotatef(80 * ((gripHeight(&monster, blend) < 0.6) ? gripHeight(&monster, blend) / 0.6 : 1), 0, 0, 1);
+		glRotatef(-0.1 * Googelon.headHorzRotate, 0, 1, 0);
+		glTranslatef(0, -PLANEY - 0.5, 0);
+		}
 	    if (!isTarget && (monsterSize(&Googelon) != 1))
 		{
 		glTranslatef(0, PLANEY, 0);

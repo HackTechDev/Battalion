@@ -423,6 +423,8 @@ void grabOrThrow(void)
     if (isFlying(&Googelon) || Googelon.monsterIsDead || (eatTime > 0))
 	return;
 
+    if ((held == NOTHING) && gripKey())
+	return;
     if (held == NOTHING)
 	{
 	grab();

@@ -1063,6 +1063,8 @@ void stepGame(void)
                      temptarget->monster = autopilot(temptarget->x, temptarget->z, temptarget->monster);
                      retaliate(temptarget);
                      }
+                 if (isGripped(&temptarget->monster))
+                     temptarget->monster.monsterGo = temptarget->monster.monsterBack = temptarget->monster.beamOn = 0;
                  }
              
              /**********************************/
@@ -1114,6 +1116,7 @@ void stepGame(void)
 	             updateMelee();
 	             updateTutorial();
 	             updateThrow();
+	             updateGrip();
 	             updateCity();
 	             updateTopples();
 	             updateSlow();

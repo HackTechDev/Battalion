@@ -583,6 +583,10 @@ Les deux comptent parmi les bâtiments détruits.
 
 `G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.
 
+### Prises entre monstres
+
+`G`, face à un **rival** tout proche à qui il reste moins de 35 d'énergie, le soulève au-dessus de la tête. Un second appui le jette : sur un immeuble, il perd 20 d'énergie et le bâtiment encaisse quatre coups ; au sol, il en perd 12 et écrase les véhicules. N'attendez pas : au bout de 4 secondes, il se dégage.
+
 ### Repas
 
 Des vaches paissent dans les prés autour de la ville et s'enfuient à votre approche. Attrapez-en une avec `G`, puis dévorez-la avec `B` : elle rend 20 d'énergie. Un véhicule attrapé se mange aussi, et rend 12 d'énergie en plus de ses points. Le repas dure moins d'une seconde.

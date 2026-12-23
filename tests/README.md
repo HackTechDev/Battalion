@@ -44,6 +44,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `disaster n` | Déclenche un séisme (1), une tornade (2) ou une éruption (3) |
 | `boss x z`, `killboss` | Déplace le boss, ou le détruit |
 | `rival monstre x z` | Ajoute un monstre rival immobile |
+| `weaken énergie` | Change l'énergie du dernier rival |
 | `window largeur hauteur` | Change la taille de la fenêtre |
 | `picture nom` | Enregistre l'image dans `nom.ppm` |
 | `speed n` | Nombre de pas par image, de 1 à 5 (4 au départ) |
