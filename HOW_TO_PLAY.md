@@ -192,6 +192,10 @@ L'armée, la base militaire et le train sont ajoutés par le jeu, et aussi les t
 
 Le mode **chrono** ne demande qu'une chose : raser la ville choisie avec `V` le plus vite possible, sans boss. L'horloge s'arrête à la chute du dernier immeuble. Votre meilleur temps s'affiche à côté du nom de la ville dans le menu, et le **fantôme** bleu de ce record rejoue la partie à côté de vous. Une seule ville, un seul joueur, et ni score ni médaille.
 
+### Suite de boss
+
+Tous les boss à la file, chacun dans sa ville, du MechaG géant au robot de néon. Il n'y a ni armée, ni tourelle, mais **l'énergie n'est pas rendue** entre deux combats : vous choisissez seulement une amélioration. Les immeubles servent à se cacher, et leurs bonus à tenir. Le menu garde votre record : le plus de boss vaincus, puis le meilleur temps.
+
 ### Mode tranquille
 
 Pas d'armée, pas de boss, pas de compte à rebours, et une énergie toujours pleine : de quoi apprendre les attaques, laisser jouer un enfant ou se promener. Ces parties ne comptent ni pour les scores, ni pour les succès. À deux aussi, avec `T`.

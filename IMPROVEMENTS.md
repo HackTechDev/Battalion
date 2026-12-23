@@ -20,7 +20,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Modes de jeu
 
 - **125. Capture de quartiers** : à deux ou contre l'ordinateur, chaque bâtiment détruit prend la couleur de son monstre, et le plus grand territoire gagne.
-- **126. Suite de boss** : tous les boss à la file, avec une seule barre d'énergie.
 - **127. Défi de la semaine** : une ville et des modificateurs tirés de la date, avec un classement à part.
 - **128. Campagne dessinée** : enchaîner ses cinq villes de l'éditeur, avec une histoire de quelques lignes.
 

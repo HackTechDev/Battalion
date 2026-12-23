@@ -1837,6 +1837,8 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(owncity), T(edit));
     else if (gameMode == GAMECHALLENGE)
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
+    else if (gameMode == GAMEBOSSES)
+	textline[0] = '\0';
     else
 	snprintf(textline, sizeof(textline), "v-%s: %s", (gameMode == GAMEDAILY) ? T(city) : T(startcity),
 		 (gameMode == GAMEDAILY) ? dailyName() : levelNames[startCity]);
@@ -1860,11 +1862,10 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	}
     else if (gameMode >= FIRSTSPECIAL)
 	{
-	if ((gameMode == GAMECHRONO) && (bestTime(startCity) > 0))
+	if (modeBest() != NULL)
 	    {
-	    snprintf(textline, sizeof(textline), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
 	    glColor3fv(coloryellow);
-	    drawTextAt(-4.4, -4.8, textline);
+	    drawTextAt(-4.4, -4.8, modeBest());
 	    glColor3fv(colorwhite);
 	    }
 	}

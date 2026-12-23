@@ -1103,6 +1103,7 @@ void doUpdate()
 	{
 	recordScore();
 	noteFailure();
+	modeLost();
 	forgetSave();
 	}
 

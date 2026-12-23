@@ -1,0 +1,26 @@
+# Suite de boss : chacun dans sa ville, sans rendre l'énergie
+2 set tutorial 0
+3 press space
+4 set gamemode 9
+5 press 6
+20 check boss = -1
+20 check tanks = 0
+100 check boss > 0
+101 set energy 60
+110 killboss
+118 check beaten = 1
+190 check level = 1
+190 check energy < 75
+191 press 1
+192 check choices = 0
+290 check boss > 0
+291 killboss
+380 check level = 2
+381 press 2
+480 set energy 0
+600 check dead = 1
+600 check mode = 0
+620 picture end
+640 press space
+645 picture menu
+650 end

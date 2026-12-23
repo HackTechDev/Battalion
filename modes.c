@@ -9,29 +9,33 @@
 
 int specialGame;	    /* 0 in the other modes, and in the demonstration */
 
+#define BEFOREBOSS  75	    /* steps before each boss */
+
 static int spent;	    /* steps since the beginning */
-static int record;	    /* the city was destroyed in less time than ever */
+static int record;	    /* the player has never done better */
+static int beaten, fighting, bossWait;	/* bosses */
 
 /* a new game, before the first city is loaded */
 
 void startModes(void)
 {
     specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL)) ? gameMode : 0;
-    spent = record = 0;
+    spent = record = beaten = fighting = 0;
+    bossWait = BEFOREBOSS;
 }
 
 /* nothing comes to attack the player */
 
 int withoutArmy(void)
 {
-    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM)));
+    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES)));
 }
 
 /* those which cannot be played by two */
 
 int soloMode(int which)
 {
-    return(which == GAMECHRONO);
+    return((which == GAMECHRONO) || (which == GAMEBOSSES));
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -108,7 +112,7 @@ char * showTime(int steps)
 
 int modeClock(void)
 {
-    return((specialGame == GAMECHRONO) ? spent : -1);
+    return(((specialGame == GAMECHRONO) || (specialGame == GAMEBOSSES)) ? spent : -1);
 }
 
 int modeRecord(void)
@@ -136,12 +140,110 @@ char * modeResult(void)
 {
     static char line[120];
 
-    if ((specialGame != GAMECHRONO) || !victory)
+    if (specialGame == GAMEBOSSES)
+	snprintf(line, sizeof(line), T(bossesdone), beaten, showTime(spent));
+    else if ((specialGame == GAMECHRONO) && victory)
+	snprintf(line, sizeof(line), T(citytime), levelNames[currentLevel], showTime(spent));
+    else
 	return(NULL);
-    snprintf(line, sizeof(line), T(citytime), levelNames[currentLevel], showTime(spent));
     if (record)
 	snprintf(line + strlen(line), sizeof(line) - strlen(line), " (%s)", T(newrecord));
     return(line);
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the bosses, one after the other, each in its city: no army, and  */
+/* the energy is not given back, but each one is worth an improvement */
+
+#define AFTERBOSS   60
+#define COUNTPLACE  (MAXCITIES - 2)	/* the record, after those of the cities */
+#define TIMEPLACE   (MAXCITIES - 1)
+
+int bossesBeaten(void)
+{
+    return(beaten);
+}
+
+static void endBosses(void)
+{
+    int best = bestTime(COUNTPLACE);
+
+    record = (beaten > best) || ((beaten == best) && (beaten > 0) && (spent < bestTime(TIMEPLACE)));
+    if (record && !replaying())
+	{
+	writeTime(COUNTPLACE, beaten);
+	writeTime(TIMEPLACE, spent);
+	}
+}
+
+/* the record of the mode chosen in the menu, or NULL */
+
+char * modeBest(void)
+{
+    static char line[60];
+
+    if ((gameMode == GAMECHRONO) && (bestTime(startCity) > 0))
+	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
+    else if ((gameMode == GAMEBOSSES) && (bestTime(COUNTPLACE) > 0))
+	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
+    else
+	return(NULL);
+    return(line);
+}
+
+/* the player is dead */
+
+void modeLost(void)
+{
+    if (specialGame == GAMEBOSSES)
+	endBosses();
+}
+
+/* the end of a game which is won, without its score */
+
+static void winMode(void)
+{
+    victory = 1;
+    mode = DEMOMODE;
+    view = OMNISCIENTVIEW;
+    Googelon.beamOn = 0;
+#ifdef SOUND
+    stopSound(Googelon.source);
+    playMusic(SUCCESS_MUSIC, AL_FALSE);
+#endif
+}
+
+static void updateBosses(void)
+{
+    if (Googelon.monsterIsDead || (Googelon.energyRemaining <= 0))
+	return;
+    if (fighting)
+	{
+	if (bossHealth() >= 0)
+	    return;
+	fighting = 0;
+	beaten += 1;
+	bossWait = AFTERBOSS;
+	}
+    if (--bossWait > 0)
+	return;
+    if (beaten <= currentLevel)
+	{
+	/* there may be no room for it: later */
+	fighting = callBoss();
+	bossWait = 1;
+	}
+    else if (currentLevel + 1 < maxLevels)
+	{
+	loadLevel(++currentLevel);
+	earnUpgrade();
+	bossWait = BEFOREBOSS;
+	}
+    else
+	{
+	endBosses();
+	winMode();
+	}
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -150,7 +252,8 @@ char * modeResult(void)
 
 char * modeRule(void)
 {
-    return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) : NULL);
+    return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
+	   (specialGame == GAMEBOSSES) ? T(bossesrule) : NULL);
 }
 
 /* a city is loaded: its first vehicles go away */
@@ -178,7 +281,7 @@ void updateModes(void)
 	return;
 
     /* the fall of the last building stops the clock */
-    if (buildingsToDestroy > 0)
+    if ((buildingsToDestroy > 0) || (specialGame == GAMEBOSSES))
 	spent += 1;
 
     if (specialGame == GAMECALM)
@@ -187,4 +290,6 @@ void updateModes(void)
 	if ((t != NULL) && !t->monster.monsterIsDead)
 	    t->monster.energyRemaining = MAXLIFE;
 	}
+    if (specialGame == GAMEBOSSES)
+	updateBosses();
 }

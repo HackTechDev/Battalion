@@ -462,6 +462,11 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double beatenNow(void)
+{
+    return(bossesBeaten());
+}
+
 static double clockNow(void)
 {
     return(modeClock());

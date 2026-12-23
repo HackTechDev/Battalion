@@ -1181,6 +1181,7 @@ void stepGame(void)
           if( buildingsToDestroy <= 0 && 
               !challengeGame &&
               !arenaGame &&
+              (specialGame != GAMEBOSSES) &&
               !(defendGame && (mode == PLAYMODE)) &&
               !Googelon.monsterIsDead &&
               !victory &&

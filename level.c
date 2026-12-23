@@ -439,7 +439,7 @@ void setPlayConditions()
     startModes();
     forgetEgg();
     countGame();
-    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
+    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : (specialGame == GAMEBOSSES) ? 0 : startCity;
     startDuo();
     startMods();
     dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);
