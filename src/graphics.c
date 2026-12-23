@@ -109,7 +109,7 @@ extern float blend;
 	techsBody, techsHead, techsShadow, 
 	techsSimpleBody, techsSimpleHead, 
 
-	mekagonHead, mekagonBody, mekagonLeg, mekagonTail,
+	mekagonHead, mekagonBody, mekagonFlyLeg, mekagonLeg, mekagonTail,
 	mekagonArm[2], monsterArm[2],
 	spiderHead, spiderBody, spiderLeg,
 	
@@ -327,6 +327,7 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     mekagonHead		= makeMekagonHead();
     mekagonBody		= makeMekagonBody();
     mekagonLeg		= makeMekagonLeg();
+    mekagonFlyLeg		= makeMekagonFlyLeg();
     mekagonArm[0]	= makeMekagonArm(-1);
     mekagonArm[1]	= makeMekagonArm(1);
     mekagonTail		= makeMekagonTail();
@@ -596,9 +597,13 @@ static void drawArms(struct monsterInfo monster, int counter)
 static void drawMekagonArms(struct monsterInfo monster, int counter)
     {
     int i, attacks = monster.beamOn && !monster.monsterIsDead;
+    float lying = lyingPart(&monster);
 
     for (i = 0; i < 2; i++)
-	if (attacks)
+	/* in the air: along the body, or stretched beyond the head to fire */
+	if (lying > 0)
+	    placeArm(mekagonArm[i], PLANEY+0.86, lying * (attacks ? -88 : 82), attacks && (((counter + i * 8) % 16) < 4) ? 0.06 : 0);
+	else if (attacks)
 	    placeArm(mekagonArm[i], PLANEY+0.8, monster.headVertRotate * 0.06 - 12,
 		     (((counter + i * 8) % 16) < 4) ? 0.06 : 0);
 	else
@@ -1045,7 +1050,8 @@ void drawTechs(struct monsterInfo monster, int detail)
 
 void drawMekagon(struct monsterInfo monster, int counter, int detail)
     {
-    float swing;
+    float swing, lying = lyingPart(&monster);
+    GLuint leg = (lying > 0.4) ? mekagonFlyLeg : mekagonLeg;
 
     /* the tail of a machine is stiffer than Googelon's */
     swing = sin(counter * 0.15915) * 5;
@@ -1055,7 +1061,11 @@ void drawMekagon(struct monsterInfo monster, int counter, int detail)
     glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
 
     glPushMatrix();
-	glRotatef(0.1 * monster.headVertRotate, 1, 0, 0);
+	/* the body is lying, but it looks forward */
+	glTranslatef(0, PLANEY + 1.05, 0);
+	glRotatef(-74 * lying, 1, 0, 0);
+	glTranslatef(0, -PLANEY - 1.05, 0);
+	glRotatef(0.1 * monster.headVertRotate * (1 - lying), 1, 0, 0);
 	glCallList(mekagonHead);
     glPopMatrix();
 
@@ -1063,10 +1073,10 @@ void drawMekagon(struct monsterInfo monster, int counter, int detail)
     drawMekagonArms(monster, counter);
 
     glPushMatrix();
-	glTranslatef(0.18,  monster.rot1,  monster.rot2);
-	glCallList(mekagonLeg);
-	glTranslatef(-0.36,  -2*monster.rot1,  -2*monster.rot2);
-	glCallList(mekagonLeg);
+	glTranslatef(0.18 - 0.03 * lying,  monster.rot1 * (1 - lying),  monster.rot2 * (1 - lying));
+	glCallList(leg);
+	glTranslatef(-0.36 + 0.06 * lying,  -2*monster.rot1 * (1 - lying),  -2*monster.rot2 * (1 - lying));
+	glCallList(leg);
     glPopMatrix();
 
     if ((!monster.monsterIsDead) && (detail > 0) && (monster.dig == 0))
@@ -1080,7 +1090,13 @@ void drawMekagon(struct monsterInfo monster, int counter, int detail)
 
     glRotatef(swing, 0, 1, 0);
 
-    glCallList(mekagonTail);
+    /* the tail follows the line of the body, a little higher */
+    glPushMatrix();
+	glTranslatef(0, PLANEY + 0.3, -0.12);
+	glRotatef(-66 * lying, 1, 0, 0);
+	glTranslatef(0, -PLANEY - 0.3, 0.12);
+	glCallList(mekagonTail);
+    glPopMatrix();
 
     if ((!monster.monsterIsDead) && (detail > 0) && (monster.dig == 0))
 	{

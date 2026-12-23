@@ -12,7 +12,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Couleurs à débloquer** : gagnées avec les médailles et les défis (81).
 - **La Vapeur renforcée** : son attaque souffle devant elle une langue de feu ; elle atteint 22 000 points avec le joueur simulé, au lieu de 11 700 (89).
 - **Blessures visibles** : un monstre affaibli boite, perd des écailles ou des étincelles, puis fume (116).
-- **Mekagon volant** : la touche `T` allume et éteint ses réacteurs (155).
+- **Mekagon volant** : la touche `T` allume et éteint ses réacteurs (155). Il vole à plat ventre, bras le long du corps.
 - **Hydrax** : un dragon doré à trois têtes, qui vole au-dessus de tout et lance un éclair par tête, touche `H` (154).
 - **Le Kraken** : un neuvième monstre, lent sur la terre, rapide dans l'eau, dont les tentacules sortent de n'importe quel lac et noient les patrouilleurs (113).
 

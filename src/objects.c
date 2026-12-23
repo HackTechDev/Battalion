@@ -1462,6 +1462,28 @@ GLuint makeSpiderLeg(void)
 /* create object for Mekagon's leg                               */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+/* the same leg in the air: stretched, with the foot in its line */
+
+GLuint makeMekagonFlyLeg(void)
+    {
+    GLuint O;
+    int claw;
+
+    O = glGenLists(1);
+    glNewList(O, GL_COMPILE);
+
+    makercube(0.0, PLANEY+0.26, 0.0,  0.115, 0.16, 0.125, colorgrey2);
+    makercube(0.0, PLANEY+0.27, 0.12,  0.06, 0.06, 0.03, colorgrey1);
+    makercube(0.0, PLANEY+0.07, 0.0,  0.07, 0.05, 0.08, colorblack);
+    makercube(0.0, PLANEY-0.07, -0.01,  0.1, 0.12, 0.11, colorgrey1);
+    makercube(0.0, PLANEY-0.25, 0.03,  0.105, 0.08, 0.055, colorgrey2);
+    for (claw = -1; claw < 2; claw++)
+	makercube(claw * 0.07, PLANEY-0.36, 0.05,  0.022, 0.05, 0.025, colorwhite);
+
+    glEndList();
+    return(O);
+    }
+
 GLuint makeMekagonLeg()
     {
     GLuint O;

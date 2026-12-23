@@ -1407,6 +1407,7 @@ void  resetGeneral(void);
 void  generalLoses(void);
 void  updateGeneral(void);
 
+float lyingPart(struct monsterInfo * m);	/* hydrax.c */
 void  startDive(int who);		    /* hydrax.c */
 
 /* the character of the rivals, see temper.c */
@@ -2098,6 +2099,7 @@ GLuint makeTechsShadow(void);
 
 GLuint makeMekagonHead(void);
 GLuint makeMekagonBody(void);
+GLuint makeMekagonFlyLeg(void);
 GLuint makeMekagonLeg(void);
 GLuint makeMekagonArm(int side);
 GLuint makeMekagonTail(void);

@@ -633,10 +633,10 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				    }
 				else if (monster.dig > 0)
 				    {
-				    /* it leans towards where it flies */
-				    glTranslatef(0, PLANEY + 0.7, 0);
+				    /* lying on its belly, as an aeroplane */
+				    glTranslatef(0, PLANEY + 0.7 + 0.3 * lyingPart(&monster), 0);
 				    glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
-				    glRotatef(monster.dig * (monster.monsterGo ? 24 : monster.monsterBack ? -14 : 4), 1, 0, 0);
+				    glRotatef(lyingPart(&monster) * (monster.monsterBack ? 62 : 80), 1, 0, 0);
 				    glRotatef(-0.1 * monster.headHorzRotate, 0, 1, 0);
 				    glTranslatef(0, -PLANEY - 0.7, 0);
 				    }

@@ -75,6 +75,13 @@ float flyHeight(struct monsterInfo * m, float now)
     return(canFly(m) ? FLYHEIGHT * smooth(m->oldDig + (m->dig - m->oldDig) * now) : 0);
 }
 
+/* Mekagon flies on its belly: from 0, standing, to 1; drawn only */
+
+float lyingPart(struct monsterInfo * m)
+{
+    return(((m->monster == MEKAGON) && !m->monsterIsDead) ? smooth(m->oldDig + (m->dig - m->oldDig) * blend) : 0);
+}
+
 int isFlying(struct monsterInfo * m)
 {
     return(canFly(m) && (m->dig > ABOVE));
@@ -465,7 +472,7 @@ void drawBolts(float still)
 void drawJets(struct monsterInfo * m, int counter)
 {
     static const float places[4][3] = {{0.18, 0.02, 0}, {-0.18, 0.02, 0}, {0.12, 0.7, -0.26}, {-0.12, 0.7, -0.26}};
-    float r, l, a;
+    float r, l, a, y;
     int i, j, k;
 
     if ((m->dig <= 0) || m->monsterIsDead)
@@ -480,9 +487,11 @@ void drawJets(struct monsterInfo * m, int counter)
 	    {
 	    r = (k ? 0.04 : 0.09) * (i < 2 ? 1 : 0.8);
 	    l = (k ? 0.28 : 0.55) * (1 + 0.2 * sin(counter * 2.1 + i * 1.7)) * (0.4 + 0.6 * m->dig);
+	    /* from under its stretched feet */
+	    y = places[i][1] - ((i < 2) ? 0.36 * lyingPart(m) : 0);
 	    glBegin(GL_TRIANGLE_FAN);
 	    glColor4f(1, k ? 0.8 : 0.35, 0.1, 0);
-	    glVertex3f(places[i][0], PLANEY + places[i][1] - l, places[i][2] - ((i < 2) ? 0.1 : 0.25) * l);
+	    glVertex3f(places[i][0], PLANEY + y - l, places[i][2] - ((i < 2) ? 0.1 : 0.25) * l);
 	    if (k)
 		glColor4f(1, 1, 0.8, 0.95);
 	    else
@@ -490,7 +499,7 @@ void drawJets(struct monsterInfo * m, int counter)
 	    for (j = 0; j <= 8; j++)
 		{
 		a = j * TWOPI / 8;
-		glVertex3f(places[i][0] + r * sin(a), PLANEY + places[i][1], places[i][2] + r * cos(a));
+		glVertex3f(places[i][0] + r * sin(a), PLANEY + y, places[i][2] + r * cos(a));
 		}
 	    glEnd();
 	    }
