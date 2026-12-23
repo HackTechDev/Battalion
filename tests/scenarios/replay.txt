@@ -1,0 +1,48 @@
+# La partie enregistrée se rejoue à l'identique, même avec d'autres images
+2 set tutorial 0
+60 check canreplay = 0
+61 press 6
+70 press up
+110 release up
+112 press left
+120 release left
+121 press x
+150 press f
+160 release x
+170 press g
+180 press up
+240 release up
+241 press x
+300 press p
+330 press p
+340 release x
+345 press c
+400 press g
+410 press r
+420 press down
+450 release down
+460 check score > 0
+470 leave
+475 check canreplay = 1
+476 picture menu
+478 press w
+480 check replay = 1
+560 picture own
+561 press right
+562 press a
+563 press i
+575 release i
+575 release a
+580 release right
+581 picture free
+660 check replaybroken = 0
+661 press space
+663 press space
+665 speed 3
+760 press v
+770 picture fast
+780 check replaybroken = 0
+900 check replay = 0
+901 check replaybroken = 0
+902 check canreplay = 1
+903 end

@@ -32,6 +32,34 @@ static int following;		    /* the ally is coming back */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* the menu                                                         */
 
+struct monsterInfo secondMonster(void)
+{
+    return(second);
+}
+
+void chooseSecond(struct monsterInfo m)
+{
+    second = m;
+    firstMonster = -1;
+}
+
+/* the keys which it holds; bits < 0 only reads them */
+
+int secondKeys(int bits)
+{
+    if (bits >= 0)
+	{
+	keys = bits;
+	pad = 0;
+	}
+    return(keys | pad);
+}
+
+void forgetKeys(void)
+{
+    secondKeys(0);
+}
+
 void changePlayers(void)
 {
     if (gameMode == GAMEARENA)

@@ -1,0 +1,25 @@
+# La relecture d'une partie reprise de la sauvegarde, qui n'y change rien
+4 press space
+8 press c
+10 check score = 4200
+11 press 2
+15 press up
+60 release up
+61 press x
+90 press left
+120 release left
+130 release x
+131 press c
+200 check level = 2
+201 leave
+205 press w
+207 check replay = 1
+208 check score = 4200
+209 check level = 2
+390 check replaybroken = 0
+420 check replay = 0
+421 check saved = 4200
+422 press c
+424 check mode = 1
+424 check score = 4200
+425 end

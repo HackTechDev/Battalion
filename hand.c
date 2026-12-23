@@ -61,6 +61,7 @@ void moveHand(void)
 
 void takeHand(int which)
 {
+    recordCall(CALLHAND, which, 0, 0);
     if ((which != 0) && (which != 1))
 	return;
     offering = 0;

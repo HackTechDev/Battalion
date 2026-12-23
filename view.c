@@ -751,7 +751,7 @@ void doDrawing (int eyeball)
 	shakeCamera(blend);
 
     if (view == OMNISCIENTVIEW)
-	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance() + slowZoom(still));
+	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance() + slowZoom(still) + replayZoom());
 
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
@@ -765,6 +765,7 @@ void doDrawing (int eyeball)
 	centerDefend();
 	centerEditor();
 	centerSlow(still);
+	centerReplay();
 	}
 
     aimMiniMap();
@@ -1113,6 +1114,7 @@ textLineWidth = 1.01;
 	    if (currentHint() >= 0)
 		showHint(currentHint(), lod);
 	    showEffects();
+	    showReplay();
 	    showGhostLead();
 	    if (miniMap && (view != MAPVIEW) && !newsOnAir)
 		showMiniMap();
@@ -1138,6 +1140,7 @@ if (lod > -1 )
 void doDisplay(void)
 {
     blendStep();
+    swapCamera(1);
     paintSky();
 
     if (!mode3D)
@@ -1200,6 +1203,7 @@ void doDisplay(void)
 	doDrawing(1);
 	}
 
+    swapCamera(0);
     restoreStep();
  }
 //cambia el tamaño de la ventana...hay que hacer algunos ajustes

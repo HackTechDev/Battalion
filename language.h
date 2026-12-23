@@ -459,6 +459,11 @@
     TEXT(handrule, "Un tercio menos de da\361o, refuerzos m\341s lentos", "Un tiers de d\351g\342ts en moins, renforts plus lents", "A third less damage, slower reinforcements") \
     TEXT(handmedal, "S\363lo para esta ciudad, sin medalla de oro", "Pour cette ville seulement, sans m\351daille d'or", "For this city only, without a gold medal") \
     TEXT(handgiven, "Buena suerte!", "Bonne chance !", "Good luck!") \
+    TEXT(replay, "Repetici\363n", "Replay", "Replay") \
+    TEXT(replaymenu, "w-Volver a ver", "w-Revoir la partie", "w-Watch it again") \
+    TEXT(replayhelp, "Flechas, A Z, IJKL: c\341mara", "Fl\350ches, A Z, IJKL : cam\351ra", "Arrows, A Z, IJKL: camera") \
+    TEXT(replaykeys, "1: la del juego  V: velocidad", "1 : celle du jeu  V : vitesse", "1: as played  V: speed") \
+    TEXT(replayend, "Espacio: pausa  Intro: fin", "Espace : pause  Entr\351e : fin", "Space: pause  Enter: end") \
     TEXT(spacekey, "espacio", "espace", "space") \
     TEXT(arrows, "flechas", "fl\350ches", "arrows") \
     TEXT(keyshelp1, "Intro: cambiar  Esc: volver", "Entr\351e: changer  Echap: retour", "Enter: change   Esc: back") \

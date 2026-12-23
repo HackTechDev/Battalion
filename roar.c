@@ -34,6 +34,7 @@ void startRoar(void)
 {
     struct tank * t;
 
+    recordCall(CALLROAR, 0, 0, 0);
     if ((rest > 0) || Googelon.monsterIsDead || isHidden(&Googelon))
 	return;
 

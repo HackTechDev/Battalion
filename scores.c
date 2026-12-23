@@ -160,6 +160,8 @@ void loadModeScores(void)
 
 void recordScore(void)
 {
+    if (replaying())
+	return;
     saveStats();
     keepGhost();
 

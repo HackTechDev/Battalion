@@ -42,6 +42,7 @@ void moveUpgrade(int change)
 
 void chooseUpgrade(int which)
 {
+    recordCall(CALLUPGRADE, which, 0, 0);
     if ((which < 0) || (which >= NUMUPGRADES) || (upgrades[which] >= MAXUPGRADE))
 	return;
 

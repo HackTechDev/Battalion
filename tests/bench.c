@@ -34,7 +34,7 @@ void releaseSpKey(int, int, int);
 void processSpKey(int, int, int);
 void __real_glutSwapBuffers(void);
 void __real_glutIdleFunc(void (*)(void));
-void __real_srand(unsigned int);
+void __real_gameSrand(unsigned int);
 
 #define STEP 40
 
@@ -462,6 +462,26 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double replayNow(void)
+{
+    return(replaying());
+}
+
+static double replayBrokenNow(void)
+{
+    return(replayBroken());
+}
+
+static double canReplayNow(void)
+{
+    return(canReplay());
+}
+
+static double replayStepNow(void)
+{
+    return(replayStep());
+}
+
 static double cranesNow(void)
 {
     return(craneCount());
@@ -744,6 +764,13 @@ static void run(char * line)
 	    if ((t->type == 1) && (t->treeshape == atoi(a)))
 		hitTree(t, &Googelon, atoi(b));
 	}
+    else if (!strcmp(cmd, "leave"))	/* leave: the game is over, and the menu comes back */
+	{
+	mode = DEMOMODE;
+	showOptions = 1;
+	runStep();
+	setPlayConditions();
+	}
     else if (!strcmp(cmd, "bring"))	/* bring <shape> <x> <z>: moves the world so that such a building is there */
 	{
 
@@ -968,9 +995,9 @@ int __wrap_clock_gettime(clockid_t id, struct timespec * t)
     return(0);
 }
 
-void __wrap_srand(unsigned int seed)
+void __wrap_gameSrand(unsigned int seed)
 {
-    __real_srand(getenv("BENCH_SEED") ? atoi(getenv("BENCH_SEED")) : 1);
+    __real_gameSrand(getenv("BENCH_SEED") ? atoi(getenv("BENCH_SEED")) : 1);
 }
 
 void __wrap_glutSwapBuffers(void)

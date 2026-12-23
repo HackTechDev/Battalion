@@ -65,7 +65,7 @@ void saveGame(void)
     FILE * f;
     int i;
 
-    if ((mode != PLAYMODE) || survivalGame || dailyGame || challengeGame || defendGame || ownGame || duoGame || modGame || Googelon.monsterIsDead)
+    if (replaying() || (mode != PLAYMODE) || survivalGame || dailyGame || challengeGame || defendGame || ownGame || duoGame || modGame || Googelon.monsterIsDead)
 	return;
 
     saved.city = currentLevel;
@@ -101,7 +101,7 @@ void leaveSave(void)
 
 void forgetSave(void)
 {
-    if (!current)
+    if (!current || replaying())
 	return;
 
     remove(saveFullPath);
@@ -147,6 +147,25 @@ void continueGame(void)
     startCity = chosenCity;
     players = chosenPlayers;
 
+    takeSaved(0);
+}
+
+/* what comes from the previous cities; film: the game which was recorded */
+
+void takeSaved(int film)
+{
+    static int filmed[sizeof(saved) / sizeof(int)];
+    int kept[sizeof(saved) / sizeof(int)];
+
+    memcpy(kept, &saved, sizeof(saved));
+    if (film)
+	memcpy(&saved, filmed, sizeof(saved));
+    else
+	{
+	memcpy(filmed, &saved, sizeof(saved));
+	recordCall(CALLCONTINUE, 0, 0, 0);
+	}
+
     Googelon.monsterScore = saved.score;
     startCampaign(saved.hard);
     giveBaby(saved.baby);
@@ -155,5 +174,6 @@ void continueGame(void)
     Googelon.energyRemaining = saved.energy;
     if (Googelon.energyRemaining > maxEnergy())
 	Googelon.energyRemaining = maxEnergy();
-    current = 1;
+    memcpy(&saved, kept, sizeof(saved));
+    current = !film;
 }

@@ -807,7 +807,7 @@ void goto1d(void)
 /* for the next frame and then draws the next frame              */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
     
-static void stepGame(void)
+void stepGame(void)
 {
     struct targetInfo * temptarget;
     int held;
@@ -1240,7 +1240,7 @@ void id()
     while (now_time - last_time >= stepTime)
     {
         last_time += stepTime;
-        stepGame();
+        runStep();
         stepTime = STEPTIME * slowness();
     }
 
@@ -1257,6 +1257,8 @@ void id()
 
     last_drawing = now_time;
     blend = (float) (now_time - last_time) / stepTime;
+    if (replayFrozen())
+	blend = 1;
     frames += 1;
 
     doDisplay();

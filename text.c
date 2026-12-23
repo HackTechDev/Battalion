@@ -1812,6 +1812,12 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glPopMatrix();
 
     showSmall(3.15, 1.8, T(sheetsmenu));
+    if (canReplay())
+	{
+	glColor3fv(coloryellow);
+	showSmall(1.5, 2.5, T(replaymenu));
+	glColor3fv(colorwhite);
+	}
 
     drawName(-4.4,  -0.5,  T(googelon), GOOGELON);
     drawName(-1.85, -0.5,  T(mekagon), MEKAGON);

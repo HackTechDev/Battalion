@@ -414,6 +414,13 @@
 
 #define  computeAngle(x, y, z, w) (atan2( (z - w) ,  (x - y)) + PI)
 
+/* the random numbers of the game, see replay.c */
+#define  rand	gameRand
+#define  srand	gameSrand
+int   gameRand(void);
+void  gameSrand(unsigned int seed);
+int   drawRand(void);
+
 #define  randy(x) (((rand() % 2001) - 1000) * x * 0.001)
 
 
@@ -819,7 +826,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervboctaf"
+#define MENUKEYS	" ervboctafw"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -1201,6 +1208,39 @@ void  sheetArrow(int key);
 void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
+
+/* replay.c */
+enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
+	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,
+	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW };
+int   replaying(void);
+int   canReplay(void);
+int   replayStep(void);
+int   replayBroken(void);
+void  recordCall(int call, int a, float x, float z);
+void  recordTurn(int turn, int up);
+void  replayTurn(int * turn, int * up);
+void  startFilm(void);
+void  resetCityStep(void);	/* city.c */
+void  startReplay(void);
+void  endReplay(void);
+void  runStep(void);
+void  stepGame(void);
+int   replayFrozen(void);
+int   replayKey(int key, int special, int down);
+void  swapCamera(int on);
+float replayZoom(void);
+void  centerReplay(void);
+void  showReplay(void);
+struct monsterInfo secondMonster(void);	/* duo.c */
+void  chooseSecond(struct monsterInfo m);
+int   secondKeys(int bits);
+void  forgetKeys(void);
+unsigned int disasterSeed(void);
+unsigned int missionSeed(void);
+void  keepStats(void);		/* stats.c */
+void  returnStats(void);
+void  takeSaved(int film);	/* savegame.c */
 
 /* shade.c */
 extern int shadows;

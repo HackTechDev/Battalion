@@ -54,6 +54,7 @@ float clashBalance(void)
 
 void clashPush(int who)
 {
+    recordCall(CALLCLASH, who, 0, 0);
     if (clashTime == 0)
 	return;
     balance += who ? -CLASHPUSH : CLASHPUSH;

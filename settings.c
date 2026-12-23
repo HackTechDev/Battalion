@@ -231,7 +231,7 @@ void saveSettings(void)
     music = getMusicOn();
 #endif
 
-    if (settingsPath[0] == '\0')
+    if ((settingsPath[0] == '\0') || replaying())
 	return;
 
     f = fopen(settingsPath, "w");

@@ -117,6 +117,7 @@ void climbKey(void)
 {
     struct tree * t;
 
+    recordCall(CALLCLIMB, 0, 0, 0);
     if ((mode != PLAYMODE) || Googelon.monsterIsDead || clashing())
 	return;
     if ((state == GOINGUP) || (state == ONTOP))

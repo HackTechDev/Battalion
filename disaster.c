@@ -37,6 +37,11 @@ void seedDisasters(unsigned int value)
     seed = value;
 }
 
+unsigned int disasterSeed(void)
+{
+    return(seed);
+}
+
 /* at the beginning of a city; the city of the day has always the same one */
 
 void planDisaster(int city)

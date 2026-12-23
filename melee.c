@@ -26,6 +26,7 @@ void startStrike(int who)
     struct targetInfo * second = secondPlayer();
     struct monsterInfo * m = &Googelon;
 
+    recordCall(CALLSTRIKE, who, 0, 0);
     if (who == 1)
 	{
 	if (second == NULL)
@@ -262,6 +263,7 @@ void grabOrThrow(void)
 {
     float angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
 
+    recordCall(CALLGRAB, 0, 0, 0);
     if (Googelon.monsterIsDead || (eatTime > 0))
 	return;
 
@@ -294,6 +296,7 @@ void grabOrThrow(void)
 
 void eatHeld(void)
 {
+    recordCall(CALLEAT, 0, 0, 0);
     if (((held != HELDCOW) && (held != HELDVEHICLE)) || (eatTime > 0) || Googelon.monsterIsDead)
 	return;
     eatTime = EATTIME;

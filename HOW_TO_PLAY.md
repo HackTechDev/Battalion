@@ -314,6 +314,22 @@ Elle suit l'action : une boucle calme quand votre monstre est caché (sous terre
 
 Après **trois échecs** de suite dans la même ville de la campagne, le jeu propose de vous aider : un tiers de dégâts en moins et des renforts plus lents, pour cette ville seulement. La médaille d'or n'est alors plus possible. Si vous refusez, il ne redemande qu'après trois autres échecs.
 
+## Revoir la partie
+
+Après une partie, `W` dans le menu (ou un clic sur « Revoir la partie ») la rejoue exactement, jusqu'au départ de la suivante. Les pauses et les écrans de choix sont sautés.
+
+| Touche | Action |
+|---|---|
+| flèches | Tourner et incliner la caméra |
+| `A` / `Z` | Approcher / éloigner |
+| `I` `J` `K` `L` | Déplacer la caméra |
+| `1` | Revenir à la caméra du jeu |
+| `V` | Vitesse : ×1, ×2, ×4, ×8 |
+| Espace | Pause |
+| Entrée | Terminer |
+
+La relecture ne compte ni pour les scores, ni pour les succès. Elle est oubliée quand le programme se ferme.
+
 ## Fiches des monstres
 
 Dans le menu, `F` montre la fiche de chaque monstre : vitesse, résistance, portée, endurance, ses trois attaques et un conseil. Les flèches passent au suivant, et `Entrée` lance la partie avec lui.

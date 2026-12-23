@@ -76,6 +76,10 @@ void demoKeys(int key)
 			    openSheets();
 			break;
 
+	case 'w':	if (showOptions)
+			    startReplay();
+			break;
+
 	case 'r':	if (showOptions)
 			    {
 			    showControls = 1;
@@ -113,12 +117,14 @@ void demoKeys(int key)
 
 void doMonsterView()
 {
+	recordCall(CALLVIEW, MONSTERVIEW, 0, 0);
 	view = MONSTERVIEW;
 }
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 void doOmniscientView()
 {
+	recordCall(CALLVIEW, OMNISCIENTVIEW, 0, 0);
 	view = OMNISCIENTVIEW;
 	if (oldview != OMNISCIENTVIEW)
 	{
@@ -130,10 +136,12 @@ void doOmniscientView()
 
 void doArmyView()
 {
+	recordCall(CALLVIEW, ARMYVIEW, 0, 0);
 	view = ARMYVIEW;
 }
 void doMapView()
 {
+	recordCall(CALLVIEW, MAPVIEW, 0, 0);
 	view = MAPVIEW;
 }
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -141,6 +149,8 @@ void doMapView()
 
 void releaseSpKey(int key, int x, int y)
 {
+    if (replayKey(key, 1, 0))
+	return;
     if (editing)
 	{
 	editorRelease(key);
@@ -182,6 +192,8 @@ static int arrowOf(int code)
 }
 void releaseNormalKey(unsigned char key, int x, int y)
 {
+    if (replayKey(key, 0, 0))
+	return;
     /* the original key of the first player, or nothing to do */
     if (duoKey(key, 0))
 	{
@@ -236,6 +248,8 @@ void releaseNormalKey(unsigned char key, int x, int y)
 
 void processSpKey(int key, int x, int y)
 {
+    if (replayKey(key, 1, 1))
+	return;
     if (key == GLUT_KEY_F2)
 	{
 	askCapture();
@@ -351,6 +365,8 @@ void processSpKey(int key, int x, int y)
 }
 void processNormalKey(unsigned char key, int x, int y)
 {
+    if (replayKey(key, 0, 1))
+	return;
     if (editing)
 	{
 	editorKey(key);

@@ -214,6 +214,7 @@ int spendPower(void)
 
 int startPower(void)
 {
+    recordCall(CALLPOWER, 0, 0, 0);
     if ((secondTime() > 0) || !spendPower())
 	return(0);
 

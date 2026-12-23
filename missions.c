@@ -42,6 +42,11 @@ void seedMissions(unsigned int value)
     seed = value;
 }
 
+unsigned int missionSeed(void)
+{
+    return(seed);
+}
+
 /* at the beginning of a city */
 
 void planMission(int city)

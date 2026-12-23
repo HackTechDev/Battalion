@@ -69,7 +69,7 @@ static int hidden;	    /* the pointer is hidden, and kept in the middle */
 
 static int driving(void)
 {
-    return((mode == PLAYMODE) && !editing && !paused && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets);
+    return((mode == PLAYMODE) && !replaying() && !editing && !paused && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets);
 }
 
 static void hidePointer(int hide)
@@ -126,7 +126,9 @@ static void clickMenu(float x, float y)
     static const float right[NUMMONSTERS] = {-2, 0.1, 2.2, 9, -2, 0.1, 2.2, 9};
     int i;
 
-    if ((y >= 1.6) && (y < 2.3) && (x > 2.6))
+    if ((y >= 2.35) && (y < 2.9) && (x > 1) && canReplay())
+	demoKeys('w');
+    else if ((y >= 1.6) && (y < 2.3) && (x > 2.6))
 	demoKeys('f');
     else if ((y < 1.6) && (y > -3))
 	{
@@ -201,6 +203,8 @@ void mouseButton(int button, int state, int x, int y)
 {
     int bit = (button == GLUT_LEFT_BUTTON) ? KEY_FIRE : (button == GLUT_RIGHT_BUTTON) ? KEY_FORW : 0;
 
+    if (replaying())
+	return;
     if (editing)
 	{
 	editorButton(button, state == GLUT_DOWN, x, y);
@@ -247,13 +251,16 @@ void applyMouse(void)
     int most = 0.8 * Googelon.xspeed, now;
 
     hidePointer(mouse && driving() && !defendGame);
-    if (!hidden)
+    if (replaying())
+	replayTurn(&turn, &tilt);
+    else if (!hidden)
 	{
 	turn = tilt = 0;
 	return;
 	}
 
     now = (turn > most) ? most : (turn < -most) ? -most : turn;
+    recordTurn(now, (tilt > 40) ? 40 : (tilt < -40) ? -40 : tilt);
     if (now != 0)
 	{
 	Googelon.headHorzRotate -= now;
@@ -337,6 +344,13 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	padUsed = 1;
     if (!padUsed)
 	return;
+    if (replaying())
+	{
+	if (buttons & ((1 << PADB) | (1 << PADSTART)) & ~padButtons)
+	    endReplay();
+	padButtons = buttons;
+	return;
+	}
 
     stick |= (x < -PADTHRESHOLD) ? KEY_LEFT : (x > PADTHRESHOLD) ? KEY_RIGHT : 0;
     stick |= (y < -PADTHRESHOLD) ? KEY_FORW : (y > PADTHRESHOLD) ? KEY_BACK : 0;

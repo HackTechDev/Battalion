@@ -23,7 +23,7 @@ static const struct
 
 void addScenery(float x, float z, int type, int shape)
 {
-    struct tree * temptree = (struct tree *) malloc(sizeof(struct tree));
+    struct tree * temptree = (struct tree *) calloc(1, sizeof(struct tree));
     struct tree unitHill;
 
     if (temptree == NULL)
@@ -232,6 +232,7 @@ void loadLevel(int level)
     /*************************************************/
     clearLists();
     clearRoads();
+    numTanksOnPlane = 0;	/* they do not exist any more */
     
     /******************************/
     /* set up the dummy head nodes*/
@@ -249,7 +250,7 @@ void loadLevel(int level)
     slaglist = (struct tank *) malloc(sizeTank);
     slaglist->next = NULL;
 
-    treelist = (struct tree *) malloc(sizeof(struct tree));
+    treelist = (struct tree *) calloc(1, sizeof(struct tree));
     treelist->next = NULL;
 
     targets = (struct targetInfo *) malloc(sizeof(struct targetInfo));
@@ -339,7 +340,7 @@ void buildHillPart(struct tree unitHill, int shape, float x, float z)
     {
     struct tree * temptree;
 
-    temptree = (struct tree *) malloc(sizeof(struct tree));
+    temptree = (struct tree *) calloc(1, sizeof(struct tree));
 
     if (temptree != NULL)
 	{
@@ -405,6 +406,12 @@ void setPlayConditions()
     FILE * roadFile;
     int buildingNumber;
 
+    /* the same game must be the same again: see replay.c */
+    offsetX = 0;
+    flameCount = 0;
+    currentTankNumber = 1;
+    resetCityStep();
+    startFilm();
     moreThanOne = 0;
 
 #ifdef NETPLAY

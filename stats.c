@@ -61,7 +61,7 @@ void saveStats(void)
     FILE * f;
     int i;
 
-    if (!changed)
+    if (!changed || replaying())
 	return;
     f = fopen(statsFullPath, "w");
     if (f == NULL)
@@ -129,6 +129,27 @@ void achieve(int which)
     pending |= 1 << which;
     changed = 1;
     saveStats();
+}
+
+/* a replay counts for nothing */
+
+static struct { long total[NUMSTATS]; int games[NUMMONSTERS], achievements, changed; } kept;
+
+void keepStats(void)
+{
+    memcpy(kept.total, total, sizeof(total));
+    memcpy(kept.games, games, sizeof(games));
+    kept.achievements = achievements;
+    kept.changed = changed;
+}
+
+void returnStats(void)
+{
+    memcpy(total, kept.total, sizeof(total));
+    memcpy(games, kept.games, sizeof(games));
+    achievements = kept.achievements;
+    changed = kept.changed;
+    pending = 0;
 }
 
 static int favoriteMonster(void)

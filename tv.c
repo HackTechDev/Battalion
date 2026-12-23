@@ -89,6 +89,7 @@ void setNews(int which)
 
 void stopNews(void)
 {
+    recordCall(CALLNEWS, 0, 0, 0);
     newsOnAir = 0;
 }
 

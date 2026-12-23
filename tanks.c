@@ -441,7 +441,7 @@ if ((!netUp) || (newtype == MASERTANK))
 				    
 		case HERO:	    temptank->y		= PLANEY +0.58;
 				    
-				    temptree = (struct tree *) malloc(sizeof(struct tree));
+				    temptree = (struct tree *) calloc(1, sizeof(struct tree));
 				    if (temptree != NULL)
 					{
 					temptree->x		= temptank->x;

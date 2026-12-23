@@ -64,6 +64,7 @@ int inMist(struct monsterInfo * m)
 
 void startSecond(void)
 {
+    recordCall(CALLSECONDPOWER, 0, 0, 0);
     if (!secondReady() || (timeLeft2 > 0) || !spendPower())
 	return;
 

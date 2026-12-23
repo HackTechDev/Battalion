@@ -19,6 +19,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `press k`, `release k` | Touche : un caractère, `space`, `enter`, `escape`, `tab`, `backspace`, `left`, `right`, `up`, `down` ou `f2` |
 | `check variable op nombre` | Vérifie une variable, avec `=`, `!=`, `<` ou `>` |
 | `set variable nombre` | Change une variable |
+| `leave` | Termine la partie et revient au menu |
 | `show variable` | L'écrit dans le résultat |
 | `city n` | Charge une ville, la première étant 0 |
 | `raze` | Détruit tous les bâtiments |

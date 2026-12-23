@@ -108,6 +108,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Accessibilité** : couleurs pour les personnes daltoniennes, grand texte et tremblements réglables (68).
 - **Fiche des monstres** dans le menu : vitesse, résistance, portée et attaques (99).
 - **Difficulté adaptée** : un coup de pouce, que l'on peut refuser, après trois échecs dans la même ville (112).
+- **Revoir la partie** avec une caméra libre, une pause et quatre vitesses (83).
 
 ## Version web
 

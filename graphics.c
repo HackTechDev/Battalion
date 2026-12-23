@@ -23,6 +23,10 @@ extern float blend;
 #include "GL/glu.h"
 #include "tgaload.h"
 
+/* the drawings do not use the random numbers of the game */
+#undef  randy
+#define randy(x) (((drawRand() % 2001) - 1000) * x * 0.001)
+
     /*************/ 
     /*  Textures */
     /*************/

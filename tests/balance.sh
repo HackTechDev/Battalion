@@ -29,7 +29,7 @@ fi
 
 jobs=$(( $(nproc) > 1 ? $(nproc) - 1 : 1 ))
 cp "$root"/*.c "$root"/*.h "$root/Makefile" "$root"/tests/bench.c "$root"/tests/*.h "$work"
-wrap="-Wl,--wrap=glutSwapBuffers,--wrap=glutIdleFunc,--wrap=clock_gettime,--wrap=srand,--wrap=doUpdate,--wrap=doDisplay"
+wrap="-Wl,--wrap=glutSwapBuffers,--wrap=glutIdleFunc,--wrap=clock_gettime,--wrap=gameSrand,--wrap=doUpdate,--wrap=doDisplay"
 make -C "$work" -j"$jobs" AUDIOLIB= AUDIODEF= EXTRAOBJ=bench.o LIBFLAGS="$wrap" \
     CC="${BATTALION_TEST_CC:-cc} -O2" >"$work/build.log" 2>&1 || { tail -5 "$work/build.log"; exit 1; }
 

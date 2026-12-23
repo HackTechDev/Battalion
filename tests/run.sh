@@ -54,7 +54,7 @@ fi
 
 # --- compilation, avec la détection des erreurs mémoire
 jobs=$(( $(nproc) > 1 ? $(nproc) - 1 : 1 ))
-wrap="-Wl,--wrap=glutSwapBuffers,--wrap=glutIdleFunc,--wrap=clock_gettime,--wrap=srand,--wrap=doUpdate,--wrap=doDisplay"
+wrap="-Wl,--wrap=glutSwapBuffers,--wrap=glutIdleFunc,--wrap=clock_gettime,--wrap=gameSrand,--wrap=doUpdate,--wrap=doDisplay"
 build() {
     local dir="$work/$1"; shift
     mkdir "$dir"

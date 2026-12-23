@@ -7,7 +7,12 @@
 
 #define HITDELAY    6	    /* steps during which a building resists after a hit */
 
-static int cityStep;	    /* steps since the start of the program */
+static int cityStep;	    /* steps since the start of the game */
+
+void resetCityStep(void)
+{
+    cityStep = 0;
+}
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* hits needed to destroy a building: the big ones are stronger     */

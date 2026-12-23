@@ -33,6 +33,9 @@ void startArena(void)
 {
     arenaGame = (gameMode == GAMEARENA) && (mode == PLAYMODE);
     wins[0] = wins[1] = fallen = 0;
+    rests = walks = stuck = detour = 0;
+    side = 1;
+    lastX = lastZ = 0;
     rounds = 1;
 }
 

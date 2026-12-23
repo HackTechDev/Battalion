@@ -75,6 +75,8 @@ void prepareDefend(void)
 	return;
     money = budgets[difficulty].money;
     spent = unit = idle = 0;
+    lastCount = buildingsToDestroy;
+    keptHead = 0;
     buildings = buildingsToDestroy;
     cursorX = 0;
     cursorZ = -4;
@@ -162,6 +164,7 @@ void cursorPlace(float * x, float * z)
 
 void setCursor(float x, float z)
 {
+    recordCall(CALLCURSOR, 0, x, z);
     cursorX = x - globalxshift;
     cursorZ = z - globalzshift;
     keepCursor();
@@ -201,6 +204,7 @@ void placeUnit(void)
     struct tank * before = tanklist->next;
     float x, z;
 
+    recordCall(CALLPLACE, 0, 0, 0);
     if (!defendGame || (mode != PLAYMODE) || result)
 	return;
     if (money < units[unit].cost)
@@ -231,12 +235,14 @@ void placeUnit(void)
 
 void chooseUnit(int which)
 {
+    recordCall(CALLUNIT, which, 0, 0);
     if ((which >= 0) && (which < NUMUNITS))
 	unit = which;
 }
 
 void nextUnit(void)
 {
+    recordCall(CALLNEXTUNIT, 0, 0, 0);
     unit = (unit + 1) % NUMUNITS;
 }
 

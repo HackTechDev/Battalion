@@ -61,6 +61,7 @@ void takeRoad(int which)
 {
     int city, i;
 
+    recordCall(CALLROAD, which, 0, 0);
     if (!choosingRoad || (which < 0) || (which > 1))
 	return;
 
