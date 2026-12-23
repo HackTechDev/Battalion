@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Battalion 2004</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#111111">
 <style>
 html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 16px sans-serif; overflow: hidden; }
 canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none; touch-action: none; }
@@ -134,6 +138,13 @@ var Module = {
     onAbort: function () { statusBox.textContent = 'Le jeu s’est arrêté. Le détail est dans la console (F12).'; },
     onExit: function () { statusBox.textContent = 'Partie terminée. Rechargez la page pour rejouer.'; }
 };
+</script>
+<script>
+// keeps the game for the days without connection; only at a safe address (https, or this computer)
+if (navigator.serviceWorker)
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function (error) { console.warn('Not kept for later: ' + error); });
+    });
 </script>
 {{{ SCRIPT }}}
 </body>

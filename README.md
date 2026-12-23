@@ -107,6 +107,7 @@ Ouvrez <http://127.0.0.1:8000/>, et non le fichier `web/index.html` directement.
 Le menu et les commandes sont ceux de la section suivante, avec ces différences :
 
 - le son commence à la première touche ou au premier clic ;
+- il s'installe comme une application, et marche ensuite sans connexion ;
 - sur un téléphone ou une tablette, un stick et des boutons apparaissent sur l'image ;
 - les scores, les réglages, la campagne et votre ville sont gardés par le navigateur, à part de ceux de la version pour ordinateur ;
 - le score d'une partie en cours est perdu si vous fermez la page ;

@@ -17,9 +17,9 @@ class Player {
     constructor(name, page) { this.name = name; this.page = page; this.errors = []; this.failed = 0; }
 
     // the page is ready when the game has begun its steps
-    async open(url = '') {
+    async open(url = '', site = address) {
         this.page.on('pageerror', e => this.errors.push(e.message));
-        await this.page.goto(address + '/index.html' + url);
+        await this.page.goto(site + '/index.html' + url);
         await this.until(async () => (await this.get('counter')) > 5, 'the game starts');
         return this;
     }
@@ -246,6 +246,23 @@ const tests = {
         p.check(colors > 60, 'la capture est presque unie');
     },
 
+    // its own server, which stops: the page must then come from the browser
+    async offline(p) {
+        const server = await serve(), site = addressOf(server);
+        await p.open('', site);
+        await p.until(() => p.page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => !!(r && r.active))), 'le jeu est gardé');
+        const cdp = await p.page.context().newCDPSession(p.page);
+        const { installabilityErrors: wrong } = await cdp.send('Page.getInstallabilityErrors');
+        p.check(wrong.length === 0, 'le jeu ne peut pas s’installer : ' + wrong.map(e => e.errorId));
+        server.closeAllConnections();
+        await new Promise(done => server.close(done));
+        const old = p.page;
+        p.page = await old.context().newPage();
+        await old.close();
+        await p.open('?x=1', site);
+        p.check(await p.colors() > 60, 'sans connexion, l’image est presque unie');
+    },
+
     async page(p) {
         await p.open();
         const kept = await p.page.evaluate(() => [['F5', 116], ['F11', 122], ['a', 65]].map(([key, keyCode]) => {
@@ -262,16 +279,21 @@ const tests = {
 
 let address;
 
-(async () => {
+function serve() {
     const server = http.createServer((request, answer) => {
-        const file = path.join(root, path.normalize(decodeURIComponent(request.url.split('?')[0])));
+        const file = path.join(root, path.normalize(decodeURIComponent(request.url.split('?')[0]).replace(/\/$/, '/index.html')));
         fs.readFile(file, (error, data) => {
             answer.writeHead(error ? 404 : 200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
             answer.end(error ? '' : data);
         });
     });
-    await new Promise(done => server.listen(0, '127.0.0.1', done));
-    address = 'http://127.0.0.1:' + server.address().port;
+    return new Promise(done => server.listen(0, '127.0.0.1', () => done(server)));
+}
+const addressOf = server => 'http://127.0.0.1:' + server.address().port;
+
+(async () => {
+    const server = await serve();
+    address = addressOf(server);
 
     const browser = await chromium.launch({ ignoreDefaultArgs: ['--mute-audio'],
         args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'] });

@@ -111,11 +111,14 @@ web/%.o: %.c web/.flags
 
 -include $(WEBOBJ:.o=.d)
 
-web/index.html: $(WEBOBJ) tools/web.html tools/web.js $(shell find battalion.data -type f)
+WEBPAGE	= tools/web/manifest.webmanifest tools/web/icon-192.png tools/web/icon-512.png
+web/index.html: $(WEBOBJ) tools/web.html tools/web.js tools/web/sw.js $(WEBPAGE) $(shell find battalion.data -type f)
 	$(EMCC) -O2 $(WEBOBJ) $(GL4ES)/lib/libGL.a -sFULL_ES2=1 -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1MB -lglut -lopenal \
 		-lidbfs.js --pre-js tools/web.js \
 		--preload-file battalion.data \
 		--shell-file tools/web.html -o $@
+	cp $(WEBPAGE) web/
+	sed "s/VERSION/$$(cat web/index.* $(WEBPAGE) | cksum | cut -d' ' -f1)/" tools/web/sw.js > web/sw.js
 
 webclean:
 	rm -rf web

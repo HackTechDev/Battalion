@@ -196,6 +196,7 @@ Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour l
 | Partie en cours | Son score n'est pas enregistré si vous fermez la page avant la fin ; la campagne, elle, se reprend au début de la ville |
 | Manette | Le navigateur ne la voit qu'après l'appui sur un de ses boutons |
 | Doigts | Sur un téléphone ou une tablette, un stick et des boutons apparaissent sur l'image dès que l'on touche l'écran, et disparaissent quand on se sert du clavier. Le menu, les choix et l'éditeur se touchent directement. Pour un seul joueur ; tenez l'appareil à l'horizontale |
+| Sans connexion | Après une première visite, le navigateur garde le jeu et le montre même quand le site ne répond pas. Le bouton « Installer » du navigateur (« Ajouter à l'écran d'accueil » sur un téléphone) en fait une application. Il faut une adresse en `https`, ou `127.0.0.1` comme ici |
 | Plein écran | Le bouton en haut à gauche, ou `F11` ; `Échap` en sort |
 
 La manette et les doigts n'ont été essayés que simulés, et la page que dans Chromium.
