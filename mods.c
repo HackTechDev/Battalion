@@ -45,26 +45,42 @@ int countMods(void)
     return(n);
 }
 
+/* the ones of these bits, on one line */
+
+char * modNames(int bits)
+{
+    static char line[120];
+    int i;
+
+    line[0] = '\0';
+    for (i = 0; i < NUMMODS; i++)
+	if ((bits >> i) & 1)
+	    snprintf(line + strlen(line), sizeof(line) - strlen(line), "%s%s", line[0] ? ", " : "",
+		     texts[TEXT_mod_gravity + 2 * i][language]);
+    return(line);
+}
+
 /* a game starts */
 
 void startMods(void)
 {
-    static char said[120];
     int i;
 
     modGame = 0;
+    if ((mode == PLAYMODE) && (gameMode == GAMEWEEK))
+	{
+	prepareDaily();
+	modGame = weekMods();
+	announce(modNames(modGame));
+	return;
+	}
     if ((mode != PLAYMODE) || ((gameMode != GAMECAMPAIGN) && (gameMode != GAMESURVIVAL) && (gameMode != GAMEOWN)))
 	return;
-    said[0] = '\0';
     for (i = 0; i < NUMMODS; i++)
 	if (((modifiers >> i) & 1) && modWon(i))
-	    {
 	    modGame |= 1 << i;
-	    snprintf(said + strlen(said), sizeof(said) - strlen(said), "%s%s", said[0] ? ", " : "",
-		     texts[TEXT_mod_gravity + 2 * i][language]);
-	    }
     if (modGame)
-	announce(said);
+	announce(modNames(modGame));
 }
 
 static int has(int which)

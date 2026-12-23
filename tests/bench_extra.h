@@ -4,6 +4,7 @@
 {"reached", &reachedCity},
 {"gamemode", &gameMode},
 {"daily", &dailyDate},
+{"week", &weekDate},
 {"survivalgame", &survivalGame},
 {"wave", &wave},
 {"record", &G[0].number},

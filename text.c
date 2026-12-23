@@ -1850,8 +1850,8 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     else if (gameMode == GAMEBOSSES)
 	textline[0] = '\0';
     else
-	snprintf(textline, sizeof(textline), "v-%s: %s", (gameMode == GAMEDAILY) ? T(city) : T(startcity),
-		 (gameMode == GAMEDAILY) ? dailyName() : levelNames[startCity]);
+	snprintf(textline, sizeof(textline), "v-%s: %s", isDaily(gameMode) ? T(city) : T(startcity),
+		 isDaily(gameMode) ? dailyName() : levelNames[startCity]);
     drawTextAt(-4.4, -3.9, textline);
     if (gameMode == GAMECAMPAIGN)
 	drawMedal(medals[startCity], -4.1 + strlen(textline) * CHARWIDTH, -3.9);

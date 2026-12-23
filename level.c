@@ -442,7 +442,7 @@ void setPlayConditions()
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : (specialGame == GAMEBOSSES) ? 0 : startCity;
     startDuo();
     startMods();
-    dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);
+    dailyGame = isDaily(gameMode) && (mode == PLAYMODE);
     if (dailyGame)
 	{
 	prepareDaily();

@@ -7,7 +7,8 @@
 #include "game.h"
 #include "language.h"
 
-int specialGame;	    /* 0 in the other modes, and in the demonstration */
+int specialGame;	    /* 0 in the other modes, in the demonstration, and in the */
+			    /* challenge of the week, which is a city of the day      */
 
 #define BEFOREBOSS  75	    /* steps before each boss */
 
@@ -26,7 +27,7 @@ static int flagCount, lands[2];
 
 void startModes(void)
 {
-    specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL)) ? gameMode : 0;
+    specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL) && (gameMode != GAMEWEEK)) ? gameMode : 0;
     spent = record = beaten = fighting = 0;
     bossWait = BEFOREBOSS;
     flagCount = lands[0] = lands[1] = 0;
@@ -46,11 +47,18 @@ int facesFoe(int which)
     return((which == GAMEARENA) || (which == GAMELAND));
 }
 
+/* a city drawn from the date, see daily.c */
+
+int isDaily(int which)
+{
+    return((which == GAMEDAILY) || (which == GAMEWEEK));
+}
+
 /* those which cannot be played by two */
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK));
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -206,6 +214,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
     else if ((gameMode == GAMEBOSSES) && (bestTime(COUNTPLACE) > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
+    else if (gameMode == GAMEWEEK)
+	return(modNames(weekMods()));
     else
 	return(NULL);
     return(line);

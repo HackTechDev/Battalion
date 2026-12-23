@@ -1,0 +1,29 @@
+# Le défi de la semaine : lundi 21 décembre 2026, ses modificateurs et son classement
+2 set tutorial 0
+3 press space
+4 set gamemode 10
+5 press b
+6 check gamemode = 11
+6 check week = 20261221
+7 picture menu
+8 check record = -1
+9 press 6
+12 check modgame > 0
+12 check modgame < 7
+12 check buildings > 20
+12 set arrival 100000
+13 press 1
+14 press 1
+15 press 1
+16 press 2
+17 check choices = 0
+70 picture city
+80 raze
+84 killboss
+200 check victory > 0
+200 check record > 1000
+210 press space
+212 press B
+213 press b
+214 check record > 1000
+215 end

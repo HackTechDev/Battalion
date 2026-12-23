@@ -54,6 +54,7 @@ static const struct
 	{"mouse",	&mouse,		0, 1},
 	{"players",	&players,	0, NUMDUOS - 1},	/* see enum duo */
 	{"daily_date",	&dailyDate,	0, 99999999},
+	{"week_date",	&weekDate,	0, 99999999},
 	{"minimap",	&miniMap,	0, 1},
 	{"safe_colors",	&safeColors,	0, 1},
 	{"big_text",	&bigText,	0, 1},

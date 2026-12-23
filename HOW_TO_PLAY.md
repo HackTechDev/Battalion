@@ -122,6 +122,10 @@ Une ville tirée au sort d'après la date : elle est la même pour tous les joue
 
 Dès la deuxième partie, le **fantôme** de la meilleure marche à côté de vous, en bleu : il refait ce que ce monstre a fait, sans rien toucher. L'écart de score avec lui, au même moment, s'affiche en haut à droite, et il est en bleu clair sur la mini-carte.
 
+### Défi de la semaine
+
+Une ville tirée de la date du lundi, avec **un ou deux modificateurs** imposés, les mêmes pour tout le monde et sans avoir à les gagner. Le menu les annonce sous la ville. Le classement et le fantôme du meilleur score durent sept jours, puis tout recommence. Un seul joueur, et pas de médaille.
+
 ### Défis
 
 Six missions courtes, avec chacune sa règle. Dans le menu, `B` choisit le mode « défis » et `V` le défi ; ceux que vous avez réussis portent une médaille d'or. Ils se jouent seul, et ne donnent ni score ni médaille de ville. Un défi échoue quand votre monstre meurt ou que le temps est écoulé.

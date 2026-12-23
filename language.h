@@ -117,6 +117,7 @@
     TEXT(chronomode, "contrarreloj", "chrono", "time trial") \
     TEXT(bossesmode, "todos los jefes", "suite de boss", "boss rush") \
     TEXT(landmode, "territorio", "territoire", "territory") \
+    TEXT(weekmode, "semana", "semaine", "weekly") \
     TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(chronorule, "Arr\341salo todo, r\341pido!", "Rasez tout, vite !", "Raze it all, fast!") \
     TEXT(newrecord, "r\351cord", "record", "record") \

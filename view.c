@@ -1107,7 +1107,7 @@ textLineWidth = 1.01;
 		if (Googelon.moveCount < 150)
 		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
-		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (gameMode != GAMEOWN) && (gameMode != GAMEARENA) && (gameMode < FIRSTSPECIAL))
+		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (gameMode != GAMEOWN) && (gameMode != GAMEARENA) && ((gameMode < FIRSTSPECIAL) || (gameMode == GAMEWEEK)))
 			showModeTitle();
 		    }
 		else

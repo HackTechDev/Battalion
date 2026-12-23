@@ -25,7 +25,7 @@ static void ghostPath(char * path, int size)
 
     if (specialGame != GAMECHRONO)
 	{
-	snprintf(path, size, "%s_ghost", dailyFullPath);
+	snprintf(path, size, "%s_ghost", dailyPath());
 	return;
 	}
     snprintf(name, sizeof(name), "battalion_chrono_ghost%02d", currentLevel);
@@ -36,7 +36,7 @@ static void ghostPath(char * path, int size)
 
 static int subject(void)
 {
-    return((specialGame == GAMECHRONO) ? currentLevel : dailyDate);
+    return((specialGame == GAMECHRONO) ? currentLevel : dailyDay());
 }
 
 static void readGhost(void)

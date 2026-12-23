@@ -20,6 +20,7 @@ static int pick(int n)
 }
 
 int dailyDate;		    /* day of the current city, such as 20261222 */
+int weekDate;		    /* the monday of the challenge of the week */
 
 /* BATTALIONDATE plays the city of another day */
 
@@ -36,9 +37,51 @@ static int currentDay(void)
     return((t->tm_year + 1900) * 10000 + (t->tm_mon + 1) * 100 + t->tm_mday);
 }
 
+/* the challenge of the week is another city, which lasts seven days */
+
+static int isWeekly(void)
+{
+    return(gameMode == GAMEWEEK);
+}
+
+static int currentWeek(void)
+{
+    int day = currentDay();
+    struct tm t;
+
+    memset(&t, 0, sizeof(t));
+    t.tm_year = day / 10000 - 1900;
+    t.tm_mon = day / 100 % 100 - 1;
+    t.tm_mday = day % 100;
+    t.tm_hour = 12;
+    t.tm_isdst = -1;
+    mktime(&t);
+    t.tm_mday -= (t.tm_wday + 6) % 7;
+    t.tm_isdst = -1;
+    mktime(&t);
+    return((t.tm_year + 1900) * 10000 + (t.tm_mon + 1) * 100 + t.tm_mday);
+}
+
+int dailyDay(void)
+{
+    return(isWeekly() ? weekDate : dailyDate);
+}
+
+/* the scores; the ghost is beside them */
+
+char * dailyPath(void)
+{
+    static char path[MAXPATH + 32];
+
+    if (!isWeekly())
+	return(dailyFullPath);
+    besideScores(path, sizeof(path), "battalion_weekly");
+    return(path);
+}
+
 static void seed(int use)
 {
-    state = (unsigned int) dailyDate * 31u + use;
+    state = (unsigned int) dailyDay() * 31u + use + (isWeekly() ? 7919 : 0);
     pick(2);
     pick(2);
 }
@@ -48,18 +91,13 @@ static void seed(int use)
 
 void prepareDaily(void)
 {
-    static int prepared;
+    int now = isWeekly() ? currentWeek() : currentDay(), * date = isWeekly() ? &weekDate : &dailyDate;
 
-    if (prepared == currentDay())
+    if (*date == now)
 	return;
-
-    prepared = currentDay();
-    if (dailyDate != prepared)
-	{
-	dailyDate = prepared;
-	remove(dailyFullPath);
-	saveSettings();
-	}
+    *date = now;
+    remove(dailyPath());
+    saveSettings();
 }
 
 char * dailyName(void)
@@ -75,6 +113,14 @@ char * dailyName(void)
     start = first[pick(sizeof(first) / sizeof(first[0]))];
     snprintf(name, sizeof(name), "%s%s", start, last[pick(sizeof(last) / sizeof(last[0]))]);
     return(name);
+}
+
+/* the rules which change this week: one or two of those of mods.c */
+
+int weekMods(void)
+{
+    seed(4);
+    return(1 + pick((1 << NUMMODS) - 2));
 }
 
 /* a number from 0 to n-1 for this day: weather, boss... */

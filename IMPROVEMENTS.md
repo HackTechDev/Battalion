@@ -19,7 +19,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Modes de jeu
 
-- **127. Défi de la semaine** : une ville et des modificateurs tirés de la date, avec un classement à part.
 - **128. Campagne dessinée** : enchaîner ses cinq villes de l'éditeur, avec une histoire de quelques lignes.
 
 ## Image, son et confort

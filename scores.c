@@ -152,10 +152,10 @@ void loadScores(char * path)
 
 void loadModeScores(void)
 {
-    if (gameMode == GAMEDAILY)
+    if (isDaily(gameMode))
 	prepareDaily();
     loadScores((gameMode == GAMESURVIVAL) ? survivalFullPath :
-	       (gameMode == GAMEDAILY) ? dailyFullPath : scorefullPath);
+	       isDaily(gameMode) ? dailyPath() : scorefullPath);
 }
 
 void recordScore(void)
@@ -167,13 +167,13 @@ void recordScore(void)
 	keepGhost();
 
     /* the score of two players cannot be compared with those of one */
-    if (duoGame || challengeGame || defendGame || ownGame || arenaGame || modGame || specialGame)
+    if (duoGame || challengeGame || defendGame || ownGame || arenaGame || (modGame && (gameMode != GAMEWEEK)) || specialGame)
 	{
 	loadModeScores();
 	return;
 	}
 
-    updateScores(survivalGame ? survivalFullPath : dailyGame ? dailyFullPath : scorefullPath, Googelon.monster,
+    updateScores(survivalGame ? survivalFullPath : dailyGame ? dailyPath() : scorefullPath, Googelon.monster,
 		 Googelon.monsterScore, mode, playerName);
     loadModeScores();
 }

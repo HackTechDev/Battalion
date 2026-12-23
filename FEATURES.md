@@ -48,6 +48,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Chrono** : raser une ville le plus vite possible, contre le fantôme de son record (124).
 - **Suite de boss** : les huit boss à la file, avec une seule barre d'énergie (126).
 - **Territoire** : chaque bâtiment détruit prend la couleur de son monstre, contre l'ordinateur ou un ami (125).
+- **Défi de la semaine** : une ville et des modificateurs tirés de la date, avec son classement et son fantôme (127).
 
 ## Villes
 
