@@ -26,7 +26,7 @@
 int bossOfCity(int city)
 {
     static const int bosses[] = {BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSSHIP, BOSSUFO,
-				 BOSSSHIP, BOSSTRAIN, BOSSUFO};
+				 BOSSGOLEM, BOSSBREAKER, BOSSNEON};
 
     if (ownGame && (ownBoss() >= 0))
 	return(ownBoss());
@@ -126,6 +126,8 @@ void startBoss(struct tank * t, int kind)
 			    break;
 	}
 
+    if (isTitan(t))
+	startTitan(t);
     if (onPath(t))
 	partPlace(t, t->path, 0, &t->x, &t->z, &heading);
 }
@@ -137,6 +139,8 @@ int moveBoss(struct tank * t)
     float heading, height, x, z;
     int phase;
 
+    if (isTitan(t))
+	return(moveTitan(t));
     switch (t->boss)
 	{
 	case BOSSTRAIN:	    if (!weakBroken(t))
@@ -166,7 +170,7 @@ int moveBoss(struct tank * t)
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* a shell falls on the monster, a rocket goes straight to it */
 
-static void bossShell(float x, float z, float centerX, float centerZ)
+void bossShell(float x, float z, float centerX, float centerZ)
 {
     float dx = centerX - x, dz = centerZ - z, d = hypot(dx, dz);
     float v = sqrt(GRAVITY * d) * 0.7071;
@@ -180,7 +184,7 @@ static void bossShell(float x, float z, float centerX, float centerZ)
 #endif
 }
 
-static void bossRocket(struct tank * t, float up, float centerX, float centerZ, int sound)
+void bossRocket(struct tank * t, float up, float centerX, float centerZ, int sound)
 {
     addProjectile(t->x, t->y + up, t->z, PROJHERO, (centerX - t->x) / 15,
 		  (PLANEY + 0.6 - t->y - up) / 15, (centerZ - t->z) / 15, 150, NULL);
@@ -201,6 +205,11 @@ int bossFires(struct tank * t, float centerX, float centerZ)
 
     t->walking += 1;
 
+    if (isTitan(t))
+	{
+	titanFires(t, centerX, centerZ);
+	return(1);
+	}
     switch (t->boss)
 	{
 	case BOSSMECHAG:    return(0);
@@ -239,6 +248,9 @@ void bossSize(struct tank * t, float * wide, float * high)
 	{
 	case BOSSTRAIN:	    *wide = 0.45;
 			    *high = 0.5;
+			    break;
+	case BOSSBREAKER:   *wide = 0.8;
+			    *high = 0.8;
 			    break;
 	case BOSSSHIP:	    *wide = 0.7;
 			    *high = 0.6;
@@ -471,6 +483,11 @@ int drawBoss(struct tank * t, int counter, float back, int wreck)
     float x, z, heading, path;
     int part;
 
+    if (isTitan(t))
+	{
+	drawTitan(t, counter, back, wreck);
+	return(1);
+	}
     switch (t->boss)
 	{
 	case BOSSTRAIN:

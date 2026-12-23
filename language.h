@@ -288,11 +288,18 @@
     TEXT(weak_hero, "Punto d\351bil: la cabeza", "Point faible : la t\352te", "Weak point: the head") \
     TEXT(weak_ship, "Punto d\351bil: el puente", "Point faible : la passerelle", "Weak point: the bridge") \
     TEXT(weak_ufo, "Punto d\351bil: el reactor, debajo", "Point faible : le r\351acteur, dessous", "Weak point: the reactor, below") \
+    TEXT(weak_golem, "Punto d\351bil: el coraz\363n, cuando se abre", "Point faible : le coeur, quand il s'ouvre", "Weak point: the heart, when it opens") \
+    TEXT(weak_breaker, "Punto d\351bil: la h\351lice, detr\341s", "Point faible : l'h\351lice, derri\350re", "Weak point: the propeller, behind") \
+    TEXT(weak_neon, "Punto d\351bil: la visera", "Point faible : la visi\350re", "Weak point: the visor") \
     TEXT(weakdone, "Rayo destruido!", "Rayon d\351truit !", "Beam destroyed!") \
     TEXT(weakdone_train, "Locomotora parada!", "Locomotive arr\352t\351e !", "Engine stopped!") \
     TEXT(weakdone_hero, "R\341fagas rotas!", "Rafales bris\351es !", "Bursts broken!") \
     TEXT(weakdone_ship, "Dos torretas mudas!", "Deux tourelles muettes !", "Two turrets silenced!") \
     TEXT(weakdone_ufo, "Ya no puede subir!", "Elle ne peut plus monter !", "It cannot climb any more!") \
+    TEXT(weakdone_golem, "Coraz\363n apagado!", "Coeur \351teint !", "Heart put out!") \
+    TEXT(weakdone_breaker, "H\351lice rota!", "H\351lice bris\351e !", "Propeller broken!") \
+    TEXT(weakdone_neon, "Ya no puede saltar!", "Il ne peut plus sauter !", "It cannot jump any more!") \
+    TEXT(breakercharge, "El rompehielos carga!", "Le brise-glace charge !", "The icebreaker charges!") \
     TEXT(map, "\277Adonde vas?", "O\371 aller ?", "Where to go?") \
     TEXT(maphelp, "Flechas y Intro, o 1 y 2", "Fl\350ches et Entr\351e, ou 1 et 2", "Arrows and Enter, or 1 and 2") \
     TEXT(easyroad, "Camino tranquilo", "Route calme", "Quiet road") \
@@ -355,11 +362,17 @@
     TEXT(boss_hero, "Heroe gigante!", "H\351ros g\351ant!", "Giant hero!") \
     TEXT(boss_ship, "Acorazado!", "Cuirass\351!", "Battleship!") \
     TEXT(boss_ufo, "Platillo volante!", "Soucoupe volante!", "Flying saucer!") \
+    TEXT(boss_golem, "G\363lem de lava!", "Golem de lave !", "Lava golem!") \
+    TEXT(boss_breaker, "Rompehielos!", "Brise-glace !", "Icebreaker!") \
+    TEXT(boss_neon, "Robot de ne\363n!", "Robot de n\351on !", "Neon robot!") \
     TEXT(bossname, "MechaG", "MechaG", "MechaG") \
     TEXT(bossname_train, "Tren", "Train", "Train") \
     TEXT(bossname_hero, "Heroe", "H\351ros", "Hero") \
     TEXT(bossname_ship, "Acorazado", "Cuirass\351", "Battleship") \
     TEXT(bossname_ufo, "Platillo", "Soucoupe", "Saucer") \
+    TEXT(bossname_golem, "G\363lem", "Golem", "Golem") \
+    TEXT(bossname_breaker, "Rompehielos", "Brise-glace", "Icebreaker") \
+    TEXT(bossname_neon, "Robot", "Robot", "Robot") \
     TEXT(choosekeys, "Elige las teclas", "Choix des touches", "Choose the keys") \
     TEXT(evolution, "Tu monstruo evoluciona", "Votre monstre \351volue", "Your monster evolves") \
     TEXT(evolutionhelp, "Flechas y Intro, o 1 a 4", "Fl\350ches et Entr\351e, ou 1 \340 4", "Arrows and Enter, or 1 to 4") \

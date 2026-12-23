@@ -313,6 +313,7 @@ void loadLevel(int level)
     placeBase();
     placeDefenses(level);
     placeHerds(level);
+    resetTitans();
     findVolcano(level);
     planDisaster(level);
     planMission(level);
@@ -430,7 +431,7 @@ void setPlayConditions()
     if (dailyGame)
 	{
 	prepareDaily();
-	currentLevel = dailyChoice(3, (maxLevels < NUMBOSSES) ? maxLevels : NUMBOSSES);	/* its boss and the bonus */
+	currentLevel = dailyChoice(3, (maxLevels < DAILYBOSSES) ? maxLevels : DAILYBOSSES);	/* its boss and the bonus */
 	}
     ownGame = (gameMode == GAMEOWN) && (mode == PLAYMODE);
     if (ownGame)

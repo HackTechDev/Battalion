@@ -340,6 +340,7 @@
 /*limits              */
 /**********************/
 	    
+#define DAILYBOSSES	    5	    /* those of the city of the day: another number changes every city */
 #define BOSSSCALE	    2	    /* size of a boss, compared to a MechaG */
 #define MAXTREESONPLANE	    800
 #define MAXFIRESONPLANE	    1200
@@ -846,7 +847,7 @@ int  buildingStrength(int shape);
 void hitTree(struct tree * t, struct monsterInfo * m, int force);
 void updateCity(void);
 
-enum boss { BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSSHIP, BOSSUFO, NUMBOSSES };
+enum boss { BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSSHIP, BOSSUFO, BOSSGOLEM, BOSSBREAKER, BOSSNEON, NUMBOSSES };
 
 int  bossOfCity(int city);
 void startBoss(struct tank * t, int kind);
@@ -1145,6 +1146,21 @@ void  updateDisaster(void);
 void  drawDisaster(float still);
 
 /* the volcano, see volcano.c */
+/* titans.c */
+void  resetTitans(void);
+int   isTitan(struct tank * t);
+void  startTitan(struct tank * t);
+int   moveTitan(struct tank * t);
+void  titanFires(struct tank * t, float centerX, float centerZ);
+void  updateTitans(void);
+int   touchesTitan(struct tank * t, float x, float y, float z);
+void  titanWeakPlace(struct tank * t, float * x, float * y, float * z);
+void  drawTitan(struct tank * t, int counter, float back, int wreck);
+void  drawTitanMarks(void);
+void  lightTitans(void);
+void  bossShell(float x, float z, float centerX, float centerZ);
+void  bossRocket(struct tank * t, float up, float centerX, float centerZ, int sound);
+
 void  findVolcano(int city);
 int   volcanoHere(void);
 int   erupting(void);

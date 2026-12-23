@@ -580,9 +580,9 @@ Chaque ville a le sien :
 | Garden-City | Héros géant | Court vers vous et lance des rafales |
 | Port-Vapeur | Cuirassé | Reste dans le port et bombarde de loin : il faut aller le chercher |
 | Monstropolis | Soucoupe volante | Tourne au-dessus de vous, et descend par moments : visez-la avec `A`, ou attendez qu'elle descende |
-| Volcania | Cuirassé | Croise au nord de l'île |
-| Base-Polaire | Train blindé | Tourne autour de la base |
-| Neopolis | Soucoupe volante | Comme à Monstropolis, mais bien plus résistante |
+| Volcania | Golem de lave | Lance des rochers, puis une boule qui laisse une mare de lave là où vous êtes : un cercle sombre prévient, sortez-en |
+| Base-Polaire | Brise-glace | Tourne en tirant, puis fonce tout droit à travers la glace : écartez-vous |
+| Neopolis | Robot de néon | Court, tire en éventail et saute d'un coup de l'autre côté de vous |
 
 Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 
@@ -597,6 +597,9 @@ Un cadre jaune montre le point faible du boss ; il rougit à mesure que vous le 
 | Héros géant | La tête | Rafales trois fois plus courtes |
 | Cuirassé | La passerelle | Deux tourelles sur trois se taisent |
 | Soucoupe volante | Le réacteur, dessous | Elle reste près du sol et tire deux fois moins |
+| Golem de lave | Le cœur, seulement quand il s'ouvre | Plus de mares de lave |
+| Brise-glace | L'hélice : touchez-le par derrière | Il charge deux fois moins vite et blesse deux fois moins |
+| Robot de néon | La visière | Il ne saute plus |
 
 Visez avec `A` et `Z`.
 

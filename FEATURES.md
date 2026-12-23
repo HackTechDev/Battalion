@@ -64,6 +64,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Tourelles et boucliers** : des quartiers sont protégés tant que leur générateur est debout (74).
 - **Climat actif** : la pluie éteint les incendies, la neige ralentit les véhicules et la nuit réduit la vue de l'armée (51).
 - **Missile à cinq étoiles** : un compte à rebours, un radar à détruire, ou un lac où plonger (94).
+- **Boss des nouvelles villes** : golem de lave, brise-glace et robot de néon (98).
 
 ## Score et progression
 

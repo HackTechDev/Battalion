@@ -1098,6 +1098,7 @@ static void stepGame(void)
 	             updateHerds();
 	             updateLandmarks();
 	             updateVolcano();
+	             updateTitans();
 	             updateDisaster();
 	             updateMission();
 	             updateEgg();

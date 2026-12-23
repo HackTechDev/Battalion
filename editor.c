@@ -85,7 +85,7 @@ static const struct { char letter; int name, type, shape, radius, parts; } items
 /* the bosses which can be chosen; the first line is for the one which the */
 /* number of buildings gives, and nobody knows if there is a sea            */
 
-static const int ownBosses[] = {-1, BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSUFO};
+static const int ownBosses[] = {-1, BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSUFO, BOSSGOLEM, BOSSBREAKER, BOSSNEON};
 
 #define NUMOWNBOSSES ((int) (sizeof(ownBosses) / sizeof(ownBosses[0])))
 

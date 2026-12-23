@@ -13,6 +13,8 @@
 
 static int touches(struct tank * t, float x, float y, float z)
 {
+    if (isTitan(t))
+	return(touchesTitan(t, x, y, z));
     switch (t->boss)
 	{
 	/* the head */
@@ -66,6 +68,8 @@ void weakPlace(struct tank * t, float * x, float * y, float * z)
     *x = t->x;
     *y = t->y;
     *z = t->z;
+    if (isTitan(t))
+	titanWeakPlace(t, x, y, z);
     switch (t->boss)
 	{
 	case BOSSMECHAG:

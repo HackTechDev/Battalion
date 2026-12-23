@@ -1,0 +1,47 @@
+# Les boss des nouvelles villes : golem de lave, brise-glace et robot de néon
+2 set tutorial 0
+3 press 6
+4 press 2
+5 city 5
+6 raze
+8 check boss = 1
+9 boss 0.8 -3.2
+70 boss 0.8 -3.2
+78 picture golem
+100 picture golem2
+160 picture pools
+161 check energy < 100
+# le coeur, quand il s'ouvre
+162 boss 0 3.2
+162 press x
+162 set energy 100
+200 set energy 100
+200 boss 0 3.2
+220 check weak > 0
+260 release x
+262 killboss
+266 picture golemwreck
+270 city 6
+271 set energy 100
+272 raze
+274 check boss = 1
+276 boss 1 -6
+300 picture breaker
+350 set energy 100
+350 picture charge
+400 picture charge2
+440 killboss
+446 picture breakerwreck
+450 city 7
+451 set energy 100
+452 raze
+454 check boss = 1
+456 boss 1 -4
+470 picture neon
+530 set energy 100
+562 picture jump
+570 picture neon2
+600 check energy < 100
+601 killboss
+606 picture neonwreck
+610 end
