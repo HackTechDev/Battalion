@@ -1,7 +1,7 @@
 [Project]
 FileName=battalion2004_en.dev
 Name=battalion2004
-UnitCount=70
+UnitCount=71
 Type=1
 Ver=1
 ObjFiles=
@@ -739,6 +739,16 @@ BuildCmd=
 
 [Unit70]
 FileName=mood.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit71]
+FileName=hand.c
 CompileCpp=0
 Folder=battalion2004
 Compile=1

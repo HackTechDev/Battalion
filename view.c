@@ -1045,6 +1045,8 @@ textLineWidth = 1.01;
 	    showControlsScreen(controlsLine, controlsWaiting, lod);
 	else if ((mode == PLAYMODE) && newsOnAir)
 	    showNews();
+	else if ((mode == PLAYMODE) && offering)
+	    showHand();
 	else if ((mode == PLAYMODE) && choosingRoad)
 	    showMap(lod);
 	else if ((mode == PLAYMODE) && (choicesLeft > 0))

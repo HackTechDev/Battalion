@@ -58,6 +58,8 @@ static const struct
 	{"safe_colors",	&safeColors,	0, 1},
 	{"big_text",	&bigText,	0, 1},
 	{"shaking",	&shaking,	0, MAXSHAKING},
+	{"failed_city",	&failedCity,	0, 98},
+	{"defeats",	&defeats,	0, 99},
 	{"color",	&monsterColor,	0, NUMCOLORS - 1},
 	{"modifiers",	&modifiers,	0, (1 << NUMMODS) - 1},
 	{"own_city",	&ownSlot,	0, OWNCITIES - 1},

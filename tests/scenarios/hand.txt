@@ -1,0 +1,29 @@
+# Trois échecs dans la même ville : le jeu propose un coup de pouce
+2 set tutorial 0
+2 set defeats 2
+3 press 6
+6 check offering = 0
+10 set energy 0
+20 check defeats = 3
+130 press space
+135 press 6
+138 check offering = 1
+140 picture offer
+142 press down
+142 release down
+143 press enter
+145 check helping = 0
+145 check offering = 0
+145 check defeats = 0
+150 set defeats 3
+160 set energy 0
+290 press space
+295 press 6
+298 press 1
+300 check helping = 1
+310 raze
+315 set energy 100
+340 killboss
+360 check defeats = 0
+360 check medal = 2
+370 end

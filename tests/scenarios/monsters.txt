@@ -19,6 +19,7 @@
 81 press x
 110 check moved > 2
 111 set energy 0
+112 set defeats 0
 120 press 9
 121 press up
 121 press x

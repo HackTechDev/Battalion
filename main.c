@@ -1184,6 +1184,7 @@ static void stepGame(void)
              if (mode == PLAYMODE)
              {
                  winMedal();
+                 noteSuccess();
                  countCity(bossBonus > 0);
                  Googelon.monsterScore += bossBonus + medalPoints() +
                      (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel));

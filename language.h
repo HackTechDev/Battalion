@@ -450,6 +450,13 @@
     TEXT(sheet_tip, "Consejo", "Conseil", "Advice") \
     TEXT(sheetsmenu, "f-Fichas", "f-Fiches", "f-Info") \
     TEXT(sheethelp, "Flechas: otro  Intro: jugar  Esc: volver", "Fl\350ches : autre  Entr\351e : jouer  Echap : retour", "Arrows: other   Enter: play with it   Esc: back") \
+    TEXT(handtitle, "%d derrotas en esta ciudad", "%d \351checs dans cette ville", "%d defeats in this city") \
+    TEXT(handquestion, "Quieres una ayuda?", "Un coup de pouce ?", "A helping hand?") \
+    TEXT(handyes, "S\355, por favor", "Oui, merci", "Yes, please") \
+    TEXT(handno, "No, gracias", "Non, merci", "No, thank you") \
+    TEXT(handrule, "Un tercio menos de da\361o, refuerzos m\341s lentos", "Un tiers de d\351g\342ts en moins, renforts plus lents", "A third less damage, slower reinforcements") \
+    TEXT(handmedal, "S\363lo para esta ciudad, sin medalla de oro", "Pour cette ville seulement, sans m\351daille d'or", "For this city only, without a gold medal") \
+    TEXT(handgiven, "Buena suerte!", "Bonne chance !", "Good luck!") \
     TEXT(spacekey, "espacio", "espace", "space") \
     TEXT(arrows, "flechas", "fl\350ches", "arrows") \
     TEXT(keyshelp1, "Intro: cambiar  Esc: volver", "Entr\351e: changer  Echap: retour", "Enter: change   Esc: back") \

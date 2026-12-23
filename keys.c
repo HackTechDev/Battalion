@@ -286,6 +286,12 @@ void processSpKey(int key, int x, int y)
     if ((mode == PLAYMODE) && newsOnAir)
 	return;
 
+    if ((mode == PLAYMODE) && offering)
+	{
+	moveHand();
+	return;
+	}
+
     if ((mode == PLAYMODE) && choosingRoad)
 	{
 	moveRoad();
@@ -386,6 +392,16 @@ void processNormalKey(unsigned char key, int x, int y)
 	if ((key == 13) || (key == ' ') || (translateKey(key, 0) == 'x'))
 	    stopNews();
 	return;
+	}
+
+    if ((mode == PLAYMODE) && offering)
+	{
+	if ((key == 13) || (key == ' '))
+	    takeSelectedHand();
+	else if ((key == '1') || (key == '2'))
+	    takeHand(key - '1');
+	if (key != 27)
+	    return;
 	}
 
     if ((mode == PLAYMODE) && choosingRoad)

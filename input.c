@@ -182,6 +182,8 @@ static void clickScreen(int px, int py)
 	}
     else if ((mode == PLAYMODE) && newsOnAir)
 	stopNews();
+    else if ((mode == PLAYMODE) && offering)
+	takeHand((int) floor((0.1 + 0.5 - y) / 0.7));
     else if ((mode == PLAYMODE) && choosingRoad)
 	takeRoad((int) floor((-0.6 + 0.5 - y) / 0.95));
     else if ((mode == PLAYMODE) && (choicesLeft > 0))

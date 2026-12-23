@@ -320,6 +320,7 @@ void loadLevel(int level)
     planMission(level);
     planEgg(level);
     resetMissile();
+    planHand(level);
     forgetThrow();
     startObjectives(buildingsToDestroy);
     loadSky(level);
@@ -392,7 +393,7 @@ void updateDifficulty(void)
     if (firingDelay < 43)
 	firingDelay = 43;
 
-    arrivalTime *= difficulties[level].arrival * alertArrival() * baseArrival();
+    arrivalTime *= difficulties[level].arrival * alertArrival() * baseArrival() * handArrival();
     accuracy    *= difficulties[level].accuracy;
     firingDelay *= difficulties[level].firing;
 }

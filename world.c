@@ -1102,6 +1102,7 @@ void doUpdate()
    if (Googelon.monsterIsDead && (Googelon.deadCount == 1))
 	{
 	recordScore();
+	noteFailure();
 	forgetSave();
 	}
 

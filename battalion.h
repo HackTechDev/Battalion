@@ -1202,6 +1202,18 @@ void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
 
+/* hand.c */
+extern int failedCity, defeats, offering, helping;
+void  noteFailure(void);
+void  noteSuccess(void);
+void  planHand(int city);
+void  moveHand(void);
+void  takeHand(int which);
+void  takeSelectedHand(void);
+float handWound(struct monsterInfo * m);
+float handArrival(void);
+void  showHand(void);
+
 /* mood.c */
 void  updateMood(void);
 float wantedMood(int tense);

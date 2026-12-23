@@ -123,7 +123,7 @@ float woundOf(struct monsterInfo * m, float energy)
     energy *= plantWound(m);
     if (defendGame && (m == &Googelon))
 	return(energy * defendWound(m) * rageWound(m));
-    return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m) * modWound(m));
+    return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m) * modWound(m) * handWound(m));
 }
 
 /* a shot of a boss: the resistance does not help */
@@ -132,7 +132,9 @@ float strongWound(struct monsterInfo * m)
 {
     float energy = woundOf(m, BLASTPOINTS);
 
-    return((energy > BLASTPOINTS) ? energy : BLASTPOINTS);
+    if (energy < BLASTPOINTS)
+	energy = BLASTPOINTS;
+    return(energy * handWound(m));
 }
 
 struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)

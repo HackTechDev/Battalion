@@ -308,6 +308,10 @@ Trois lignes servent à l'accessibilité :
 
 Elle suit l'action : une boucle calme quand votre monstre est caché (sous terre, sous l'eau, dans la brume) ou que rien ne l'inquiète depuis 8 secondes, une boucle tendue à partir de deux étoiles d'alerte, contre un boss, sous la menace d'un missile ou quand il ne reste presque plus d'énergie.
 
+## Coup de pouce
+
+Après **trois échecs** de suite dans la même ville de la campagne, le jeu propose de vous aider : un tiers de dégâts en moins et des renforts plus lents, pour cette ville seulement. La médaille d'or n'est alors plus possible. Si vous refusez, il ne redemande qu'après trois autres échecs.
+
 ## Fiches des monstres
 
 Dans le menu, `F` montre la fiche de chaque monstre : vitesse, résistance, portée, endurance, ses trois attaques et un conseil. Les flèches passent au suivant, et `Entrée` lance la partie avec lui.

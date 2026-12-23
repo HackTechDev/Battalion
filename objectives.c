@@ -73,6 +73,8 @@ void winMedal(void)
 	return;
 
     cityMedal = BRONZE + (spent < limit) + unhurt;
+    if (helping && (cityMedal == GOLD))
+	cityMedal = SILVER;
 
     if (!dailyGame && !ownGame && (currentLevel < MAXMEDALS) && (cityMedal > medals[currentLevel]))
 	{
