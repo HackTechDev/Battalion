@@ -455,6 +455,7 @@
     TEXT(jointattack, "Ataque conjunto!", "Attaque combin\351e !", "Joint attack!") \
     TEXT(clubtaken, "Un poste en la mano! Golpea", "Un pyl\364ne en main : frappez", "A pylon in its hands: strike") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
+    TEXT(nojets, "Solo Mekagon tiene reactores", "Seul Mekagon a des r\351acteurs", "Only Mekagon has jets") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
     TEXT(mission, "Misi\363n !", "Mission !", "Mission!") \
     TEXT(missionwon, "Misi\363n cumplida ! +1000", "Mission r\351ussie ! +1000", "Mission accomplished! +1000") \
@@ -578,7 +579,7 @@
     TEXT(tip_vapour, "Casi invulnerable, debe acercarse", "Presque invuln\351rable, mais de pr\350s", "Almost safe, but must come near") \
     TEXT(tip_techs, "Lento y resistente, trepa", "Lent et solide, il grimpe", "Slow and solid, can climb") \
     TEXT(tip_flutter, "Vuela, pero es muy fr\341gil", "Vole, mais tr\350s fragile", "Flies, but very weak") \
-    TEXT(tip_mekagon, "Potente, gasta mucho", "Puissant, d\351pense beaucoup", "Powerful, spends a lot") \
+    TEXT(tip_mekagon, "Potente: gasta mucho, vuela", "Puissant, co\373teux, et il vole", "Powerful, costly, and it flies") \
     TEXT(tip_arachna, "R\341pida, evita los golpes", "Vive, doit esquiver", "Quick, must dodge") \
     TEXT(tip_vermis, "Excava: bajo tierra no la tocan", "Creuse : intouchable sous terre", "Digs: nothing hurts it underground") \
     TEXT(tip_florax, "Quieta, echa ra\355ces y se cura", "Immobile : s'enracine et gu\351rit", "Still, it takes root and heals") \
@@ -661,6 +662,7 @@
     TEXT(action_roar, "Rugir", "Crier", "Roar") \
     TEXT(action_eat, "Devorar", "D\351vorer", "Eat") \
     TEXT(action_dodge, "Esquivar", "Esquiver", "Dodge") \
+    TEXT(action_fly, "Volar", "Voler", "Fly") \
 
 enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 

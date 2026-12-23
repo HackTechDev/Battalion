@@ -2,10 +2,12 @@
  * hydrax.c
  * Hydrax, a golden dragon with three heads: it takes off when it walks for
  * a while, flies over everything, and shakes the ground when it lands. Each
- * head throws its lightning at its own prey
+ * head throws its lightning at its own prey. Mekagon flies here too, with
+ * the jets which a key turns on and off
  */
 
 #include "game.h"
+#include "language.h"
 
 #define TAKEOFF	    12	    /* steps on the ground before it flies */
 #define WINGSTEP    0.07    /* at each step, from 0 to 1 */
@@ -15,6 +17,10 @@
 #define WINGENERGY  0.05    /* for each step in the air */
 #define LANDRANGE   1.1
 #define LANDFORCE   2
+
+#define JETSPEED    0.4	    /* the same for Mekagon */
+#define JETENERGY   0.1
+#define NOFUEL	    5	    /* it comes down with less energy */
 
 #define HEADS	    3
 #define BOLTTIME    9	    /* steps between two shots */
@@ -37,6 +43,11 @@ static int isDragon(struct monsterInfo * m)
     return(m->monster == HYDRAX);
 }
 
+static int canFly(struct monsterInfo * m)
+{
+    return(isDragon(m) || (m->monster == MEKAGON));
+}
+
 void resetHydrax(void)
 {
     memset(bolts, 0, sizeof(bolts));
@@ -56,17 +67,48 @@ static float smooth(float t)
 
 float flyHeight(struct monsterInfo * m, float now)
 {
-    return(isDragon(m) ? FLYHEIGHT * smooth(m->oldDig + (m->dig - m->oldDig) * now) : 0);
+    return(canFly(m) ? FLYHEIGHT * smooth(m->oldDig + (m->dig - m->oldDig) * now) : 0);
 }
 
 int isFlying(struct monsterInfo * m)
 {
-    return(isDragon(m) && (m->dig > ABOVE));
+    return(canFly(m) && (m->dig > ABOVE));
 }
 
 float wingSpeed(void)
 {
-    return(isDragon(&Googelon) ? 1 + WINGSPEED * Googelon.dig : 1);
+    return(canFly(&Googelon) ? 1 + (isDragon(&Googelon) ? WINGSPEED : JETSPEED) * Googelon.dig : 1);
+}
+
+/* the key of the jets: up, then down; who is 1 for the second player */
+
+void flyKey(int who)
+{
+    struct targetInfo * second = secondPlayer();
+    struct monsterInfo * m = &Googelon;
+
+    recordCall(CALLFLY, who, 0, 0);
+    if (who == 1)
+	{
+	if (second == NULL)
+	    return;
+	m = &second->monster;
+	}
+    if ((mode != PLAYMODE) || m->monsterIsDead || (!who && (climbing() || clashing())))
+	return;
+    if (m->monster != MEKAGON)
+	{
+	/* the dragon needs no key */
+	if (!isDragon(m))
+	    announce(T(nojets));
+	return;
+	}
+    if (!m->burst && (m->energyRemaining <= NOFUEL))
+	return;
+    m->burst = !m->burst;
+#ifdef SOUND
+    doSoundAt(getFreeSource(), HELOROCKET, AL_FALSE, 0, 0, 0);
+#endif
 }
 
 static void land(struct monsterInfo * m, float x, float z)
@@ -92,34 +134,48 @@ static void land(struct monsterInfo * m, float x, float z)
 static void flyOne(struct monsterInfo * m, float x, float z)
 {
     float before, up;
+    int on;
 
-    if (!isDragon(m))
+    if (!canFly(m))
 	return;
 
     if (m->vine > 0)
 	m->vine -= 1;
     before = flyHeight(m, 1);
     m->oldDig = m->dig;
-    if (!m->monsterIsDead && (m->monsterGo || m->monsterBack))
+    if (isDragon(m))
 	{
-	if (m->burst < TAKEOFF)
+	on = !m->monsterIsDead && (m->monsterGo || m->monsterBack);
+	if (on && (m->burst < TAKEOFF))
 	    m->burst += 1;
-	if ((m->burst >= TAKEOFF) || (m->dig > 0))
+	/* it does not land on the water */
+	if (!on && !m->monsterIsDead && (m->dig > 0) && overWater(x, z))
+	    on = 1;
+	}
+    else
+	{
+	if (m->monsterIsDead || (m->energyRemaining <= NOFUEL))
+	    m->burst = 0;
+	on = m->burst;
+	}
+
+    if (on)
+	{
+	if (!isDragon(m) || (m->burst >= TAKEOFF) || (m->dig > 0))
 	    m->dig = (m->dig + WINGSTEP > 1) ? 1 : m->dig + WINGSTEP;
 	}
-    /* it does not land on the water */
-    else if (m->monsterIsDead || (m->dig == 0) || !overWater(x, z))
+    else
 	{
 	m->dig = (m->dig - WINGSTEP < 0) ? 0 : m->dig - WINGSTEP;
 	if (m->dig == 0)
 	    {
-	    if ((m->oldDig > 0) && !m->monsterIsDead)
+	    if ((m->oldDig > 0) && !m->monsterIsDead && !overWater(x, z))
 		land(m, x, z);
 	    m->burst = 0;
 	    }
 	}
     if (m->dig > 0)
-	m->energyRemaining -= WINGENERGY;
+	m->energyRemaining -= isDragon(m) ? WINGENERGY : JETENERGY;
 
     /* what touches it depends on its height */
     up = flyHeight(m, 1) - before;
@@ -366,6 +422,45 @@ void drawBolts(float still)
 	    glEnd();
 	    }
 	}
+    glPopAttrib();
+    glColor3f(1, 1, 1);
+}
+
+/* the flames under the feet and behind the back of Mekagon */
+
+void drawJets(struct monsterInfo * m, int counter)
+{
+    static const float places[4][3] = {{0.18, 0.02, 0}, {-0.18, 0.02, 0}, {0.12, 0.7, -0.26}, {-0.12, 0.7, -0.26}};
+    float r, l, a;
+    int i, j, k;
+
+    if ((m->dig <= 0) || m->monsterIsDead)
+	return;
+    begin();
+    glEnable(GL_BLEND);
+    glDepthMask(GL_FALSE);
+    glPushMatrix();
+    glRotatef(0.1 * m->headHorzRotate, 0, 1, 0);
+    for (i = 0; i < 4; i++)
+	for (k = 0; k < 2; k++)
+	    {
+	    r = (k ? 0.04 : 0.09) * (i < 2 ? 1 : 0.8);
+	    l = (k ? 0.28 : 0.55) * (1 + 0.2 * sin(counter * 2.1 + i * 1.7)) * (0.4 + 0.6 * m->dig);
+	    glBegin(GL_TRIANGLE_FAN);
+	    glColor4f(1, k ? 0.8 : 0.35, 0.1, 0);
+	    glVertex3f(places[i][0], PLANEY + places[i][1] - l, places[i][2] - ((i < 2) ? 0.1 : 0.25) * l);
+	    if (k)
+		glColor4f(1, 1, 0.8, 0.95);
+	    else
+		glColor4f(1, 0.55, 0.1, 0.8);
+	    for (j = 0; j <= 8; j++)
+		{
+		a = j * TWOPI / 8;
+		glVertex3f(places[i][0] + r * sin(a), PLANEY + places[i][1], places[i][2] + r * cos(a));
+		}
+	    glEnd();
+	    }
+    glPopMatrix();
     glPopAttrib();
     glColor3f(1, 1, 1);
 }

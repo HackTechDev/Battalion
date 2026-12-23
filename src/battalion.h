@@ -544,8 +544,8 @@ struct monsterInfo
 	int monsterBack;	    /* is the monster going backward? */
 	int monsterMoving;	    /* is the monster moving? */
 	int hitByPlayer;	    /* has the player hit this rival? */
-	float dig, oldDig;	    /* Vermis: 1 when it is under the ground; Hydrax: when it flies */
-	int burst;		    /* it is going to come out */
+	float dig, oldDig;	    /* Vermis: 1 when it is under the ground; Hydrax and Mekagon: when it flies */
+	int burst;		    /* it is going to come out; Mekagon: its jets are on */
 	float root, oldRoot;	    /* Florax: 1 when it is rooted */
 	int vine;		    /* steps before another lash */
 	float vineX, vineY, vineZ;  /* what it hits, relative to the monster */
@@ -819,7 +819,7 @@ enum action
 	ACTFIRE, ACTSPECIAL, ACTSECOND, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
-	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR, ACTEAT, ACTDODGE,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR, ACTEAT, ACTDODGE, ACTFLY,
 	NUMACTIONS
 	};
 
@@ -1288,7 +1288,7 @@ int   watching(void);		/* replay.c */
 /* replay.c */
 enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
 	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,
-	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT };
+	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT, CALLFLY };
 
 /* the attacks of two monsters together, see joint.c */
 void  resetJoint(void);
@@ -1409,6 +1409,9 @@ void  updateGeneral(void);
 void  resetHydrax(void);
 void  updateHydrax(void);
 float flyHeight(struct monsterInfo * m, float now);
+void  flyKey(int who);
+void  drawJets(struct monsterInfo * m, int counter);
+int   nearTower(void);	    /* climb.c */
 int   isFlying(struct monsterInfo * m);
 float wingSpeed(void);
 void  updateBolts(float x, float z, int horz, struct monsterInfo * m);

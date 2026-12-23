@@ -622,7 +622,17 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				    glTranslatef(0, -monster.deadCount * 0.015, 0);
 				    glRotatef(-monster.deadCount * 2, 1,0,0);
 				    }
+				else if (monster.dig > 0)
+				    {
+				    /* it leans towards where it flies */
+				    glTranslatef(0, PLANEY + 0.7, 0);
+				    glRotatef(0.1 * monster.headHorzRotate, 0, 1, 0);
+				    glRotatef(monster.dig * (monster.monsterGo ? 24 : monster.monsterBack ? -14 : 4), 1, 0, 0);
+				    glRotatef(-0.1 * monster.headHorzRotate, 0, 1, 0);
+				    glTranslatef(0, -PLANEY - 0.7, 0);
+				    }
 				drawMekagon(monster, mainCounter, lod);
+				drawJets(&monster, mainCounter);
 				break;
 
 		case VERMIS:	if (monster.energyRemaining <= 0)

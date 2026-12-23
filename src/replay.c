@@ -348,6 +348,7 @@ static int goodEvent(struct event * e, int before)
 	case CALLCLASH:
 	case CALLSTRIKE:
 	case CALLDODGE:
+	case CALLFLY:
 	case CALLPAUSE:
 	case CALLHAND:	    max = 1;
 			    break;
@@ -363,7 +364,7 @@ static int goodEvent(struct event * e, int before)
 	case CALLCONTINUE:  return(0);
 	default:	    max = INT_MAX;
 	}
-    return((e->step >= before) && (e->step <= MAXFILM) && (e->call >= 0) && (e->call <= CALLJOINT) &&
+    return((e->step >= before) && (e->step <= MAXFILM) && (e->call >= 0) && (e->call <= CALLFLY) &&
 	   ((max == INT_MAX) || ((e->a >= ((e->call == CALLDETAIL) ? -1 : 0)) && (e->a <= max))) &&
 	   isfinite(e->x) && isfinite(e->z));
 }
@@ -468,6 +469,8 @@ static void replayCall(struct event * e)
 	case CALLROAR:	    startRoar();
 			    break;
 	case CALLDODGE:	    startDodge(e->a, e->x);
+			    break;
+	case CALLFLY:	    flyKey(e->a);
 			    break;
 	case CALLJOINT:	    startSecondSpecial();
 			    break;

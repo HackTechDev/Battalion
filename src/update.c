@@ -211,6 +211,7 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 	case MEKAGON:	Googelon.height	    = PLANEY + 1.3;
 			Googelon.width	    = 0.3;
 			Googelon.bottom	    = PLANEY;
+			Googelon.dig = Googelon.oldDig = Googelon.burst = 0;
 			break;
 			
 	case ARACHNA:	Googelon.height	    = PLANEY + 1.4;

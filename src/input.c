@@ -463,6 +463,9 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 		startSecond();
 	    if ((pressed & (1 << PADSTICK)) && holding())
 		eatHeld();
+	    /* the same button for the towers and for the jets */
+	    else if ((pressed & (1 << PADSTICK)) && (Googelon.monster == MEKAGON) && !climbing() && ((Googelon.dig > 0) || !nearTower()))
+		flyKey(0);
 	    else if (pressed & (1 << PADSTICK))
 		climbKey();
 	    if (pressed & (1 << PADCRY))

@@ -111,6 +111,11 @@ int canClimb(int monster)
     return((monster == GOOGELON) || (monster == TECHS) || (monster == MEKAGON) || (monster == ARACHNA));
 }
 
+int nearTower(void)
+{
+    return(towerAt(0, 0, CLIMBRANGE) != NULL);
+}
+
 /* the same key goes up and down */
 
 void climbKey(void)
@@ -125,7 +130,7 @@ void climbKey(void)
 	state = GOINGDOWN;
 	return;
 	}
-    if ((state != ONGROUND) || !canClimb(Googelon.monster))
+    if ((state != ONGROUND) || !canClimb(Googelon.monster) || (flyHeight(&Googelon, 1) > 0))
 	return;
 
     t = towerAt(0, 0, CLIMBRANGE);

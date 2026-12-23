@@ -79,7 +79,7 @@ static float interest(int type)
     int aircraft = (type == HELO) || (type == FIGHTER) || (type == AIRPLANE);
 
     /* the shells of the tanks seldom touch what flies */
-    if ((Googelon.monster == FLUTTER) || (Googelon.monster == HYDRAX))
+    if ((Googelon.monster == FLUTTER) || (Googelon.monster == HYDRAX) || isFlying(&Googelon))
 	w *= (type == TANK) ? 0.5 : ((type == HELO) || (type == FIGHTER)) ? 1.8 : 1;
 
     /* bombs and rockets on who does not move, fast vehicles on who runs */

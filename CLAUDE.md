@@ -95,7 +95,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Kraken (`kraken.c`)**: `updateTentacles()` finds its prey as the vines do, and takes the water near the prey as a starting point when it is out of reach; the places in `arms[]` are only drawn.
 
-**Hydrax (`hydrax.c`)**: it flies when it walks (`dig` from 0 to 1, as Vermis); `flyOne()` moves its `height` and `bottom`, and `climbHeight()` and `footOf()` include `flyHeight()`. The places in `bolts[]` are only drawn.
+**Hydrax (`hydrax.c`)**: it flies when it walks (`dig` from 0 to 1, as Vermis); `flyOne()` moves its `height` and `bottom`, and `climbHeight()` and `footOf()` include `flyHeight()`. The places in `bolts[]` are only drawn. Mekagon flies there too, with `flyKey()`: its `burst` tells that the jets are on. The rivals of the computer do not use them.
 
 **Big wheel (`funfair.c`)**: what rolls once a building of shape `WHEELSHAPE` is destroyed. The sandstorms (`stormForce()`) are in `climate.c`; a new sky goes before `NUMSKIES`, in `skies[]`, in the table of `shade.c` and in the `sky_` texts, but the city of the day only draws those up to `SKYASH`.
 

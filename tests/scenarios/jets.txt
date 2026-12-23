@@ -1,0 +1,34 @@
+# Mekagon : une touche allume ses réacteurs, la même le repose
+1 set tutorial 0
+3 press 0
+4 set arrival 100000
+5 set energy 100
+10 press t
+40 check flying = 1
+41 picture hover
+42 press up
+50 press x
+60 picture fly
+70 release x
+72 release up
+74 press t
+110 check flying = 0
+# au-dessus de l'eau
+120 water 11
+122 press t
+150 check flying = 1
+150 check swimming = 0
+151 press t
+190 check swimming = 1
+191 press t
+220 check flying = 1
+220 check swimming = 0
+# sans énergie, il redescend
+225 set energy 4
+260 check flying = 0
+# à la manette, avec le bouton des tours
+262 set energy 100
+263 pad 256 0 0
+264 pad 0 0 0
+290 check flying = 1
+300 end

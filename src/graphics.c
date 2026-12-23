@@ -1069,7 +1069,7 @@ void drawMekagon(struct monsterInfo monster, int counter, int detail)
 	glCallList(mekagonLeg);
     glPopMatrix();
 
-    if ((!monster.monsterIsDead) && (detail > 0))
+    if ((!monster.monsterIsDead) && (detail > 0) && (monster.dig == 0))
 	{
 	glColor4fv(colorblack);
 
@@ -1082,7 +1082,7 @@ void drawMekagon(struct monsterInfo monster, int counter, int detail)
 
     glCallList(mekagonTail);
 
-    if ((!monster.monsterIsDead) && (detail > 0))
+    if ((!monster.monsterIsDead) && (detail > 0) && (monster.dig == 0))
 	{
 	glColor4fv(colorblack);
 	drawShadow (0.0,  -0.5,  0.08,  0.35);

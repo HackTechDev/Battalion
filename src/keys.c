@@ -711,6 +711,9 @@ void playNoPauseKeys(int key)
     case 'h':	startDodge(0, turningNow(keycontrol));
 			    break;
 
+    case 't':	flyKey(0);
+			    break;
+
     case 'c':	startPower();
 			    break;
 
