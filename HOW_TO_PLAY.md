@@ -558,6 +558,10 @@ Chaque tête lance son **éclair** sur sa propre proie, à 3,4 pas, au sol comme
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
 
+### Parade
+
+Un coup de queue donné **juste avant** qu'un obus ou une roquette ne touche le monstre le renvoie sur le véhicule le plus proche. Les rayons des masers reviennent aussi sur leur tireur. Seul le premier quart de seconde du coup compte.
+
 ### Blessures
 
 Un monstre qui a perdu plus de la moitié de son énergie se met à boiter et à perdre des écailles, des plumes, des pétales ou des étincelles ; près de la mort, il fume. Cela se voit aussi sur les rivaux et sur le second joueur.

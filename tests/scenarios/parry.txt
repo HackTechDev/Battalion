@@ -1,0 +1,17 @@
+# Un coup au bon moment renvoie l'obus sur le char
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 tank 0 0 5
+66 shell 0 3
+76 press f
+78 picture parry
+80 check parries = 1
+100 check killtanks = 1
+# trop tôt : il touche
+120 press f
+127 shell 0 3
+128 set energy 90
+150 check parries < 3
+150 check energy < 91.5
+151 end

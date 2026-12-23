@@ -33,6 +33,13 @@ static int club;	    /* strikes left to the pylon which is held, 0 = none */
 
 static int strikeTime[2];   /* steps since the start of the strike of each player, 0 = none */
 
+/* since its start, 0 = no strike */
+
+int strikeStep(int who)
+{
+    return(strikeTime[who]);
+}
+
 void forgetMelee(void)
 {
     strikeTime[0] = strikeTime[1] = 0;

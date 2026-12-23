@@ -809,7 +809,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 
 #endif		
 		
-		nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.5);
+		takeRay(nearestMonster, ttank, 0.5);
 		}					
 	    }
 
@@ -867,7 +867,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
         }
 #endif
 		
-		nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.5);
+		takeRay(nearestMonster, ttank, 0.5);
 		}			
 	    }
 	    	    
@@ -1022,7 +1022,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 		    {
 		    maserOn = 1;
 
-		    nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.5);
+		    takeRay(nearestMonster, ttank, 0.5);
 		    }
 		    
 		if ((ttank->maserCount > 10) && (ttank->maserCount < 30) && (ttank->subtype == 0))
@@ -1073,7 +1073,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
         ttank->source = 0;
 #endif	    
             }	
-            nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.3);
+            takeRay(nearestMonster, ttank, 0.3);
 		}
 	    }	    
 	}
@@ -1086,7 +1086,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	    (ttank->x >= (centerX-width)) && (ttank->z >= (centerZ-width)) &&
 	    (ttank->y <= height) && (ttank->y >= bottom) && (!dead))
 	    {
-	    nearestMonster->energyRemaining -= woundOf(nearestMonster, 0.75);
+	    takeRay(nearestMonster, ttank, 0.75);
 
 	    ttank->damage -= 1;
 

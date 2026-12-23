@@ -87,6 +87,7 @@
 {"hard", &hardRoad},
 {"rise", NULL, NULL, riseNow},
 {"gripped", NULL, NULL, gripNow},
+{"parries", NULL, NULL, parriesNow},
 {"shots", NULL, NULL, shotsNow},
 {"hill", NULL, &Googelon.hill},
 {"hill2", NULL, NULL, hill2Now},

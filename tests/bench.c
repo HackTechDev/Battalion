@@ -359,6 +359,11 @@ static double shotsNow(void)
     return(gunShots());
 }
 
+static double parriesNow(void)
+{
+    return(parriesMade());
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);
@@ -1123,6 +1128,9 @@ static void run(char * line)
 	if (targets->next != NULL)
 	    targets->next->monster.energyRemaining = atof(a);
 	}
+    else if (!strcmp(cmd, "shell"))	/* shell <x> <z>: a shell which comes from there to the player */
+	addProjectile(atof(a), PLANEY + 0.6, atof(b), PROJROCKET, -0.2 * atof(a) / hypot(atof(a), atof(b)), 0,
+		      -0.2 * atof(b) / hypot(atof(a), atof(b)), 0, NULL);
     else if (!strcmp(cmd, "roads"))	/* roads 1: the player chooses its road */
 	easyRoads = !atoi(a);
     else if (!strcmp(cmd, "tv"))	/* tv 1: the news are shown, tv 2 <n>: this report */

@@ -6,7 +6,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 - **138. Un monstre qui se transforme** : une chenille lente qui tisse un cocon, puis un papillon géant aux ailes de poudre.
 - **141. Mutation** : avaler les déchets d'une centrale change une attaque jusqu'à la fin de la ville, avec un défaut en échange.
-- **163. Parade** : un appui au bon moment renvoie l'obus ou le rayon à son tireur.
 - **164. Coups qui s'enchaînent** : frappe, saisie et tir dans un certain ordre donnent une attaque propre à chaque monstre.
 - **165. Combats aériens** : Hydrax, Flutter et Mekagon attrapent les avions en vol et piquent vers le sol.
 - **166. Caractère des rivaux** : l'un fuit, l'autre provoque, un troisième s'allie au joueur contre l'armée.

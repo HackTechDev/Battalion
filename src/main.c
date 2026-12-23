@@ -1092,6 +1092,7 @@ void stepGame(void)
 	             updateClimb();
 	             updateClash();
 	             updateDodge();
+	             updateParry();
 	             doUpdate();
 	             updatePowers();
 	             updateFeel();

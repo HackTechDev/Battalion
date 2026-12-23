@@ -1406,6 +1406,14 @@ void  resetGeneral(void);
 void  generalLoses(void);
 void  updateGeneral(void);
 
+/* the shells which a strike sends back, see parry.c */
+void  resetParry(void);
+int   parriesMade(void);
+int   parrying(struct monsterInfo * m);
+void  takeRay(struct monsterInfo * m, struct tank * t, float energy);
+void  updateParry(void);
+int   strikeStep(int who);	    /* melee.c */
+
 /* a rival lifted and thrown, see grip.c */
 void  resetGrip(void);
 int   gripping(void);

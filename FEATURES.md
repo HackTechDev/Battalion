@@ -36,6 +36,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Se servir du décor** : un pylône pour massue, un réservoir à faire rouler (117).
 - **Prises entre monstres** : saisir un rival affaibli, le soulever et le jeter sur un immeuble (139).
 - **Armes arrachées** : le canon d'une tourelle ou l'antenne d'un radar servent quelques coups (140).
+- **Parade** : un coup donné au bon moment renvoie l'obus ou le rayon à l'armée (163).
 
 ## Modes de jeu
 
