@@ -4,7 +4,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Contenu
 
-- **91. Combat de monstres** : une arène sans armée, en trois manches, contre un ami ou l'ordinateur.
 - **92. Missions secondaires** : un objectif surprise pendant une ville, comme arrêter le train ou épargner le temple.
 - **93. Un œuf à protéger** : l'armée le cherche, et le petit qui en sort combat aux côtés du monstre.
 - **94. Super-arme de l'armée** : à cinq étoiles d'alerte, un compte à rebours annonce une frappe ; il faut détruire son radar ou plonger.

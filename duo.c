@@ -34,7 +34,10 @@ static int following;		    /* the ally is coming back */
 
 void changePlayers(void)
 {
-    players = (players + 1) % NUMDUOS;
+    if (gameMode == GAMEARENA)
+	players = (arenaDuo() == DUEL) ? ONEPLAYER : DUEL;
+    else
+	players = (players + 1) % NUMDUOS;
     firstMonster = -1;
     saveSettings();
 }
@@ -43,7 +46,7 @@ void changePlayers(void)
 
 int secondChooses(void)
 {
-    return((players != ONEPLAYER) && (firstMonster >= 0));
+    return(((players != ONEPLAYER) || (gameMode == GAMEARENA)) && (firstMonster >= 0));
 }
 
 void forgetChoice(void)
@@ -60,14 +63,14 @@ void chooseMonster(int monster)
 	return;
 	}
 
-    if ((players != ONEPLAYER) && (firstMonster < 0))
+    if (((players != ONEPLAYER) || (gameMode == GAMEARENA)) && (firstMonster < 0))
 	{
 	firstMonster = monster;
 	showOptions = 1;
 	return;
 	}
 
-    if (players != ONEPLAYER)
+    if ((players != ONEPLAYER) || (gameMode == GAMEARENA))
 	{
 	second.monster = monster;
 	monster = firstMonster;
@@ -113,6 +116,8 @@ int friends(struct monsterInfo * a, struct monsterInfo * b)
 void startDuo(void)
 {
     duoGame = ((mode == PLAYMODE) && !challengeGame && !defendGame) ? players : ONEPLAYER;
+    if (arenaGame)
+	duoGame = arenaDuo();
     winner = 0;
     keys = pad = 0;
     helpTime = twoHumans() ? HELPTIME : 0;
@@ -135,6 +140,17 @@ void placeSecond(void)
     if (duoGame == ONEPLAYER)
 	return;
 
+    if (arenaGame)
+	{
+	i = second.monsterScore;
+	second = resetMonsterParameters(second);
+	second.monsterScore = i;
+	second.human = 2;
+	second.headHorzRotate = 1800;
+	isFree = 1;
+	z = 2 * ARENAHALF;
+	}
+
     /* it comes back if it was dead */
     if (second.monsterIsDead || (second.energyRemaining <= 0))
 	{
@@ -154,7 +170,7 @@ void placeSecond(void)
 	    if ((tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < 0.8))
 		isFree = 0;
 	}
-    if (!isFree)
+    if (!isFree && !arenaGame)
 	{
 	x = 1.5;
 	z = 0;
@@ -303,7 +319,7 @@ void updateDuo(void)
     if (t != NULL)
 	{
 	d = hypot(t->x, t->z);
-	if (d > LEASH)
+	if ((d > LEASH) && !arenaGame)
 	    {
 	    t->x *= LEASH / d;
 	    t->z *= LEASH / d;
@@ -319,7 +335,7 @@ void updateDuo(void)
 	second = t->monster;
 	}
 
-    if ((duoGame == DUEL) && (winner == 0))
+    if ((duoGame == DUEL) && !arenaGame && (winner == 0))
 	{
 	if (Googelon.monsterIsDead)
 	    endDuel(2);

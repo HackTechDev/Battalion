@@ -306,7 +306,7 @@ static float energyBar[4][3] = {
 		    if (duoGame == DUEL)
 			snprintf(duoText, sizeof(duoText), "%s: %d", T(player2), temptarget->monster.monsterScore);
 		    else
-			snprintf(duoText, sizeof(duoText), "%s", (duoGame == ALLY) ? T(ally) : T(player2));
+			snprintf(duoText, sizeof(duoText), "%s", (duoGame == VERSUS) ? T(computer) : (duoGame == ALLY) ? T(ally) : T(player2));
 		    DrawStr(strokeBase, duoText);
 		    }
 		else switch(temptarget->monster.monster)
@@ -944,6 +944,18 @@ void showClash(void)
     glEnd();
 }
 
+static void drawDisc(float x, float y, int full)
+{
+    int i;
+
+    glColor3fv(full ? coloryellow : colorwhite);
+    glBegin(full ? GL_POLYGON : GL_LINE_LOOP);
+    for (i = 0; i < 12; i++)
+	glVertex2f(x + 0.13 * cos(i * TWOPI / 12), y + 0.13 * sin(i * TWOPI / 12));
+    glEnd();
+    glColor3fv(colorwhite);
+}
+
 void showEffects(void)
 {
     char line[40];
@@ -967,12 +979,21 @@ void showEffects(void)
 
     glPushAttrib(GL_ENABLE_BIT);
     glDisable(GL_CULL_FACE);
-    if (!defendGame)
+    if (!defendGame && !arenaGame)
 	showAlert();
     showClash();
     showShop();
     glPopAttrib();
     showPlayerEffects();
+
+    /* a disc for each round which was won */
+    if (arenaGame)
+	{
+	int i;
+
+	for (i = 0; i < 4; i++)
+	    drawDisc(-0.4 + 0.4 * (i % 2), (i < 2) ? 4.55 : 4.1, arenaWins(i / 2) > (i % 2));
+	}
 
     if (challengeGame)
 	{
@@ -1723,7 +1744,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-2.72,  1.75,  0);	
-	DrawStr(strokeBase, (gameMode == GAMEDEFEND) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
+	DrawStr(strokeBase, (gameMode == GAMEDEFEND) ? T(choosefoe) : (secondChooses() && (gameMode == GAMEARENA) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
 
     drawName(-4.4,  -0.5,  T(googelon), GOOGELON);
@@ -1761,7 +1782,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	glColor3fv(colorwhite);
 	}
 
-    snprintf(textline, sizeof(textline), "t-%s", texts[TEXT_oneplayer + players][language]);
+    snprintf(textline, sizeof(textline), "t-%s", texts[TEXT_oneplayer + ((gameMode != GAMEARENA) ? players : (arenaDuo() == DUEL) ? DUEL : ONEPLAYER)][language]);
     drawTextAt(2.0, -4.35, textline);
     snprintf(textline, sizeof(textline), "r-%s", T(keys));
     drawTextAt(2.0, -3.45, textline);
@@ -1902,7 +1923,9 @@ static    float summaryBox[4][3] = {
     else
 	    strcpy(resultString, T(nothing));
 
-    if ((duoGame == DUEL) && (winner != 0))
+    if (arenaGame && (winner != 0))
+	snprintf(monsterString, sizeof(monsterString), T(arenawon), winner, arenaWins(winner - 1), arenaWins(2 - winner));
+    else if ((duoGame == DUEL) && (winner != 0))
 	{
 	 snprintf(monsterString, sizeof(monsterString), T(duelwon), winner, score, secondScore());
 	}

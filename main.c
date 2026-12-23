@@ -1015,7 +1015,7 @@ static void stepGame(void)
              if (!paused)
 	                mainCounter += 1;
 
-             if (Googelon.monsterIsDead)
+             if (Googelon.monsterIsDead && !arenaGame)
 	                mode = DEMOMODE;
              
              oldview = view;
@@ -1039,6 +1039,8 @@ static void stepGame(void)
                  {
                  if (temptarget->monster.human && (duoGame == ALLY))
                      driveAlly(temptarget);
+                 else if (temptarget->monster.human && (duoGame == VERSUS))
+                     driveFoe(temptarget);
                  else if (temptarget->monster.human)
                      driveSecond(&temptarget->monster);
                  else
@@ -1075,6 +1077,7 @@ static void stepGame(void)
 	             doUpdate();
 	             updatePowers();
 	             updateDuo();
+	             updateArena();
 	             updateAlert();
 	             updateClimate();
 	             updateArmy();
@@ -1160,6 +1163,7 @@ static void stepGame(void)
           /* is the city destroyed? */
           if( buildingsToDestroy <= 0 && 
               !challengeGame &&
+              !arenaGame &&
               !(defendGame && (mode == PLAYMODE)) &&
               !Googelon.monsterIsDead &&
               !victory &&

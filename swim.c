@@ -107,7 +107,7 @@ static void addBoat(void)
 		}
 	    }
     /* the player who commands the army buys everything */
-    if (defendGame || (boats >= MAXBOATS) || (size < LAKESIZE) || (place == NULL))
+    if (defendGame || arenaGame || (boats >= MAXBOATS) || (size < LAKESIZE) || (place == NULL))
 	return;
 
     boat = tanklist->next;

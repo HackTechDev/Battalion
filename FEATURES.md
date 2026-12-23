@@ -37,6 +37,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Ma ville** : un éditeur pour dessiner sa ville à la souris, puis y jouer (62).
 - **Deux joueurs** : sur le même clavier, en équipe ou en duel (33).
 - **Monstre allié** : un compagnon dirigé par l'ordinateur (77).
+- **Arène** : un combat de deux monstres sans armée, en trois manches, contre l'ordinateur ou un ami (91).
 
 ## Villes
 

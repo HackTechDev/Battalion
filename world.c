@@ -81,7 +81,7 @@ void addProjectile( float x,  float y,  float z, int type,
 	}
  }	
 /* a flame left by a monster burns the rivals which walk on it: the flying */
-/* ones are too high, and the player's monster was never sensitive to it   */
+/* ones are too high, and the player's monster only feels it in a duel      */
 
 static void burnTargets(struct projectile * flame)
 {
@@ -107,6 +107,12 @@ static void burnTargets(struct projectile * flame)
 		    }
 		}
 	    }
+
+    /* only another player, or the opponent of the arena */
+    if ((flame->mine != &Googelon) && ((duoGame == DUEL) || arenaGame) && (Googelon.energyRemaining > 0) &&
+	(Googelon.bottom < PLANEY + 0.5) && !isHidden(&Googelon) &&
+	(fabs(flame->x) <= Googelon.width + 0.15) && (fabs(flame->z) <= Googelon.width + 0.15))
+	Googelon.energyRemaining -= FLAMEPOINTS;
 }
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -762,7 +768,7 @@ void doUpdate()
     /* add another monster if the time is right      */
     /*************************************************/
 
-    if ((!netUp) && (!client) && (!alone))
+    if ((!netUp) && (!client) && (!alone) && !(arenaGame && (mode == PLAYMODE)))
 	{
 	if (mode == DEMOMODE)
 	    {
@@ -790,7 +796,7 @@ void doUpdate()
  
     if (!client)
 	{  
-	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead && !inRespite() && !(defendGame && (mode == PLAYMODE)))
+	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead && !inRespite() && !((defendGame || arenaGame) && (mode == PLAYMODE)))
 	    {
 	    addNewTank(targets, 0, 0, -1, tanklist, treelist, armyAge(), firingDelay, &Googelon);
 	    

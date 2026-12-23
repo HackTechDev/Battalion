@@ -35,6 +35,7 @@
 1906 press b
 1906 press b
 1906 press b
+1906 press b
 1907 check gamemode = 0
 1907 check record = -1
 1908 press b

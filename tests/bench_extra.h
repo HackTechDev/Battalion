@@ -95,3 +95,6 @@
 {"cows", NULL, NULL, cowsNow},
 {"eruption", NULL, NULL, eruptionNow},
 {"disaster", NULL, NULL, disasterNow},
+{"wins", NULL, NULL, winsNow},
+{"loses", NULL, NULL, losesNow},
+{"arena", &arenaGame},

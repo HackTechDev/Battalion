@@ -857,7 +857,7 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
-enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, NUMGAMEMODES };
+enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA, NUMGAMEMODES };
 
 /* short missions, see challenge.c */
 #define NUMCHALLENGES	6
@@ -1080,6 +1080,18 @@ int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
 
+/* a fight of two monsters, see arena.c */
+#define ARENAHALF   4.0	    /* from the first monster to the center of the ring */
+extern int arenaGame;
+int   arenaDuo(void);
+void  startArena(void);
+int   arenaWins(int who);
+char * roundName(void);
+void  buildArena(void);
+void  updateArena(void);
+void  driveFoe(struct targetInfo * t);
+void  drawArena(void);
+
 /* the disasters, see disaster.c */
 enum disaster { QUAKE = 1, TORNADO, ERUPTION };
 void  seedDisasters(unsigned int value);
@@ -1153,7 +1165,7 @@ void menuEnter(void);
 int  chosenMonster(void);
 
 /* two players, see duo.c */
-enum duo { ONEPLAYER, COOPERATION, DUEL, ALLY, NUMDUOS };
+enum duo { ONEPLAYER, COOPERATION, DUEL, ALLY, NUMDUOS, VERSUS = NUMDUOS };  /* the last one only in the arena */
 extern int players, duoGame, winner;
 void changePlayers(void);
 int  secondChooses(void);

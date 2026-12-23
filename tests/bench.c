@@ -383,6 +383,16 @@ static double disasterNow(void)
     return currentDisaster();
 }
 
+static double winsNow(void)
+{
+    return arenaWins(0);
+}
+
+static double losesNow(void)
+{
+    return arenaWins(1);
+}
+
 static double rageNow(void)
 {
     return rageTime();

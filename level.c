@@ -269,6 +269,11 @@ void loadLevel(int level)
 	buildDailyCity();
 	addDailyTanks();
 	}
+    else if (arenaGame)
+	{
+	treeID = buildingsToDestroy = 0;
+	buildArena();
+	}
     else if (ownGame)
 	{
 	treeID = buildingsToDestroy = 0;
@@ -305,11 +310,8 @@ void loadLevel(int level)
     resetSwim();
     forgetCraters();
     startTraffic(level);
-    if (!editing)
-	{
-	placeBase();
-	placeDefenses(level);
-	}
+    placeBase();
+    placeDefenses(level);
     placeHerds(level);
     findVolcano(level);
     planDisaster(level);
@@ -416,6 +418,7 @@ void setPlayConditions()
 
     startChallenge();
     startDefend();
+    startArena();
     countGame();
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
     startDuo();
@@ -458,7 +461,7 @@ void setPlayConditions()
     resetSecond();
     resetPlants();
     resetArmy();
-    resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame) ? currentLevel : 0);
+    resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame) ? currentLevel : 0);
     prepareDefend();
     if (isWeak())
 	Googelon.energyRemaining = weakEnergy();

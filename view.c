@@ -668,7 +668,7 @@ float x=0.0f, y=20.0f, z=30.0f;
 /* draw everything                                               */
 char * cityName(void)
 {
-    return(dailyGame ? dailyName() : ownGame ? T(owncity) : levelNames[currentLevel]);
+    return(arenaGame ? roundName() : dailyGame ? dailyName() : ownGame ? T(owncity) : levelNames[currentLevel]);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -823,6 +823,7 @@ void doDrawing (int eyeball)
 	drawHerds(still);
 	}
     drawWeb(still);
+    drawArena();
     drawVolcanoFire(still);
 
     /**********************************/   
@@ -1017,7 +1018,7 @@ textLineWidth = 1.01;
 	else
 	    showText(targets, Googelon.energyRemaining,  Googelon.monsterScore,
 	    showframes, paused, pointerGrab,
-	    (mode == PLAYMODE) ? buildingsToDestroy : -1);
+	    ((mode == PLAYMODE) && !arenaGame) ? buildingsToDestroy : -1);
 
 	if (editing)
 	    ;
@@ -1039,7 +1040,7 @@ textLineWidth = 1.01;
 		if (Googelon.moveCount < 150)
 		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
-		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (gameMode != GAMEOWN))
+		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (gameMode != GAMEOWN) && (gameMode != GAMEARENA))
 			showModeTitle();
 		    }
 		else

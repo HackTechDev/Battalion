@@ -1,0 +1,29 @@
+# L'arène : l'ordinateur attaque, le joueur perd une manche et en gagne deux
+2 set tutorial 0
+4 press space
+5 set gamemode 6
+6 press 6
+7 picture choose
+8 press 0
+10 check mode = 1
+10 check arena = 1
+10 check duo = 4
+100 picture start
+240 picture fight
+320 check energy < 99
+321 set energy 0
+325 check loses = 1
+344 picture fallen
+424 check loses = 1
+424 check mode = 1
+424 check energy > 90
+424 check distance2 > 4
+444 second 0
+449 check wins = 1
+524 check mode = 1
+525 second 0
+529 check wins = 2
+614 check mode = 0
+614 check winner = 1
+634 picture end
+644 end

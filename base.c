@@ -47,6 +47,8 @@ void placeBase(void)
 
     base = NULL;
     fallen = respite = 0;
+    if (editing || arenaGame)
+	return;
 
     for (r = NEARBASE; r < FARBASE; r += 0.5)
 	for (i = 0; i < 24; i++)

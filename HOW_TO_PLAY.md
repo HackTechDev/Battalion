@@ -10,7 +10,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
 4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
-5. Choisissez avec `B` la campagne, le mode survie, la ville du jour, les défis, la défense ou votre propre ville.
+5. Choisissez avec `B` la campagne, le mode survie, la ville du jour, les défis, la défense, votre propre ville ou l'arène.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne.
 7. Ou choisissez votre monstre avec `3`, `4`, `5`, `6`, `7`, `8`, `9` ou `0`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt.
 
@@ -139,6 +139,14 @@ Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ;
 Il y a 24 éléments : routes, eau, arbres, collines, volcan et 18 bâtiments, dont ceux des nouvelles villes. Le carré orange, au milieu, est réservé à l'arrivée du monstre : seule une route peut y passer. « Place » indique la part de la ville déjà remplie.
 
 L'armée, la base militaire, les tourelles et le train sont ajoutés par le jeu. Plus la ville a de bâtiments, plus son boss est redoutable : MechaG, puis héros géant à partir de 25, train blindé à partir de 50 et soucoupe volante à partir de 90. Ces parties ne donnent ni score, ni médaille, ni succès.
+
+### Arène
+
+Avec `B`, choisissez l'arène : deux monstres, un ring rond, et aucune armée. Prenez votre monstre, puis celui de l'adversaire. Le premier qui gagne **deux manches** l'emporte ; chacun repart avec toute son énergie à chaque manche.
+
+L'adversaire est l'ordinateur, plus agressif quand la difficulté monte. Il se repose quand il est fatigué : c'est le moment d'attaquer. Pour jouer contre un ami, appuyez sur `T` ; les touches sont celles du [jeu à deux](#à-deux-joueurs). La ville choisie avec `V` donne l'heure et la météo.
+
+Les immeubles servent d'abri, et les vaches, hors du ring, ne sont pas à portée. Rien n'est classé.
 
 ### Avec un allié
 

@@ -112,6 +112,10 @@
     TEXT(challenges, "desaf\355os", "d\351fis", "challenges") \
     TEXT(defend, "defensa", "d\351fense", "defense") \
     TEXT(ownmode, "mi ciudad", "ma ville", "my city") \
+    TEXT(arenamode, "arena", "ar\350ne", "arena") \
+    TEXT(round, "Asalto", "Manche", "Round") \
+    TEXT(arenawon, "El monstruo %d gana %d a %d !", "Le monstre %d gagne %d \340 %d !", "Monster %d wins %d to %d!") \
+    TEXT(computer, "ordenador", "ordinateur", "computer") \
     TEXT(city, "Ciudad", "Ville", "City") \
     TEXT(wave, "oleada", "vague", "wave") \
     TEXT(armysends, "El ej\351rcito env\355a:", "L'arm\351e envoie :", "The army sends:") \
