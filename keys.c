@@ -232,6 +232,11 @@ void releaseNormalKey(unsigned char key, int x, int y)
 
 void processSpKey(int key, int x, int y)
 {
+    if (key == GLUT_KEY_F2)
+	{
+	askCapture();
+	return;
+	}
     if (editing)
 	{
 	editorArrow(key);

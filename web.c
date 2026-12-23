@@ -536,3 +536,13 @@ void gluSphere(GLUquadric * quadric, GLdouble radius, GLint slices, GLint stacks
 }
 
 #endif
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the browser downloads a file of the game                        */
+
+void giveFile(const char * path, const char * name)
+{
+    EM_ASM({
+	giveFile(UTF8ToString($0), UTF8ToString($1));
+    }, path, name);
+}

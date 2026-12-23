@@ -259,6 +259,8 @@
     TEXT(modspage, "Modificadores", "Modificateurs", "Modifiers") \
     TEXT(modsnorank, "Sin clasificaci\363n, medallas ni logros", "Sans classement, m\351dailles ni succ\350s", "No ranking, medals nor achievements") \
     TEXT(ghost, "Fantasma", "Fant\364me", "Ghost") \
+    TEXT(captured, "Captura", "Capture", "Picture") \
+    TEXT(nocapture, "No se puede escribir la captura", "Impossible d'\351crire la capture", "The picture cannot be written") \
     TEXT(item_road, "Carretera", "Route", "Road") \
     TEXT(item_water, "Agua", "Eau", "Water") \
     TEXT(item_tree, "\301rbol", "Arbre", "Tree") \

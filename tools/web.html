@@ -30,10 +30,10 @@ full.onclick = function () {
     canvas.focus();
 };
 
-// GLUT would keep the function keys (F5, F11...), and the keys of the button
+// GLUT would keep the function keys (F5, F11...) except F2, the picture, and the keys of the button
 ['keydown', 'keyup'].forEach(function (type) {
     window.addEventListener(type, function (event) {
-        if (/^F\d+$/.test(event.key) || (event.target === full && (event.key === 'Enter' || event.key === ' ')))
+        if ((/^F\d+$/.test(event.key) && event.key !== 'F2') || (event.target === full && (event.key === 'Enter' || event.key === ' ')))
             event.stopImmediatePropagation();
     }, true);
 });

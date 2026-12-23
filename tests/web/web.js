@@ -199,6 +199,21 @@ const tests = {
         await p.is('keys', 0);
     },
 
+    async capture(p) {
+        await p.open();
+        const [file] = await Promise.all([p.page.waitForEvent('download', { timeout: 15000 }), p.key('F2')]);
+        const data = fs.readFileSync(await file.path());
+        p.check(/^battalion-.*\.png$/.test(file.suggestedFilename()), 'nom du fichier : ' + file.suggestedFilename());
+        p.check(data.readUInt32BE(16) === 960 && data.readUInt32BE(20) === 600, 'taille de l’image');
+        const colors = await p.page.evaluate(async b64 => {
+            const image = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+            const c = new OffscreenCanvas(960, 600).getContext('2d');
+            c.drawImage(image, 0, 0);
+            return new Set(new Uint32Array(c.getImageData(0, 0, 960, 600).data.buffer)).size;
+        }, data.toString('base64'));
+        p.check(colors > 60, 'la capture est presque unie');
+    },
+
     async page(p) {
         await p.open();
         const kept = await p.page.evaluate(() => [['F5', 116], ['F11', 122], ['a', 65]].map(([key, keyCode]) => {

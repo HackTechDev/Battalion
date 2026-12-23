@@ -1122,6 +1122,7 @@ if (lod > -1 )
 
 
 
+    capture();
     glutSwapBuffers();
    
 }

@@ -248,6 +248,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `I` `J` `K` `L` | Faire pivoter la vue aérienne |
 | `Q` / `W` | Rapprocher / éloigner la carte |
 | `N` | Mini-carte |
+| `F2` | Capture d'écran : un fichier PNG dans `~/.local/share/battalion/captures/`, ou un téléchargement dans le navigateur |
 
 La mini-carte, en bas à droite, tourne avec la vue. Elle montre les bâtiments restants (gris), les véhicules (rouge), le MechaG géant (gros carré rouge), les monstres rivaux (violet), les bonus (vert) et votre monstre (jaune). Ce qui est trop loin s'affiche sur son bord.
 

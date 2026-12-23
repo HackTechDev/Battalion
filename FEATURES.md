@@ -89,6 +89,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Lumières de nuit** : fenêtres, phares et incendies (44).
 - **Destruction plus spectaculaire** : fumée, débris et tremblement de l'écran (26).
 - **Sons propres à chaque monstre** : cris, pas, attaques spéciales, bonus et boss (45).
+- **Capture d'écran** avec `F2`, sans bibliothèque (67).
 
 ## Confort
 

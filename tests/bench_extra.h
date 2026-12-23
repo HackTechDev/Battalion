@@ -106,6 +106,7 @@
 {"modgame", &modGame},
 {"achievements", &achievements},
 {"ghost", NULL, NULL, ghostGap},
+{"capture", NULL, NULL, captureSize},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

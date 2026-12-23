@@ -422,6 +422,21 @@ static double ghostGap(void)
     return(ghostLead(&lead) ? lead : -99999);
 }
 
+/* the size of the last picture of the key F2, in kilobytes */
+
+static double captureSize(void)
+{
+    FILE * f = fopen(lastCapture(), "rb");
+    long size;
+
+    if (f == NULL)
+	return(-1);
+    fseek(f, 0, SEEK_END);
+    size = ftell(f);
+    fclose(f);
+    return(size / 1024);
+}
+
 static double cranesNow(void)
 {
     return(craneCount());
@@ -598,7 +613,7 @@ static int keyCode(const char * s)
 static int arrowCode(const char * s)
 {
     return(!strcmp(s, "left") ? GLUT_KEY_LEFT : !strcmp(s, "right") ? GLUT_KEY_RIGHT :
-	   !strcmp(s, "up") ? GLUT_KEY_UP : !strcmp(s, "down") ? GLUT_KEY_DOWN : 0);
+	   !strcmp(s, "f2") ? GLUT_KEY_F2 : !strcmp(s, "up") ? GLUT_KEY_UP : !strcmp(s, "down") ? GLUT_KEY_DOWN : 0);
 }
 
 static void finish(void)

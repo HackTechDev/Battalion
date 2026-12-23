@@ -1178,6 +1178,15 @@ void  lightTitans(void);
 void  bossShell(float x, float z, float centerX, float centerZ);
 void  bossRocket(struct tank * t, float up, float centerX, float centerZ, int sound);
 
+/* capture.c */
+void  askCapture(void);
+char * lastCapture(void);
+void  capture(void);
+void  besideScores(char * path, int size, const char * name);
+#ifdef __EMSCRIPTEN__
+void  giveFile(const char * path, const char * name);	/* web.c */
+#endif
+
 /* ghost.c */
 void  startGhost(void);
 void  updateGhost(void);

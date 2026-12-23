@@ -11,3 +11,14 @@ Module.preRun = [].concat(Module.preRun || [], function () {
         removeRunDependency('saves');
     });
 });
+
+// Called by the game, see giveFile() in web.c: the browser downloads the file.
+function giveFile(path, name) {
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([FS.readFile(path)]));
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000);
+}

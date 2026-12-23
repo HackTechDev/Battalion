@@ -10,7 +10,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 - **64. Écran partagé à deux** : une vue par joueur, pour supprimer la limite de 8 pas.
 - **65. Ralenti et caméra spéciale** : à la chute d'un boss ou d'une grande tour.
 - **66. Ombres portées et reflets** : reflets sur l'eau.
-- **67. Capture d'écran** : une touche enregistre l'image.
 - **68. Accessibilité** : couleurs pour daltoniens, textes plus grands, tremblements réglables.
 - **83. Revoir la partie** : enregistrer les touches et le tirage au sort, puis rejouer la partie avec une caméra libre.
 - **84. Musique qui suit l'action** : plus calme quand le monstre se cache, plus tendue avec l'alerte et les boss.

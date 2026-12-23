@@ -1,0 +1,8 @@
+# F2 écrit l'image dans un fichier PNG
+2 set tutorial 0
+3 press 6
+4 check capture = -1
+10 press f2
+12 check capture > 100
+12 picture said
+20 end

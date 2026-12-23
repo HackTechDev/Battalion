@@ -647,13 +647,18 @@ static void changeZoom(float change)
 /* sharing: a city is a small file, in the directory "cities" which is  */
 /* next to the scores                                                   */
 
-static void shareDirectory(char * path, int size)
+void besideScores(char * path, int size, const char * name)
 {
     char * end;
 
     snprintf(path, size, "%s", cityFullPath);
     end = strrchr(path, '/');
-    snprintf((end == NULL) ? path : end + 1, size - ((end == NULL) ? 0 : end + 1 - path), "%s", SHAREDIR);
+    snprintf((end == NULL) ? path : end + 1, size - ((end == NULL) ? 0 : end + 1 - path), "%s", name);
+}
+
+static void shareDirectory(char * path, int size)
+{
+    besideScores(path, size, SHAREDIR);
 #ifdef WIN32
     _mkdir(path);
 #else
