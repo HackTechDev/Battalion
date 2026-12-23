@@ -166,6 +166,45 @@ const tests = {
         await other.close();
     },
 
+    // from a browser to another one, and to the tar of a computer
+    async transfer(p) {
+        await p.open();
+        await p.key(SPACE);
+        await p.key('e');
+        const hard = await p.get('difficulty');
+        for (let i = 0; i < 3; i++) await p.key('b');
+        const type = await p.get('gamemode');
+        await p.page.click('#disk');
+        if (process.env.SAVES_PICTURE) await p.page.screenshot({ path: process.env.SAVES_PICTURE });
+        const [file] = await Promise.all([p.page.waitForEvent('download'), p.page.click('#savesout')]);
+        const tar = await file.path();
+        const names = require('child_process').execFileSync('tar', ['tf', tar], { encoding: 'utf8' }).trim().split('\n');
+        p.check(names.some(n => n.startsWith('.config/battalion/')) && names.every(n => /^\.(config|local)\//.test(n)), 'fichiers : ' + names);
+        await p.page.keyboard.press('Enter');
+        await p.key('Escape');
+        p.check(!await p.page.evaluate(() => document.getElementById('saves').open), 'la boîte reste ouverte');
+        const other = await p.page.context().browser().newContext({ viewport: { width: 960, height: 600 } }), old = p.page;
+        p.page = await other.newPage();
+        await old.close();
+        await p.open();
+        p.check(await p.get('gamemode') !== type, 'le second navigateur connaît déjà le mode');
+        const said = [];
+        p.page.on('dialog', d => { said.push(d.type()); d.accept(); });
+        await p.page.setInputFiles('#savesfile', { name: 'x.tar', mimeType: 'application/x-tar', buffer: Buffer.alloc(2048, 65) });
+        await p.until(() => said.length === 1, 'un mauvais fichier est refusé');
+        p.check(said[0] === 'alert', 'un mauvais fichier est accepté');
+        // made by a computer
+        const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'battalion-')), again = path.join(dir, 'again.tar');
+        require('child_process').execFileSync('tar', ['xf', tar, '-C', dir]);
+        require('child_process').execFileSync('tar', ['cf', again, '-C', dir, '.config', '.local']);
+        await p.page.setInputFiles('#savesfile', again);
+        await p.until(async () => (await p.get('gamemode')) === type, 'le mode est importé');
+        p.check(await p.get('difficulty') === hard, 'la difficulté n’est pas importée');
+        p.check(said[1] === 'confirm', 'sans demander');
+        fs.rmSync(dir, { recursive: true });
+        await other.close();
+    },
+
     async sound(p) {
         await p.page.addInitScript(() => {
             window.Sound = { starts: 0 };

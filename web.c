@@ -41,11 +41,22 @@ static EM_BOOL resized(int type, const EmscriptenUiEvent * event, void * data)
     return(EM_TRUE);
 }
 
+static int stopped;
+
+/* before the files are replaced by those of another browser: the page is */
+/* then loaded again, see replaceSaves() in tools/web.js                  */
+
+EMSCRIPTEN_KEEPALIVE void stopWeb(void)
+{
+    stopped = 1;
+    emscripten_cancel_main_loop();
+}
+
 /* a page may be closed without any warning once it is hidden */
 
 static EM_BOOL hiddenOrShown(int type, const EmscriptenVisibilityChangeEvent * event, void * data)
 {
-    if (event->hidden)
+    if (event->hidden && !stopped)
 	saveStats();
 
     /* the game stops when it is hidden, so must the music */

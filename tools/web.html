@@ -13,10 +13,14 @@ html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 16px 
 canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none; touch-action: none; }
 #status { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1em; background: #111; }
 #status:empty { display: none; }
-#full { position: fixed; top: 8px; left: 8px; width: 40px; height: 40px; padding: 8px; border: 0; border-radius: 6px; background: #0006; color: #fff; opacity: .6; cursor: pointer; }
-#full:hover, #full:focus-visible { opacity: 1; }
-#full svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; }
-:fullscreen #full, #full[hidden] { display: none; }
+#full, #disk { position: fixed; top: 8px; left: 8px; width: 40px; height: 40px; padding: 8px; border: 0; border-radius: 6px; background: #0006; color: #fff; opacity: .6; cursor: pointer; }
+#disk { left: 56px; }
+#full:hover, #full:focus-visible, #disk:hover, #disk:focus-visible { opacity: 1; }
+#full svg, #disk svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; }
+:fullscreen #full, #full[hidden], #disk[hidden] { display: none; }
+#saves { max-width: 26em; border: 1px solid #555; border-radius: 8px; background: #222; color: #ddd; }
+#saves::backdrop { background: #0008; }
+#saves button { font: inherit; padding: .5em 1em; margin: .3em .3em 0 0; }
 /* the controls for the fingers, over the image */
 #touch { position: fixed; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #touch[hidden], #touch [hidden] { display: none; }
@@ -30,6 +34,12 @@ canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: n
 <body>
 <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
 <button id="full" type="button" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+<button id="disk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13l3 3v13H4zM8 4v5h7V4M7 20v-7h10v7"/></svg></button>
+<dialog id="saves">
+<p id="savestext"></p>
+<button id="savesout" type="button"></button><button id="savesin" type="button"></button><button id="savesclose" type="button"></button>
+<input id="savesfile" type="file" accept=".tar" hidden>
+</dialog>
 <div id="touch" hidden>
 <div id="stick"><i></i></div>
 </div>
@@ -45,10 +55,10 @@ full.onclick = function () {
     canvas.focus();
 };
 
-// GLUT would keep the function keys (F5, F11...) except F2, the picture, and the keys of the button
+// GLUT would keep the function keys (F5, F11...) except F2, the picture, and the keys of the buttons
 ['keydown', 'keyup'].forEach(function (type) {
     window.addEventListener(type, function (event) {
-        if ((/^F\d+$/.test(event.key) && event.key !== 'F2') || (event.target === full && (event.key === 'Enter' || event.key === ' ')))
+        if ((/^F\d+$/.test(event.key) && event.key !== 'F2') || event.target.closest && event.target.closest('button, dialog'))
             event.stopImmediatePropagation();
     }, true);
 });
@@ -131,10 +141,49 @@ function startTouch() {
     setInterval(show, 100);
 }
 
+// The scores, the settings, the campaign and the cities in one file: see
+// packSaves() and unpackSaves() in tools/web.js
+var saveWords = {
+    fr: ['Sauvegardes', 'Scores, réglages, campagne et villes tiennent dans un fichier, à importer dans un autre navigateur.',
+         'Exporter', 'Importer', 'Fermer', 'Remplacer toutes les sauvegardes de ce navigateur par celles du fichier ?',
+         'Ce fichier ne contient pas de sauvegardes de Battalion.'],
+    es: ['Partidas guardadas', 'Puntuaciones, ajustes, campaña y ciudades caben en un archivo, para importarlo en otro navegador.',
+         'Exportar', 'Importar', 'Cerrar', '¿Reemplazar todos los datos de este navegador por los del archivo?',
+         'Este archivo no contiene partidas de Battalion.'],
+    en: ['Saved games', 'Scores, settings, campaign and cities fit in one file, to import in another browser.',
+         'Export', 'Import', 'Close', 'Replace everything saved in this browser with the content of the file?',
+         'This file holds no saved game of Battalion.'] };
+
+function startSaves() {
+    var said = saveWords[navigator.language.slice(0, 2)] || saveWords.en;
+    var get = function (id) { return document.getElementById(id); };
+    var disk = get('disk'), box = get('saves'), file = get('savesfile');
+
+    disk.title = said[0];
+    disk.setAttribute('aria-label', said[0]);
+    box.setAttribute('aria-label', said[0]);
+    ['savestext', 'savesout', 'savesin', 'savesclose'].forEach(function (id, i) { get(id).textContent = said[i + 1]; });
+    disk.onclick = function () { box.showModal(); };
+    box.onclose = function () { canvas.focus(); };
+    get('savesclose').onclick = function () { box.close(); };
+    get('savesout').onclick = function () { giveBytes(packSaves(), 'battalion-sauvegardes.tar'); };
+    get('savesin').onclick = function () { file.value = ''; file.click(); };
+    file.onchange = function () {
+        if (!file.files[0]) return;
+        file.files[0].arrayBuffer().then(function (data) {
+            var found = unpackSaves(new Uint8Array(data));
+            if (!found.length) alert(said[6]);
+            else if (confirm(said[5])) replaceSaves(found);
+        });
+    };
+    // not over the game
+    setInterval(function () { disk.hidden = Module._webState(13) === 1; }, 250);
+}
+
 var Module = {
     canvas: canvas,
     setStatus: function (text) { if (text) statusBox.textContent = 'Chargement…'; },
-    onRuntimeInitialized: function () { statusBox.textContent = ''; canvas.focus(); startTouch(); },
+    onRuntimeInitialized: function () { statusBox.textContent = ''; canvas.focus(); startTouch(); startSaves(); },
     onAbort: function () { statusBox.textContent = 'Le jeu s’est arrêté. Le détail est dans la console (F12).'; },
     onExit: function () { statusBox.textContent = 'Partie terminée. Rechargez la page pour rejouer.'; }
 };

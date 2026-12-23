@@ -10,7 +10,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Version web
 
-- **104. Exporter et importer ses sauvegardes** : pour passer d'un navigateur à l'autre, ou du navigateur à l'ordinateur.
 - **105. Page plus légère** : compresser la musique, qui pèse 3,8 Mo sur les 6,4 Mo de la page.
 
 ## Technique

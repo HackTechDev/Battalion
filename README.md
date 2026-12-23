@@ -109,7 +109,7 @@ Le menu et les commandes sont ceux de la section suivante, avec ces différences
 - le son commence à la première touche ou au premier clic ;
 - il s'installe comme une application, et marche ensuite sans connexion ;
 - sur un téléphone ou une tablette, un stick et des boutons apparaissent sur l'image ;
-- les scores, les réglages, la campagne et votre ville sont gardés par le navigateur, à part de ceux de la version pour ordinateur ;
+- les scores, les réglages, la campagne et votre ville sont gardés par le navigateur, à part de ceux de la version pour ordinateur : le bouton en forme de disquette les exporte et les importe ;
 - le score d'une partie en cours est perdu si vous fermez la page ;
 - `Échap` ne quitte pas le jeu : fermez l'onglet ;
 - le bouton en haut à gauche, ou `F11`, passe en plein écran.

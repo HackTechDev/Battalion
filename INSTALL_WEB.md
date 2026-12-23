@@ -193,11 +193,19 @@ Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour l
 |---|---|
 | Son | Il ne commence qu'à la première touche ou au premier clic, comme l'exigent les navigateurs, et s'arrête quand la page est cachée |
 | Sauvegardes | Elles sont dans le stockage du navigateur (IndexedDB), pour l'adresse de la page : un autre navigateur, un autre port ou une fenêtre privée ont les leurs. Effacer les données du site les supprime |
+| Changer de navigateur | Le bouton en forme de disquette, hors d'une partie, exporte les scores, les réglages, la campagne et les villes dans un fichier, et les importe. L'import remplace tout ce que le navigateur avait gardé. Voir ci-dessous pour l'ordinateur |
 | Partie en cours | Son score n'est pas enregistré si vous fermez la page avant la fin ; la campagne, elle, se reprend au début de la ville |
 | Manette | Le navigateur ne la voit qu'après l'appui sur un de ses boutons |
 | Doigts | Sur un téléphone ou une tablette, un stick et des boutons apparaissent sur l'image dès que l'on touche l'écran, et disparaissent quand on se sert du clavier. Le menu, les choix et l'éditeur se touchent directement. Pour un seul joueur ; tenez l'appareil à l'horizontale |
 | Sans connexion | Après une première visite, le navigateur garde le jeu et le montre même quand le site ne répond pas. Le bouton « Installer » du navigateur (« Ajouter à l'écran d'accueil » sur un téléphone) en fait une application. Il faut une adresse en `https`, ou `127.0.0.1` comme ici |
 | Plein écran | Le bouton en haut à gauche, ou `F11` ; `Échap` en sort |
+
+Le fichier exporté est une archive `tar`, que la version pour ordinateur peut reprendre. Ces commandes **remplacent** les scores et réglages du même nom :
+
+```sh
+tar xf battalion-sauvegardes.tar -C ~                                          # du navigateur à l'ordinateur
+tar cf battalion-sauvegardes.tar -C ~ .config/battalion .local/share/battalion  # l'inverse, puis « Importer »
+```
 
 La manette et les doigts n'ont été essayés que simulés, et la page que dans Chromium.
 

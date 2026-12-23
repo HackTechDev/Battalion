@@ -14,8 +14,12 @@ Module.preRun = [].concat(Module.preRun || [], function () {
 
 // Called by the game, see giveFile() in web.c: the browser downloads the file.
 function giveFile(path, name) {
+    giveBytes(FS.readFile(path), name);
+}
+
+function giveBytes(data, name) {
     var link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([FS.readFile(path)]));
+    link.href = URL.createObjectURL(new Blob([data]));
     link.download = name;
     document.body.appendChild(link);
     link.click();
@@ -64,3 +68,83 @@ function shareCity(path) {
     if (!navigator.clipboard) return show();
     navigator.clipboard.writeText(link).then(function () { Module._linkCopied(); }, show);
 }
+
+// All that is kept, in a tar file: on a computer, "tar xf file -C ~" puts it at
+// the place where the other version of the game looks for it, and the opposite is
+// "tar cf file -C ~ .config/battalion .local/share/battalion".
+var HOMEDIR = '/home/web_user/', saveDirs = ['.config/battalion', '.local/share/battalion', '.local/share/battalion/cities'];
+var saveName = /^(?:\.\/)?((?:\.config\/battalion|\.local\/share\/battalion(?:\/cities)?)\/[\w-][\w .-]*)$/;
+var MAXSAVES = 8 << 20;
+
+function listSaves() {
+    var list = [];
+    saveDirs.forEach(function (dir) {
+        if (FS.analyzePath(HOMEDIR + dir).exists)
+            FS.readdir(HOMEDIR + dir).forEach(function (name) {
+                if (saveName.test(dir + '/' + name) && FS.isFile(FS.stat(HOMEDIR + dir + '/' + name).mode)) list.push(dir + '/' + name);
+            });
+    });
+    return list;
+}
+
+function packSaves() {
+    var parts = [], text = new TextEncoder();
+    listSaves().forEach(function (name) {
+        var data = FS.readFile(HOMEDIR + name), head = new Uint8Array(512), sum = 0;
+        function put(place, value) { head.set(text.encode(value), place); }
+        function octal(value, size) { return value.toString(8).padStart(size, '0'); }
+        put(0, name);
+        put(100, '0000644');
+        put(108, '0000000');
+        put(116, '0000000');
+        put(124, octal(data.length, 11));
+        put(136, octal(Math.floor(Date.now() / 1000), 11));
+        put(148, '        ');
+        put(156, '0');
+        put(257, 'ustar');
+        put(263, '00');
+        head.forEach(function (byte) { sum += byte; });
+        put(148, octal(sum, 6) + '\0 ');
+        parts.push(head, data, new Uint8Array(-data.length & 511));
+    });
+    parts.push(new Uint8Array(1024));
+    var all = new Uint8Array(parts.reduce(function (n, part) { return n + part.length; }, 0)), place = 0;
+    parts.forEach(function (part) { all.set(part, place); place += part.length; });
+    return all;
+}
+
+// only the files which the game writes, whatever else is in the archive
+function unpackSaves(all) {
+    var found = [], place = 0;
+    function field(start, size) {
+        return new TextDecoder().decode(all.subarray(place + start, place + start + size)).split('\0')[0].trim();
+    }
+    if (all.length > MAXSAVES) return found;
+    while (place + 512 <= all.length && all[place]) {
+        var name = field(0, 100).match(saveName), size = parseInt(field(124, 12), 8), type = field(156, 1);
+        if (!(size >= 0) || place + 512 + size > all.length) return [];
+        if (name && (type === '0' || type === '')) found.push({ name: name[1], data: all.slice(place + 512, place + 512 + size) });
+        place += 512 + (size + 511 & ~511);
+    }
+    return found;
+}
+
+function replaceSaves(found) {
+    // or the game would write what it still has in memory
+    Module._stopWeb();
+    listSaves().forEach(function (name) { FS.unlink(HOMEDIR + name); });
+    found.forEach(function (file) {
+        FS.mkdirTree(HOMEDIR + file.name.replace(/\/[^\/]*$/, ''));
+        FS.writeFile(HOMEDIR + file.name, file.data);
+    });
+    FS.syncfs(false, function (error) {
+        if (error) alert(error);
+        location.reload();
+    });
+}
+
+// used by the page only: the compiler would remove or rename them
+window.giveBytes = giveBytes;
+window.packSaves = packSaves;
+window.unpackSaves = unpackSaves;
+window.replaceSaves = replaceSaves;
