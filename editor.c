@@ -21,7 +21,13 @@
 
 int editing;		    /* the editor is open */
 int ownGame;		    /* the current game is in the city of the player */
-char cityFullPath[MAXPATH];
+char cityFullPath[MAXPATH];   /* the first city; the other ones add their number to it */
+int ownSlot;		    /* the one which is chosen, a setting */
+
+#define NAMELENGTH  20
+
+static char ownName[NAMELENGTH + 1];	/* empty = none */
+static int naming;	    /* the keys write the name */
 
 /* The letters are those of the file: do not change them. The radius is in */
 /* cells, and the parts are the pieces of scenery which addScenery() makes */
@@ -187,6 +193,7 @@ static void defaultCity(void)
 
     clearGrid();
     ownSkyNumber = SKYDAY;
+    ownName[0] = '\0';
     for (i = -10; i <= 10; i++)
 	{
 	setCell(i, 0, BRUSHROAD);
@@ -197,50 +204,112 @@ static void defaultCity(void)
 	    setCell(i, j, (abs(i) + abs(j) == 4) ? 10 : (abs(i) + abs(j) == 12) ? 8 : (i * j > 0) ? 7 : 6);
 }
 
+/* what is not in the font would be a hole in the text */
+
+static int nameLetter(int c)
+{
+    return((c >= ' ') && (c < 127) && (c != '%'));
+}
+
+static void slotPath(char * path, int size, int slot)
+{
+    if (slot == 0)
+	snprintf(path, size, "%s", cityFullPath);
+    else
+	snprintf(path, size, "%s%d", cityFullPath, slot + 1);
+}
+
+/* the first line has the number of the sky, then the name; the older files */
+/* have no name                                                             */
+
+static void readCityFile(FILE * f)
+{
+    char row[GRIDSIZE + 64];
+    int i, j, k, n, number;
+
+    if ((fgets(row, sizeof(row), f) == NULL) || (sscanf(row, "%d%n", &number, &n) != 1))
+	return;
+    clearGrid();
+    ownSkyNumber = ((number >= 0) && (number <= SKYASH)) ? number : SKYDAY;
+    ownName[0] = '\0';
+    while (row[n] == ' ')
+	n++;
+    for (i = 0; (i < NAMELENGTH) && nameLetter(row[n + i]); i++)
+	ownName[i] = row[n + i];
+    ownName[i] = '\0';
+    for (j = -HALFGRID; (j <= HALFGRID) && (fgets(row, sizeof(row), f) != NULL); j++)
+	for (i = 0; (i < GRIDSIZE) && (row[i] > ' '); i++)
+	    for (k = 0; k < NUMITEMS; k++)
+		if ((row[i] == items[k].letter) && canPlace(k, i - HALFGRID, j))
+		    setCell(i - HALFGRID, j, k);
+}
+
 void loadOwnCity(void)
 {
     FILE * f;
-    char row[GRIDSIZE + 8];
-    int i, j, k, number;
+    char path[MAXPATH + 8];
 
     if (loaded)
 	return;
     loaded = 1;
     defaultCity();
-    f = fopen(cityFullPath, "r");
+    slotPath(path, sizeof(path), ownSlot);
+    f = fopen(path, "r");
     if (f == NULL)
 	return;
-    if (fscanf(f, "%d", &number) == 1)
-	{
-	clearGrid();
-	ownSkyNumber = ((number >= 0) && (number <= SKYASH)) ? number : SKYDAY;
-	for (j = -HALFGRID; (j <= HALFGRID) && (fscanf(f, "%38s", row) == 1); j++)
-	    for (i = 0; (i < GRIDSIZE) && (row[i] != '\0'); i++)
-		for (k = 0; k < NUMITEMS; k++)
-		    if ((row[i] == items[k].letter) && canPlace(k, i - HALFGRID, j))
-			setCell(i - HALFGRID, j, k);
-	}
+    readCityFile(f);
     fclose(f);
 }
 
-static void saveOwnCity(void)
+static void writeCityFile(FILE * f)
 {
-    FILE * f = fopen(cityFullPath, "w");
     int i, j;
 
-    if (f == NULL)
-	{
-	showError("Could not save the city\n");
-	return;
-	}
-    fprintf(f, "%d\n", ownSkyNumber);
+    fprintf(f, "%d%s%s\n", ownSkyNumber, ownName[0] ? " " : "", ownName);
     for (j = -HALFGRID; j <= HALFGRID; j++)
 	{
 	for (i = -HALFGRID; i <= HALFGRID; i++)
 	    putc((cellAt(i, j) == EMPTY) ? '.' : items[cellAt(i, j)].letter, f);
 	putc('\n', f);
 	}
+}
+
+static void saveOwnCity(void)
+{
+    char path[MAXPATH + 8];
+    FILE * f;
+
+    slotPath(path, sizeof(path), ownSlot);
+    f = fopen(path, "w");
+    if (f == NULL)
+	{
+	showError("Could not save the city\n");
+	return;
+	}
+    writeCityFile(f);
     fclose(f);
+}
+
+/* the name of the chosen city, or its number */
+
+char * ownCityName(void)
+{
+    static char line[NAMELENGTH + 24];
+
+    loadOwnCity();
+    if (ownName[0])
+	return(ownName);
+    snprintf(line, sizeof(line), "%s %d", T(owncity), ownSlot + 1);
+    return(line);
+}
+
+/* from the menu */
+
+void nextOwnCity(void)
+{
+    ownSlot = (ownSlot + 1) % OWNCITIES;
+    loaded = 0;
+    saveSettings();
 }
 
 int ownSky(void)
@@ -372,6 +441,7 @@ void openEditor(void)
     cameraX = cameraZ = wantedX = wantedZ = 0;
     held = heldTime = stroke = wantsNew = messageTime = 0;
     keycontrol = 0;
+    naming = 0;
     isolateTrees();
 }
 
@@ -436,9 +506,32 @@ static void changeZoom(float change)
     zoom = (zoom < NEARVIEW) ? NEARVIEW : (zoom > FARVIEW) ? FARVIEW : zoom;
 }
 
+static void nameKey(int key)
+{
+    int n = strlen(ownName);
+
+    if ((key == 13) || (key == 27))
+	naming = 0;
+    else if ((key == 8) || (key == 127))
+	ownName[(n > 0) ? n - 1 : 0] = '\0';
+    else if (nameLetter(key) && (n < NAMELENGTH))
+	{
+	ownName[n] = key;
+	ownName[n + 1] = '\0';
+	}
+}
+
 void editorKey(int key)
 {
     int sure = wantsNew;
+
+    if (naming)
+	{
+	nameKey(key);
+	return;
+	}
+    if ((key >= 'A') && (key <= 'Z'))
+	key += 'a' - 'A';
 
     wantsNew = 0;
     switch (key)
@@ -464,6 +557,15 @@ void editorKey(int key)
 	case '-':	changeZoom(1.5);
 			break;
 	case 's':	ownSkyNumber = (ownSkyNumber + 1) % (SKYASH + 1);
+			loadSky(0);
+			break;
+	case 'r':	naming = 1;
+			messageTime = 0;
+			break;
+	case 'c':	saveOwnCity();
+			nextOwnCity();
+			loadOwnCity();
+			rebuild();
 			loadSky(0);
 			break;
 	case 'n':	if (sure)
@@ -648,6 +750,11 @@ void drawEditor(void)
     glPopAttrib();
 }
 
+static int messageBlink(void)
+{
+    return(mainCounter % 20 < 10);
+}
+
 void showEditor(void)
 {
     char line[80];
@@ -671,7 +778,18 @@ void showEditor(void)
 	}
 
     glColor3f(1, 1, 1);
-    showTitle(4.4, T(owncity));
+    if (naming)
+	{
+	snprintf(line, sizeof(line), "%s: %s%s", T(name), ownName, (messageBlink() ? "_" : ""));
+	glColor3f(1, 0.9, 0.1);
+	showTitle(4.4, line);
+	glColor3f(1, 1, 1);
+	}
+    else
+	{
+	snprintf(line, sizeof(line), "%d/%d  %s", ownSlot + 1, OWNCITIES, ownCityName());
+	showTitle(4.4, line);
+	}
     snprintf(line, sizeof(line), "%s: %d %%", T(usedroom), countParts() * 100 / MAXPARTS);
     showSmall(3.2, 4.4, line);
     showPanel(-6.7, 6.7, -5.15, -3.65, lod);

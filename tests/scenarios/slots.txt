@@ -1,0 +1,43 @@
+# Plusieurs villes dessinées, avec leur nom
+2 set tutorial 0
+2 set gamemode 5
+4 press space
+5 press c
+6 check ownslot = 1
+7 press v
+9 check editing = 1
+9 check buildings = 16
+10 press r
+11 press M
+12 press e
+13 press n
+14 press e
+15 press z
+16 press backspace
+17 press enter
+18 press right
+18 release right
+19 press right
+19 release right
+20 press down
+20 release down
+21 press enter
+22 check buildings = 17
+23 picture named
+# la troisième ville est encore celle du départ
+24 press c
+26 check ownslot = 2
+26 check buildings = 16
+27 press escape
+30 check editing = 0
+31 press c
+32 press c
+33 press c
+34 press c
+35 check ownslot = 1
+36 picture menu
+37 press 6
+40 check mode = 1
+40 check buildings = 17
+45 picture play
+50 end

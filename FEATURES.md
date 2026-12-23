@@ -51,6 +51,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Éruption du volcan de Volcania** : des roches et des coulées de lave, quand on reste près de lui ou qu'un rayon l'atteint (90).
 - **Catastrophes** : une fois par ville, un séisme, une tornade ou une éruption frappe les immeubles, l'armée et les monstres (79).
 - **Missions secondaires** : une fois par ville, un objectif surprise, comme arrêter le train ou garder un immeuble pour la fin (92).
+- **Cinq villes dessinées**, chacune avec son nom (95).
 
 ## Armée et boss
 

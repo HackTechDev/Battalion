@@ -98,7 +98,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Florax (`plant.c`)**: the plant takes root when it stands still (`root` from 0 to 1), which gives it energy and protects it (`plantWound()`); `updateVines()` chooses by itself what it hits in front of it, once every `VINETIME` steps. `growAgain()` saves it once per city, before `doUpdate()` lets it die.
 
-**City editor (`editor.c`)**: the mode `GAMEOWN` plays the city drawn by the player, kept in `battalion_city` next to the scores as one letter for each cell: the letters of `items[]` must not change. While `editing` is set (in `PLAYMODE`), `stepGame()` only calls `updateEditor()`, and the keys and the mouse go to `editorKey()` and `editorButton()`. `ownGame` turns off the scores, the medals, the statistics and the save. A new shape can be offered there with a line in `items[]` and its `item_` text.
+**City editor (`editor.c`)**: the mode `GAMEOWN` plays the city drawn by the player, kept in `battalion_city` (then `battalion_city2` to `5`, chosen by `ownSlot`) next to the scores: a line with the sky and the name, then one letter for each cell: the letters of `items[]` must not change. While `editing` is set (in `PLAYMODE`), `stepGame()` only calls `updateEditor()`, and the keys and the mouse go to `editorKey()` and `editorButton()`. `ownGame` turns off the scores, the medals, the statistics and the save. A new shape can be offered there with a line in `items[]` and its `item_` text.
 
 **Second special attack (`second.c`)**: `startSecond()` uses the same gauge as `startPower()`; `durations[]`, the `switch` of `updateSecond()` and `drawSecond()`, and the `second_` texts have one entry for each monster.
 

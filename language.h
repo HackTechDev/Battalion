@@ -234,7 +234,8 @@
     TEXT(usedroom, "Espacio", "Place", "Room") \
     TEXT(editorhelp, "Clic, Intro: poner    Clic derecho, Z: borrar    Tab, B, V: elemento", "Clic, Entr\351e : poser    Clic droit, Z : effacer    Tab, B, V : \351l\351ment", "Click, Enter: place    Right click, Z: erase    Tab, B, V: item") \
     TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom", "Fl\350ches, clic central : se d\351placer    + - : zoom", "Arrows, middle click: move    + -: zoom") \
-    TEXT(editorhelp3, "S: cielo    N: borrar todo    Esc: guardar y salir", "S : ciel    N : tout effacer    Echap : garder et sortir", "S: sky    N: clear all    Esc: save and leave") \
+    TEXT(editorhelp3, "S: cielo  R: nombre  C: otra ciudad  N: borrar todo    Esc: guardar y salir", "S : ciel  R : nom  C : autre ville  N : tout effacer    Echap : garder et sortir", "S: sky  R: name  C: other city  N: clear all    Esc: save and leave") \
+    TEXT(name, "Nombre", "Nom", "Name") \
     TEXT(item_road, "Carretera", "Route", "Road") \
     TEXT(item_water, "Agua", "Eau", "Water") \
     TEXT(item_tree, "\301rbol", "Arbre", "Tree") \

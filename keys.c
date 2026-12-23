@@ -40,7 +40,9 @@ void demoKeys(int key)
 			    }
 			break;
 
-	case 'c':	if (showOptions)
+	case 'c':	if (showOptions && (gameMode == GAMEOWN))
+			    nextOwnCity();
+			else if (showOptions)
 			    continueGame();
 			break;
 

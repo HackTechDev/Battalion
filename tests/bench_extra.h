@@ -103,3 +103,4 @@
 {"egg", NULL, NULL, eggNow},
 {"baby", NULL, NULL, babyNow},
 {"missile", NULL, NULL, missileNow},
+{"ownslot", &ownSlot},

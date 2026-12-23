@@ -144,7 +144,7 @@ Ce mode se joue seul, et ne donne ni score, ni médaille, ni amélioration. La d
 
 ### Dessiner sa ville
 
-Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ; choisir un monstre lance la partie dans la ville que vous avez dessinée.
+Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ; choisir un monstre lance la partie dans la ville que vous avez dessinée. Vous pouvez en garder **cinq** : `C` passe de l'une à l'autre, dans le menu comme dans l'éditeur.
 
 | Touche ou souris | Action |
 |---|---|
@@ -155,6 +155,8 @@ Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ;
 | Clic du milieu | Amener la caméra à cet endroit |
 | `+`, `-` | Zoom |
 | `S` | Ciel : jour, couchant, nuit, pluie, neige ou cendres |
+| `R` | Donner un nom à la ville, 20 lettres au plus, puis `Entrée` |
+| `C` | Garder la ville et passer à la suivante |
 | `N`, deux fois | Tout effacer |
 | `Échap` | Garder la ville et revenir au menu |
 

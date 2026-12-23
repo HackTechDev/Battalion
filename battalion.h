@@ -930,6 +930,10 @@ const struct vehicleTuning * vehicleTuning(int type);
 
 /* the city of the player, see editor.c */
 extern int editing, ownGame;
+#define OWNCITIES   5
+extern int ownSlot;
+char * ownCityName(void);
+void  nextOwnCity(void);
 void  loadOwnCity(void);
 int   ownBuildings(void);
 int   ownSky(void);
