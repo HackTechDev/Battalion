@@ -244,6 +244,21 @@ Sept villes **tirées au sort**, chacune avec son boss, et une seule vie : pas d
 
 Vous ne choisissez pas d'autre amélioration. Le menu garde votre record : le plus de villes rasées, puis le meilleur score.
 
+### Campagne de l'armée
+
+Le mode défense, six villes de suite, et un **monstre différent** à chacune : vous choisissez le premier dans le menu, les autres sont tirés au sort et résistent de mieux en mieux. Une ville est sauvée quand le monstre tombe, ou quand trois bâtiments sur quatre sont encore debout au bout de quatre minutes ; une seule perdue, et la campagne s'arrête. Le budget qui reste passe à la ville suivante, avec un supplément.
+
+Entre deux villes, choisissez une **recherche**, trois niveaux chacune :
+
+| Recherche | Effet de chaque niveau |
+|---|---|
+| Budget augmenté | 25 % de revenus en plus |
+| Obus plus puissants | 25 % de dégâts en plus |
+| Blindage | Les véhicules achetés encaissent un coup de plus |
+| Prix réduits | 15 % de moins |
+
+Le menu garde votre record de villes sauvées.
+
 ### Mode tranquille
 
 Pas d'armée, pas de boss, pas de compte à rebours, et une énergie toujours pleine : de quoi apprendre les attaques, laisser jouer un enfant ou se promener. Ces parties ne comptent ni pour les scores, ni pour les succès. À deux aussi, avec `T`.

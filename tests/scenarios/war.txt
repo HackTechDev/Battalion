@@ -1,0 +1,53 @@
+# La campagne de l'armée : un autre monstre à chaque ville, le budget gardé, une recherche entre deux
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 17
+5 press 7
+9 check mode = 1
+9 check defend = 1
+9 check battle = 0
+9 check monster = 2
+9 check money = 80
+20 cursor 3 -3
+21 press 1
+22 press enter
+24 check money = 70
+60 picture first
+100 set energy 0
+300 check battle = 1
+300 check mode = 1
+300 check choices = 1
+300 check money > 140
+300 picture study
+301 press 4
+302 check choices = 0
+303 check energy > 90
+310 cursor 3 3
+311 press 1
+312 press enter
+330 picture second
+# moins cher : 8,5 au lieu de 10
+400 set energy 0
+600 check battle = 2
+601 press 2
+605 set energy 0
+800 press 1
+805 set energy 0
+1000 press 1
+1005 set energy 0
+1200 press 3
+1201 check battle = 5
+1205 set energy 0
+1400 check victory > 0
+1400 check mode = 0
+1402 picture won
+1430 press space
+1432 picture menu
+# perdue dès la première ville
+1433 press 6
+1440 raze
+1450 check defended = -1
+1450 check mode = 0
+1452 picture lost
+1453 end

@@ -11,6 +11,7 @@
 #define LOSTPART    0.25    /* part of the buildings whose fall loses the city */
 #define INCOMETIME  25	    /* steps between two incomes */
 #define MAXMONEY    400
+#define RESERVE	    40	    /* given between two battles, see war.c */
 #define MAXVEHICLES 40
 #define FARCITY	    24	    /* the cursor stays in the city */
 #define TOONEAR	    2.5	    /* nothing can be placed so near the monster */
@@ -36,21 +37,22 @@ static const struct { int type, cost, name; } units[] = {
 static const struct { int money; float income; } budgets[MAXDIFFICULTY + 1] = {
     {120, 4.5}, {80, 3.2}, {60, 2.5}};
 
-/* what the shots take from each monster here, instead of its resistance: */
-/* the army has much more time to shoot. Measured with the commander of the bench */
+/* what the shots take from each monster here, instead of its resistance.  */
+/* Measured with the commander of the bench, a poor player: it must win about */
+/* one city out of two                                                        */
 static const float weakness[NUMMONSTERS] = {
-    0.4,	/* Googelon */
-    0.3,	/* Vapour */
-    0.4,	/* Techs */
+    1.45,	/* Googelon */
+    0.65,	/* Vapour */
+    1.45,	/* Techs */
     0.35,	/* Flutter */
-    0.42,	/* Mekagon */
-    0.5,	/* Arachna */
-    0.4,	/* Vermis */
-    0.4,	/* Florax */
-    0.4,	/* Kraken */
+    1.25,	/* Mekagon */
+    1.6,	/* Arachna */
+    1.05,	/* Vermis */
+    1.6,	/* Florax */
+    0.3,	/* Kraken */
     0.4,	/* Hydrax */
-    0.4,	/* Kongar */
-    0.4};	/* Morphax */
+    0.32,	/* Kongar */
+    0.3};	/* Morphax */
 
 int defendGame;		    /* the current game is a defense */
 
@@ -67,7 +69,7 @@ static GLint viewport[4];
 
 void startDefend(void)
 {
-    defendGame = (gameMode == GAMEDEFEND) && (mode == PLAYMODE);
+    defendGame = ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR)) && (mode == PLAYMODE);
     result = 0;
 }
 
@@ -77,7 +79,8 @@ void prepareDefend(void)
 {
     if (!defendGame)
 	return;
-    money = budgets[difficulty].money;
+    money = budgets[difficulty].money + (battleNow() ? money + RESERVE : 0);
+    result = 0;
     spent = unit = idle = 0;
     lastCount = buildingsToDestroy;
     keptHead = 0;
@@ -119,7 +122,7 @@ int defendMoney(void)
 
 float defendWound(struct monsterInfo * m)
 {
-    return(weakness[m->monster]);
+    return(weakness[m->monster] * warShells());
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -184,6 +187,11 @@ static int vehicles(void)
     return(n);
 }
 
+static int cost(int which)
+{
+    return((int) (units[which].cost * warPrice() + 0.5));
+}
+
 /* is there room for this unit under the cursor? */
 
 static int hasRoom(int which)
@@ -211,7 +219,7 @@ void placeUnit(void)
     recordCall(CALLPLACE, 0, 0, 0);
     if (!defendGame || (mode != PLAYMODE) || result)
 	return;
-    if (money < units[unit].cost)
+    if (money < cost(unit))
 	{
 	announce(T(nomoney));
 	return;
@@ -230,8 +238,9 @@ void placeUnit(void)
 	addNewTank(targets, x, z, units[unit].type, tanklist, treelist, mainCounter, firingDelay, &Googelon);
 	if (tanklist->next == before)
 	    return;
+	tanklist->next->damage += warArmor();
 	}
-    money -= units[unit].cost;
+    money -= cost(unit);
 #ifdef SOUND
     doSoundAt(getFreeSource(), ITEMSOUND, AL_FALSE, 0, 0, 0);
 #endif
@@ -311,12 +320,14 @@ void clickGround(int px, int py)
 
 static void endDefend(int won)
 {
+    if (warGoesOn(won))
+	return;
     result = won ? 1 : -1;
     if (won)
 	achieve(ACHDEFENSE);
 
     /* the monster which dies already ends the game */
-    if (Googelon.monsterIsDead)
+    if (Googelon.monsterIsDead && !warGame)
 	return;
     victory = 1;
     mode = DEMOMODE;
@@ -360,7 +371,7 @@ void updateDefend(void)
     view = OMNISCIENTVIEW;
     spent += 1;
     if (spent % INCOMETIME == 0)
-	money += budgets[difficulty].income;
+	money += budgets[difficulty].income * warIncome();
     if (money > MAXMONEY)
 	money = MAXMONEY;
 
@@ -416,7 +427,7 @@ void drawCursor(void)
     glPushAttrib(GL_ENABLE_BIT | GL_LINE_BIT | GL_LIGHTING_BIT);
     glShadeModel(GL_FLAT);
     glLineWidth(2.51);
-    if (!hasRoom(unit) || (money < units[unit].cost))
+    if (!hasRoom(unit) || (money < cost(unit)))
 	signColor(SIGNFOE);
     else
 	signColor(SIGNITEM);
@@ -444,17 +455,17 @@ void showShop(void)
     char line[60];
     int i;
 
-    if (!shown())
+    if (!shown() || onHold())
 	return;
     glPushAttrib(GL_DEPTH_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
     showPanel(-6.7, -3.35, -1.7, 2.6, lod);
     for (i = 0; i < NUMUNITS; i++)
 	{
-	snprintf(line, sizeof(line), "%d %s: %d", i + 1, texts[units[i].name][language], units[i].cost);
+	snprintf(line, sizeof(line), "%d %s: %d", i + 1, texts[units[i].name][language], cost(i));
 	if (i == unit)
 	    glColor3f(1, 0.9, 0.1);
-	else if (money < units[i].cost)
+	else if (money < cost(i))
 	    glColor3f(0.55, 0.55, 0.55);
 	else
 	    glColor3f(1, 1, 1);
@@ -466,5 +477,11 @@ void showShop(void)
     glColor3f(1, 1, 1);
     snprintf(line, sizeof(line), "%s: %d", T(spare), spareBuildings());
     showSmall(-6.5, -1.4, line);
+    if (warGame)
+	{
+	glColor3f(1, 0.9, 0.1);
+	snprintf(line, sizeof(line), "%d/%d", battleNow() + 1, battlesInAll());
+	showSmall(-4.25, -1.4, line);
+	}
     glPopAttrib();
 }

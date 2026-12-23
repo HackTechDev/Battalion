@@ -1396,23 +1396,26 @@ void showUpgrades(int detail)
     drawBox(-5, 5, -3.2, 2.6, detail);
 
     glColor3fv(colorwhite);
-    drawTextAt(strlen(T(evolution)) * CHARWIDTH * -0.5, 1.9, T(evolution));
+    snprintf(line, sizeof(line), "%s", warGame ? T(warstudy) : T(evolution));
+    drawTextAt(strlen(line) * CHARWIDTH * -0.5, 1.9, line);
 
     for (i = 0; i < NUMUPGRADES; i++)
 	{
 	float y = 0.9 - 0.7 * i;
 
-	if (upgrades[i] >= MAXUPGRADE)
+	int level = warGame ? research[i] : upgrades[i];
+
+	if (level >= MAXUPGRADE)
 	    glColor3fv(colorgrey2);
 	else
 	    glColor3fv((i == upgradeLine) ? coloryellow : colorwhite);
-	snprintf(line, sizeof(line), "%d %s", i + 1, texts[TEXT_upgrade_energy + i][language]);
+	snprintf(line, sizeof(line), "%d %s", i + 1, texts[(warGame ? TEXT_study_money : TEXT_upgrade_energy) + i][language]);
 	drawTextAt(-4.6, y, line);
 
 	/* one square for each level, filled when it is acquired */
 	for (j = 0; j < MAXUPGRADE; j++)
 	    {
-	    glBegin((j < upgrades[i]) ? GL_QUADS : GL_LINE_LOOP);
+	    glBegin((j < level) ? GL_QUADS : GL_LINE_LOOP);
 	    glVertex2f(3.2 + j * 0.55, y);
 	    glVertex2f(3.6 + j * 0.55, y);
 	    glVertex2f(3.6 + j * 0.55, y + 0.4);
@@ -1873,7 +1876,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-4.4,  1.75,  0);	
-	DrawStr(strokeBase, (gameMode == GAMEDEFEND) ? T(choosefoe) : (secondChooses() && (facesFoe(gameMode)) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
+	DrawStr(strokeBase, ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR)) ? T(choosefoe) : (secondChooses() && (facesFoe(gameMode)) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
 
     showSmall(3.15, 1.8, T(sheetsmenu));
@@ -1896,7 +1899,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(owncity), T(edit));
     else if (gameMode == GAMECHALLENGE)
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
-    else if ((gameMode == GAMEBOSSES) || (gameMode == GAMETREK))
+    else if ((gameMode == GAMEBOSSES) || (gameMode == GAMETREK) || (gameMode == GAMEWAR))
 	textline[0] = '\0';
     else
 	snprintf(textline, sizeof(textline), "v-%s: %s", isDaily(gameMode) ? T(city) : T(startcity),
@@ -2017,7 +2020,9 @@ static    float summaryBox[4][3] = {
     else
 	    strcpy(resultString, T(nothing));
 
-    if (arenaGame && (winner != 0))
+    if (warGame)
+	snprintf(monsterString, sizeof(monsterString), T(warover), battlesWon(), battlesInAll(), warRecord() ? T(newrecord) : "");
+    else if (arenaGame && (winner != 0))
 	snprintf(monsterString, sizeof(monsterString), T(arenawon), winner, arenaWins(winner - 1), arenaWins(2 - winner));
     else if ((duoGame == DUEL) && (winner != 0) && (modeResult() == NULL))
 	{

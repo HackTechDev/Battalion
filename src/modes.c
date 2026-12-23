@@ -27,7 +27,7 @@ static int flagCount, lands[2];
 
 void startModes(void)
 {
-    specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL) && (gameMode != GAMEWEEK) && !editing) ? gameMode : 0;
+    specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL) && (gameMode != GAMEWEEK) && (gameMode != GAMEWAR) && !editing) ? gameMode : 0;
     startTour();
     spent = record = beaten = fighting = 0;
     bossWait = BEFOREBOSS;
@@ -73,7 +73,7 @@ int isOwn(int which)
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR));
 }
 
 /* those where the last building does not end the city */
@@ -88,7 +88,7 @@ int endsItself(void)
 /* scores, and its ghost in a file of its own (ghost.c)             */
 
 #define TIMESFILE   "battalion_chrono"
-#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40, the expedition at 55 */
+#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40, the expedition at 55, the war at 57 */
 
 static void readTimes(int * times)
 {
@@ -252,6 +252,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
     else if ((gameMode == GAMEBOSSES) && (bestTime(COUNTPLACE) > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
+    else if ((gameMode == GAMEWAR) && (warBest() > 0))
+	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), warBest(), battlesInAll());
     else if ((gameMode == GAMETREK) && (trekBestScore() > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d, %d", T(newrecord), trekBest(), trekLegs(), trekBestScore());
     else if ((gameMode == GAMERACE) && (raceBest(startCity) > 0))

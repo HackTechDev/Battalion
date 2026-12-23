@@ -890,7 +890,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1247,6 +1247,18 @@ int   soloMode(int which);
 int   bestTime(int city);
 void  writeTime(int city, int steps);
 int   endsItself(void);
+extern int warGame, research[];	    /* war.c */
+int   startWar(void);
+int   battleNow(void);
+int   battlesWon(void);
+int   battlesInAll(void);
+int   warBest(void);
+int   warRecord(void);
+float warIncome(void);
+float warShells(void);
+int   warArmor(void);
+float warPrice(void);
+int   warGoesOn(int won);
 int   trekking(void);		    /* trek.c */
 int   startTrek(void);
 int   trekDone(void);

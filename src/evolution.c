@@ -43,6 +43,18 @@ void moveUpgrade(int change)
 void chooseUpgrade(int which)
 {
     recordCall(CALLUPGRADE, which, 0, 0);
+    if (warGame)
+	{
+	if ((which >= 0) && (which < NUMUPGRADES) && (research[which] < MAXUPGRADE))
+	    {
+	    research[which] += 1;
+	    choicesLeft = 0;
+#ifdef SOUND
+	    doSoundAt(getFreeSource(), ITEMSOUND, AL_FALSE, 0, 0, 0);
+#endif
+	    }
+	return;
+	}
     if ((which < 0) || (which >= NUMUPGRADES) || (upgrades[which] >= MAXUPGRADE))
 	return;
 

@@ -1026,7 +1026,7 @@ void stepGame(void)
              if (!paused)
 	                mainCounter += 1;
 
-             if (Googelon.monsterIsDead && !arenaGame && !comesBack())
+             if (Googelon.monsterIsDead && !arenaGame && !comesBack() && !warGame)
 	                mode = DEMOMODE;
              
              oldview = view;
