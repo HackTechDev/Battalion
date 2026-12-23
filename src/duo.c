@@ -64,7 +64,9 @@ void forgetKeys(void)
 
 void changePlayers(void)
 {
-    if (facesFoe(gameMode))
+    if (gameMode == GAMETOURNEY)
+	changeEntrants();
+    else if (facesFoe(gameMode))
 	players = (arenaDuo() == DUEL) ? ONEPLAYER : DUEL;
     else if ((gameMode == GAMERACE) || (gameMode == GAMEHIDE))
 	players = (players == ONEPLAYER) ? DUEL : ONEPLAYER;
@@ -76,6 +78,14 @@ void changePlayers(void)
 
 /* is the second player choosing a monster? */
 
+/* another opponent, see tourney.c */
+
+void setSecond(int monster)
+{
+    second.monster = monster;
+    second.monsterScore = 0;
+}
+
 int secondChooses(void)
 {
     return(((players != ONEPLAYER) || (facesFoe(gameMode))) && (firstMonster >= 0));
@@ -83,6 +93,7 @@ int secondChooses(void)
 
 void forgetChoice(void)
 {
+    forgetEntrants();
     firstMonster = -1;
 }
 
@@ -96,6 +107,15 @@ void chooseMonster(int monster)
 	}
 
     menuShows(monster);
+    if (gameMode == GAMETOURNEY)
+	{
+	if (!pickEntrant(monster))
+	    {
+	    showOptions = 1;
+	    return;
+	    }
+	monster = firstPick();
+	}
     if (((players != ONEPLAYER) || (facesFoe(gameMode))) && (firstMonster < 0) && !soloMode(gameMode))
 	{
 	firstMonster = monster;
@@ -152,7 +172,7 @@ int friends(struct monsterInfo * a, struct monsterInfo * b)
 void startDuo(void)
 {
     duoGame = ((mode == PLAYMODE) && !challengeGame && !defendGame && !soloMode(specialGame)) ? players : ONEPLAYER;
-    if (facesFoe(gameMode) && (mode == PLAYMODE))
+    if ((facesFoe(gameMode) || touring()) && (mode == PLAYMODE))
 	duoGame = arenaDuo();
     if ((specialGame == GAMERACE) && (duoGame != ONEPLAYER))
 	duoGame = DUEL;

@@ -1918,7 +1918,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-4.4,  1.75,  0);	
-	DrawStr(strokeBase, ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR) || (gameMode == GAMEHIDE)) ? T(choosefoe) : (secondChooses() && (facesFoe(gameMode)) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
+	DrawStr(strokeBase, (gameMode == GAMETOURNEY) ? entrantTitle() : ((gameMode == GAMEDEFEND) || (gameMode == GAMEWAR) || (gameMode == GAMEHIDE)) ? T(choosefoe) : (secondChooses() && (facesFoe(gameMode)) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
 
     showSmall(3.15, 1.8, T(sheetsmenu));
@@ -1946,7 +1946,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	snprintf(textline, sizeof(textline), "v-%s", storyMenu());
     else if ((gameMode == GAMETREK) && genes)
 	snprintf(textline, sizeof(textline), "%s", geneMenu());
-    else if ((gameMode == GAMEBOSSES) || (gameMode == GAMETREK) || (gameMode == GAMEWAR))
+    else if ((gameMode == GAMEBOSSES) || (gameMode == GAMETRAINING) || (gameMode == GAMETREK) || (gameMode == GAMEWAR))
 	textline[0] = '\0';
     else
 	snprintf(textline, sizeof(textline), "v-%s: %s", isDaily(gameMode) ? T(city) : T(startcity),
@@ -1989,7 +1989,10 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	glColor3fv(colorwhite);
 	}
 
-    snprintf(textline, sizeof(textline), "t-%s", texts[TEXT_oneplayer + (!facesFoe(gameMode) ? players : (arenaDuo() == DUEL) ? DUEL : ONEPLAYER)][language]);
+    if (gameMode == GAMETOURNEY)
+	snprintf(textline, sizeof(textline), "%s", entrantCount());
+    else
+	snprintf(textline, sizeof(textline), "t-%s", texts[TEXT_oneplayer + (!facesFoe(gameMode) ? players : (arenaDuo() == DUEL) ? DUEL : ONEPLAYER)][language]);
     drawTextAt(2.0, -4.35, textline);
     snprintf(textline, sizeof(textline), "r-%s", T(keys));
     drawTextAt(2.0, -3.45, textline);
@@ -2072,6 +2075,8 @@ static    float summaryBox[4][3] = {
 
     if (warGame)
 	snprintf(monsterString, sizeof(monsterString), T(warover), battlesWon(), battlesInAll(), warRecord() ? T(newrecord) : "");
+    else if (specialGame == GAMETOURNEY)
+	snprintf(monsterString, sizeof(monsterString), "%s", tourneyResult());
     else if (arenaGame && (winner != 0))
 	snprintf(monsterString, sizeof(monsterString), T(arenawon), winner, arenaWins(winner - 1), arenaWins(2 - winner));
     else if ((duoGame == DUEL) && (winner != 0) && (modeResult() == NULL))

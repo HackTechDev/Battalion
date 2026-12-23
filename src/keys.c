@@ -51,7 +51,7 @@ void demoKeys(int key)
 			break;
 
 	/* the challenges are for one player */
-	case 't':	if (showOptions && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (!soloMode(gameMode) || (gameMode == GAMEHIDE)))
+	case 't':	if (showOptions && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (!soloMode(gameMode) || (gameMode == GAMEHIDE) || (gameMode == GAMETOURNEY)))
 			    changePlayers();
 			break;
 

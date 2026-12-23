@@ -81,6 +81,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Gènes** : une expédition d'au moins trois villes rapporte un gène, deux si elle est complète ; celui que l'on choisit change le départ de la suivante (190).
 - **Cache-cache** : le monstre, conduit par l'ordinateur ou par le second joueur, a l'apparence d'un immeuble ; l'autre joueur le cherche avec les obus et la sonde de l'armée (191).
 - **Entraînement** : une salle avec des cibles qui reviennent, les dégâts affichés à chaque coup et une liste d'enchaînements à réussir (192).
+- **Tournoi** : huit monstres, un tableau, et jusqu'à quatre joueurs qui se relaient sur le même clavier (193).
 
 ## Villes
 

@@ -73,7 +73,7 @@ int isOwn(int which)
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR) || (which == GAMESTORY) || (which == GAMEHIDE) || (which == GAMETRAINING));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR) || (which == GAMESTORY) || (which == GAMEHIDE) || (which == GAMETRAINING) || (which == GAMETOURNEY));
 }
 
 /* those where the last building does not end the city */
@@ -88,7 +88,7 @@ int endsItself(void)
 /* scores, and its ghost in a file of its own (ghost.c)             */
 
 #define TIMESFILE   "battalion_chrono"
-#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40, the expedition at 55, the war at 57, the training at 58 */
+#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40, the expedition at 55, the war at 57, the training at 58, the tournament at 59 */
 
 static void readTimes(int * times)
 {
@@ -192,6 +192,8 @@ char * modeResult(void)
 	return(storyResult());
     else if (specialGame == GAMEHIDE)
 	return(hideResult());
+    else if (specialGame == GAMETOURNEY)
+	return(tourneyResult());
     else if (specialGame == GAMETREK)
 	{
 	record = trekRecord();
@@ -265,6 +267,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), warBest(), battlesInAll());
     else if ((gameMode == GAMETRAINING) && (trainingBest() > 0))
 	snprintf(line, sizeof(line), "%s: %d", T(newrecord), trainingBest());
+    else if ((gameMode == GAMETOURNEY) && (tourneyTitles() > 0))
+	snprintf(line, sizeof(line), "%s: %d", T(titleswon), tourneyTitles());
     else if ((gameMode == GAMESTORY) && storyEnds)
 	snprintf(line, sizeof(line), "%s: %d/2", T(endsseen), (storyEnds & 1) + (storyEnds >> 1));
     else if ((gameMode == GAMETREK) && (trekBestScore() > 0))

@@ -486,6 +486,7 @@ void setPlayConditions()
     warGame = 0;
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : trekking() ? startTrek() : storyOn() ? startStory() : (gameMode == GAMEWAR) ? startWar() : ((specialGame == GAMEBOSSES) || training()) ? 0 : startCity;
     forgetFusion();
+    startTourney();
     startDuo();
     startMods();
     dailyGame = isDaily(gameMode) && (mode == PLAYMODE);

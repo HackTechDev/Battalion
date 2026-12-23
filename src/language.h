@@ -127,6 +127,7 @@
     TEXT(storymode, "historia", "histoire", "story") \
     TEXT(hidemode, "escondite", "cache-cache", "hide and seek") \
     TEXT(trainingmode, "entrenamiento", "entra\356nement", "training") \
+    TEXT(tourneymode, "torneo", "tournoi", "tournament") \
     TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(chronorule, "Arr\341salo todo, r\341pido!", "Rasez tout, vite !", "Raze it all, fast!") \
     TEXT(newrecord, "r\351cord", "record", "record") \
@@ -213,6 +214,18 @@
     TEXT(endgeneral0, "Informe: el enemigo se ha retirado. Victoria total. Y devu\351lvanme la gorra.", "Rapport : l'ennemi s'est retir\351. Victoire totale. Et rendez-moi ma casquette.", "Report: the enemy has withdrawn. Total victory. And give me back my cap.") \
     TEXT(endgeneral1, "Se acab\363. D\355ganle a la doctora... que ten\355a raz\363n.", "C'est fini. Dites au docteur... qu'elle avait raison.", "It is over. Tell the doctor... that she was right.") \
     TEXT(storylost, "Historia: derrotado en el cap\355tulo %d", "Histoire : vaincu au chapitre %d", "Story: beaten in chapter %d") \
+    TEXT(entrantchooses, "Jugador %d, elige:", "Joueur %d, choisis :", "Player %d, choose:") \
+    TEXT(entranttitle, "jugador", "joueur", "player") \
+    TEXT(entrantstitle, "jugadores", "joueurs", "players") \
+    TEXT(playerletter, "J", "J", "P") \
+    TEXT(champion, "Campe\363n", "Champion", "Champion") \
+    TEXT(titleswon, "T\355tulos", "Titres", "Titles") \
+    TEXT(quarterfinal, "Cuartos de final", "Quarts de finale", "Quarter-finals") \
+    TEXT(semifinal, "Semifinales", "Demi-finales", "Semi-finals") \
+    TEXT(final, "La final, a dos victorias", "La finale, en deux victoires", "The final, first to two wins") \
+    TEXT(keysarrows, "flechas y mano derecha", "fl\350ches et main droite", "arrows and right hand") \
+    TEXT(keysleft, "t f g h, x para atacar", "t f g h, x pour attaquer", "t f g h, x to attack") \
+    TEXT(keyscomputer, "el ordenador", "l'ordinateur", "the computer") \
     TEXT(trainingrule, "Los blancos vuelven siempre", "Les cibles reviennent toujours", "The targets always come back") \
     TEXT(damagetitle, "Da\361o en 5 s", "D\351g\342ts en 5 s", "Damage in 5 s") \
     TEXT(drillsdone, "Entrenamiento completo!", "Entra\356nement complet !", "Training completed!") \

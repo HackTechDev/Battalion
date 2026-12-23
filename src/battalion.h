@@ -897,7 +897,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, GAMESTORY, GAMEHIDE, GAMETRAINING, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, GAMESTORY, GAMEHIDE, GAMETRAINING, GAMETOURNEY, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1926,6 +1926,29 @@ void  geneMeal(struct monsterInfo * m);
 void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
+
+/* the tournament, see tourney.c */
+#define MAXENTRANTS 4
+extern int entrants, picked;
+int   touring(void);
+void  changeEntrants(void);
+void  forgetEntrants(void);
+int   pickEntrant(int monster);
+int   firstPick(void);
+char * entrantTitle(void);
+char * entrantCount(void);
+int   tourneyDuo(void);
+int   tourneyWins(void);
+void  startTourney(void);
+int   tourneyGoesOn(int won);
+int   tourneyTitles(void);
+int   tourneyRound(void);
+int   tourneyWaits(void);
+void  leaveBracket(void);
+char * tourneyResult(void);
+char * tourneyMatch(void);
+void  showBracket(void);
+void  setSecond(int monster);
 
 /* the training room, see train.c */
 enum drill { DRILLBLOW, DRILLCOMBO, DRILLPOWER, DRILLSECOND, DRILLTHROW, DRILLDODGE };

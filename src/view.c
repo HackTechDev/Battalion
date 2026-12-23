@@ -776,7 +776,7 @@ float x=0.0f, y=20.0f, z=30.0f;
 /* draw everything                                               */
 char * cityName(void)
 {
-    return(training() ? T(trainingmode) : arenaGame ? roundName() : dailyGame ? dailyName() : ownGame ? ownCityName() : levelNames[currentLevel]);
+    return(training() ? T(trainingmode) : touring() ? tourneyMatch() : arenaGame ? roundName() : dailyGame ? dailyName() : ownGame ? ownCityName() : levelNames[currentLevel]);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

@@ -260,6 +260,15 @@ Dix chapitres, racontés par **Mira**, la scientifique qui comprend le monstre, 
 - Si vous perdez, recommencez au chapitre atteint : `V` dans le menu choisit un chapitre déjà connu.
 - Le dernier chapitre vous laisse **choisir** : suivre Mira, ou se venger. Chaque choix a sa fin, et le menu compte celles que vous avez vues.
 
+### Tournoi
+
+Huit monstres, un tableau, un seul champion. `T` dans le menu choisit le nombre de joueurs, de **un à quatre** ; chacun prend ensuite son monstre, et l'ordinateur complète le tableau.
+
+- Le tableau s'affiche avant chaque match, avec les touches de chacun : `Entrée` lance le combat, dans l'arène.
+- Un match se gagne en une manche, la finale en deux.
+- Quand deux joueurs se rencontrent, ils partagent le clavier comme dans un duel ; les places sont choisies pour qu'ils se croisent le plus tard possible.
+- Les matchs entre monstres de l'ordinateur sont tirés au sort. Le menu compte vos titres.
+
 ### Entraînement
 
 Une salle sans danger : l'énergie ne baisse pas et la jauge se remplit toute seule.

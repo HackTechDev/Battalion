@@ -1,0 +1,45 @@
+# Tournoi : deux joueurs parmi huit monstres, jusqu'à la finale
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 21
+4 set entrants 1
+5 press t
+5 check entrants = 2
+6 press 6
+7 check mode = 0
+7 picture menu
+8 press 0
+10 check mode = 1
+10 check arena = 1
+10 check page = 1
+12 picture bracket
+13 press enter
+14 check duo = 4
+14 check monster = 0
+80 picture fight
+81 second 0
+165 check page = 1
+166 check round = 0
+166 check monster = 4
+167 press enter
+230 second 0
+315 check page = 1
+315 check round = 1
+316 picture semi
+317 press enter
+380 second 0
+460 press enter
+461 check round = 1
+520 second 0
+600 check round = 2
+601 check page = 1
+602 check duo = 2
+603 picture final
+604 press enter
+660 second 0
+800 second 0
+880 check mode = 0
+881 check titles = 1
+890 picture over
+900 end

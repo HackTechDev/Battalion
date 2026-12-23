@@ -13,7 +13,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Modes de jeu
 
-- **193. Tournoi** : huit monstres, un tableau, à plusieurs sur le même clavier.
 
 ## Image, son et confort
 

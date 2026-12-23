@@ -839,6 +839,8 @@ static double kindsNow(void)	/* bits of the special vehicles */
 }
 static double drillsNow(void) { return(drillsMade()); }
 static double damageNow(void) { return(trainingDamage()); }
+static double roundNow(void) { return(tourneyRound()); }
+static double titlesNow(void) { return(tourneyTitles()); }
 static double hideLivesNow(void) { return(hideLives()); }
 static double hideEatenNow(void) { return(hideEaten()); }
 static double pageNow(void) { return(pageWaits()); }

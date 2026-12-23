@@ -26,12 +26,14 @@ static float lastX, lastZ;
 
 int arenaDuo(void)
 {
+    if (touring())
+	return(tourneyDuo());
     return(((players == COOPERATION) || (players == DUEL)) ? DUEL : VERSUS);
 }
 
 void startArena(void)
 {
-    arenaGame = (gameMode == GAMEARENA) && (mode == PLAYMODE);
+    arenaGame = ((gameMode == GAMEARENA) || (gameMode == GAMETOURNEY)) && (mode == PLAYMODE);
     wins[0] = wins[1] = fallen = 0;
     rests = walks = stuck = detour = 0;
     side = 1;
@@ -121,7 +123,7 @@ static void nextRound(void)
 void updateArena(void)
 {
     struct targetInfo * t = secondPlayer();
-    int lost, beaten;
+    int lost, beaten, needed = touring() ? tourneyWins() : NEEDEDWINS;
 
     if (!arenaGame || (mode != PLAYMODE) || victory)
 	return;
@@ -139,8 +141,15 @@ void updateArena(void)
 	return;
     fallen = 0;
 
-    if ((wins[0] < NEEDEDWINS) && (wins[1] < NEEDEDWINS))
+    if ((wins[0] < needed) && (wins[1] < needed))
 	{
+	nextRound();
+	return;
+	}
+    if (tourneyGoesOn((wins[0] > wins[1]) ? 1 : 2))
+	{
+	wins[0] = wins[1] = rounds = 0;
+	duoGame = tourneyDuo();
 	nextRound();
 	return;
 	}

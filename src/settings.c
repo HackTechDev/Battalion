@@ -74,6 +74,7 @@ static const struct
 	{"story",	&storyStart,	0, NUMCHAPTERS - 1},
 	{"story_reached", &storyReached, 0, NUMCHAPTERS - 1},
 	{"story_ends",	&storyEnds,	0, 3},
+	{"entrants",	&entrants,	1, MAXENTRANTS},
 	{"genes",	&genes,		0, NUMGENES},
 	{"gene",	&gene,		0, NUMGENES},
 	{"city_start",	&startCity,	0, 98},

@@ -8,7 +8,7 @@
 
 int pageWaits(void)
 {
-    return(storyWaits());
+    return(storyWaits() || tourneyWaits());
 }
 
 /* a player, or a replay: which is the answer, from 0 */
@@ -18,6 +18,8 @@ void takePage(int which)
     recordCall(CALLPAGE, which, 0, 0);
     if (storyWaits())
 	storyAnswer(which);
+    else if (tourneyWaits())
+	leaveBracket();
 }
 
 void pageArrow(void)
@@ -57,5 +59,7 @@ void showPage(void)
     glDisable(GL_CULL_FACE);
     if (storyWaits())
 	showStoryPage();
+    else if (tourneyWaits())
+	showBracket();
     glPopAttrib();
 }

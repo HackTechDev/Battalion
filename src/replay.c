@@ -66,7 +66,7 @@ struct event { int step, call, a; float x, z; };
 
 /* what changes a game among the settings: the other ones stay as they are */
 static int * const choices[] = {&lod, &difficulty, &gameMode, &tutorial, &players, &failedCity,
-    &defeats, &monsterColor, &modifiers, &ownSlot, &challenge, &challengesDone, &startCity, &reachedCity, &achievements, &storyStart, &storyReached, &genes, &gene,
+    &defeats, &monsterColor, &modifiers, &ownSlot, &challenge, &challengesDone, &startCity, &reachedCity, &achievements, &storyStart, &storyReached, &genes, &gene, &entrants, &picked,
     &builds[0], &builds[1], &builds[2], &builds[3], &builds[4], &builds[5], &builds[6], &builds[7], &builds[8], &builds[9], &builds[10], &builds[11], &builds[12], &builds[13]};
 #define NUMCHOICES ((int) (sizeof(choices) / sizeof(choices[0])))
 
@@ -272,7 +272,7 @@ static void recordStep(void)
 
 static const struct { int min, max; } ranges[NUMCHOICES] = {
     {-1, 2}, {0, MAXDIFFICULTY}, {0, NUMGAMEMODES - 1}, {0, 1}, {0, NUMDUOS - 1}, {-1, 99},
-    {0, 1000000}, {0, NUMCOLORS - 1}, {0, INT_MAX}, {0, 0}, {0, NUMCHALLENGES - 1}, {0, INT_MAX}, {0, 99}, {0, 99}, {INT_MIN, INT_MAX}, {0, NUMCHAPTERS - 1}, {0, NUMCHAPTERS - 1}, {0, NUMGENES}, {0, NUMGENES},
+    {0, 1000000}, {0, NUMCOLORS - 1}, {0, INT_MAX}, {0, 0}, {0, NUMCHALLENGES - 1}, {0, INT_MAX}, {0, 99}, {0, 99}, {INT_MIN, INT_MAX}, {0, NUMCHAPTERS - 1}, {0, NUMCHAPTERS - 1}, {0, NUMGENES}, {0, NUMGENES}, {1, MAXENTRANTS}, {0, 0xffff},
     {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD},
     {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}};
 
