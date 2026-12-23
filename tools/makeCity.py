@@ -11,6 +11,8 @@ Exemples, depuis la racine du dépôt :
     tools/makeCity.py lagoon --number 8      (la ville Lacustria)
     tools/makeCity.py desert --number 9      (la ville Sablonia)
     tools/makeCity.py funfair --number 10    (la ville Luna-Park)
+    tools/makeCity.py harbour --number 11    (la ville Grand-Large)
+    tools/makeCity.py vertical --number 12   (la ville Haute-Ville)
 
 Il reste ensuite à ajouter le nom de la ville, sans espace, dans
 battalion.data/data/battalion.levels, et à augmenter le nombre au début. L'heure et la météo se choisissent dans
@@ -54,6 +56,10 @@ TREE_HELP = read_help('tree02.data', 'line of all 0s', 'nother possible') + (
     '\n				55  big wheel'
     '\n				56  circus tent'
     '\n				57  carousel'
+    '\n				63  freighter'
+    '\n				64  gantry crane'
+    '\n				65  containers'
+    '\n				66  skyscraper'
     '\nother types:			0 2  palm tree, 3 20  volcano\n')
 ROAD_HELP = 'row of 0s ends the actual data\n\nhorz line	0\nvert line	1\nno line		2\ngrey		3\n'
 TANK_HELP = read_help('tank02.data', 'line of all 0s') + '\nlauncher	7\nfighter		8\n'
@@ -388,6 +394,78 @@ def funfair(seed):
     return c
 
 
+CARGO, GANTRY, STACK, SKY = range(63, 67)
+
+
+def harbour(seed):
+    """Grand-Large : un port à conteneurs, sa mer et ses marées (voir tide.c), et une île."""
+    c = City(seed)
+    for a in (-8, 0, 8):
+        c.h(a, -14, 14)
+    for a in (-9, 0, 9):
+        c.v(a, -8, 8)
+    c.grey(-10, 10, -10.5, -8.5)                      # les quais, que la marée haute recouvre en partie
+    # la mer ; la rive et le chemin de l'île sont ajoutés par placeTides()
+    for i in range(31):
+        for j in range(7):
+            x, z = round(-9 + .6 * i, 2), round(-17 + .6 * j, 2)
+            if not (-6.1 < x < -4.7 and z > -16):
+                c.put(x, z, 2, 0, force=True)
+    c.section('')
+    c.put(-5.4, -15, 1, 14, .3)                       # le phare de l'île
+    for x in (-7, -2.4, 2.4, 6.6):
+        c.put(x, -11.7, 1, CARGO, force=True)
+        c.put(x, -9.7, 1, GANTRY, force=True)
+    c.section('')
+    for i, x in enumerate((-13, -11.5, -7.5, -6, -4.5, -3, -1.5, 1.5, 3, 4.5, 6, 7.5, 11.5, 13)):
+        c.put(x, -6.7, 1, STACK if i % 3 else 30)
+        c.put(x, -5, 1, (STACK, 8, 30, STACK, 12)[i % 5])
+    c.section('')                                     # les bureaux et les hôtels
+    for i, x in enumerate((-13, -11, -7.4, -5.6, -3.8, -2, 2, 3.8, 5.6, 7.4, 11, 13)):
+        c.put(x, -1.3, 1, (24, 36, 22, 34, 2, 23)[i % 6])
+        c.put(x, 1.3, 1, (18, 1, 0, 37, 36, 24)[i % 6])
+    c.section('')                                     # les maisons des marins
+    for x in (-13, -11.5, -7.5, -6, -4.5, -3, -1.5, 1.5, 3, 4.5, 6, 7.5, 11.5, 13):
+        c.put(x, 6.9, 1, c.rnd.choice((5, 13, 6, 28)))
+        c.put(x, 9.2, 1, c.rnd.choice((5, 5, 13)))
+    for x, z, sh in ((-5, 4, 29), (5, 4, 7), (-16, 0, 31), (16, 0, 32), (12, 4.5, 35), (13.2, 4.5, 35), (-12, 4.5, 4)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    c.trees(45, -17, 17, 2.3, 14)
+    c.k = [(x, 24, 0) for x in (-8, -4, 0, 4, 8)] + [(x, 28, 7) for x in (-5, 0, 5)] + [(24, z, 1) for z in (-4, 0, 4)] + \
+          [(-24, z, 1) for z in (-4, 0, 4)] + [(-16, -26, 2), (-6, -28, 2), (6, -28, 2), (16, -26, 2), (0, 32, 3), (22, 12, 4),
+                                             (-20, 18, 5)]
+    return c
+
+
+def vertical(seed):
+    """Haute-Ville : des gratte-ciel en damier, que des passerelles relient (voir sky.c)."""
+    c = City(seed)
+    for a in (-9, 0, 9):
+        c.h(a, -14, 14); c.v(a, -14, 14)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for x in (1.7, 3.9, 6.1):
+                for z in (1.7, 3.9, 6.1):
+                    c.put(sx * x, sz * z, 1, SKY if (x, z) != (3.9, 3.9) else 29 if sx == sz else BIODOME)
+            c.section('')
+            c.put(sx * 7.8, sz * 2.8, 0, 1, .6); c.put(sx * 7.8, sz * 5, 0, 0, .6); c.put(sx * 2.8, sz * 7.8, 0, 1, .6)
+    for a in (-7, -5, -3, 3, 5, 7):
+        for side in (-1, 1):
+            c.put(a, side * 10.7, 1, c.rnd.choice((24, 22, 37, 36, 2, 34)))
+            c.put(side * 10.7, a, 1, c.rnd.choice((24, 23, 37, 36, 0, 34)))
+    c.section('')
+    for x, z, sh in ((-11, -11, 1), (11, 11, 1), (11, -11, 14), (-11, 11, 23), (-15.5, 0, 31), (15.5, 0, 32), (0, -15.5, 12),
+                     (2, -15.5, 4), (-2, -15.5, 35), (0, 15.5, 7), (-3, 15, 6), (3, 15, 10), (-13, -12, 36), (13, 12, 36)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    c.trees(45, -17, 17, -17, 17)
+    c.k = [(x, 26, 0) for x in (-8, -4, 0, 4, 8)] + [(x, -26, 7) for x in (-6, -2, 2, 6)] + [(26, z, 1) for z in (-6, 0, 6)] + \
+          [(-26, z, 1) for z in (-6, 0, 6)] + [(-20, -24, 2), (20, -24, 2), (-20, 24, 2), (20, 24, 2), (24, 14, 4),
+                                             (-24, -14, 4), (0, 30, 3), (17, 20, 5), (-17, -20, 5), (26, 26, 8)]
+    return c
+
+
 def random_city(seed):
     """Un damier irrégulier, avec un thème tiré au sort pour chaque quartier."""
     c = City(seed)
@@ -444,7 +522,7 @@ def random_city(seed):
 
 CITIES = {'port': (port, 3), 'metropolis': (metropolis, 4), 'volcano': (volcano, 5), 'polar': (polar, 6),
           'future': (future, 7), 'lagoon': (lagoon, 8),
-          'desert': (desert, 9), 'funfair': (funfair, 10), 'random': (random_city, None)}
+          'desert': (desert, 9), 'funfair': (funfair, 10), 'harbour': (harbour, 11), 'vertical': (vertical, 12), 'random': (random_city, None)}
 
 
 def main():

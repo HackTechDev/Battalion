@@ -561,6 +561,9 @@ static double mySpeedNow(void)
 
 static double airportNow(void) { float x, z; return(airportHere(&x, &z)); }
 static double planesNow(void) { return(planesLost()); }
+static double linksNow(void) { return(countLinks()); }
+static double crossedNow(void) { return(roofsCrossed()); }
+static double tideNow(void) { return(100 * tideLevel()); }
 static double wallNow(void) { return(wallLeft()); }
 static double blockedNow(void) { return(wallBlocks()); }
 static double finishedNow(void) { return(bossesFinished()); }
@@ -1311,6 +1314,19 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "airliner"))	/* 1: it lands, 0: it waits in the middle of the runway */
 	callPlane(atoi(a));
+    else if (!strcmp(cmd, "go"))	/* go <x> <z>: the player is at this place of the city */
+	scrollWorld(atof(a) + globalxshift, atof(b) + globalzshift);
+    else if (!strcmp(cmd, "tide"))	/* tide <steps>: 600 = low, 1800 = high */
+	setTide(atoi(a));
+    else if (!strcmp(cmd, "submarine"))	/* the first boat becomes one */
+	{
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if (tank->boat)
+		{
+		makeSpecial(tank, SUBMARINE);
+		break;
+		}
+	}
     else if (!strcmp(cmd, "tovolcano"))	/* tovolcano <x> <z>: the world moves so that it is there */
 	{
 	for (t = treelist->next; t != NULL; t = t->next)

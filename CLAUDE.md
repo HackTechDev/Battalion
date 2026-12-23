@@ -64,7 +64,7 @@ Sounds are always loaded from `battalion.data/` relative to the current director
 
 Adding a building shape therefore touches `makebuildingN()` in `objects.c`, `makeObjects()` and `drawtrees()` in `graphics.c`, `buildingHeight()` in `update.c`, `buildingStrength()` in `city.c`, and the level files.
 
-The shapes 42 to 48 and 52 to 57 (`landmarks.c`) are drawn there without any display list, as are the palm tree (tree shape 2) and the volcano (hill shape 20, whose slopes are added by `addScenery()`). A new city also needs its line in `battalion.skies`, `defenses[]` (`defense.c`) and `bosses[]` (`bosses.c`); a road tile of type 0 at the center would end its file.
+The shapes 42 to 48 and 52 to 57 (`landmarks.c`) and those after 57 are drawn there without any display list, as are the palm tree (tree shape 2) and the volcano (hill shape 20, whose slopes are added by `addScenery()`). A new city also needs its line in `battalion.skies`, `defenses[]` (`defense.c`) and `bosses[]` (`bosses.c`); a road tile of type 0 at the center would end its file.
 
 Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the tables of `tuning.c`, `make*()` in `objects.c`, `draw*()` in `graphics.c`, `resetMonsterParameters()`, `hasBeam()` and `updateBeam()` in `update.c`, every `switch` on `monster` in `view.c`, `world.c`, `monsters.c`, `scores.c` and `keys.c`, `showName()`, scores and summary in `text.c`, `menuOrder[]` in `input.c`, its sheet (`order[]` and `reach[]` in `sheet.c`, texts `attack_`, `special_` and `tip_`), and its cry and steps in `audio.c`. In the score file, the scores of a new monster go at the end, so that older files can still be read.
 
@@ -255,6 +255,10 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 **Metro (`metro.c`)**: `placeMetro()` finds the line in the roads of the cities of `metroCity()`; its cells are kept there, because `cutRoads()` moves the pieces of road away. `drawMetroGround()` is drawn without the depth, with the craters.
 
 **Airport (`airport.c`)**: in the cities of `airportCities()` (`tuning.c`), a strip where nothing is built, kept free by `freePlace()`; one airliner, with its own random numbers. `TOWERSHAPE` is one of `isDefense()`; `airShare()` makes the planes of the army rarer.
+
+**Tides (`tide.c`)**: only in `TIDECITY`. `placeTides()` adds the pieces of water of the shore, whose type changes between 2 and `DRYLAKE`: what blocks somebody must not count the dry ones. The freighter, the containers and the submarine (a boat whose `kind` is `SUBMARINE`, `isUnder()` when nothing can hit it) are there too.
+
+**Skyscrapers (`sky.c`)**: two `SKYSHAPE` on the same line are linked, nothing is stored; `walkAcross()` (`climb.c`) takes the monster from a roof to the next one.
 
 **Cows (`herd.c`)**: drawn like the traffic, with their own random numbers. `grab()` can take one, and `eatHeld()` (`melee.c`) eats what is held.
 

@@ -33,6 +33,8 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 | Lacustria | 79 | Coucher de soleil |
 | Sablonia | 62 | Désert, tempêtes de sable |
 | Luna-Park | 71 | Nuit |
+| Grand-Large | 96 | Jour, marées |
+| Haute-Ville | 74 | Nuit |
 
 Volcania est une île : la mer l'entoure, et une digue la relie à la terre au sud. On ne traverse pas son volcan, sauf avec la Vapeur ou Vermis.
 
@@ -44,14 +46,18 @@ Ce volcan se réveille si vous restez 5 secondes près de lui, ou plus vite si v
 
 À **Luna-Park**, une grande roue détruite se détache et roule droit devant vous : elle écrase les bâtiments et les véhicules sur son chemin, et chaque bâtiment la ralentit. Placez-vous bien avant de frapper.
 
+À **Grand-Large**, un port à conteneurs, la mer monte et descend en une minute et demie. À **marée basse**, le rivage s'assèche, un chemin s'ouvre vers l'île du phare et les cargos échoués prennent deux fois plus de dégâts ; les chars passent aussi. À **marée haute**, l'eau recouvre les quais : vous y nagez, et les véhicules qui s'y trouvent se noient. `G` près d'une grue, d'un cargo ou d'une pile saisit un conteneur ; un **rouge** sur trois est plein d'explosifs. Un cargo croise au large (250 points), et à deux étoiles un **sous-marin** arrive : on ne voit que son périscope, et rien ne l'atteint tant qu'il ne fait pas surface pour tirer.
+
+**Haute-Ville** est faite de gratte-ciel reliés par des **passerelles**, à la hauteur des toits. Escaladez-en un (`E`), tournez-vous vers une passerelle et avancez : votre monstre passe sur le toit voisin, et ainsi de suite d'un bout à l'autre de la ville. Relâchez la touche entre deux passerelles, et reculez pour redescendre. Un gratte-ciel tient cinq coups et se fissure sous votre poids : ne restez pas trop longtemps sur le même. Quand l'un d'eux s'effondre, ses passerelles abîment ses voisins, et vous tombez si vous étiez dessus.
+
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
 - Une maison tombe du premier coup, un petit immeuble au deuxième et une tour au troisième. Un bâtiment touché noircit, penche et brûle. Les attaques spéciales détruisent tout d'un coup.
 - Les réservoirs de gaz (boules blanches), les usines et les tours de refroidissement explosent en tombant. L'explosion touche les bâtiments, les véhicules et les monstres voisins, et peut en déclencher d'autres. Elle vous coûte 4 d'énergie si vous êtes trop près.
 - Chaque ville rasée rend **50 points d'énergie**, puis un MechaG géant arrive : il faut le détruire pour quitter la ville.
-- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 5500 pour la onzième.
+- La ville terminée rapporte 1000 points pour ce MechaG et un bonus : 500 points pour la première, 1000 pour la deuxième, et ainsi de suite jusqu'à 6500 pour la treizième.
 - Votre score et votre énergie sont conservés d'une ville à l'autre.
 - Entre deux villes, vous choisissez votre route (voir plus bas).
-- Luna-Park est la dernière ville : une fois rasée, vous avez gagné.
+- Haute-Ville est la dernière ville : une fois rasée, vous avez gagné.
 - Quand l'énergie tombe à zéro, votre monstre meurt et la partie est finie.
 
 ### Journal télévisé
@@ -67,7 +73,7 @@ Après chaque ville, une carte propose deux routes : choisissez avec les flèche
 | **Calme** (verte) | La ville suivante | 1 amélioration à la fin de la ville |
 | **Gardée** (rouge) | La ville d'après, plus difficile | 2 améliorations, et les points gagnés dans la ville comptent double |
 
-Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais sous deux étoiles. La ville que vous sautez est perdue, avec ses points et sa médaille. Avant Luna-Park, les deux routes y mènent. Il n'y a pas de carte en mode survie, ni pour la ville du jour ou les défis.
+Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais sous deux étoiles. La ville que vous sautez est perdue, avec ses points et sa médaille. Avant Haute-Ville, les deux routes y mènent. Il n'y a pas de carte en mode survie, ni pour la ville du jour ou les défis.
 
 ### Effets de la météo
 
@@ -897,8 +903,8 @@ Andyville, Monstropolis, Sablonia et Luna-Park ont un barrage, long mur gris dev
 | Monument | Villes | Effet |
 |---|---|---|
 | **Horloge** | Andyville, Monstropolis, Neopolis, Luna-Park | L'armée s'arrête 8 secondes, sauf les boss |
-| **Opéra** | Garden-City, Volcania, Lacustria | Sa dernière note donne un coup à tous les bâtiments à moins de 7 pas |
-| **Stade** | Port-Vapeur, Base-Polaire, Sablonia | Le public vous acclame : la jauge d'attaque spéciale est pleine |
+| **Opéra** | Garden-City, Volcania, Lacustria, Grand-Large | Sa dernière note donne un coup à tous les bâtiments à moins de 7 pas |
+| **Stade** | Port-Vapeur, Base-Polaire, Sablonia, Haute-Ville | Le public vous acclame : la jauge d'attaque spéciale est pleine |
 
 ### Une ville qui se souvient
 
@@ -906,7 +912,7 @@ En campagne, une ville où vous avez déjà gagné une médaille n'a pas oublié
 
 ### Métro
 
-À Port-Vapeur, Monstropolis, Neopolis et Luna-Park, un métro circule sous une longue rue. Ses **grilles s'éclairent** au passage de la rame, et le sol tremble un peu.
+À Port-Vapeur, Monstropolis, Neopolis, Luna-Park et Haute-Ville, un métro circule sous une longue rue. Ses **grilles s'éclairent** au passage de la rame, et le sol tremble un peu.
 
 - Marchez sur cette rue : le sol cède, et la rame **déraille** en arrivant au trou, ce qui rapporte 300 points et donne un coup aux bâtiments voisins. Un monstre qui vole ou qui grimpe ne casse rien.
 - À partir de deux étoiles, chaque rame amène **deux véhicules** à la station du bout de la ligne. Écrasez l'entrée verte d'une station (50 points) pour la fermer ; une fois la rame déraillée, plus rien n'arrive.
@@ -945,6 +951,8 @@ Dans une ville au ciel clair, le soir tombe après une minute environ, puis la n
 | Lacustria | 4 | 2 |
 | Sablonia | 5 | 2 |
 | Luna-Park | 6 | 2 |
+| Grand-Large | 5 | 2 |
+| Haute-Ville | 6 | 2 |
 
 Les défis n'ont pas de défenses fixes.
 
@@ -1007,7 +1015,7 @@ Chaque ville a le sien :
 | Base-Polaire | Brise-glace | Tourne en tirant, puis fonce tout droit à travers la glace : écartez-vous |
 | Neopolis | Robot de néon | Court, tire en éventail et saute d'un coup de l'autre côté de vous |
 
-Le Cuirassé revient à Lacustria, le Golem de lave à Sablonia et la Soucoupe volante à Luna-Park, plus résistants.
+Le Cuirassé revient à Lacustria et à Grand-Large, le Golem de lave à Sablonia, la Soucoupe volante à Luna-Park et le Robot de néon à Haute-Ville, plus résistants.
 
 Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 

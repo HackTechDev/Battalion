@@ -281,6 +281,7 @@
     TEXT(glossname_airship, "Dirigible", "Dirigeable", "Airship") \
     TEXT(glossname_decoy, "Cami\363n se\361uelo", "Camion leurre", "Decoy truck") \
     TEXT(glossname_armoured, "Tren blindado", "Train blind\351", "Armoured train") \
+    TEXT(glossname_submarine, "Submarino", "Sous-marin", "Submarine") \
     TEXT(glossattack_0, "Obuses en arco", "Obus en cloche", "Shells in an arc") \
     TEXT(glossattack_1, "Rayo continuo de cerca", "Rayon continu, de pr\350s", "Steady beam, from near") \
     TEXT(glossattack_2, "Cohetes apuntados", "Roquettes vis\351es", "Aimed rockets") \
@@ -302,6 +303,7 @@
     TEXT(glossattack_18, "Rocas y charcos de lava", "Rochers et mares de lave", "Rocks and pools of lava") \
     TEXT(glossattack_19, "Embiste a trav\351s del hielo", "Charge \340 travers la glace", "Charges through the ice") \
     TEXT(glossattack_20, "Abanico de disparos y saltos", "Tir en \351ventail et sauts", "Fan of shots and leaps") \
+    TEXT(glossattack_21, "Misiles cuando emerge", "Missiles, quand il fait surface", "Missiles, when it surfaces") \
     TEXT(glosstip_0, "No dejes de andar: caen detr\341s de ti", "Ne vous arr\352tez pas : ils tombent derri\350re vous", "Keep walking: they fall behind you") \
     TEXT(glosstip_1, "Destr\372yelo antes de que se acerque", "D\351truisez-le avant qu'il n'approche", "Destroy it before it comes near") \
     TEXT(glosstip_2, "Inclina la cabeza para alcanzarlo", "Levez la t\352te pour l'atteindre", "Tilt your head to reach it") \
@@ -323,6 +325,7 @@
     TEXT(glosstip_18, "Sal de los c\355rculos oscuros", "Sortez des cercles sombres", "Leave the dark circles") \
     TEXT(glosstip_19, "Ap\341rtate y golpea por detr\341s", "Ecartez-vous et touchez-le par derri\350re", "Step aside and hit it from behind") \
     TEXT(glosstip_20, "Da la vuelta cuando desaparece", "Retournez-vous quand il dispara\356t", "Turn round when it vanishes") \
+    TEXT(glosstip_21, "Golp\351alo cuando emerge", "Frappez quand il est en surface", "Strike while it is on the surface") \
     TEXT(sandstorm, "Tormenta de arena", "Temp\352te de sable", "Sandstorm") \
     TEXT(tv_1, "%s, borrada del mapa", "%s ray\351e de la carte", "%s wiped off the map") \
     TEXT(tv_1b, "El alcalde habla de una simple corriente", "Le maire parle d'un simple courant d'air", "The mayor blames a slight draught") \
@@ -517,6 +520,11 @@
     TEXT(runwaycut, "Pista cortada: menos aviones", "Piste coup\351e : moins d'avions", "Runway cut: fewer planes") \
     TEXT(goingaround, "El avi\363n no puede aterrizar", "L'avion ne peut pas se poser", "The plane cannot land") \
     TEXT(planetaken, "Un avi\363n de l\355nea! G lo lanza", "Un avion de ligne ! G le lance", "An airliner! G throws it") \
+    TEXT(shipsunk, "Carguero hundido!", "Cargo coul\351 !", "Freighter sunk!") \
+    TEXT(tiderises, "Sube la marea", "La mar\351e monte", "The tide is rising") \
+    TEXT(tidefalls, "Baja la marea", "La mar\351e descend", "The tide is going out") \
+    TEXT(boxtaken, "Un contenedor", "Un conteneur", "A container") \
+    TEXT(boxred, "Contenedor rojo: explosivos!", "Conteneur rouge : explosifs !", "Red container: explosives!") \
     TEXT(guntaken, "Ca\361\363n arrancado: golpea para disparar", "Canon arrach\351 : frappez pour tirer", "Cannon torn off: strike to fire") \
     TEXT(dishtaken, "Antena arrancada: golpea para aturdir", "Antenne arrach\351e : frappez pour \351tourdir", "Dish torn off: strike to stun") \
     TEXT(gunempty, "Vac\355a: se rompe", "Plus rien : elle se casse", "Empty: it breaks") \

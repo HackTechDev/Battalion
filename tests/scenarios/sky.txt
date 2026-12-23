@@ -1,0 +1,18 @@
+# Haute-Ville : de toit en toit par les passerelles
+2 set tutorial 0
+3 press 6
+9 city 12
+10 set choices 0
+11 set arrival 100000
+11 check links = 44
+82 picture city
+84 go 1.7 0.8
+86 press e
+150 check crossed = 0
+150 picture roof
+160 press up
+190 picture bridge
+230 release up
+232 check crossed = 1
+234 picture other
+260 end

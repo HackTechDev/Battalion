@@ -234,7 +234,7 @@ void drawStrike(int who, float x, float z, int heading, float still)
 #define COWFOOD	    20	    /* energy which it gives */
 #define VEHICLEFOOD 12
 
-enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON, HELDGUN, HELDDISH, SHELL, HELDWALL, HELDPLANE };
+enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON, HELDGUN, HELDDISH, SHELL, HELDWALL, HELDPLANE, HELDBOX };
 
 static int held;	    /* what is in its hands */
 static int heldShape;	    /* shape of the tree, or type of the vehicle */
@@ -481,6 +481,15 @@ static void grab(void)
     else if (!high)
 	{
 	for (tree = treelist->next; tree != NULL; tree = tree->next)
+	    if ((tree->type == 1) && tree->intact && (hypot(tree->x, tree->z) < GRABRANGE) &&
+		((tree->treeshape == CARGOSHAPE) || (tree->treeshape == GANTRYSHAPE) || (tree->treeshape == STACKSHAPE)))
+		{
+		held = HELDBOX;
+		heldShape = rand() % 3;
+		announce((heldShape == 0) ? T(boxred) : T(boxtaken));
+		return;
+		}
+	for (tree = treelist->next; tree != NULL; tree = tree->next)
 	    if (givesWall(tree) && (hypot(tree->x, tree->z) < GRABRANGE))
 		break;
 	if (tree == NULL)
@@ -709,6 +718,10 @@ static void crash(float x, float y, float z)
 		addScore(MONSTER, &Googelon);
 	    }
 
+    /* the red containers too are dangerous */
+    if ((thrown.what == HELDBOX) && (thrown.shape == 0))
+	bigBlast(x, z);
+
     /* an airliner is full of fuel */
     if (thrown.what == HELDPLANE)
 	{
@@ -761,6 +774,11 @@ static void drawThing(int what, int shape)
 
 	glColor3f(1, 0.75, 0.2);
 	andysphdraw(ball, 3);
+	return;
+	}
+    if (what == HELDBOX)
+	{
+	drawContainer(shape);
 	return;
 	}
     if (what == HELDPLANE)

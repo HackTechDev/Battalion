@@ -820,6 +820,7 @@ static void drawWorld(int eyeball, float still)
     drawBattlefield(roadSystem, globalxshift + scrollX - eyeX, globalzshift + scrollZ - eyeZ, lod,
 		itsChristmas || groundIsWhite(), view);
     glTranslatef(-eyeX, 0, -eyeZ);
+    drawMud();
     drawRunway();
     drawCraters();
     drawMetroGround(still);
@@ -876,12 +877,14 @@ static void drawWorld(int eyeball, float still)
 
 
 
+    drawLinks();
     if (!editing)
 	{
 	drawTraffic(still);
 	drawEvacuation(still);
 	drawHerds(still);
 	drawAirport(still);
+	drawFreighter(still);
 	}
     drawWeb(still);
     drawMission(still);

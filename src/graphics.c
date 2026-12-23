@@ -3340,6 +3340,12 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case DAMSHAPE: drawDamPart();
 					break;
+			    case SKYSHAPE: drawSkyscraper(allTreesOnPlane[treeCounter].number, hasPower(allTreesOnPlane[treeCounter].x, allTreesOnPlane[treeCounter].z));
+					break;
+			    case CARGOSHAPE:
+			    case GANTRYSHAPE:
+			    case STACKSHAPE: drawHarbour(&allTreesOnPlane[treeCounter]);
+					break;
 			    case TOWERSHAPE: drawControlTower(hasPower(allTreesOnPlane[treeCounter].x, allTreesOnPlane[treeCounter].z) ? counter : -1);
 					break;
 			    case RADARSHAPE: drawRadar(counter);
@@ -3721,6 +3727,11 @@ void drawVehicleModel(int which, int counter)
 			glTranslatef(0, PLANEY, 0);
 			glScalef(1.4, 1.4, 1.4);
 			drawTrainPart(1, 0);
+			break;
+	default:	/* the submarine */
+			glTranslatef(0, PLANEY + 0.3, 0);
+			glScalef(1.7, 1.7, 1.7);
+			drawSubmarine(&t, 1);
 			break;
 	}
     glPopMatrix();

@@ -9,7 +9,7 @@
 
 /* the types of vehicles, the special ones, then the bosses */
 enum { FIRSTSPECIALONE = FIGHTER + 1, BOATONE = FIRSTSPECIALONE, AIRSHIPONE, DECOYONE, TRAINONE, FIRSTBOSS,
-       NUMENTRIES = FIRSTBOSS + NUMBOSSES };
+       SUBONE = FIRSTBOSS + NUMBOSSES, NUMENTRIES };
 
 #define MEETRANGE   9	    /* near enough to be seen */
 
@@ -18,11 +18,11 @@ int showGlossary;	    /* instead of the sheets of the monsters */
 
 static int entry;
 
-static const struct { int name, points, strength; } vehicles[FIRSTBOSS] = {
+static const struct { int name, points, strength; } vehicles[NUMENTRIES] = {
     {TEXT_tank, 5, 1}, {TEXT_maser, 15, 1}, {TEXT_helo, 8, 1}, {TEXT_mechag, 4, 1}, {TEXT_hunter, 3, 1},
     {TEXT_hero, 5, 1}, {TEXT_bomber, 25, 1}, {TEXT_launcher, 10, 1}, {TEXT_fighter, 20, 1},
     {TEXT_glossname_boat, 10, 1}, {TEXT_glossname_airship, 68, 3}, {TEXT_glossname_decoy, 10, 2},
-    {TEXT_glossname_armoured, 300, 6}};
+    {TEXT_glossname_armoured, 300, 6}, [SUBONE] = {TEXT_glossname_submarine, 20, 2}};
 
 void meetOne(int which)
 {
@@ -52,6 +52,11 @@ void updateGlossary(void)
 		knownWeaks |= 1 << t->boss;
 		statsChanged();
 		}
+	    }
+	else if (t->kind == SUBMARINE)
+	    {
+	    if (!isUnder(t))
+		meetOne(SUBONE);
 	    }
 	else if (t->boat)
 	    meetOne(BOATONE);
@@ -85,7 +90,7 @@ static void line(float y, int name, const char * text)
 void showGlossaryScreen(void)
 {
     char text[100];
-    int met = (metOnes >> entry) & 1, boss = entry - FIRSTBOSS, strength, i;
+    int met = (metOnes >> entry) & 1, boss = (entry == SUBONE) ? -1 : entry - FIRSTBOSS, strength, i;
 
     glPushAttrib(GL_DEPTH_BUFFER_BIT | GL_ENABLE_BIT);
     glDisable(GL_DEPTH_TEST);
@@ -107,7 +112,7 @@ void showGlossaryScreen(void)
     for (i = 0; i < NUMENTRIES; i++)
 	{
 	if ((metOnes >> i) & 1)
-	    glColor3f(1, (i >= FIRSTBOSS) ? 0.35 : 0.85, 0.2);
+	    glColor3f(1, ((i >= FIRSTBOSS) && (i != SUBONE)) ? 0.35 : 0.85, 0.2);
 	else
 	    glColor3f(0.35, 0.35, 0.4);
 	glRectf(1.3 + 0.16 * i, (i == entry) ? 1.02 : 1.08, 1.41 + 0.16 * i, (i == entry) ? 1.25 : 1.19);

@@ -1148,6 +1148,7 @@ void stepGame(void)
 	             updateBlazes();
 	             updateHerds();
 	             updateAirport();
+	             updateTides();
 	             updateLandmarks();
 	             updateVolcano();
 	             updateTitans();

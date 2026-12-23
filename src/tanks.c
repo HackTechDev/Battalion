@@ -118,7 +118,7 @@ int checkForBlock(struct tank * ttank, float rad, float theta, float y)
 		raddy = temptree->rad; /* radius and theta to the player's monster */
 		}
     
-	    if ((treeInRad >= raddy) && (treeOutRad <= raddy) && (y <= (temptree->height + 0.5)) && !isBridge(temptree))
+	    if ((treeInRad >= raddy) && (treeOutRad <= raddy) && (y <= (temptree->height + 0.5)) && !isBridge(temptree) && (temptree->type != DRYLAKE))
 		{
 		if (useTarg) /* theta to the target */
 		    {

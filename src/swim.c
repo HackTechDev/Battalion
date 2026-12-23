@@ -129,6 +129,7 @@ static void addBoat(void)
     boat->range = BOATRANGE;
     boat->goalx = place->x - globalxshift;
     boat->goalz = place->z - globalzshift;
+    perhapsSubmarine(boat);
 }
 
 /* from one piece of water to the next one, not too near the monster */
@@ -283,6 +284,11 @@ void drawBoat(struct tank * b)
     static float hull[4] = {0.42, 0.46, 0.52, 1}, deck[4] = {0.62, 0.65, 0.68, 1};
     static float dark[4] = {0.15, 0.16, 0.2, 1};
 
+    if (b->kind == SUBMARINE)
+	{
+	drawSubmarine(b, 0);
+	return;
+	}
     glPushMatrix();
     glTranslatef(b->x, PLANEY + 0.02, b->z);
     glRotatef(b->path * 180 / PI, 0, 1, 0);

@@ -1,0 +1,40 @@
+# Grand-Large : la marée, le cargo, les conteneurs et le sous-marin
+2 set tutorial 0
+3 press 6
+9 city 11
+10 set choices 0
+11 set arrival 100000
+11 check tide < 1
+11 check buildings = 96
+80 go 0 -10
+90 picture middle
+# à marée basse, la mer se retire
+100 tide 600
+104 picture low
+110 check tide < -90
+111 check swimming = 0
+# un char sur le quai, puis la marée monte : il se noie
+121 tank 0 0.6 -0.1
+124 check tanks = 25
+125 tide 1800
+130 picture high
+130 check tide > 90
+130 check tanks = 24
+135 check swimming = 1
+# un conteneur
+150 go 2.4 -8.7
+152 press g
+154 check held = 1
+156 picture box
+158 press g
+190 check held = 0
+# le sous-marin
+200 go -5.4 -14
+205 set energy 100
+210 picture island
+230 boat 0 -2
+231 submarine
+380 set energy 100
+500 picture surface
+520 check energy < 100
+560 end

@@ -271,7 +271,7 @@ void hitTank(struct tank * t, int damage, struct monsterInfo * m)
 {
     int points = 0;
 
-    if (t->damage <= 0)
+    if ((t->damage <= 0) || isUnder(t))
 	return;
 
     switch (t->type)

@@ -38,10 +38,13 @@ int buildingStrength(int shape)
 	case RADARSHAPE:
 	case DAMSHAPE:
 	case TOWERSHAPE:
+	case GANTRYSHAPE:
 	case CLOCKSHAPE:
 	case STADIUMSHAPE:
 	case OPERASHAPE:
 	case GENERATORSHAPE:	return(3);
+	case SKYSHAPE:	return(5);
+	case CARGOSHAPE:
 	case POWERSHAPE:	return(4);
 
 	case 0:
@@ -57,6 +60,7 @@ int buildingStrength(int shape)
 	case 34:
 	case 36:
 	case STATIONSHAPE:
+	case STACKSHAPE:
 	case SPIRESHAPE:
 	case BIODOMESHAPE:
 	case TENTSHAPE:
@@ -178,7 +182,7 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 
 	leaveBuilding(t->x, t->z);
 	openWall(t, m);
-	t->wounds += force + rageForce(m);
+	t->wounds += (isStranded(t) ? 2 : 1) * force + rageForce(m);
 	t->lastHit = cityStep;
 
 	if (t->wounds < buildingStrength(t->treeshape))
@@ -204,6 +208,8 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	damBreaks();
     if (isMonument(t))
 	monumentFalls(t);
+    if ((t->type == 1) && (t->treeshape == SKYSHAPE))
+	linksBreak(t);
     if (explodes(t))
 	addBlast(t->x, t->z, m == &Googelon);
 }

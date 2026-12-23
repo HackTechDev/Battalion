@@ -65,6 +65,11 @@ void makeSpecial(struct tank * t, int kind)
 	t->y = PLANEY + 1.3;
 	t->count = NETDELAY / 2;
 	}
+    else if (kind == SUBMARINE)
+	{
+	t->damage = 2;
+	t->range = 8;
+	}
     else
 	{
 	t->damage = 2;
@@ -96,6 +101,11 @@ void specialFires(struct tank * t, struct monsterInfo * m)
     if (t->count > 0)
 	return;
 
+    if (t->kind == SUBMARINE)
+	{
+	submarineFires(t, m);
+	return;
+	}
     if (t->kind == AIRSHIP)
 	{
 	if ((m != &Googelon) || (net.flight > 0) || (netTime > 0))

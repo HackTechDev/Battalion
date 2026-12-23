@@ -26,7 +26,7 @@
 int bossOfCity(int city)
 {
     static const int bosses[] = {BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSSHIP, BOSSUFO,
-				 BOSSGOLEM, BOSSBREAKER, BOSSNEON, BOSSSHIP, BOSSGOLEM, BOSSUFO};
+				 BOSSGOLEM, BOSSBREAKER, BOSSNEON, BOSSSHIP, BOSSGOLEM, BOSSUFO, BOSSSHIP, BOSSNEON};
 
     if (ownGame && (ownBoss() >= 0))
 	return(ownBoss());

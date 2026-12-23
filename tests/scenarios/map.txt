@@ -44,10 +44,10 @@
 425 press 2
 425 press 3
 425 press 4
-430 set level 9
+430 set level 11
 431 raze
 435 killboss
 520 check road = 1
 522 press 2
-524 check level = 10
+524 check level = 12
 525 end

@@ -1141,6 +1141,12 @@ void  showMapName(float x, float y, char * name);
 #define STADIUMSHAPE	60
 #define OPERASHAPE	61
 #define TOWERSHAPE	62	/* see airport.c */
+#define CARGOSHAPE	63	/* see tide.c */
+#define GANTRYSHAPE	64
+#define STACKSHAPE	65
+#define SKYSHAPE	66	/* see sky.c */
+#define DRYLAKE		4	/* a type of scenery: water which the tide has left */
+#define TIDECITY	11	/* the only one which has a tide */
 #define VOLCANOSHAPE	20
 #define SLOPESHAPE	21
 #define MOUNTAINSHAPE	22	/* and its rocks, see mountain.c */
@@ -1583,6 +1589,31 @@ void  drawControlTower(int counter);
 void  lightAirport(float still);
 int   craterNear(float x, float z, float room);	/* terrain.c */
 
+/* tide.c */
+int   tideHere(void);
+float tideLevel(void);
+void  placeTides(int city);
+int   isStranded(struct tree * t);
+int   shipPlaceNow(float * x, float * z);
+void  updateTides(void);
+void  setTide(int steps);
+int   isUnder(struct tank * t);
+void  perhapsSubmarine(struct tank * t);
+void  submarineFires(struct tank * t, struct monsterInfo * m);
+void  drawSubmarine(struct tank * t, int model);
+void  drawHarbour(struct tree * t);
+void  drawContainer(int color);
+void  drawMud(void);
+void  drawFreighter(float still);
+
+/* sky.c */
+struct tree * nextRoof(struct tree * from, int horz);
+int   countLinks(void);
+void  linksBreak(struct tree * t);
+void  drawSkyscraper(int number, int lit);
+void  drawLinks(void);
+int   roofsCrossed(void);		/* climb.c */
+
 /* ghost.c */
 void  startGhost(void);
 void  updateGhost(void);
@@ -1820,7 +1851,7 @@ void  drawBossModel(int kind, int counter);
 void  statsChanged(void);
 
 /* the special vehicles, see convoy.c */
-enum special { AIRSHIP = 1, DECOY };
+enum special { AIRSHIP = 1, DECOY, SUBMARINE };
 void  resetConvoy(void);
 void  makeSpecial(struct tank * t, int kind);
 void  specialVehicle(struct tank * t);

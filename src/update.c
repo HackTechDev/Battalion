@@ -55,6 +55,9 @@ float buildingHeight(int type,  int shape)
 			case WHEELSHAPE:
 			case SPIRESHAPE:
 			case TOWERSHAPE:
+			case CARGOSHAPE:
+			case SKYSHAPE:
+			case GANTRYSHAPE:
 			case 37:    height = 0.8;
 				    break;
 				    
@@ -81,6 +84,7 @@ float buildingHeight(int type,  int shape)
 		    }
 		    break;
 		    
+	case DRYLAKE:
 	case 2:	    height = -0.8;
 		    break;
 		    
@@ -811,6 +815,8 @@ int tankHit(struct tank * ttank, float xloc, float yloc, float zloc)
 
     if (ttank->strength > 0)
 	return(bossHit(ttank, xloc, yloc, zloc));
+    if (isUnder(ttank))
+	return(0);
     
      switch(ttank->type){
 	case TANK:

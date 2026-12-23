@@ -14,9 +14,11 @@
 #define CRACKTIME   75	    /* steps between two cracks */
 #define FALLSPEED   0.02    /* more at each step */
 #define FALLENERGY  15
+#define SKYHEIGHT   2.4	    /* of a skyscraper, see sky.c */
+#define CROSSSPEED  0.045   /* on the footbridge between two of them */
 #define BUZZRANGE   1.2	    /* how near the helicopters come */
 
-enum climbing { ONGROUND, GOINGUP, ONTOP, GOINGDOWN, FALLING };
+enum climbing { ONGROUND, GOINGUP, ONTOP, GOINGDOWN, FALLING, CROSSING };
 
 static int state;
 static float part;	    /* of the way, from 0 to 1 */
@@ -27,6 +29,8 @@ static float startX, startZ, towerX, towerZ;	/* relative to the ground */
 static float top;
 static int cracks;	    /* steps before the next one */
 static int released;	    /* the key which walks is no longer held */
+static float crossed, nextX, nextZ;	/* the footbridge and the roof at its end */
+static int crossings;	    /* for the scenarios */
 
 /* height of what can be climbed, or 0 */
 
@@ -41,6 +45,7 @@ float tallHeight(int shape)
 	case 23:
 	case 24:
 	case 37:    return(1.5);
+	case SKYSHAPE:	return(SKYHEIGHT);
 	}
     return(0);
 }
@@ -57,6 +62,8 @@ static float roofHeight(int shape)
 	0, 0, 0.75, 1.27, 0.44, 1.1, 1.8, 2.0, 0.54, 0,		/* 40, 41, 49 to 51: see isDefense() */
 	0, 0, 0.84, 1.05, 0.59, 1.6, 1.02, 0.72};		/* 52 to 57 */
 
+    if (shape == SKYSHAPE)
+	return(SKYHEIGHT);
     if ((shape < 0) || (shape >= (int) (sizeof(roofs) / sizeof(roofs[0]))))
 	return(0);
     return(roofs[shape]);
@@ -102,6 +109,7 @@ void resetClimb(void)
 	setRise(0);
     state = ONGROUND;
     rise = oldRise = part = 0;
+    crossings = 0;
 }
 
 int climbing(void)
@@ -232,12 +240,62 @@ static void land(void)
 #endif
 }
 
+int roofsCrossed(void)
+{
+    return(crossings);
+}
+
+/* does it leave this roof by a footbridge? */
+
+static int cross(struct tree * tower)
+{
+    struct tree * next;
+
+    if (!Googelon.monsterGo || (tower->treeshape != SKYSHAPE) || ((next = nextRoof(tower, Googelon.headHorzRotate)) == NULL))
+	return(0);
+    state = CROSSING;
+    crossed = 0;
+    nextX = next->x - globalxshift;
+    nextZ = next->z - globalzshift;
+    return(1);
+}
+
+static void walkAcross(struct tree * tower)
+{
+    float d = hypot(nextX - towerX, nextZ - towerZ);
+    struct tree * next = towerAt(nextX + globalxshift, nextZ + globalzshift, 0.2);
+
+    if (next == NULL)
+	{
+	state = FALLING;
+	speed = 0;
+	return;
+	}
+    crossed += CROSSSPEED / d;
+    if (crossed > 1)
+	crossed = 1;
+    Googelon.monsterMoving = 1;
+    scrollWorld(towerX + (nextX - towerX) * crossed + globalxshift, towerZ + (nextZ - towerZ) * crossed + globalzshift);
+    if (crossed < 1)
+	return;
+    /* it will go down on the other side */
+    startX = nextX + (nextX - towerX) / d;
+    startZ = nextZ + (nextZ - towerZ) / d;
+    towerX = nextX;
+    towerZ = nextZ;
+    state = ONTOP;
+    part = 1;
+    crossings += 1;
+    released = 0;
+    cracks = CRACKTIME;
+}
+
 /* one step, before the monster moves */
 
 void updateClimb(void)
 {
     struct tree * tower;
-    int walks = Googelon.monsterGo || Googelon.monsterBack;
+    int walks = Googelon.monsterGo || Googelon.monsterBack, goes = Googelon.monsterGo;
 
     oldRise = rise;
     if (state == ONGROUND)
@@ -271,8 +329,20 @@ void updateClimb(void)
 	return;
 	}
 
+    if (state == CROSSING)
+	{
+	walkAcross(tower);
+	return;
+	}
     if (!walks)
 	released = 1;
+    Googelon.monsterGo = goes;
+    if ((state == ONTOP) && cross(tower))
+	{
+	Googelon.monsterGo = 0;
+	return;
+	}
+    Googelon.monsterGo = 0;
     if (walks && released && (state != GOINGDOWN))
 	state = GOINGDOWN;
 
