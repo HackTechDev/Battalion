@@ -11,6 +11,8 @@
 9 release right
 10 press right
 10 release right
+10 press right
+10 release right
 11 picture florax
 12 press down
 12 release down

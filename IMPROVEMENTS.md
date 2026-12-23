@@ -2,9 +2,6 @@
 
 Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 175.
 
-## Monstres et combat
-
-
 ## Relief
 
 - **159. Glissades et charges** : prendre de l'élan dans une descente pour renverser ce qui se trouve en bas.

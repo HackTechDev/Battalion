@@ -257,7 +257,7 @@ static void recordStep(void)
 /* point must not change at all. What is read may come from anybody: */
 /* nothing is used before it has been checked                        */
 
-#define FILMVERSION 2	    /* to change with the rules of the game */
+#define FILMVERSION 3	    /* to change with the rules of the game */
 #define MAXEVENTS   400000
 #define MAXFILM	    (4 * 3600 * 1000 / STEPTIME)
 
