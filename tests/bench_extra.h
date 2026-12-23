@@ -130,4 +130,5 @@
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},
+{"hurt", NULL, NULL, hurtNow},
 {"dodge", NULL, NULL, dodgeNow},

@@ -460,6 +460,10 @@ Si elle meurt enracinée, elle **repousse** avec 40 % de son énergie. Cela n'ar
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
 
+### Blessures
+
+Un monstre qui a perdu plus de la moitié de son énergie se met à boiter et à perdre des écailles, des plumes, des pétales ou des étincelles ; près de la mort, il fume. Cela se voit aussi sur les rivaux et sur le second joueur.
+
 ### Esquive
 
 `H` fait bondir le monstre de deux pas sur le côté : à gauche ou à droite si vous tournez dans ce sens, sinon à l'opposé de l'obus le plus proche. Rien ne le blesse avant qu'il ne retombe, un tiers de seconde plus tard. Un bond coûte 1,5 d'énergie, et il faut attendre 3 secondes avant le suivant. Un immeuble l'arrête. On n'esquive ni sur une tour, ni sous terre ou sous l'eau, ni enraciné.

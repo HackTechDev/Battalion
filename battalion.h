@@ -1215,6 +1215,11 @@ void  showSheetScreen(void);
 
 int   driveState(void);		/* input.c */
 
+/* hurt.c */
+float hurtLevel(struct monsterInfo * m, int isTarget);
+float limpAngle(struct monsterInfo * m, int isTarget, float now);
+void  drawHurt(struct monsterInfo * m, int isTarget, float now);
+
 /* dodge.c */
 void  resetDodge(void);
 int   dodgeRest(void);

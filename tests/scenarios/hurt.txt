@@ -1,0 +1,16 @@
+# Un monstre affaibli boite, perd des morceaux et fume
+2 set tutorial 0
+3 press 6
+5 set arrival 100000
+9 check hurt = 0
+10 set energy 25
+11 press up
+12 rival 4 1.5 1.5
+12 rival 7 -1.5 1.5
+30 check hurt > 0.3
+30 set energy 6
+40 check hurt > 0.8
+46 picture googelon
+50 set energy 100
+51 check hurt = 0
+55 end

@@ -581,6 +581,13 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 	    grown = hasUpgrades(&monster, isTarget) && (isTarget || (view != MONSTERVIEW));
 	    if (grown)
 		growMonster();
+	    if ((isTarget != 2) && (limpAngle(&monster, isTarget, mainCounter + blend) != 0))
+		{
+		glTranslatef(0, PLANEY, 0);
+		glRotatef(limpAngle(&monster, isTarget, mainCounter + blend), sin(monster.headHorzRotate * BIG_DEG_TO_RAD), 0,
+			  cos(monster.headHorzRotate * BIG_DEG_TO_RAD));
+		glTranslatef(0, -PLANEY, 0);
+		}
 	    if (isTarget != 2)	/* the ghost has its own color */
 		beginColor(isTarget ? 0 : currentColor());
 	    switch(monster.monster){
@@ -660,6 +667,8 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 		endColor();
 	    if (grown)
 		drawGrowth(monster, mainCounter);
+	    if ((isTarget != 2) && (deep <= 0) && (isTarget || (view != MONSTERVIEW)))
+		drawHurt(&monster, isTarget, mainCounter + blend);
 	    glDisable(GL_CLIP_PLANE0);
 	glPopMatrix();
 	}

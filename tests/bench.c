@@ -462,6 +462,11 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double hurtNow(void)
+{
+    return(hurtLevel(&Googelon, 0));
+}
+
 static double dodgeNow(void)
 {
     return(dodgeRest());

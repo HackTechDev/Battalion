@@ -172,6 +172,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Cry (`roar.c`)**: the field `dazed` of a vehicle stops its movements and its shots; `frightened()` doubles the distance from which the inhabitants run away.
 
+**Wounds (`hurt.c`)**: drawn only, from the energy; a new monster needs a line in `pieceColor()`.
+
 **Dodge (`dodge.c`)**: `startDodge()` moves the monster aside for a few steps, before `doUpdate()`; `dodgeWound()` protects it meanwhile. The place 1 is the one of the second player.
 
 **Rage (`rage.c`)**: once per city, under 15 of energy; it goes through `speedFactor()`, `woundOf()`, `hitTree()` and `hitTank()`.
