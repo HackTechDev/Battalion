@@ -1,0 +1,42 @@
+# Des pas dans la neige et le sable, et la suie des incendies sur les murs voisins
+1 window 800 600
+2 set tutorial 0
+3 set reachedcity 9
+3 set startcity 3
+4 press 6
+6 set choices 0
+7 set arrival 100000
+8 tank 0 4 2
+10 press left
+10 press up
+60 release left
+150 release up
+160 check prints > 4
+165 picture snow
+170 bring 4 3 -3
+171 build 2 4.8 -3
+172 build 4 3 -4.8
+173 build 1 1.3 -3
+174 blaze 3 -3
+240 set energy 100
+260 check soot > 0
+262 picture soot
+465 leave
+470 press space
+471 set startcity 9
+472 press 5
+474 set choices 0
+476 press left
+476 press up
+500 release left
+600 release up
+605 picture sand
+# rien sur l'herbe
+610 leave
+615 press space
+616 set startcity 0
+617 press 6
+620 press up
+680 release up
+681 check prints = 0
+690 end

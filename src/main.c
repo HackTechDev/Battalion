@@ -1120,6 +1120,7 @@ void stepGame(void)
 	             updateBase();
 	             updateSwim();
 	             updateTerrain();
+	             updateTraces();
 	             updateSecond();
 	             updateWorms();
 	             updatePlants();

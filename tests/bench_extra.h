@@ -200,6 +200,8 @@
 {"entrants", &entrants},
 {"round", NULL, NULL, roundNow},
 {"titles", NULL, NULL, titlesNow},
+{"prints", NULL, NULL, printsNow},
+{"soot", NULL, NULL, sootNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

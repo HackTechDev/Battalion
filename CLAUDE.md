@@ -118,6 +118,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **One hand (`onehand.c`)**: `helpHand()` presses the keys of `keycontrol` before they are recorded, so a replay does not know about it. What flashes multiplies its light by `flashLight()`, and what trembles takes `flashTime()`.
 
+**Traces (`traces.c`)**: drawn only, places relative to the ground; a new monster needs a line in `feet[]`.
+
 **Visual styles (`style.c`)**: `applyStyle()` works on the image once it is drawn, before the texts, with a small copy read from the screen; only blending functions of OpenGL 1.1, for Windows and gl4es.
 
 **Free camera (`camera.c`)**: `swapFree()` adds the angles of the mouse to `xrot` and `yrot` around the drawing of an image, after `swapCamera()` of the replay; the game never sees them.

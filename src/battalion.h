@@ -1927,6 +1927,14 @@ void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
 
+/* what stays on the ground and on the walls, see traces.c */
+void  resetTraces(void);
+int   tracesLeft(void);
+int   sootyWalls(void);
+void  updateTraces(void);
+void  drawTraces(void);
+void  drawSoot(void);
+
 /* the look of the game, see style.c */
 #define NUMSTYLES   4
 extern int style;

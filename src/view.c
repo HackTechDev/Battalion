@@ -842,6 +842,7 @@ static void drawWorld(int eyeball, float still)
     glTranslatef(-eyeX, 0, -eyeZ);
     drawMud();
     drawRunway();
+    drawTraces();
     drawCraters();
     drawTraps();
     drawMetroGround(still);
@@ -918,6 +919,7 @@ static void drawWorld(int eyeball, float still)
     drawGolf();
     drawRace();
     drawSummit();
+    drawSoot();
     drawBlazes(still);
     drawGhost(still);
     drawVolcanoFire(still);

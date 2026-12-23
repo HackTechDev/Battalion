@@ -482,6 +482,7 @@ Trois lignes servent à l'accessibilité :
   | `Fin` | Esquiver |
 
   Pour jouer de la main gauche, donnez d'autres touches à l'avance, au recul et à la rotation (`R` dans le menu). On joue aussi d'une main avec la souris seule, une fois l'option « Souris » activée.
+- **Style visuel** : bande dessinée (contours noirs, ombres en points), vieux film (gris, rayures et poussières) ou néon (seuls les contours brillent), pendant toute la partie. Les textes restent lisibles, et les photos de l'album gardent le style.
 - **Ralenti** : la chute d'un boss et celle d'une grande tour (de temps en temps) passent au ralenti, vues de plus près. Il peut être coupé.
 
 ## Musique
