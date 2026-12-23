@@ -1,0 +1,43 @@
+# l'horloge arrête l'armée
+1 window 800 600
+2 set tutorial 0
+3 press 6
+6 city 1
+9 set arrival 100000
+70 bringmonument 0 2.4
+74 picture clock
+75 bringmonument 0 0.9
+76 press f
+93 press f
+110 press f
+114 army 0 0 4
+132 check dazed > 0
+134 picture stopped
+420 check dazed = 0
+422 leave
+# le stade remplit la jauge
+530 press 6
+532 city 3
+590 bringmonument 0 2.4
+594 picture stadium
+595 bringmonument 0 1.1
+596 check power < 50
+597 press f
+614 press f
+631 press f
+650 check power = 100
+652 leave
+# l'opéra fissure les immeubles
+760 press 6
+762 city 2
+820 bringmonument 0 2.4
+824 picture opera
+825 bringmonument 0 1
+826 press f
+843 press f
+860 press f
+880 check note > 0
+884 picture note
+960 check note = 0
+962 leave
+970 end

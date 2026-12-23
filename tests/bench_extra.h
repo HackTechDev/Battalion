@@ -105,6 +105,7 @@
 {"flood", NULL, NULL, floodNow},
 {"dam", NULL, NULL, damNow},
 {"watcheddistance", NULL, NULL, watchedDistance},
+{"note", NULL, NULL, noteNow},
 {"charging", NULL, NULL, chargingNow},
 {"hill2", NULL, NULL, hill2Now},
 {"bottom", NULL, &Googelon.bottom},

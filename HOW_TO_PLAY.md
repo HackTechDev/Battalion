@@ -792,6 +792,16 @@ Quand l'alerte atteint deux étoiles, une fois par ville, les habitants s'en von
 
 Andyville, Monstropolis, Sablonia et Luna-Park ont un barrage, long mur gris devant un lac. Il faut trois coups sur l'un de ses pans pour que tout cède : une vague descend la vallée sur 13 pas, emporte les véhicules au sol et les arbres, et abîme les bâtiments. Elle vous coûte 8 d'énergie et vous entraîne si vous êtes devant, sauf si vous volez, nagez ou êtes en hauteur. Ensuite, une **rivière** reste là où rien n'était construit. Le barrage ne compte pas parmi les bâtiments à détruire.
 
+### Monuments
+
+À partir de la deuxième ville, chacune a un monument, toujours au même endroit. Il n'est pas nécessaire de le détruire ; il faut trois coups, il rapporte 100 points de plus, et sa chute a un effet :
+
+| Monument | Villes | Effet |
+|---|---|---|
+| **Horloge** | Andyville, Monstropolis, Neopolis, Luna-Park | L'armée s'arrête 8 secondes, sauf les boss |
+| **Opéra** | Garden-City, Volcania, Lacustria | Sa dernière note donne un coup à tous les bâtiments à moins de 7 pas |
+| **Stade** | Port-Vapeur, Base-Polaire, Sablonia | Le public vous acclame : la jauge d'attaque spéciale est pleine |
+
 ### Incendies
 
 Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, montré par une flèche au bord de la mini-carte, pousse alors les flammes vers ce qui est à portée : les immeubles perdent un coup à chaque passage, et les points sont pour vous si le feu est le vôtre. Un incendie saute trois fois au plus. La pluie l'empêche de prendre, et la neige le freine.

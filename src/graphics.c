@@ -3333,6 +3333,11 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case CRANESHAPE: drawCrane(x, z, counter);
 					break;
+			    case CLOCKSHAPE:
+			    case STADIUMSHAPE:
+			    case OPERASHAPE: drawMonument(allTreesOnPlane[treeCounter].treeshape,
+					hasPower(allTreesOnPlane[treeCounter].x, allTreesOnPlane[treeCounter].z) ? counter : -1);
+					break;
 			    case DAMSHAPE: drawDamPart();
 					break;
 			    case RADARSHAPE: drawRadar(counter);

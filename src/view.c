@@ -949,6 +949,7 @@ static void drawWorld(int eyeball, float still)
     drawFunfair(still);
     drawSlides(still);
     drawFlood(still);
+    drawNote(still);
     if (getWave(still, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
 	drawWave(waveX + scrollX, waveZ + scrollZ, waveRadius, waveDirection, waveAngle, lod);
 

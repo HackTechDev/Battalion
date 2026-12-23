@@ -402,6 +402,11 @@ static double damNow(void)
     return(damThere(&x, &z));
 }
 
+static double noteNow(void)
+{
+    return(lastNote());
+}
+
 static double chargingNow(void)
 {
     return(runningDown());
@@ -1012,6 +1017,15 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "watch"))	/* watch: the last vehicle, for watcheddistance */
 	watchedTank = tanklist->next ? tanklist->next->number : -1;
+    else if (!strcmp(cmd, "bringmonument"))	/* bringmonument <x> <z> */
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if (isMonument(t))
+		{
+		scrollWorld(t->x - atof(a), t->z - atof(b));
+		break;
+		}
+	}
     else if (!strcmp(cmd, "bringmountain"))	/* bringmountain <x> <z>: its middle */
 	{
 	float x, z;

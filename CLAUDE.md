@@ -222,6 +222,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Dam (`dam.c`)**: five buildings of shape `DAMSHAPE` (one of `isDefense()`) in front of a lake; `damBreaks()` starts the wave, which goes along z, and `leaveRiver()` adds the water at the end.
 
+**Monuments (`monuments.c`)**: one in each city, one of `isDefense()`; `hitTree()` calls `monumentFalls()`, and what lasts is in `updateMonuments()`.
+
 **Cows (`herd.c`)**: drawn like the traffic, with their own random numbers. `grab()` can take one, and `eatHeld()` (`melee.c`) eats what is held.
 
 **Cry (`roar.c`)**: the field `dazed` of a vehicle stops its movements and its shots; `frightened()` doubles the distance from which the inhabitants run away.

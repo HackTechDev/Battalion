@@ -1118,6 +1118,9 @@ void  showMapName(float x, float y, char * name);
 #define CAROUSELSHAPE	57
 /* for a hill: the volcano, and what stops the walkers around it */
 #define DAMSHAPE	58	/* see dam.c */
+#define CLOCKSHAPE	59	/* see monuments.c */
+#define STADIUMSHAPE	60
+#define OPERASHAPE	61
 #define VOLCANOSHAPE	20
 #define SLOPESHAPE	21
 #define MOUNTAINSHAPE	22	/* and its rocks, see mountain.c */
@@ -1553,6 +1556,15 @@ void  placePerched(int city);
 int   perchedLeft(void);
 void  throwDown(float x, float z, struct monsterInfo * m);
 void  drawSandbags(void);
+
+/* those whose fall does something, see monuments.c */
+void  placeMonument(int city);
+int   isMonument(struct tree * t);
+void  monumentFalls(struct tree * t);
+float lastNote(void);
+void  updateMonuments(void);
+void  drawMonument(int shape, int counter);
+void  drawNote(float still);
 
 /* the dam and its flood, see dam.c */
 void  placeDam(int city);

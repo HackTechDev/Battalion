@@ -37,6 +37,9 @@ int buildingStrength(int shape)
 	case TURRETSHAPE:
 	case RADARSHAPE:
 	case DAMSHAPE:
+	case CLOCKSHAPE:
+	case STADIUMSHAPE:
+	case OPERASHAPE:
 	case GENERATORSHAPE:	return(3);
 	case POWERSHAPE:	return(4);
 
@@ -197,6 +200,8 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	rollWheel(t);
     if ((t->type == 1) && (t->treeshape == DAMSHAPE))
 	damBreaks();
+    if (isMonument(t))
+	monumentFalls(t);
     if (explodes(t))
 	addBlast(t->x, t->z, m == &Googelon);
 }

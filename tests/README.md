@@ -56,7 +56,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `bring forme x z` | Déplace le monde pour amener en x, z le premier bâtiment de cette forme |
 | `roads 1` | Le scénario choisit lui-même sa route sur la carte de campagne (sinon, la route calme est prise aussitôt) |
 | `bringhill x z` | Déplace le monde pour amener en x, z le sommet d'une colline |
-| `bringmountain x z`, `bringdam x z`, `bringperched x z`, `bringbus x z` | Le même, pour la montagne, le barrage, un véhicule posté ou un de ceux qui évacuent |
+| `bringmountain x z`, `bringdam x z`, `bringperched x z`, `bringbus x z`, `bringmonument x z` | Le même, pour la montagne, le barrage, le monument, un véhicule posté ou un de ceux qui évacuent |
 | `heat n` | L'alerte monte comme pour n bâtiments détruits |
 | `watch` | Suit le dernier véhicule arrivé : `check watcheddistance` |
 | `secondhill` | Pose le second joueur au sommet d'une colline |

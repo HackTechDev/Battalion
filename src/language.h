@@ -495,6 +495,9 @@
     TEXT(evacsaved, "Habitantes a salvo: menos alerta", "Habitants sauv\351s : l'alerte baisse", "People saved: less alert") \
     TEXT(evacstopped, "Evacuaci\363n detenida: +200", "\311vacuation arr\352t\351e : +200", "Evacuation stopped: +200") \
     TEXT(damnews, "\241La presa se rompe!", "Le barrage c\350de !", "The dam breaks!") \
+    TEXT(clocknews, "\241El reloj se para, y el ej\351rcito tambi\351n!", "L'horloge s'arr\352te, et l'arm\351e aussi !", "The clock stops, and so does the army!") \
+    TEXT(stadiumnews, "\241La afici\363n te anima: ataque especial listo!", "Le stade vous acclame : jauge pleine !", "The crowd cheers you: gauge full!") \
+    TEXT(operanews, "\241La \372ltima nota lo agrieta todo!", "La derni\350re note fissure tout !", "The last note cracks everything!") \
     TEXT(gloveon, "El Glove: golpes dobles", "Le Glove : coups doubl\351s", "The Glove: double blows") \
     TEXT(gloveoff, "Sin el Glove", "Sans le Glove", "Without the Glove") \
     TEXT(noroof, "Ning\372n edificio cerca", "Aucun b\342timent \340 port\351e", "No building nearby") \

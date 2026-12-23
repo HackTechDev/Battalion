@@ -6,7 +6,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 - **142. Métro** : des rames sous les rues, que l'on éventre en marchant dessus, et par où arrivent des renforts.
 - **145. Villes qui se souviennent** : revenir dans une ville rasée la montre en chantier, mieux défendue.
-- **167. Monuments à effet** : détruire l'horloge, le stade ou l'opéra déclenche chacun un événement différent.
 
 ## Modes de jeu
 
