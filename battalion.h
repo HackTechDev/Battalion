@@ -814,7 +814,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervbocta"
+#define MENUKEYS	" ervboctaf"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -1187,6 +1187,15 @@ void  drawTitanMarks(void);
 void  lightTitans(void);
 void  bossShell(float x, float z, float centerX, float centerZ);
 void  bossRocket(struct tank * t, float up, float centerX, float centerZ, int sound);
+
+/* sheet.c */
+extern int showSheets;
+void  openSheets(void);
+int   shownSheet(void);
+void  sheetArrow(int key);
+void  sheetKey(int key);
+void  clickSheet(float x, float y);
+void  showSheetScreen(void);
 
 /* capture.c */
 void  askCapture(void);

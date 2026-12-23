@@ -72,6 +72,10 @@ void demoKeys(int key)
 			    openTrophies();
 			break;
 
+	case 'f':	if (showOptions)
+			    openSheets();
+			break;
+
 	case 'r':	if (showOptions)
 			    {
 			    showControls = 1;
@@ -243,6 +247,12 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if (showSheets)
+	{
+	sheetArrow(key);
+	return;
+	}
+
     if (showTrophies)
 	{
 	trophiesKey(key);
@@ -338,6 +348,12 @@ void processNormalKey(unsigned char key, int x, int y)
     if (editing)
 	{
 	editorKey(key);
+	return;
+	}
+
+    if (showSheets)
+	{
+	sheetKey(key);
 	return;
 	}
 

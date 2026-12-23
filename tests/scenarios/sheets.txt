@@ -1,0 +1,26 @@
+# Les fiches des monstres, dans le menu
+2 set language 1
+3 press space
+4 picture menu
+5 press f
+6 check sheets = 1
+7 picture googelon
+8 press right
+8 release right
+9 press right
+9 release right
+10 press right
+10 release right
+11 picture florax
+12 press down
+12 release down
+13 picture vapour
+14 press left
+14 release left
+15 press left
+15 release left
+16 press enter
+18 check sheets = 0
+18 check mode = 1
+18 check monster = 2
+20 end

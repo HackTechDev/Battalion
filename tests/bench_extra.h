@@ -103,6 +103,7 @@
 {"egg", NULL, NULL, eggNow},
 {"baby", NULL, NULL, babyNow},
 {"modifiers", &modifiers},
+{"sheets", &showSheets},
 {"safecolors", &safeColors},
 {"bigtext", &bigText},
 {"shaking", &shaking},

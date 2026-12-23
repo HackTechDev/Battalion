@@ -1807,9 +1807,11 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     glColor3fv(colorwhite); 
 
     glPushMatrix();
-	glTranslatef(-2.72,  1.75,  0);	
+	glTranslatef(-4.4,  1.75,  0);	
 	DrawStr(strokeBase, (gameMode == GAMEDEFEND) ? T(choosefoe) : (secondChooses() && (gameMode == GAMEARENA) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
+
+    showSmall(3.15, 1.8, T(sheetsmenu));
 
     drawName(-4.4,  -0.5,  T(googelon), GOOGELON);
     drawName(-1.85, -0.5,  T(mekagon), MEKAGON);

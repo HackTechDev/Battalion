@@ -304,6 +304,10 @@ Trois lignes servent à l'accessibilité :
 - **Grand texte** : traits plus épais partout, et textes plus grands pendant la partie ;
 - **Tremblements** : normaux, faibles, ou aucun.
 
+## Fiches des monstres
+
+Dans le menu, `F` montre la fiche de chaque monstre : vitesse, résistance, portée, endurance, ses trois attaques et un conseil. Les flèches passent au suivant, et `Entrée` lance la partie avec lui.
+
 ## Médailles
 
 En campagne, chaque ville a deux objectifs secondaires, qui s'arrêtent à la chute du dernier bâtiment :
@@ -321,7 +325,7 @@ Les parties du mode défense ne comptent pas dans les statistiques, puisque l'or
 
 ### Couleurs à débloquer
 
-La troisième page de cet écran donne une couleur à votre monstre. Les flèches haut et bas la choisissent, `Entrée` la prend ; un clic fait les deux.
+La quatrième page de cet écran donne une couleur à votre monstre. Les flèches haut et bas la choisissent, `Entrée` la prend ; un clic fait les deux.
 
 | Couleur | Comment la gagner |
 |---|---|

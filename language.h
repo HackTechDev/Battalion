@@ -416,6 +416,40 @@
     TEXT(option_shake, "Temblor", "Tremblements", "Shaking") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
     TEXT(weakshake, "suave", "faibles", "slight") \
+    TEXT(attack_googelon, "Rayo recto, largo", "Rayon droit, long", "Straight, long beam") \
+    TEXT(attack_vapour, "Fuego: quema al tocar", "Feu : br\373le au contact", "Fire: burns what it touches") \
+    TEXT(attack_techs, "Ca\361\363n que barre el suelo", "Canon qui balaie le sol", "Gun which sweeps the ground") \
+    TEXT(attack_flutter, "Rayo desde el cielo", "Rayon qui part du ciel", "Beam from the sky") \
+    TEXT(attack_mekagon, "Rayo de los ojos y misiles", "Rayon des yeux et missiles", "Beam from the eyes and missiles") \
+    TEXT(attack_arachna, "Rayo r\341pido", "Rayon rapide", "Quick beam") \
+    TEXT(attack_vermis, "\301cido que se extiende", "Acide qui se r\351pand", "Acid which spreads") \
+    TEXT(attack_florax, "Lianas que eligen solas", "Lianes qui visent seules", "Vines which aim by themselves") \
+    TEXT(special_googelon, "Onda de choque alrededor", "Onde de choc tout autour", "Shock wave all around") \
+    TEXT(special_vapour, "Tornado de fuego", "Tornade de feu", "Tornado of fire") \
+    TEXT(special_techs, "Disparos en c\355rculo", "Tir tournant", "Shots in all directions") \
+    TEXT(special_flutter, "R\341faga de viento", "Bourrasque devant elle", "Gust of wind in front") \
+    TEXT(special_mekagon, "Salva de misiles", "Salve de missiles", "Volley of missiles") \
+    TEXT(special_arachna, "Telara\361a que inmoviliza", "Toile qui immobilise", "Web which holds the vehicles") \
+    TEXT(special_vermis, "Grieta en el suelo", "Faille dans le sol", "Crack in the ground") \
+    TEXT(special_florax, "Zarzas hasta 5 pasos", "Ronces jusqu'\340 5 pas", "Brambles up to 5 steps") \
+    TEXT(tip_googelon, "Equilibrado: para empezar", "Equilibr\351 : pour commencer", "Balanced: to begin with") \
+    TEXT(tip_vapour, "Casi invulnerable, debe acercarse", "Presque invuln\351rable, doit s'approcher", "Almost safe, but must come near") \
+    TEXT(tip_techs, "Lento y resistente, trepa", "Lent et solide, il grimpe", "Slow and solid, can climb") \
+    TEXT(tip_flutter, "Vuela, pero es muy fr\341gil", "Vole, mais tr\350s fragile", "Flies, but very weak") \
+    TEXT(tip_mekagon, "Potente, gasta mucho", "Puissant, d\351pense beaucoup", "Powerful, spends a lot") \
+    TEXT(tip_arachna, "R\341pida, evita los golpes", "Vive, doit esquiver", "Quick, must dodge") \
+    TEXT(tip_vermis, "Excava: bajo tierra no la tocan", "Creuse : intouchable sous terre", "Digs: nothing hurts it underground") \
+    TEXT(tip_florax, "Quieta, echa ra\355ces y se cura", "Immobile, elle s'enracine et gu\351rit", "Standing still, it takes root and heals") \
+    TEXT(sheet_speed, "Velocidad", "Vitesse", "Speed") \
+    TEXT(sheet_resist, "Resistencia", "R\351sistance", "Resistance") \
+    TEXT(sheet_reach, "Alcance", "Port\351e", "Reach") \
+    TEXT(sheet_energy, "Aguante", "Endurance", "Stamina") \
+    TEXT(sheet_attack, "Ataque", "Attaque", "Attack") \
+    TEXT(sheet_special, "Especial", "Sp\351ciale", "Special") \
+    TEXT(sheet_second, "Segunda", "Seconde", "Second") \
+    TEXT(sheet_tip, "Consejo", "Conseil", "Advice") \
+    TEXT(sheetsmenu, "f-Fichas", "f-Fiches", "f-Info") \
+    TEXT(sheethelp, "Flechas: otro  Intro: jugar  Esc: volver", "Fl\350ches : autre  Entr\351e : jouer  Echap : retour", "Arrows: other   Enter: play with it   Esc: back") \
     TEXT(spacekey, "espacio", "espace", "space") \
     TEXT(arrows, "flechas", "fl\350ches", "arrows") \
     TEXT(keyshelp1, "Intro: cambiar  Esc: volver", "Entr\351e: changer  Echap: retour", "Enter: change   Esc: back") \

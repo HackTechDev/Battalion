@@ -1035,6 +1035,8 @@ textLineWidth = 1.01;
 
 	if (editing)
 	    ;
+	else if (showSheets)
+	    showSheetScreen();
 	else if (showTrophies)
 	    showTrophiesScreen();
 	else if (showSettings)
@@ -1110,7 +1112,7 @@ textLineWidth = 1.01;
 	    }
 
 	/* it stays under the summary of the game */
-	if (survivalGame && !showOptions && !showControls && !showSettings && !showTrophies)
+	if (survivalGame && !showOptions && !showControls && !showSettings && !showTrophies && !showSheets)
 	    showWave(wave, 0, lod);
 	
 	    glPopMatrix();

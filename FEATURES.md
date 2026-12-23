@@ -102,6 +102,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Mini-carte** : les bâtiments restants et les ennemis (24).
 - **Compteur de bâtiments restants** (6).
 - **Accessibilité** : couleurs pour les personnes daltoniennes, grand texte et tremblements réglables (68).
+- **Fiche des monstres** dans le menu : vitesse, résistance, portée et attaques (99).
 
 ## Version web
 
