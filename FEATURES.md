@@ -146,6 +146,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Commentateur** à la radio pendant l'action (132).
 - **Un thème par monstre** : un air court pour chacun, joué avec la musique de tension (150).
 - **Album** : les photos et les meilleurs moments, rangés par ville, à revoir dans le jeu (149).
+- **Intérieurs visibles** : un immeuble abîmé montre ses étages, ses meubles et ses lampes (184).
 
 ## Confort
 

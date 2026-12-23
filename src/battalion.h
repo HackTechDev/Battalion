@@ -473,6 +473,7 @@ struct tree
 	char treeshape; 
 	char intact;		    /* is structure intact? */
 	char wounds;		    /* hits received by a building */
+	char opened;		    /* the wall which has a hole, see inside.c */
 	int  lastHit;		    /* step of the last one, see city.c */
 	};
 
@@ -1556,6 +1557,11 @@ int   startFusion(struct targetInfo * t);
 void  holdFusion(void);
 void  updateFusion(void);
 void  drawFusion(float still);
+
+/* inside.c */
+void  openWall(struct tree * t, struct monsterInfo * m);
+void  drawInside(struct tree * t, float x, float y, float z);
+int   buildingWalls(int shape, float * x, float * z, int * rows, float * first, float * step);	/* lights.c */
 
 /* ghost.c */
 void  startGhost(void);

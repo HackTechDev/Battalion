@@ -38,6 +38,25 @@ static const struct
 	{NEONSHAPE, 0.308, 0.308, 3, 4, 0.2, 0.4, 0.045, 0.07},
 	{-1}};
 
+/* the walls and the storeys of a building, 0 if it has no windows */
+
+int buildingWalls(int shape, float * x, float * z, int * rows, float * first, float * step)
+{
+    int i;
+
+    for (i = 0; windows[i].shape != shape; i++)
+	if (windows[i].shape == -1)
+	    return(0);
+    if (shape == BASESHAPE)
+	return(0);
+    *x = windows[i].wallX;
+    *z = windows[i].wallZ;
+    *rows = windows[i].rows;
+    *first = windows[i].first;
+    *step = windows[i].step;
+    return(1);
+}
+
 /* does somebody live behind this window? always the same answer */
 
 static int litWindow(int building, int window, int wounds)

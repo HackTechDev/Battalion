@@ -13,7 +13,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 - **181. Ville verticale** : gratte-ciel reliés par des passerelles, où l'on passe d'un toit à l'autre.
 - **182. Marées** : l'eau monte et descend, et ouvre ou ferme des passages.
 - **183. Aéroport** : des avions décollent, on peut les attraper ou bloquer la piste.
-- **184. Intérieurs visibles** : étages, meubles et lumières apparaissent quand une façade tombe.
 
 ## Armée
 

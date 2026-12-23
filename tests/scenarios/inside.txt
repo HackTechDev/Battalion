@@ -1,0 +1,17 @@
+# On voit l'intérieur des immeubles abîmés
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+60 build 22 0.2 -1.4
+60 build 1 -1.4 -1.6
+60 build 36 1.7 -1.7
+61 hit 22 1
+61 hit 1 1
+61 hit 36 1
+70 picture one
+71 hit 22 1
+71 hit 1 1
+72 press q
+90 picture two
+92 check buildings = 60
+93 end

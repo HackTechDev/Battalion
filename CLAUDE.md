@@ -184,6 +184,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Buildings (`city.c`)**: every weapon that hits a tree or a building must call `hitTree()`, never clear `intact` itself: big buildings need several hits (`buildingStrength()`), and show their `wounds`. Those of `explodes()` damage what is around, a few steps later.
 
+**Interiors (`inside.c`)**: drawn only, by `drawtrees()`, in the wall `opened` by the first hit (`openWall()`); the walls and the storeys come from `windows[]` of `lights.c`. The hole uses the bit 0x80 of the stencil buffer, so it is not drawn while `shade.c` uses it.
+
 **Effects (`effects.c`)**: mini-map, smoke, camera shake, sky and weather. At night, `lights.c` draws the windows, headlights and fires over the darkness; a new building shape needs a line in its `windows[]`. Drawn only: they never change the game. They use the same ground-relative places.
 
 **Keys and settings (`settings.c`)**: `translateKey()` turns the key chosen by the player into the original one, which is the only one the rest of the code knows. A new action goes in `enum action`, `bindings[]` and the `action_` lines of `language.h`, in the same order; a new menu key goes in `MENUKEYS`. A new setting goes in `settings[]`, followed by a call to `saveSettings()` where it changes; to put it on the options screen, add it to `enum option`, `options[]`, the `option_` texts and `optionText()`.

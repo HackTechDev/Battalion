@@ -3366,6 +3366,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 		if (wounds > 0)
 		    {
 		    glPopAttrib();
+		    drawInside(&allTreesOnPlane[treeCounter], x, y, z);
 		    drawWounds(x, y, z, wounds, allTreesOnPlane[treeCounter].number, counter);
 		    }
 		}
