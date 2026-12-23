@@ -11,10 +11,10 @@ int menuMonster;	    /* line of the menu which is shown */
 
 /* the monsters, in the order of the menu: two columns, see showMonsters() */
 static const int menuOrder[NUMMONSTERS] = {
-    GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN, MORPHAX};
+    GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, ARACHNA, VAPOUR, VERMIS, FLUTTER, KRAKEN, MORPHAX, MEDUSAR, GRANITOR};
 #define LISTROWS    ((NUMMONSTERS + 1) / 2)
 #define LISTTOP	    0.95    /* first line */
-#define LISTSTEP    0.52
+#define LISTSTEP    0.45
 #define LISTRIGHT   -1.6    /* second column */
 #define LISTEND	    1.25    /* then comes the monster itself */
 #define JUSTSHOWN   100	    /* ms: a finger moves the pointer, then clicks at once */
@@ -61,7 +61,7 @@ void menuEnter(void)
 
 static int menuLine(float x, float y)
 {
-    int row = floor((LISTTOP + 0.39 - y) / LISTSTEP), line = row + ((x < LISTRIGHT - 0.1) ? 0 : LISTROWS);
+    int row = floor((LISTTOP + 0.355 - y) / LISTSTEP), line = row + ((x < LISTRIGHT - 0.1) ? 0 : LISTROWS);
 
     return(((x < -4.7) || (x > LISTEND) || (row < 0) || (row >= LISTROWS) || (line >= NUMMONSTERS)) ? -1 : line);
 }
@@ -80,7 +80,7 @@ void showMonsters(void)
 	if (i == menuMonster)
 	    {
 	    glColor3f(0.45, 0.17, 0);
-	    glRectf(x - 0.12, y - 0.12, x + ((i < LISTROWS) ? 2.7 : 2.95), y + 0.38);
+	    glRectf(x - 0.12, y - 0.09, x + ((i < LISTROWS) ? 2.7 : 2.95), y + 0.35);
 	    }
 	showName(x, y, menuOrder[i], i == menuMonster);
 	}

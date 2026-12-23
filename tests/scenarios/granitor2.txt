@@ -1,0 +1,25 @@
+# Une partie de granitor se rejoue à l'identique
+2 set tutorial 0
+3 press space
+60 press n
+70 press up
+75 press x
+200 press left
+215 release left
+420 press f
+600 press right
+620 release right
+900 release x
+905 press c
+920 press g
+940 press x
+1200 release x
+1200 release up
+1201 check score > 50
+1201 check stones = 1
+1205 leave
+1210 check canreplay = 1
+1212 press w
+1214 check replay = 1
+2300 check replaybroken = 0
+2340 end

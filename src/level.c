@@ -317,6 +317,8 @@ void loadLevel(int level)
     resetMutation();
     resetKongar();
     resetMorphax();
+    resetMedusar();
+    resetGranitor();
     resetSignature();
     resetAlert();
     resetClimate();
@@ -516,6 +518,8 @@ void setPlayConditions()
     resetHydrax();
     resetKongar();
     resetMorphax();
+    resetMedusar();
+    forgetGranitor();
     resetArmy();
     resetCamera();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame && !trekking()) ? currentLevel : 0);

@@ -1032,6 +1032,14 @@ void doUpdate()
 				Googelon.energyRemaining -= 0.12;
 				break;
 				
+	    case MEDUSAR:	updateShock(0, 0, &Googelon);
+				Googelon.energyRemaining -= 0.12;
+				break;
+				
+	    case GRANITOR:	updateSmash(0, 0, Googelon.headHorzRotate, &Googelon);
+				Googelon.energyRemaining -= 0.12;
+				break;
+				
 	    case KONGAR:	updatePound(0, 0, Googelon.headHorzRotate, &Googelon);
 				Googelon.energyRemaining -= 0.12;
 				break;

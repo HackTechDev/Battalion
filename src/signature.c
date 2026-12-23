@@ -35,7 +35,9 @@ static const struct
     [KRAKEN] = {{MOVEGRAB, MOVESTRIKE, MOVEFIRE}, AROUND, PULLS, 5, 0, 1, {0.2, 0.6, 1}},
     [HYDRAX] = {{MOVEFIRE, MOVEGRAB, MOVESTRIKE}, LINE, DAZES, 7, 1.1, 3, {1, 0.9, 0.3}},
     [KONGAR] = {{MOVESTRIKE, MOVESTRIKE, MOVEGRAB}, AHEAD, NONE, 3, 1.1, 5, {1, 0.75, 0.4}},
-    [MORPHAX] = {{MOVEFIRE, MOVEFIRE, MOVEGRAB}, AROUND, DAZES, 4.5, 0, 1, {1, 0.9, 0.5}}};
+    [MORPHAX] = {{MOVEFIRE, MOVEFIRE, MOVEGRAB}, AROUND, DAZES, 4.5, 0, 1, {1, 0.9, 0.5}},
+    [MEDUSAR] = {{MOVEGRAB, MOVEFIRE, MOVEFIRE}, AROUND, DAZES, 5, 0, 2, {0.7, 0.8, 1}},
+    [GRANITOR] = {{MOVESTRIKE, MOVEFIRE, MOVEGRAB}, LINE, NONE, 6, 0.9, 5, {0.8, 0.7, 0.5}}};
 
 static int last[3], since;  /* the last keys, and the steps since the last one */
 static int rest, fired, made;

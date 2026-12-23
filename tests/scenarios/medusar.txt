@@ -1,0 +1,26 @@
+# Medusar : elle flotte, prend les chars et les fait tirer
+1 set tutorial 0
+2 press space
+5 press j
+8 check monster = 12
+9 set arrival 100000
+62 set killtanks 1
+64 tank 0 1 0.6
+64 tank 0 -1 0.8
+64 tank 7 0 1.3
+66 press x
+72 picture shock
+100 release x
+100 check puppets > 1
+104 picture puppets
+105 army 0 3 3
+200 picture fight
+210 check score > 20
+# au-dessus de l'eau, elle ne nage pas
+220 water 15
+240 check depth = 0
+240 picture water
+250 fillpower
+252 press c
+262 picture storm
+300 end

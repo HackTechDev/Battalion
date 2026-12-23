@@ -97,6 +97,10 @@ static const struct
 	{"tint_kongar", &tints[10], 0, MAXBUILD},
 	{"build_morphax", &builds[11], 0, MAXBUILD},
 	{"tint_morphax", &tints[11], 0, MAXBUILD},
+	{"build_medusar", &builds[12], 0, MAXBUILD},
+	{"tint_medusar", &tints[12], 0, MAXBUILD},
+	{"build_granitor", &builds[13], 0, MAXBUILD},
+	{"tint_granitor", &tints[13], 0, MAXBUILD},
 	{NULL}};
 
 /* the rest of the program only knows the original keys: code is the one of */

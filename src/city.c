@@ -201,6 +201,7 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
     t->intact = 0;
     catchFire(t, m);
     rememberRuin(t);
+    leaveRubble(t);
     topple(t, m);
     if ((t->type == 1) && (t->treeshape == WHEELSHAPE))
 	rollWheel(t);

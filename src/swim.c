@@ -55,7 +55,7 @@ int overWater(float x, float z)
 
 static int sinks(struct monsterInfo * m)
 {
-    return((m->monster != VAPOUR) && (m->monster != FLUTTER) && (m->monster != VERMIS) && (m->monster != HYDRAX) && (flyHeight(m, 1) < 0.3));
+    return((m->monster != VAPOUR) && (m->monster != FLUTTER) && (m->monster != VERMIS) && (m->monster != HYDRAX) && (m->monster != MEDUSAR) && (flyHeight(m, 1) < 0.3));
 }
 
 /* only the players go in the water, as the others always did without it */

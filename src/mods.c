@@ -103,7 +103,7 @@ float monsterSize(struct monsterInfo * m)
 {
     if (m != &Googelon)
 	return(1);
-    return((has(TINYMONSTER) ? TINYSIZE : 1) * fusionSize());
+    return((has(TINYMONSTER) ? TINYSIZE : 1) * fusionSize() * stoneSize());
 }
 
 float modSpeed(void)

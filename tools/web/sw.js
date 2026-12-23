@@ -6,7 +6,7 @@
 const version = 'battalion-VERSION';
 const files = ['./', 'index.html', 'index.js', 'index.wasm', 'index.data', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
     ...['mbatt1', 'mbatt2', 'mbatt3', 'mbatt4', 'calm', 'tense',
-        ...'googelon vapour techs flutter mekagon arachna vermis florax kraken hydrax kongar morphax'.split(' ').map(name => 'theme_' + name)].map(name => 'music/' + name + '.mp3')];
+        ...'googelon vapour techs flutter mekagon arachna vermis florax kraken hydrax kongar morphax medusar granitor'.split(' ').map(name => 'theme_' + name)].map(name => 'music/' + name + '.mp3')];
 
 self.addEventListener('install', event => event.waitUntil(
     // asks the site whether what the browser already has is still right

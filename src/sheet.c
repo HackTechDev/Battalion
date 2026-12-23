@@ -13,11 +13,11 @@ int showSheets;		    /* is it on the screen? */
 static int shown = GOOGELON;
 
 /* same order as the menu */
-static const int order[NUMMONSTERS] = {GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN, MORPHAX};
+static const int order[NUMMONSTERS] = {GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, ARACHNA, VAPOUR, VERMIS, FLUTTER, KRAKEN, MORPHAX, MEDUSAR, GRANITOR};
 
 /* reach of the usual attack, in steps; 0 for the beams, whose length can be */
 /* changed (see tuning.c)                                                     */
-static const float reach[NUMMONSTERS] = {0, 1.5, 8, 0, 0, 0, 3.5, 2.6, 2.2, 3.4, 2.4, 2};
+static const float reach[NUMMONSTERS] = {0, 1.5, 8, 0, 0, 0, 3.5, 2.6, 2.2, 3.4, 2.4, 2, 2, 1.8};
 
 void openSheets(void)
 {

@@ -25,10 +25,12 @@ static struct monsterTuning monsters[NUMMONSTERS] = {
     {0.05,  38, 0.09, 0.1,  0.35, 4},	/* Kraken */
     {0.055, 34, 0.1,  0.1,  0.45, 4},	/* Hydrax */
     {0.085, 36, 0.09, 0.1,  0.24, 4},	/* Kongar */
-    {0.062, 38, 0.08, 0.1,  0.32, 4}};	/* Morphax */
+    {0.062, 38, 0.08, 0.1,  0.32, 4},	/* Morphax */
+    {0.062, 42, 0.08, 0.1,  0.55, 4},	/* Medusar */
+    {0.05,  30, 0.1,  0.1,  0.3,  4}};	/* Granitor */
 
 static const char * monsterNames[NUMMONSTERS] = {
-    "googelon", "vapour", "techs", "flutter", "mekagon", "arachna", "vermis", "florax", "kraken", "hydrax", "kongar", "morphax"};
+    "googelon", "vapour", "techs", "flutter", "mekagon", "arachna", "vermis", "florax", "kraken", "hydrax", "kongar", "morphax", "medusar", "granitor"};
 
 static struct vehicleTuning vehicles[NUMVEHICLES] = {
     /* speed, range, nearest, strength */

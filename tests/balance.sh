@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Mesure l'équilibre des douze monstres : un joueur simulé (bot.h) joue la même
+# Mesure l'équilibre des quatorze monstres : un joueur simulé (bot.h) joue la même
 # campagne avec chacun, plusieurs fois, et un tableau donne les moyennes.
 # Usage : tests/balance.sh [parties par monstre] [durée maximale, en secondes de jeu] [première graine]
 
@@ -49,7 +49,7 @@ play() {
 
 pids=
 for seed in $(seq "$first" $((first + games - 1))); do
-    for key in 6 8 7 9 0 5 4 3 k h g l; do
+    for key in 6 8 7 9 0 5 4 3 k h g l j n; do
         while [ "$(jobs -rp | grep -vc "^${xvfb:-x}$")" -ge "$jobs" ]; do sleep 0.05; done
         play "$key" "$seed" >"$work/result-$key-$seed" &
         pids="$pids $!"
@@ -60,9 +60,9 @@ wait $pids
 cat "$work"/result-* | awk '
     { n[$2]++; score[$2] += $3; square[$2] += $3 * $3; build[$2] += $4; city[$2] += $5; time[$2] += $6; dead[$2] += $7 }
     END {
-	split("Googelon Vapeur Techs Flutter Mekagon Arachna Vermis Florax Kraken Hydrax Kongar Morphax", name, " ")
+	split("Googelon Vapeur Techs Flutter Mekagon Arachna Vermis Florax Kraken Hydrax Kongar Morphax Medusar Granitor", name, " ")
 	printf "%-9s %7s %7s %7s %9s %7s %8s %7s\n", "monstre", "parties", "points", "+/-", "immeubles", "villes", "secondes", "morts"
-	for (m = 0; m < 12; m++)
+	for (m = 0; m < 14; m++)
 	    if (n[m])
 		printf "%-9s %7d %7d %7d %9.1f %7.2f %8d %6d%%\n", name[m + 1], n[m], score[m] / n[m],
 		    sqrt((square[m] / n[m] - (score[m] / n[m]) ^ 2) / n[m]), build[m] / n[m], city[m] / n[m], time[m] / n[m], 100 * dead[m] / n[m]

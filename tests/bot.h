@@ -130,6 +130,12 @@ static void playBot(void)
 	range = isButterfly(&Googelon) ? 3.0 : 1.8;
 	}
 
+    else if ((Googelon.monster == MEDUSAR) || (Googelon.monster == GRANITOR))
+	{
+	nearest = 1.3;
+	range = 1.8;
+	}
+
     else if (Googelon.monster == KONGAR)
 	{
 	nearest = 1.5;

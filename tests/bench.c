@@ -564,6 +564,9 @@ static double planesNow(void) { return(planesLost()); }
 static double linksNow(void) { return(countLinks()); }
 static double crossedNow(void) { return(roofsCrossed()); }
 static double tideNow(void) { return(100 * tideLevel()); }
+static double puppetsNow(void) { return(puppetCount()); }
+static double stonesNow(void) { return(stoneCount()); }
+static double rubbleNow(void) { return(rubbleCount()); }
 static double wallNow(void) { return(wallLeft()); }
 static double blockedNow(void) { return(wallBlocks()); }
 static double finishedNow(void) { return(bossesFinished()); }

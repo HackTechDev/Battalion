@@ -158,7 +158,9 @@
 #define HYDRAX		    9
 #define KONGAR		    10
 #define MORPHAX		    11
-#define NUMMONSTERS	    12
+#define MEDUSAR		    12
+#define GRANITOR	    13
+#define NUMMONSTERS	    14
 
 /**********************/
 /* misc stuff         */
@@ -838,7 +840,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervboctafwkhgl"
+#define MENUKEYS	" ervboctafwkhgljn"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -1613,6 +1615,33 @@ void  linksBreak(struct tree * t);
 void  drawSkyscraper(int number, int lit);
 void  drawLinks(void);
 int   roofsCrossed(void);		/* climb.c */
+
+/* medusar.c */
+void  resetMedusar(void);
+int   puppetCount(void);
+int   puppetsTaken(void);
+void  updateShock(float x, float z, struct monsterInfo * m);
+void  electricStorm(int step);
+void  releaseBabies(void);
+void  updateMedusar(void);
+void  drawMedusar(struct monsterInfo m, int counter, int detail);
+void  drawPuppets(float still);
+
+/* granitor.c */
+int   isStone(struct monsterInfo * m);
+int   stoneCount(void);
+int   rubbleCount(void);
+float stoneSize(void);
+float stoneWound(struct monsterInfo * m);
+void  resetGranitor(void);
+void  forgetGranitor(void);
+void  leaveRubble(struct tree * t);
+void  updateGranitor(void);
+void  updateSmash(float x, float z, int horz, struct monsterInfo * m);
+void  throwStones(int step);
+void  gatherStones(void);
+void  drawGranitor(struct monsterInfo m, int counter, int detail);
+void  drawRubble(void);
 
 /* ghost.c */
 void  startGhost(void);

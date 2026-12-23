@@ -32,6 +32,8 @@ static float reachNow(void)
 	case KRAKEN:	return(2.2);
 	case KONGAR:	return(2.2);
 	case HYDRAX:	return(3.3);
+	case MEDUSAR:	return(1.9);
+	case GRANITOR:	return(1.7);
 	case MORPHAX:	return(isButterfly(&Googelon) ? 3 : 1.8);
 	}
     return(4.5);

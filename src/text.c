@@ -101,6 +101,8 @@ extern struct score K[3];
 extern struct score Y[3];
 extern struct score A[3];
 extern struct score morphScores[3];
+extern struct score jellyScores[3];
+extern struct score stoneScores[3];
 extern char ** levelNames;
 
     GLuint strokeBase;
@@ -347,6 +349,10 @@ static float energyBar[4][3] = {
 		    case KONGAR:    DrawStr(strokeBase,"Kongar");
 				    break;
 		    case MORPHAX:   DrawStr(strokeBase,"Morphax");
+				    break;
+		    case MEDUSAR:   DrawStr(strokeBase,"Medusar");
+				    break;
+		    case GRANITOR:  DrawStr(strokeBase,"Granitor");
 				    break;
 		    case KRAKEN:    DrawStr(strokeBase,"Kraken");
 				    break;
@@ -769,6 +775,16 @@ glPushAttrib(GL_DEPTH_BUFFER_BIT);
 	{
 	snprintf(textString, sizeof(textString), "Morphax: %d %s", morphScores[0].number, morphScores[0].name);
 	showSmall(3.4, -5.02, textString);
+	}
+    if (jellyScores[0].number > -1)
+	{
+	snprintf(textString, sizeof(textString), "Medusar: %d %s", jellyScores[0].number, jellyScores[0].name);
+	showSmall(-4, -5.34, textString);
+	}
+    if (stoneScores[0].number > -1)
+	{
+	snprintf(textString, sizeof(textString), "Granitor: %d %s", stoneScores[0].number, stoneScores[0].name);
+	showSmall(-0.3, -5.34, textString);
 	}
     if (K[0].number > -1)
 	{
@@ -1828,7 +1844,7 @@ void showText4()
 void showName(float x, float y, int monster, int chosen)
 {
     static const int names[NUMMONSTERS] = {TEXT_googelon, TEXT_vapour, TEXT_techs, TEXT_flutter, TEXT_mekagon,
-	TEXT_arachna, TEXT_vermis, TEXT_florax, TEXT_kraken, TEXT_hydrax, TEXT_kongar, TEXT_morphax};
+	TEXT_arachna, TEXT_vermis, TEXT_florax, TEXT_kraken, TEXT_hydrax, TEXT_kongar, TEXT_morphax, TEXT_medusar, TEXT_granitor};
 
     glColor3fv(chosen ? coloryellow : colorwhite);
     glPushMatrix();
@@ -2090,6 +2106,10 @@ static    float summaryBox[4][3] = {
 	    case KONGAR:    sprintf(monsterString, "%s %s", T(kongardest), resultString);
 			    break;
 	    case MORPHAX:   sprintf(monsterString, "%s %s", T(morphaxdest), resultString);
+			    break;
+	    case MEDUSAR:   sprintf(monsterString, "%s %s", T(medusardest), resultString);
+			    break;
+	    case GRANITOR:  sprintf(monsterString, "%s %s", T(granitordest), resultString);
 			    break;
 	    case KRAKEN:    sprintf(monsterString, "%s %s", T(krakendest), resultString);
 			    break;

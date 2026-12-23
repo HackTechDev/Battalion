@@ -173,6 +173,25 @@ def morphax():
     return shape(mix((chirp, 0.8), (wings, 1)), 0.1, 0.5)
 
 
+def medusar():
+    """nappe d'eau qui ondule, avec des crépitements d'étincelles"""
+    deep = tone(1.7, lambda t: 210 + 60 * math.sin(5 * t), [(1, 1), (1.5, 0.4), (2.02, 0.5)], 0.03, 61)
+    sparks = [s * (1 if math.sin(130 * (i / RATE) ** 1.5) > 0.86 else 0) for i, s in enumerate(noise(1.7, 62))]
+    return shape(mix((deep, 0.9), (sparks, 0.7)), 0.15, 0.6)
+
+
+def granitor():
+    """éboulement, puis une voix de caverne"""
+    stones = [0.0] * int(1.8 * RATE)
+    for k in range(14):
+        start = 0.08 * k + 0.02 * math.sin(7 * k)
+        for i, s in enumerate(decay(lowpass(noise(0.16, 70 + k), 500 + 90 * (k % 5)), 28)):
+            if 0 <= int(start * RATE) + i < len(stones):
+                stones[int(start * RATE) + i] += 0.8 * s
+    voice = lowpass(tone(1.8, lambda t: 62 + 24 * math.sin(math.pi * t / 1.8), SAW, 0.09, 81), 500)
+    return shape(mix((stones, 1), (voice, 0.8)), 0.04, 0.5)
+
+
 def clawstep():
     """pattes griffues"""
     taps = [0.0] * int(0.3 * RATE)
@@ -302,6 +321,10 @@ THEMES = {
     "kongar": (61.7, ORGAN, 700, 0, 6, 5, "0:1 0:1 .:1 0:2 .:1 3:1 5:1 0:1 0:1 .:1 0:2 .:3 0:1 0:1 .:1 0:2 .:1 7:1 5:1 3:1 3:1 .:1 1:2 .:3"),
     # la larve, puis les ailes : la mélodie monte
     "morphax": (164.8, FLUTE, 3000, 0.01, 5, 0.8, "0:4 1:4 3:4 5:4 7:3 8:1 12:4 13:2 12:2 15:4"),
+    # une nappe qui flotte, avec des éclats de cloche
+    "medusar": (329.6, BELL, 3000, 0.012, 4, 1.4, "0:3 7:3 5:2 8:3 7:3 .:2 0:3 7:3 12:2 11:3 8:3 7:2"),
+    # des blocs qui tombent, l'un après l'autre
+    "granitor": (55, SAW, 520, 0, 6, 3, "0:4 .:2 0:1 1:1 0:4 .:2 -2:2 0:4 .:2 3:1 1:1 0:3 -2:3 -5:2"),
 }
 
 
@@ -331,7 +354,7 @@ def named(name):
 
 
 THEMESOUNDS = [named(name) for name in THEMES]
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, kongar, morphax, calm, tense] + THEMESOUNDS
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, kongar, morphax, medusar, granitor, calm, tense] + THEMESOUNDS
 VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4, radio: 0.25, calm: 0.5, tense: 0.95}
 MUSIC = {calm: 2, tense: 1, **{sound: 2 for sound in THEMESOUNDS}}     # une boucle calme n'a pas besoin de toute la qualité
 

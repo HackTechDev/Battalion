@@ -1,0 +1,29 @@
+# Granitor : il ramasse les ruines, grossit, et perd des morceaux
+1 set tutorial 0
+2 press space
+5 press n
+8 check monster = 13
+9 set arrival 100000
+62 build 5 0 1.2
+62 build 5 0.5 1.4
+62 build 22 -0.6 1.3
+64 press x
+70 picture smash
+120 release x
+121 check rubble > 1
+122 picture ruins
+123 press up
+190 release up
+200 check stones > 1
+200 check size > 105
+201 picture stones
+# trois obus lourds lui arrachent un morceau
+205 set energy 60
+206 set energy 50
+215 picture falls
+230 check stones < 3
+240 fillpower
+242 press c
+246 check stones = 0
+256 picture throw
+332 end

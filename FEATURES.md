@@ -17,6 +17,8 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Kongar** : un gorille géant qui martèle le sol, grimpe sur tous les bâtiments, et met le **Glove**, un gant mécanique jaune, avec `T` ; touche `G` du menu.
 - **Le Kraken** : un neuvième monstre, lent sur la terre, rapide dans l'eau, dont les tentacules sortent de n'importe quel lac et noient les patrouilleurs (113).
 - **Morphax** : une chenille qui mange, tisse un cocon, puis devient un papillon géant à la poudre étourdissante ; touche `L` (138).
+- **Medusar** : une méduse géante qui flotte, électrise ce qui l'entoure et prend le contrôle des chars, qui se battent pour elle ; touche `J` (175).
+- **Granitor** : un géant de pierre, lent, qui ramasse les ruines pour grossir et perd des morceaux sous les coups ; touche `N` (176).
 
 ## Attaques et pouvoirs
 

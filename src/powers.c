@@ -429,6 +429,12 @@ static void updatePower(void)
 	case MORPHAX:	spreadCloud(step);
 	    break;
 
+	case MEDUSAR:	electricStorm(step);
+	    break;
+
+	case GRANITOR:	throwStones(step);
+	    break;
+
 	case KRAKEN:	/* tentacles in two circles */
 	    for (i = 0; ((step % 5) == 0) && (i < 2); i++)
 		{

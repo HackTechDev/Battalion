@@ -4,8 +4,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Monstres et combat
 
-- **175. Monstre méduse** : il flotte, électrise le métal et prend le contrôle des chars qu'il touche.
-- **176. Monstre de pierre** : lent, il ramasse les ruines pour grossir et perd des morceaux quand on le frappe.
 
 ## Villes
 

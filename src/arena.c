@@ -108,6 +108,8 @@ static void nextRound(void)
     resetHydrax();
     resetKongar();
     resetMorphax();
+    resetMedusar();
+    resetGranitor();
     loadLevel(currentLevel);
 #ifdef SOUND
     doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);
@@ -154,7 +156,7 @@ void updateArena(void)
 void driveFoe(struct targetInfo * t)
 {
     static const float ranges[NUMMONSTERS] = {
-	[GOOGELON] = 3.6, [VAPOUR] = 1.5, [TECHS] = 5, [FLUTTER] = 3.6, [MEKAGON] = 3.6, [ARACHNA] = 3.6, [VERMIS] = 3, [FLORAX] = 2.3, [KRAKEN] = 2, [HYDRAX] = 3, [KONGAR] = 1.9, [MORPHAX] = 1.6};
+	[GOOGELON] = 3.6, [VAPOUR] = 1.5, [TECHS] = 5, [FLUTTER] = 3.6, [MEKAGON] = 3.6, [ARACHNA] = 3.6, [VERMIS] = 3, [FLORAX] = 2.3, [KRAKEN] = 2, [HYDRAX] = 3, [KONGAR] = 1.9, [MORPHAX] = 1.6, [MEDUSAR] = 1.8, [GRANITOR] = 1.7};
     struct monsterInfo * m = &t->monster;
     float d = hypot(t->x, t->z), range = ranges[m->monster], x = t->x - globalxshift, z = t->z - globalzshift, aim;
     int change, contact = (m->monster == VAPOUR);

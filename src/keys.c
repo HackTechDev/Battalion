@@ -125,6 +125,14 @@ void demoKeys(int key)
 				chooseMonster(MORPHAX);
 			    break;
 
+	case 'j':	if (showOptions)
+				chooseMonster(MEDUSAR);
+			    break;
+
+	case 'n':	if (showOptions)
+				chooseMonster(GRANITOR);
+			    break;
+
 	case 'k':	if (showOptions)
 				chooseMonster(KRAKEN);
 			    break;

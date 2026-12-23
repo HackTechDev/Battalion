@@ -40,7 +40,7 @@ Run from the repository root:
 
 Sounds are always loaded from `battalion.data/` relative to the current directory. Other data can be relocated with `BATTALIONDATADIR`, and scores with `BATTALIONSCOREDIR` (default `~/.local/share/battalion/`, following `XDG_DATA_HOME`). A `battalion_hiscore` in the current directory (ignored by git) is only read, to initialize the user's file on the first run.
 
-`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the twelve monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` lists the planned work and `FEATURES.md` what is done: move a point from one to the other, with its number, when it is finished.
+`tests/run.sh [scenario]` builds both variants with AddressSanitizer and plays the scenarios of `tests/scenarios/` on a virtual display (needs `xvfb`, or `BATTALION_TEST_DISPLAY`); it fails on any warning, memory error or wrong `check`. The commands are described in `tests/README.md`. `tests/balance.sh` compares the fourteen monsters with a simulated player (`tests/bot.h`): run it after changing a weapon, a speed or `woundOf()`. There is no linter. `IMPROVEMENTS.md` lists the planned work and `FEATURES.md` what is done: move a point from one to the other, with its number, when it is finished.
 
 ## Architecture
 
@@ -101,6 +101,10 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 **Kongar (`kongar.c`)**: `updatePound()` is its attack, `root` tells how much it stands up, `burst` that it wears the Glove (`gloveKey()`, called by `flyKey()`) and `dig` how far it is closed. The boulder and the rings are kept there.
 
 **Morphax (`morphax.c`)**: `regrown` is its stage and `sprout` what it has eaten (or the time left in the cocoon). The butterfly is one of the `isDragon()` of `hydrax.c`. `sweep()` (`kongar.c`) hits all that is in front of a monster.
+
+**Medusar (`medusar.c`)**: `updateShock()` is its attack; `takeControl()` frees a vehicle and puts it in `puppets[]`, which is in no list: it follows the player, and its shells belong to `Googelon`. It floats: `sinks()` leaves it above the water.
+
+**Granitor (`granitor.c`)**: `hitTree()` leaves a rubble (`leaveRubble()`), which it picks up; the stones, for the player only, change `monsterSize()`, `height`, `width` and `woundOf()`. `resetGranitor()` gives its size back between two cities, `forgetGranitor()` is called when the monster has just been reset.
 
 **Wrestling (`grip.c`, `parry.c`)**: `gripKey()` lifts a weakened rival; `updateParry()` sends the shells back at the beginning of a strike. The cannon and the dish which are torn off are in `melee.c`, the dive in `hydrax.c`.
 

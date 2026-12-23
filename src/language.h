@@ -550,6 +550,8 @@
     TEXT(blow10, "Tridente!", "Trident !", "Trident!") \
     TEXT(blow11, "Pu\361os de piedra!", "Poings de pierre !", "Fists of stone!") \
     TEXT(blow12, "Lluvia de seda!", "Pluie de soie !", "Rain of silk!") \
+    TEXT(blow13, "C\372pula el\351ctrica!", "D\364me \351lectrique !", "Electric dome!") \
+    TEXT(blow14, "Avalancha!", "Avalanche !", "Avalanche!") \
     TEXT(temper1, "Un rival te desafia!", "Un rival vous d\351fie !", "A rival challenges you!") \
     TEXT(temper2, "Este rival te tiene miedo", "Ce rival a peur de vous", "This rival is afraid of you") \
     TEXT(temper3, "Un rival se une a ti!", "Un rival se joint \340 vous !", "A rival joins you!") \
@@ -573,7 +575,13 @@
     TEXT(gloveoff, "Sin el Glove", "Sans le Glove", "Without the Glove") \
     TEXT(noroof, "Ning\372n edificio cerca", "Aucun b\342timent \340 port\351e", "No building nearby") \
     TEXT(morphax, "Morphax-l", "Morphax-l", "Morphax-l") \
+    TEXT(medusar, "Medusar-j", "Medusar-j", "Medusar-j") \
+    TEXT(granitor, "Granitor-n", "Granitor-n", "Granitor-n") \
     TEXT(morphaxdest, "Morphax destruyo", "Morphax a d\351truit", "Morphax destroyed") \
+    TEXT(medusardest, "Medusar destruy\363", "Medusar a d\351truit", "Medusar destroyed") \
+    TEXT(granitordest, "Granitor destruy\363", "Granitor a d\351truit", "Granitor destroyed") \
+    TEXT(puppet, "Este veh\355culo te obedece", "Ce v\351hicule vous ob\351it", "This vehicle obeys you") \
+    TEXT(stonetaken, "Las ruinas te hacen crecer", "Les ruines vous font grandir", "The ruins make you grow") \
     TEXT(cocoon, "Morphax teje su capullo", "Morphax tisse son cocon", "Morphax spins its cocoon") \
     TEXT(butterfly, "La mariposa sale !", "Le papillon s'envole !", "The butterfly comes out!") \
     TEXT(pausetitle, "Pausa", "Pause", "Paused") \
@@ -634,6 +642,8 @@
     TEXT(second_hydrax, "tres rayos", "trois rayons", "three rays") \
     TEXT(second_kongar, "roca rodante", "rocher roulant", "rolling boulder") \
     TEXT(second_morphax, "metamorfosis", "m\351tamorphose", "metamorphosis") \
+    TEXT(second_medusar, "cr\355as explosivas", "m\351duses explosives", "exploding jellyfish") \
+    TEXT(second_granitor, "cosecha de piedras", "moisson de pierres", "harvest of stones") \
     TEXT(challenge, "Desaf\355o", "D\351fi", "Challenge") \
     TEXT(challengewon, "Desaf\355o superado", "D\351fi r\351ussi", "Challenge completed") \
     TEXT(challengelost, "Desaf\355o fallido", "D\351fi manqu\351", "Challenge failed") \
@@ -713,6 +723,8 @@
     TEXT(attack_hydrax, "Un rayo por cabeza, tres presas", "Un \351clair par t\352te, trois proies", "Three heads, three bolts") \
     TEXT(attack_kongar, "Golpea el suelo con los pu\361os", "Martelle le sol de ses poings", "Pounds the ground with its fists") \
     TEXT(attack_morphax, "Mand\355bulas, luego polvo que aturde", "M\342choires, puis poudre qui \351tourdit", "Jaws, then a powder which stuns") \
+    TEXT(attack_medusar, "Descargas: toma los tanques", "D\351charges : prend les chars", "Shocks: takes the tanks over") \
+    TEXT(attack_granitor, "Dos pu\361os de piedra", "Deux poings de pierre", "Two fists of stone") \
     TEXT(special_googelon, "Onda de choque alrededor", "Onde de choc tout autour", "Shock wave all around") \
     TEXT(special_vapour, "Tornado de fuego", "Tornade de feu", "Tornado of fire") \
     TEXT(special_techs, "Disparos en c\355rculo", "Tir tournant", "Shots in all directions") \
@@ -725,6 +737,8 @@
     TEXT(special_hydrax, "Tormenta de rayos alrededor", "Un orage tout autour", "A thunderstorm all around") \
     TEXT(special_kongar, "Se golpea el pecho: ondas", "Se frappe la poitrine : des ondes", "Beats its chest: waves") \
     TEXT(special_morphax, "Nube de seda o de polvo", "Nuage de soie ou de poudre", "A cloud of silk or powder") \
+    TEXT(special_medusar, "Tormenta el\351ctrica", "Temp\352te \351lectrique", "An electric storm") \
+    TEXT(special_granitor, "Lanza todas sus piedras", "Lance toutes ses pierres", "Throws all its stones") \
     TEXT(tip_googelon, "Equilibrado: para empezar", "Equilibr\351 : pour commencer", "Balanced: to begin with") \
     TEXT(tip_vapour, "Casi invulnerable, debe acercarse", "Presque invuln\351rable, mais de pr\350s", "Almost safe, but must come near") \
     TEXT(tip_techs, "Lento y resistente, trepa", "Lent et solide, il grimpe", "Slow and solid, can climb") \
@@ -737,6 +751,8 @@
     TEXT(tip_hydrax, "Anda un poco y vuela sobre todo", "Avancez un peu : il s'envole", "Walk for a while, and it flies") \
     TEXT(tip_kongar, "T: el Glove. Trepa a las torres", "T : le Glove. Grimpez aux tours", "T: the Glove. Climb the towers") \
     TEXT(tip_morphax, "Come, haz un capullo y vuela", "Mangez, tissez un cocon, volez", "Eat, spin a cocoon, then fly") \
+    TEXT(tip_medusar, "Flota. Toma los tanques", "Elle flotte. Prenez les chars", "It floats. Take the tanks") \
+    TEXT(tip_granitor, "Las ruinas te hacen crecer", "Les ruines vous font grossir", "The ruins make you grow") \
     TEXT(sheet_speed, "Velocidad", "Vitesse", "Speed") \
     TEXT(sheet_resist, "Resistencia", "R\351sistance", "Resistance") \
     TEXT(sheet_reach, "Alcance", "Port\351e", "Reach") \

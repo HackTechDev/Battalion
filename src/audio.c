@@ -50,13 +50,13 @@ static const char * soundFiles[] = {
     "sounds/step", "sounds/metalstep", "sounds/flap", "sounds/power", "sounds/item", "sounds/boss",
     "sounds/swipe", "sounds/clawstep", "sounds/siren", "sounds/radio",
     "sounds/googelon", "sounds/vapour", "sounds/techs", "sounds/flutter", "sounds/mekagon", "sounds/arachna",
-    "sounds/vermis", "sounds/florax", "sounds/kraken", "sounds/hydrax", "sounds/kongar", "sounds/morphax",
+    "sounds/vermis", "sounds/florax", "sounds/kraken", "sounds/hydrax", "sounds/kongar", "sounds/morphax", "sounds/medusar", "sounds/granitor",
     "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4",
     "music/calm", "music/tense",	/* loops which replace the first one, see setMood() */
     /* the theme of each monster, played with the tense loop */
     "music/theme_googelon", "music/theme_vapour", "music/theme_techs", "music/theme_flutter", "music/theme_mekagon",
     "music/theme_arachna", "music/theme_vermis", "music/theme_florax", "music/theme_kraken", "music/theme_hydrax",
-    "music/theme_kongar", "music/theme_morphax"};
+    "music/theme_kongar", "music/theme_morphax", "music/theme_medusar", "music/theme_granitor"};
 
 #define NUM_BUFFERS  ((int) (sizeof(soundFiles) / sizeof(soundFiles[0])))
 #define NUM_SOURCES  30
@@ -377,7 +377,7 @@ int stopMusic()
 /* the noise of the player's monster when it moves */
 int doStepSound(int monster)
 {
-    static const int steps[NUMMONSTERS] = {HEAVYSTEP, -1, -1, FLAP, METALSTEP, CLAWSTEP, -1, CLAWSTEP, -1, HEAVYSTEP, HEAVYSTEP, CLAWSTEP};
+    static const int steps[NUMMONSTERS] = {HEAVYSTEP, -1, -1, FLAP, METALSTEP, CLAWSTEP, -1, CLAWSTEP, -1, HEAVYSTEP, HEAVYSTEP, CLAWSTEP, -1, HEAVYSTEP};
 
     if (steps[monster] == -1)
 	return -1;

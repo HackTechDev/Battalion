@@ -567,6 +567,8 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Hydrax | +2,5 | 0, puis −1,25 en vol | −1 | −3,5, puis −4,75 en vol |
 | Morphax | +2,5, puis +7,5 dans le cocon | +0,5, puis −0,75 en vol | −0,5 | −2,5, puis −3,75 en vol |
 | Kongar | +2,5 | +0,25 | −0,5, puis −2,75 avec le Glove | −2,75, puis −5 avec le Glove |
+| Medusar | +2,5 | +0,5 | −0,5 | −2,5 |
+| Granitor | +2,5 | 0 | −0,5 | −3 |
 | Kraken | +2,5, puis +6 dans l'eau | +0,25 | −0,5 | −2,75 |
 | Florax | +2,5, puis +5,5 enraciné | 0 | −0,5, puis +2,5 enraciné | −3 |
 
@@ -582,6 +584,8 @@ Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que
 | Hydrax | 1,35 |
 | Googelon, Mekagon, Florax | 1,2 (0,6 pour Florax enraciné) |
 | Morphax | 0,95 (0,2 dans le cocon) |
+| Medusar | 1,65 |
+| Granitor | 0,9 (0,55 avec huit pierres) |
 | Arachna | 3,3 |
 | Flutter | 4,8 |
 
@@ -663,6 +667,20 @@ Il change de forme au cours de chaque ville :
 
 La seconde attaque spéciale lance la métamorphose sans attendre.
 
+### Medusar (`J`)
+
+Une méduse géante, qui **flotte** au-dessus du sol comme de l'eau : elle passe sur les lacs sans y plonger.
+
+Ses tentacules déchargent un **courant** tout autour d'elle, à 2 pas, trois fois par seconde. Il abîme les bâtiments et étourdit les véhicules, mais surtout il **prend le contrôle** des chars, des lance-missiles et des chars maser qu'il touche, deux à la fois. Un véhicule pris est couronné d'étincelles : il vous suit, tire sur l'armée, sur les monstres rivaux, puis sur la ville, et ses points sont pour vous. Vous pouvez en avoir cinq. Au bout de 24 secondes, son moteur grille ; les étincelles clignotent juste avant.
+
+### Granitor (`N`)
+
+Un géant de pierre, le plus **lent** de tous les monstres. Ses deux poings écrasent tout ce qui est devant lui, à 1,8 pas.
+
+Chaque bâtiment qu'il détruit laisse un tas de **ruines**. Marchez dessus : il les ramasse, gagne 2,5 d'énergie et **grossit**. Il en porte huit au plus : il est alors presque une fois et demie plus grand, frappe plus loin et plus fort, et résiste 40 % mieux. Mais l'armée les lui arrache : tous les 7 points d'énergie perdus sous les coups, un morceau tombe, et écrase ce qui est dessous.
+
+Il laisse ses pierres derrière lui en changeant de ville.
+
 ### Coup de queue
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon, Mekagon et Kongar frappent deux fois plus fort que les autres.
@@ -690,6 +708,8 @@ Trois touches tapées vite, à moins d'une seconde l'une de l'autre et dans le b
 | Kraken | prise, coup, tir | Étreinte : attire les véhicules contre lui |
 | Hydrax | tir, prise, coup | Trident : une large ligne de 7 pas |
 | Morphax | tir, tir, prise | Pluie de soie : étourdit tout à 4,5 pas |
+| Medusar | prise, tir, tir | Dôme électrique : frappe et étourdit tout à 5 pas |
+| Granitor | coup, tir, prise | Avalanche : une ligne de 6 pas, très puissante |
 | Kongar | coup, coup, prise | Poings de pierre : très fort, tout ce qui est devant lui à 3 pas |
 
 ### Mutation
@@ -808,6 +828,8 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | Hydrax | Orage : quatorze éclairs tombent du ciel en spirale, jusqu'à 4,8 pas |
 | Morphax | Nuage de soie, ou de poudre : de plus en plus large, jusqu'à 4,8 pas, il étourdit pendant 5 secondes |
 | Kongar | Il se frappe la poitrine : cinq ondes de plus en plus larges, jusqu'à 4,2 pas, qui étourdissent les véhicules |
+| Medusar | Tempête électrique : de plus en plus large, jusqu'à 4,6 pas, elle étourdit les véhicules et prend ceux qu'elle atteint |
+| Granitor | Il lance toutes ses pierres autour de lui : plus il en porte, plus elles vont loin et frappent fort ; il redevient petit |
 | Kraken | Seize tentacules jaillissent du sol, en deux cercles, à 1,7 et 3,4 pas |
 
 Dès que le monstre a reçu **deux améliorations**, il apprend une seconde attaque, sur la touche `V`. Elle vide la même jauge : à vous de choisir laquelle utiliser.
@@ -824,6 +846,8 @@ Dès que le monstre a reçu **deux améliorations**, il apprend une seconde atta
 | Hydrax | Trois rayons, un par tête, tournent ensemble et balaient tout jusqu'à 6 pas |
 | Morphax | Métamorphose : la chenille entre tout de suite dans son cocon, pour moins de 2 secondes ; le papillon regagne 30 d'énergie et souffle tout à 4 pas |
 | Kongar | Rocher roulant : il écrase tout sur 10 pas, droit devant |
+| Medusar | Huit petites méduses partent autour d'elle et explosent sur ce qu'elles rencontrent ; elle regagne 12 d'énergie |
+| Granitor | Moisson de pierres : le sol s'ouvre, écrase tout à 2,6 pas, et lui donne quatre pierres |
 | Kraken | Raz-de-marée : une vague grandit autour de lui jusqu'à 7 pas, emporte les véhicules et abîme les bâtiments |
 | Florax | Jardin carnivore : cinq fleurs poussent autour d'elle et mangent ce qui passe pendant 8 secondes ; chaque bouchée lui rend 1 d'énergie |
 
