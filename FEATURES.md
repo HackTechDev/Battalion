@@ -10,6 +10,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Florax** : une plante géante qui s'enracine, étend ses lianes et repousse, touche `3` (80).
 - **Bras animés** : Googelon et Mekagon les bougent en marchant et en attaquant (27).
 - **Couleurs à débloquer** : gagnées avec les médailles et les défis (81).
+- **La Vapeur renforcée** : son attaque souffle devant elle une langue de feu ; elle atteint 22 000 points avec le joueur simulé, au lieu de 11 700 (89).
 
 ## Attaques et pouvoirs
 

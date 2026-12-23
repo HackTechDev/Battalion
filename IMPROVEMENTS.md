@@ -4,7 +4,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Contenu
 
-- **89. Renforcer La Vapeur** : dans les parties simulées, elle marque environ 11 700 points, contre 17 000 à 27 000 pour les autres monstres.
 - **91. Combat de monstres** : une arène sans armée, en trois manches, contre un ami ou l'ordinateur.
 - **92. Missions secondaires** : un objectif surprise pendant une ville, comme arrêter le train ou épargner le temple.
 - **93. Un œuf à protéger** : l'armée le cherche, et le petit qui en sort combat aux côtés du monstre.

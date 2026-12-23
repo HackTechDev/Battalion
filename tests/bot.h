@@ -112,7 +112,7 @@ static void playBot(void)
     if (Googelon.monster == VAPOUR)
 	{
 	nearest = 0;
-	range = 1;
+	range = 2;
 	if (r < 0.6)
 	    horz = Googelon.headHorzRotate;
 	}

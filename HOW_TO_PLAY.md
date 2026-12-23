@@ -334,7 +334,7 @@ Tire des projectiles en ligne droite, avec la plus longue portée du jeu. C'est 
 
 ### The Vapour (`8`)
 
-Laisse une traînée de feu là où elle se trouve : il faut aller au contact de la cible. Les obus et les débris la traversent presque sans dommage. Rapide et économe, elle traverse les bâtiments, les arbres et les véhicules sans être bloquée.
+Laisse une traînée de feu là où elle se trouve : son attaque brûle le sol autour d'elle, et souffle devant elle une langue de feu longue de deux pas. Il faut donc aller presque au contact de la cible. Les obus et les débris la traversent presque sans dommage. Rapide et économe, elle traverse les bâtiments, les arbres et les véhicules sans être bloquée.
 
 ### Flutter (`9`)
 

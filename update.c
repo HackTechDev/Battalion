@@ -293,10 +293,17 @@ int hasBeam(int monster)
 /* the vapour is leaving a fire trail                            */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+#define VAPGUST 0.05	/* speed of the flames which the Vapour blows */
+
 void updateVap(float x,  float z, int counter, struct monsterInfo *m)
     {
     int i, extra = (m == &Googelon) ? upgrades[UPRANGE] : 0;
-    float angle;
+    float angle = m->headHorzRotate * BIG_DEG_TO_RAD;
+
+    /* a tongue of fire runs on the ground in front of it */
+    if (counter % 3 == 0)
+	addProjectile( x + 0.3 * sin(angle), PLANEY+0.12, z + 0.3 * cos(angle), PROJFIRE,
+		       VAPGUST * sin(angle), -0.0005, VAPGUST * cos(angle), 10000, m);
 
     if (counter % 2)
 	addProjectile( x, PLANEY+0.12, z, PROJFIRE, 0, -0.0005, 0, 10000, m);
