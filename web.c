@@ -74,6 +74,29 @@ static EM_BOOL lostFocus(int type, const EmscriptenFocusEvent * event, void * da
     return(EM_FALSE);
 }
 
+/* what the tests of tests/web read, in this order */
+
+EMSCRIPTEN_KEEPALIVE double webState(int what)
+{
+    switch (what)
+	{
+	case 0:	return(mode);
+	case 1:	return(Googelon.monster);
+	case 2:	return(fabs(globalxshift) + fabs(globalzshift));
+	case 3:	return(difficulty);
+	case 4:	return(gameMode);
+	case 5:	return(ownBuildings());
+	case 6:	return(keycontrol);
+	case 7:	return(showOptions);
+	case 8:	return(editing);
+	case 9:	return(Googelon.headHorzRotate);
+	case 10: return(mainCounter);
+	case 11: return(viewW);
+	case 12: return(viewH);
+	default: return(-1);
+	}
+}
+
 /* the browser calls this before each image */
 
 static void nextImage(void)

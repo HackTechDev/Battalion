@@ -90,6 +90,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Le jeu dans le navigateur** : compilé par `make web`, avec Emscripten et gl4es (voir [INSTALL_WEB.md](INSTALL_WEB.md)).
 - **Sauvegardes** : les scores, les réglages, la campagne et la ville dessinée sont gardés par le navigateur.
 - **Son, manette et plein écran** : comme sur ordinateur, avec un bouton pour le plein écran.
+- **Essais automatiques** : la page est jouée et vérifiée dans un navigateur, avec `tests/web/run.sh` (106).
 
 ## Technique
 

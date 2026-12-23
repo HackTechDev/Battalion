@@ -174,6 +174,7 @@ Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour l
 
 - Le résultat est dans `web/`, que git ignore. `make webclean` l'efface.
 - Si gl4es est ailleurs : `make web GL4ES=/chemin/vers/gl4es`.
+- `tests/web/run.sh` vérifie la page dans un navigateur : voir [tests/README.md](tests/README.md).
 - `Échap` ne quitte pas le jeu, une page ne pouvant pas se fermer elle-même. Avec l'option « Souris », cette touche libère le pointeur .
 
 ## En cas de problème

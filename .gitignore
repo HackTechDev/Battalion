@@ -6,3 +6,5 @@
 /battalion_hiscore
 /claude_task.md
 /web/
+node_modules/
+package-lock.json

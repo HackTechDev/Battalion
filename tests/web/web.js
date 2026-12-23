@@ -1,0 +1,251 @@
+// Plays the version for the browser and checks it. Started by run.sh:
+// node web.js <directory of the page> [test...]
+
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+
+const root = process.argv[2], wanted = process.argv.slice(3);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm',
+                '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+const state = ['mode', 'monster', 'moved', 'difficulty', 'gamemode', 'own', 'keys', 'menu', 'editing', 'heading',
+               'counter', 'width', 'height'];
+const SPACE = ' ';
+
+let failures = 0;
+
+class Player {
+    constructor(name, page) { this.name = name; this.page = page; this.errors = []; this.failed = 0; }
+
+    // the page is ready when the game has begun its steps
+    async open(url = '') {
+        this.page.on('pageerror', e => this.errors.push(e.message));
+        await this.page.goto(address + '/index.html' + url);
+        await this.until(async () => (await this.get('counter')) > 5, 'the game starts');
+        return this;
+    }
+    get(name) {
+        return this.page.evaluate(i => window.Module && Module._webState && window.canvas ? Module._webState(i) : -1,
+                                  state.indexOf(name)).catch(() => -1);
+    }
+    wait(ms) { return this.page.waitForTimeout(ms); }
+    async key(k, ms = 90) { await this.page.keyboard.press(k, { delay: ms }); await this.wait(120); }
+    check(ok, what) {
+        if (!ok) { failures++; this.failed++; console.log(`ÉCHEC ${this.name} : ${what}`); }
+        return ok;
+    }
+    async is(name, wantedValue) {
+        const v = await this.get(name);
+        this.check(v === wantedValue, `${name} = ${v}, attendu ${wantedValue}`);
+    }
+    async until(test, what, ms = 20000) {
+        const end = Date.now() + ms;
+        while (Date.now() < end) { if (await test()) return true; await this.wait(100); }
+        return this.check(false, `délai dépassé : ${what}`);
+    }
+    // number of different colors in the image
+    async colors() {
+        const png = await this.page.screenshot();
+        return this.page.evaluate(async b64 => {
+            const image = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+            const c = new OffscreenCanvas(160, 100).getContext('2d');
+            c.drawImage(image, 0, 0, 160, 100);
+            const d = c.getImageData(0, 0, 160, 100).data, seen = new Set();
+            for (let i = 0; i < d.length; i += 4) seen.add((d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | d[i + 2] >> 3);
+            return seen.size;
+        }, png.toString('base64'));
+    }
+}
+
+const tests = {
+    async image(p) {
+        await p.open();
+        p.check(await p.colors() > 60, 'l’image est presque unie');
+        await p.page.setViewportSize({ width: 700, height: 500 });
+        await p.until(async () => (await p.get('width')) === 700 && (await p.get('height')) === 500, 'nouvelle taille');
+    },
+
+    async game(p) {
+        await p.open();
+        await p.key(SPACE);
+        await p.is('menu', 1);
+        await p.key('6');
+        await p.is('mode', 1);
+        await p.is('monster', 0);
+        await p.page.keyboard.down('ArrowUp');
+        await p.until(async () => (await p.get('moved')) > 0.5, 'le monstre avance');
+        await p.page.evaluate(() => window.dispatchEvent(new Event('blur')));
+        await p.is('keys', 0);
+        await p.page.keyboard.up('ArrowUp');
+        await p.key('Escape');
+        await p.is('mode', 1);
+    },
+
+    async mouse(p) {
+        await p.open();
+        await p.key(SPACE);
+        await p.key('o');
+        await p.page.mouse.click(585, 423);
+        await p.wait(300);
+        await p.key('Escape');
+        await p.key('6');
+        await p.page.mouse.click(480, 300);
+        await p.until(() => p.page.evaluate(() => !!document.pointerLockElement), 'verrouillage de la souris');
+        const before = await p.get('heading');
+        for (let i = 0; i < 12; i++) { await p.page.mouse.move(480 + 20 * i, 300); await p.wait(40); }
+        p.check(await p.get('heading') !== before, 'la souris ne tourne pas le monstre');
+    },
+
+    async saves(p) {
+        await p.open();
+        await p.key(SPACE);
+        const hard = await p.get('difficulty');
+        await p.key('e');
+        for (let i = 0; i < 12 && await p.get('gamemode') !== 5; i++) await p.key('b');
+        await p.key('v');
+        await p.is('editing', 1);
+        const buildings = await p.get('own');
+        await p.page.mouse.move(300, 440);
+        await p.page.mouse.down();
+        await p.page.mouse.move(420, 440, { steps: 8 });
+        await p.page.mouse.up();
+        await p.wait(200);
+        await p.key('Escape');
+        await p.wait(800);
+        const page = await p.page.context().newPage(), old = p.page;
+        p.page = page;
+        await old.close();
+        await p.open();
+        p.check(await p.get('difficulty') === (hard + 1) % 3, 'la difficulté est oubliée');
+        await p.is('gamemode', 5);
+        await p.key(SPACE);
+        await p.key('v');
+        p.check(await p.get('own') > buildings, 'la ville dessinée est oubliée');
+    },
+
+    async sound(p) {
+        await p.page.addInitScript(() => {
+            window.Sound = { starts: 0 };
+            const Context = window.AudioContext;
+            window.AudioContext = class extends Context { constructor(...a) { super(...a); Sound.context = this; } };
+            const connect = AudioNode.prototype.connect;
+            AudioNode.prototype.connect = function (to, ...rest) {
+                if (to instanceof AudioDestinationNode) {
+                    Sound.meter = this.context.createAnalyser();
+                    Sound.meter.fftSize = 32768;
+                    connect.call(this, Sound.meter);
+                }
+                return connect.call(this, to, ...rest);
+            };
+            const start = AudioBufferSourceNode.prototype.start;
+            AudioBufferSourceNode.prototype.start = function (...a) { Sound.starts++; return start.apply(this, a); };
+            Sound.level = () => {
+                const d = new Float32Array(32768);
+                Sound.meter.getFloatTimeDomainData(d);
+                return Math.max(...d.map(Math.abs));
+            };
+        });
+        await p.open();
+        const run = f => p.page.evaluate(f);
+        const hide = hidden => p.page.evaluate(h => {
+            Object.defineProperty(document, 'hidden', { value: h, configurable: true });
+            Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true });
+            document.dispatchEvent(new Event('visibilitychange'));
+        }, hidden);
+        // as in a browser which waits for the first key
+        await run(() => Sound.context.suspend());
+        await p.wait(1500);
+        const starts = await run(() => Sound.starts);
+        await p.key(SPACE);
+        await p.until(() => run(() => Sound.context.state === 'running'), 'le son commence');
+        p.check(await run(() => Sound.starts) - starts < 12, 'des sons se sont accumulés avant la première touche');
+        await p.key('6');
+        await p.page.keyboard.down('x');
+        await p.wait(1500);
+        const level = await run(() => Sound.level());
+        await p.page.keyboard.up('x');
+        p.check(level > 0.02, 'aucun son');
+        p.check(level < 1, `le son sature (${level.toFixed(2)})`);
+        await hide(true);
+        await p.until(() => run(() => Sound.context.state === 'suspended'), 'silence quand la page est cachée');
+        await hide(false);
+        await p.until(() => run(() => Sound.context.state === 'running'), 'le son revient');
+    },
+
+    async pad(p) {
+        await p.page.addInitScript(() => {
+            window.Pad = null;
+            navigator.getGamepads = () => [Pad];
+            window.press = (buttons, x = 0, y = 0) => {
+                Pad = { id: 'test', index: 0, connected: true, mapping: 'standard', timestamp: performance.now(),
+                        axes: [x, y, 0, 0], buttons: Array.from({ length: 17 }, (_, i) =>
+                            ({ pressed: buttons.includes(i), touched: false, value: +buttons.includes(i) })) };
+            };
+        });
+        await p.open();
+        const press = async (...a) => { await p.page.evaluate(a => press(...a), a); await p.wait(200); };
+        const tap = async button => { await press([button]); await press([]); };
+        await press([]);
+        await tap(0);
+        await p.is('menu', 1);
+        await tap(15);
+        await tap(15);
+        await tap(0);
+        await p.is('mode', 1);
+        await p.is('monster', 4);
+        await press([0], 0, -1);
+        await p.until(async () => (await p.get('moved')) > 0.3, 'la manette fait avancer');
+        await p.page.evaluate(() => { Pad = null; });
+        await p.wait(300);
+        await p.is('keys', 0);
+    },
+
+    async page(p) {
+        await p.open();
+        const kept = await p.page.evaluate(() => [['F5', 116], ['F11', 122], ['a', 65]].map(([key, keyCode]) => {
+            const e = new KeyboardEvent('keydown', { key, keyCode, bubbles: true, cancelable: true });
+            document.getElementById('canvas').dispatchEvent(e);
+            return e.defaultPrevented;
+        }));
+        p.check(!kept[0] && !kept[1] && kept[2], 'les touches de fonction sont prises au navigateur');
+        await p.page.click('#full');
+        await p.until(() => p.page.evaluate(() => !!document.fullscreenElement), 'plein écran');
+        p.check(await p.page.evaluate(() => document.activeElement.id) === 'canvas', 'le clavier n’est plus au jeu');
+    },
+};
+
+let address;
+
+(async () => {
+    const server = http.createServer((request, answer) => {
+        const file = path.join(root, path.normalize(decodeURIComponent(request.url.split('?')[0])));
+        fs.readFile(file, (error, data) => {
+            answer.writeHead(error ? 404 : 200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
+            answer.end(error ? '' : data);
+        });
+    });
+    await new Promise(done => server.listen(0, '127.0.0.1', done));
+    address = 'http://127.0.0.1:' + server.address().port;
+
+    const browser = await chromium.launch({ ignoreDefaultArgs: ['--mute-audio'],
+        args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'] });
+    const names = wanted.length ? wanted : Object.keys(tests);
+
+    // two at a time: there is no graphics card, and each one draws all the time
+    const next = async () => {
+        for (let name; (name = names.shift());) {
+            if (!tests[name]) { failures++; console.log(`ÉCHEC essai inconnu : ${name}`); continue; }
+            const start = Date.now();
+            const context = await browser.newContext({ viewport: { width: 960, height: 600 }, locale: 'fr-FR' });
+            const player = new Player(name, await context.newPage());
+            try { await tests[name](player); } catch (e) { player.check(false, e.message.split('\n')[0]); }
+            player.check(player.errors.length === 0, 'erreur de la page : ' + player.errors[0]);
+            await context.close();
+            if (!player.failed) console.log(`ok    ${name} (${((Date.now() - start) / 1000).toFixed(0)} s)`);
+        }
+    };
+    await Promise.all([next(), next()]);
+    await browser.close();
+    server.close();
+    if (!failures) console.log('Tous les essais ont réussi.');
+    process.exit(failures ? 1 : 0);
+})();

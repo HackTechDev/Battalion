@@ -29,7 +29,7 @@ make clean                    # removes the .o files, not the binary
 - Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`: first language, instead of the one of the system), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
 - `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.
 
-`make web` builds the version for the browser in `web/`, with Emscripten and gl4es (see `INSTALL_WEB.md`).
+`make web` builds the version for the browser in `web/`, with Emscripten and gl4es (see `INSTALL_WEB.md`). `tests/web/run.sh` then checks it in Chromium: run it after any change of `web.c` or of the page.
 
 Run from the repository root:
 
