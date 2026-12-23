@@ -77,6 +77,16 @@ int albumPlace(void)
 
 static struct { int kind, delay, place; long value; } moment;
 static int resting;
+
+/* those of the last game, for the summary: they are not in the files */
+#define MEMORIES    8
+#define KEEPSAKE    -1	    /* taken from time to time, when nothing better happens */
+#define KEEPTIME    750	    /* steps */
+#define LISTTIME    125	    /* the numbers, before the pictures */
+#define SLIDETIME   75
+
+static struct { unsigned char * pixels; int wide, high, place, kind; long value; } memories[MEMORIES];
+static int memoryCount, slide, souvenir, sinceLast, shownMemory = -1;
 static int stood = -1;	    /* buildings at the last step */
 
 /* the name of the picture of this moment which is kept, and its value */
@@ -120,6 +130,72 @@ void noteMoment(int kind, long value)
     moment.place = albumPlace();
 }
 
+/* a new game */
+
+void forgetMemories(void)
+{
+    int i;
+
+    for (i = 0; i < memoryCount; i++)
+	free(memories[i].pixels);
+    memset(memories, 0, sizeof(memories));
+    memoryCount = slide = souvenir = sinceLast = 0;
+    shownMemory = -1;
+}
+
+int memoriesKept(void)
+{
+    return(memoryCount);
+}
+
+/* the summary lasts longer, in steps */
+
+int memoryTime(void)
+{
+    return(memoryCount * SLIDETIME);
+}
+
+/* takes the picture: the same kind in the same city is replaced by a better */
+/* one, and the least interesting one goes when there are too many           */
+
+static void rememberPicture(unsigned char * small, int w, int h, int where, int kind, long value)
+{
+    int i, n = -1;
+
+    for (i = 0; i < memoryCount; i++)
+	if ((kind != KEEPSAKE) && (memories[i].place == where) && (memories[i].kind == kind))
+	    n = i;
+    if (n >= 0)
+	{
+	if (memories[n].value > value)
+	    {
+	    free(small);
+	    return;
+	    }
+	}
+    else if (memoryCount == MEMORIES)
+	{
+	n = 0;
+	for (i = 1; i < memoryCount; i++)
+	    if (memories[i].kind < memories[n].kind)
+		n = i;
+	}
+    if (n >= 0)
+	{
+	free(memories[n].pixels);
+	memoryCount -= 1;
+	memmove(&memories[n], &memories[n + 1], (memoryCount - n) * sizeof(memories[0]));
+	}
+    /* in the order of the game */
+    memories[memoryCount].pixels = small;
+    memories[memoryCount].wide = w;
+    memories[memoryCount].high = h;
+    memories[memoryCount].place = where;
+    memories[memoryCount].kind = kind;
+    memories[memoryCount].value = value;
+    memoryCount += 1;
+}
+
 /* called at each step */
 
 void updateAlbum(void)
@@ -131,6 +207,17 @@ void updateAlbum(void)
     if ((mode == PLAYMODE) && (stood > 0) && (buildingsToDestroy == 0))
 	noteMoment(MOMENTRAZED, Googelon.monsterScore);
     stood = (mode == PLAYMODE) ? buildingsToDestroy : -1;
+
+    /* the summary of a game which is over */
+    slide = ((mode == DEMOMODE) && (victory || (Googelon.timeDead > 100))) ? slide + 1 : 0;
+    if ((mode != PLAYMODE) || paused || onHold() || editing || replaying())
+	return;
+    sinceLast += 1;
+    if ((sinceLast > KEEPTIME) && (alertLevel() > 0))
+	{
+	souvenir = 1;
+	sinceLast = 0;
+	}
 }
 
 /* once the world is drawn, before the texts */
@@ -140,15 +227,32 @@ void keepMoment(void)
     char path[MAXPATH + 200], old[PICTURENAME];
     unsigned char * pixels, * small;
     GLint size[4];
+    int better;
 
+    if (souvenir && (moment.delay != 1) && !onHold())
+	{
+	souvenir = 0;
+	glGetIntegerv(GL_VIEWPORT, size);
+	pixels = malloc(3 * size[2] * size[3]);
+	if (pixels == NULL)
+	    return;
+	glPixelStorei(GL_PACK_ALIGNMENT, 1);
+	glReadPixels(size[0], size[1], size[2], size[3], GL_RGB, GL_UNSIGNED_BYTE, pixels);
+	small = shrinkPicture(pixels, &size[2], &size[3], MOMENTWIDTH);
+	free(pixels);
+	if (small != NULL)
+	    rememberPicture(small, size[2], size[3], albumPlace(), KEEPSAKE, Googelon.monsterScore);
+	return;
+	}
     if (moment.delay != 1)
 	return;
     moment.delay = 0;
     resting = MOMENTREST;
+    sinceLast = 0;
     /* another city, or another screen */
-    if ((moment.place != albumPlace()) || replaying() || photoMode
-	|| (bestMoment(moment.place, moment.kind, old, sizeof(old)) >= moment.value))
+    if ((moment.place != albumPlace()) || replaying() || photoMode)
 	return;
+    better = bestMoment(moment.place, moment.kind, old, sizeof(old)) < moment.value;
 
     glGetIntegerv(GL_VIEWPORT, size);
     pixels = malloc(3 * size[2] * size[3]);
@@ -161,6 +265,11 @@ void keepMoment(void)
     if (small == NULL)
 	return;
 
+    if (!better)
+	{
+	rememberPicture(small, size[2], size[3], moment.place, moment.kind, moment.value);
+	return;
+	}
     pictureDirectory(path, MAXPATH + 16, 1);
     snprintf(path + strlen(path), sizeof(path) - strlen(path), "/moment-c%02d-%d-%ld.png", moment.place, moment.kind, moment.value);
     if (writePng(path, small, size[2], size[3]) && old[0])
@@ -170,7 +279,7 @@ void keepMoment(void)
 	snprintf(path + strlen(path), sizeof(path) - strlen(path), "/%s", old);
 	remove(path);
 	}
-    free(small);
+    rememberPicture(small, size[2], size[3], moment.place, moment.kind, moment.value);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -339,13 +448,35 @@ void albumArrow(int key)
 #define PICTUREW    3.2		/* halves */
 #define PICTUREH    2.4
 
-/* the texture has its own size: every card can draw it */
+/* the texture has its own size: every card can draw it; returns 0 if it */
+/* is not possible                                                       */
+
+static int toTexture(const unsigned char * pixels, int w, int h)
+{
+    unsigned char * square = malloc(3 * TEXTURE * TEXTURE);
+    int i, j, k;
+
+    if (square == NULL)
+	return(0);
+    for (j = 0; j < TEXTURE; j++)
+	for (i = 0; i < TEXTURE; i++)
+	    for (k = 0; k < 3; k++)
+		square[3 * (j * TEXTURE + i) + k] = pixels[3 * (j * h / TEXTURE * w + i * w / TEXTURE) + k];
+    if (texture == 0)
+	glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, TEXTURE, TEXTURE, 0, GL_RGB, GL_UNSIGNED_BYTE, square);
+    free(square);
+    return(1);
+}
 
 static void load(int n)
 {
     char path[MAXPATH + 200];
-    unsigned char * pixels, * square;
-    int i, j, k;
+    unsigned char * pixels;
 
     loaded = n;
     bad = 1;
@@ -354,23 +485,8 @@ static void load(int n)
     pixels = readPng(path, &wide, &high);
     if (pixels == NULL)
 	return;
-    square = malloc(3 * TEXTURE * TEXTURE);
-    if (square != NULL)
-	{
-	for (j = 0; j < TEXTURE; j++)
-	    for (i = 0; i < TEXTURE; i++)
-		for (k = 0; k < 3; k++)
-		    square[3 * (j * TEXTURE + i) + k] = pixels[3 * (j * high / TEXTURE * wide + i * wide / TEXTURE) + k];
-	if (texture == 0)
-	    glGenTextures(1, &texture);
-	glBindTexture(GL_TEXTURE_2D, texture);
-	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, TEXTURE, TEXTURE, 0, GL_RGB, GL_UNSIGNED_BYTE, square);
-	free(square);
-	bad = 0;
-	}
+    bad = !toTexture(pixels, wide, high);
+    shownMemory = -1;
     free(pixels);
 }
 
@@ -405,6 +521,39 @@ static void drawPicture(float x, float y, float w, float h)
 static char * placeName(int n)
 {
     return((n == OWNPLACE) ? T(albumown) : (n == DAILYPLACE) ? T(albumdaily) : (n < maxLevels) ? levelNames[n] : T(albumother));
+}
+
+/* in the place of the numbers of the summary; returns 0 when it is their turn */
+
+int showMemory(int score)
+{
+    char text[100];
+    int n, turn = LISTTIME + memoryCount * SLIDETIME;
+
+    if ((memoryCount == 0) || (slide % turn < LISTTIME))
+	return(0);
+    n = (slide % turn - LISTTIME) / SLIDETIME;
+    if (shownMemory != n)
+	{
+	loaded = -1;	/* the album uses the same texture */
+	if (!toTexture(memories[n].pixels, memories[n].wide, memories[n].high))
+	    return(0);
+	shownMemory = n;
+	}
+    wide = memories[n].wide;
+    high = memories[n].high;
+    drawPicture(0, -1.95, 4, 1.95);
+    if (memories[n].kind == KEEPSAKE)
+	snprintf(text, sizeof(text), "%s - %d/%d", placeName(memories[n].place), n + 1, memoryCount);
+    else
+	snprintf(text, sizeof(text), "%s, %s: %ld - %d/%d", placeName(memories[n].place), texts[TEXT_moment_combo + memories[n].kind][language],
+		 memories[n].value, n + 1, memoryCount);
+    showFittedSmall(-4.2, -4.45, 6, text);
+    snprintf(text, sizeof(text), "score: %d", score);
+    glColor3f(1, 0.9, 0.1);
+    showFittedSmall(2.2, -4.45, 2.2, text);
+    glColor3f(1, 1, 1);
+    return(1);
 }
 
 static void describe(struct picture * p, char * text, int size)

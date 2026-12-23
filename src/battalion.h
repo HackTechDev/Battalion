@@ -1528,6 +1528,10 @@ void  giveFile(const char * path, const char * name);	/* web.c */
 enum moments { MOMENTCOMBO, MOMENTMONUMENT, MOMENTRAZED, MOMENTBOSS, NUMMEMORIES };
 int   albumPlace(void);
 void  noteMoment(int kind, long value);
+void  forgetMemories(void);
+int   memoriesKept(void);
+int   memoryTime(void);
+int   showMemory(int score);
 void  updateAlbum(void);
 void  keepMoment(void);
 void  openAlbum(void);

@@ -1182,7 +1182,7 @@ void doUpdate()
 	    }
 	}
 
-   if ((mode == DEMOMODE) && (Googelon.timeDead > 400))
+   if ((mode == DEMOMODE) && (Googelon.timeDead > 400 + memoryTime()))
 	{
 	Googelon.monster = (Googelon.monster + 1) % NUMMONSTERS;
 	setPlayConditions();

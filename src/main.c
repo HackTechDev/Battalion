@@ -900,7 +900,7 @@ void stepGame(void)
 
             mainCounter += 1;
             victory += 1;
-            if (victory > VICTORYTIME)
+            if (victory > VICTORYTIME + memoryTime())
                 setPlayConditions();
         }
         else

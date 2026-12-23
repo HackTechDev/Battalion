@@ -468,6 +468,8 @@ void setPlayConditions()
 
 
     victory = 0;
+    if (mode == PLAYMODE)
+	forgetMemories();
     leaveSave();
     startTutorial();
 

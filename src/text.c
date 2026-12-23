@@ -2144,6 +2144,12 @@ static    float summaryBox[4][3] = {
 	DrawStr(strokeBase, monsterString);
     glPopMatrix();
 
+    /* the best moments, from time to time */
+    if (showMemory(score))
+	{
+	glPopAttrib();
+	return;
+	}
 
     if (killfighters > 0)
 	{

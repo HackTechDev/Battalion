@@ -527,6 +527,10 @@ En bas à gauche, un journaliste raconte la partie à sa façon : le premier imm
 | `Entrée` | Garder l'image, sans les textes |
 | `F3`, `Échap` | Reprendre la partie, où rien n'a changé |
 
+## Résumé en images
+
+Quand la partie est finie, le résumé montre d'abord ce que vous avez détruit, puis les **moments forts** de cette partie, l'un après l'autre : villes rasées, boss vaincus, meilleures séries, monuments, et quelques souvenirs pris en cours de route.
+
 ## Revoir la partie
 
 Pendant la rediffusion, `E` l'écrit dans un **fichier** à envoyer (`~/.local/share/battalion/films/`, ou un téléchargement dans le navigateur). Celui qui le reçoit le met dans le même dossier, ou l'ajoute par le bouton en forme de disquette de la page web, puis `Maj+W` dans le menu ouvre la liste. Il faut la même version du jeu, et la ville du jour ne se rejoue que ce jour-là. Une partie jouée dans votre propre ville ou reprise d'une sauvegarde ne s'exporte pas.

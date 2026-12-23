@@ -1,0 +1,19 @@
+# Le résumé de la partie : après les nombres, ses meilleurs moments défilent
+1 window 800 600
+2 set tutorial 0
+3 press 6
+5 check memories = 0
+8 raze
+60 killboss
+90 check memories = 2
+160 set choices 0
+165 set energy 0
+360 check mode = 0
+370 picture summary
+450 picture first
+530 picture second
+640 picture third
+642 press space
+645 press 6
+650 check memories = 0
+660 end

@@ -166,6 +166,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Styles visuels** : bande dessinée, vieux film ou néon, pendant toute la partie (194).
 - **Traces durables** : pas des monstres et traces de chenilles dans la neige, le sable et la cendre, suie des incendies sur les murs voisins (195).
 - **Animations de repos** : après huit secondes sans rien faire, chaque monstre bâille, se gratte, jongle avec une voiture, tourne ou sautille (196).
+- **Résumé en images** : à la fin de la partie, ses meilleurs moments défilent avec le score (197).
 
 ## Confort
 
