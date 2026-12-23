@@ -1,0 +1,23 @@
+# Le mode tranquille : ni véhicule, ni boss, ni blessure ; puis la ville suivante
+2 set tutorial 0
+3 press space
+4 set gamemode 6
+4 press b
+5 check gamemode = 7
+5 press 6
+6 set arrival 20
+8 check special = 7
+8 check tanks = 0
+8 check turrets = 0
+20 press x
+60 check energy = 100
+60 check alert = 0
+61 release x
+70 picture calm
+200 check tanks = 0
+201 raze
+203 check boss = -1
+290 check road = 0
+290 check level = 1
+300 check tanks = 0
+310 end

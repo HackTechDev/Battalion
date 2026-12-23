@@ -76,7 +76,7 @@ void takeRoad(int which)
     startScore = Googelon.monsterScore;
     currentLevel = city;
     visited |= 1 << city;
-    if (currentLevel > reachedCity)
+    if ((currentLevel > reachedCity) && !specialGame)
 	{
 	reachedCity = currentLevel;
 	saveSettings();

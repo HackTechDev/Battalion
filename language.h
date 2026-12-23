@@ -113,6 +113,8 @@
     TEXT(defend, "defensa", "d\351fense", "defense") \
     TEXT(ownmode, "mi ciudad", "ma ville", "my city") \
     TEXT(arenamode, "arena", "ar\350ne", "arena") \
+    TEXT(calmmode, "tranquilo", "tranquille", "quiet") \
+    TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(round, "Asalto", "Manche", "Round") \
     TEXT(arenawon, "El monstruo %d gana %d a %d !", "Le monstre %d gagne %d \340 %d !", "Monster %d wins %d to %d!") \
     TEXT(computer, "ordenador", "ordinateur", "computer") \

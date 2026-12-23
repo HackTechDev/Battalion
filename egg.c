@@ -38,7 +38,7 @@ static int dice(int n)
 
 static int allowed(void)
 {
-    return((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame && !ownGame && !editing && (duoGame == ONEPLAYER));
+    return((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame && !ownGame && !specialGame && !editing && (duoGame == ONEPLAYER));
 }
 
 static void setPlace(float x, float z)

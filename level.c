@@ -330,6 +330,7 @@ void loadLevel(int level)
     loadSky(level);
 
     placeSecond();
+    planModes();
 
     /* do not blend with the previous city */
     rememberStep();
@@ -435,6 +436,7 @@ void setPlayConditions()
     startChallenge();
     startDefend();
     startArena();
+    startModes();
     forgetEgg();
     countGame();
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
@@ -689,7 +691,7 @@ void giveCityEnergy(void)
 
 int bossGone(void)
 {
-    if ((mode != PLAYMODE) || survivalGame)
+    if ((mode != PLAYMODE) || survivalGame || specialGame)
 	return(1);
 
     if (bossState == 0)

@@ -1106,7 +1106,7 @@ textLineWidth = 1.01;
 		if (Googelon.moveCount < 150)
 		    {
 		    showScores(itsChristmas, G, V, T, F, M, Googelon, mainCounter, offsetX, lod);
-		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (gameMode != GAMEOWN) && (gameMode != GAMEARENA))
+		    if (gameMode && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && (gameMode != GAMEOWN) && (gameMode != GAMEARENA) && (gameMode < FIRSTSPECIAL))
 			showModeTitle();
 		    }
 		else
@@ -1145,7 +1145,7 @@ textLineWidth = 1.01;
                 if (challengeGame)
                     showMessage(challengeName(challenge), challengeRule(challenge), lod);
                 else
-                    showMessage(cityName(), defendGame ? T(defendrule) : NULL, lod);
+                    showMessage(cityName(), defendGame ? T(defendrule) : modeRule(), lod);
             }
             else if (bossCount > 0)
                 showBossMessage(bossOfCity(currentLevel), lod);

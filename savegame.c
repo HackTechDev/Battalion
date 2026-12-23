@@ -65,7 +65,7 @@ void saveGame(void)
     FILE * f;
     int i;
 
-    if (replaying() || (mode != PLAYMODE) || survivalGame || dailyGame || challengeGame || defendGame || ownGame || duoGame || modGame || Googelon.monsterIsDead)
+    if (replaying() || (mode != PLAYMODE) || survivalGame || dailyGame || challengeGame || defendGame || ownGame || duoGame || modGame || specialGame || Googelon.monsterIsDead)
 	return;
 
     saved.city = currentLevel;

@@ -1085,6 +1085,7 @@ void stepGame(void)
 	             updatePowers();
 	             updateDuo();
 	             updateArena();
+	             updateModes();
 	             updateAlert();
 	             updateClimate();
 	             updateArmy();

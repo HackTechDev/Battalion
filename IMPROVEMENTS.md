@@ -24,7 +24,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 - **126. Suite de boss** : tous les boss à la file, avec une seule barre d'énergie.
 - **127. Défi de la semaine** : une ville et des modificateurs tirés de la date, avec un classement à part.
 - **128. Campagne dessinée** : enchaîner ses cinq villes de l'éditeur, avec une histoire de quelques lignes.
-- **129. Mode tranquille** : sans armée ni limite, pour les plus jeunes ou pour se détendre.
 
 ## Image, son et confort
 

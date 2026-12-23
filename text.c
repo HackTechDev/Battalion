@@ -1010,7 +1010,7 @@ void showEffects(void)
 
     glPushAttrib(GL_ENABLE_BIT);
     glDisable(GL_CULL_FACE);
-    if (!defendGame && !arenaGame)
+    if (!withoutArmy())
 	showAlert();
     showClash();
     showShop();

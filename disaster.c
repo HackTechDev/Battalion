@@ -196,7 +196,7 @@ static void blowCity(void)
 
 void updateDisaster(void)
 {
-    if ((mode != PLAYMODE) || challengeGame || defendGame || arenaGame || Googelon.monsterIsDead)
+    if ((mode != PLAYMODE) || challengeGame || defendGame || arenaGame || specialGame || Googelon.monsterIsDead)
 	return;
 
     if ((next > 0) && (levelStartCount == 0) && (--next == 0))

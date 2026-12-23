@@ -47,7 +47,7 @@ void placeBase(void)
 
     base = NULL;
     fallen = respite = 0;
-    if (editing || arenaGame)
+    if (editing || arenaGame || (specialGame && withoutArmy()))
 	return;
 
     for (r = NEARBASE; r < FARBASE; r += 0.5)

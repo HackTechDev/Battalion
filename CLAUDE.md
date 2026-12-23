@@ -162,6 +162,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Missions (`missions.c`)**: a new one needs a line in its `enum`, in `seconds[]`, in `progress()` and in the `mission_` texts, in the same order.
 
+**Other modes (`modes.c`)**: the modes from `FIRSTSPECIAL` set `specialGame`, which turns off the scores, the medals, the save, the statistics, the missions, the disasters and the boss; `withoutArmy()` tells whether vehicles come. A new one goes at the end of `enum gamemode`, with its text after those of the modes.
+
 **Arena (`arena.c`)**: in the mode `GAMEARENA`, `arenaGame` is set and `duoGame` is `DUEL` or `VERSUS`, where `driveFoe()` plays the opponent. `updateArena()` counts the rounds; `loadLevel()` is called again for each of them.
 
 **Disasters (`disaster.c`)**: `planDisaster()` draws the moment and the kind when a city is loaded, with its own random numbers (seeded once by the program, except in the city of the day).

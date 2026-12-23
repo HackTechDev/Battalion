@@ -183,7 +183,7 @@ void placeDefenses(int city)
 
     memset(generators, 0, sizeof(generators));
     tellTime = 0;
-    if ((mode != PLAYMODE) || challengeGame || editing || arenaGame)
+    if ((mode != PLAYMODE) || challengeGame || editing || arenaGame || (specialGame && withoutArmy()))
 	return;
     if (ownGame && placeOwnDefenses())
 	return;

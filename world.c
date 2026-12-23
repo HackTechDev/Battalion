@@ -768,7 +768,7 @@ void doUpdate()
     /* add another monster if the time is right      */
     /*************************************************/
 
-    if ((!netUp) && (!client) && (!alone) && !(arenaGame && (mode == PLAYMODE)))
+    if ((!netUp) && (!client) && (!alone) && !(arenaGame && (mode == PLAYMODE)) && !specialGame)
 	{
 	if (mode == DEMOMODE)
 	    {
@@ -796,7 +796,7 @@ void doUpdate()
  
     if (!client)
 	{  
-	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead && !inRespite() && !((defendGame || arenaGame) && (mode == PLAYMODE)))
+	if (((mainCounter % arrivalTime) == 0) && !Googelon.monsterIsDead && !inRespite() && !withoutArmy())
 	    {
 	    addNewTank(targets, 0, 0, -1, tanklist, treelist, armyAge(), firingDelay, &Googelon);
 	    

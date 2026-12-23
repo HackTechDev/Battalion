@@ -880,7 +880,9 @@ int  bossHit(struct tank * t, float x, float y, float z);
 void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * px, float * pz);
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
-enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA, NUMGAMEMODES };
+enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
+    GAMECALM, NUMGAMEMODES };
+#define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
 #define NUMCHALLENGES	6
@@ -1214,6 +1216,14 @@ void  clickSheet(float x, float y);
 void  showSheetScreen(void);
 
 int   driveState(void);		/* input.c */
+
+/* modes.c */
+extern int specialGame;
+void  startModes(void);
+int   withoutArmy(void);
+char * modeRule(void);
+void  planModes(void);
+void  updateModes(void);
 
 /* hurt.c */
 float hurtLevel(struct monsterInfo * m, int isTarget);

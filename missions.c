@@ -165,7 +165,7 @@ void updateMission(void)
 {
     int goal;
 
-    if ((mode != PLAYMODE) || challengeGame || defendGame || arenaGame || ownGame || (duoGame == DUEL) || Googelon.monsterIsDead)
+    if ((mode != PLAYMODE) || challengeGame || defendGame || arenaGame || ownGame || specialGame || (duoGame == DUEL) || Googelon.monsterIsDead)
 	{
 	mission = NOMISSION;
 	return;

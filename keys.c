@@ -51,9 +51,11 @@ void demoKeys(int key)
 			    changePlayers();
 			break;
 
+	/* with the shift key, the previous one */
+	case 'B':
 	case 'b':	if (showOptions)
 			    {
-			    gameMode = (gameMode + 1) % NUMGAMEMODES;
+			    gameMode = (gameMode + ((key == 'b') ? 1 : NUMGAMEMODES - 1)) % NUMGAMEMODES;
 			    if ((gameMode == GAMECHALLENGE) || (gameMode == GAMEDEFEND))
 				{
 				players = ONEPLAYER;
@@ -450,6 +452,12 @@ void processNormalKey(unsigned char key, int x, int y)
     if ((mode == DEMOMODE) && showOptions && (key == 13))
 	{
 	menuEnter();
+	return;
+	}
+
+    if ((mode == DEMOMODE) && showOptions && (key == 'B'))
+	{
+	demoKeys(key);
 	return;
 	}
 
