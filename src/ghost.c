@@ -19,16 +19,23 @@ struct place
 static struct place mine[MAXPLACES], best[MAXPLACES];
 static int mineCount, bestCount, bestMonster, bestScore, steps, running;
 
+/* the games where the ghost is the one of the best time */
+
+static int timed(void)
+{
+    return((specialGame == GAMECHRONO) || (specialGame == GAMERACE));
+}
+
 static void ghostPath(char * path, int size)
 {
     char name[40];
 
-    if (specialGame != GAMECHRONO)
+    if (!timed())
 	{
 	snprintf(path, size, "%s_ghost", dailyPath());
 	return;
 	}
-    snprintf(name, sizeof(name), "battalion_chrono_ghost%02d", currentLevel);
+    snprintf(name, sizeof(name), (specialGame == GAMERACE) ? "battalion_race_ghost%02d" : "battalion_chrono_ghost%02d", currentLevel);
     besideScores(path, size, name);
 }
 
@@ -36,7 +43,7 @@ static void ghostPath(char * path, int size)
 
 static int subject(void)
 {
-    return((specialGame == GAMECHRONO) ? currentLevel : dailyDay());
+    return(timed() ? currentLevel : dailyDay());
 }
 
 static void readGhost(void)
@@ -83,7 +90,7 @@ static void writeGhost(void)
 
 void startGhost(void)
 {
-    running = (dailyGame || (specialGame == GAMECHRONO)) && !duoGame && (mode == PLAYMODE);
+    running = (dailyGame || timed()) && !duoGame && (mode == PLAYMODE);
     mineCount = steps = bestCount = 0;
     if (running)
 	readGhost();
@@ -111,7 +118,7 @@ void keepGhost(void)
     if (!running)
 	return;
     running = 0;
-    if ((mineCount > 0) && ((specialGame == GAMECHRONO) ? modeRecord() : Googelon.monsterScore > bestScore))
+    if ((mineCount > 0) && (timed() ? modeRecord() : Googelon.monsterScore > bestScore))
 	writeGhost();
 }
 
@@ -148,7 +155,7 @@ int ghostLead(int * lead)
 {
     int i = steps / EVERYSTEPS;
 
-    if (!running || (bestCount == 0) || (mode != PLAYMODE))
+    if (!running || (bestCount == 0) || (specialGame == GAMERACE) || (mode != PLAYMODE))
 	return(0);
     *lead = Googelon.monsterScore - ((i < bestCount) ? best[i].score : bestScore);
     return(1);

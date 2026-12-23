@@ -1040,6 +1040,11 @@ void showEffects(void)
 	}
     if (modeClock() >= 0)
 	drawTextAt(-0.7, 4.4, showTime(modeClock()));
+    if (racing())
+	{
+	snprintf(line, sizeof(line), "%d/%d", gatesPassed(0), gatesInAll());
+	drawTextAt(-0.7, 3.85, line);
+	}
     if (golfing())
 	{
 	snprintf(line, sizeof(line), T(golfscore), golfStrokes());
@@ -2006,7 +2011,7 @@ static    float summaryBox[4][3] = {
 
     if (arenaGame && (winner != 0))
 	snprintf(monsterString, sizeof(monsterString), T(arenawon), winner, arenaWins(winner - 1), arenaWins(2 - winner));
-    else if ((duoGame == DUEL) && (winner != 0))
+    else if ((duoGame == DUEL) && (winner != 0) && (modeResult() == NULL))
 	{
 	 snprintf(monsterString, sizeof(monsterString), T(duelwon), winner, score, secondScore());
 	}

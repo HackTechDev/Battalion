@@ -1,0 +1,58 @@
+# Course : des portes dans l'ordre, puis le fantôme du record
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 14
+5 press 6
+10 check special = 14
+10 check tanks = 0
+70 togate 2.5
+72 picture gate
+80 togate 0
+90 togate 0
+100 togate 0
+110 togate 0
+120 togate 0
+130 togate 0
+140 togate 0
+150 togate 0
+160 togate 0
+170 togate 0
+180 togate 0
+185 check gates = 11
+186 togate 2.5
+188 picture last
+190 togate 0
+192 check gates = 12
+192 check victory > 0
+200 picture end
+260 press space
+262 picture menu
+264 press 6
+330 check ghost > -999999
+330 check gates = 0
+332 leave
+# à deux, chacun ses portes
+400 press space
+402 press t
+404 press 6
+405 press 0
+410 check duo = 2
+480 togate2 0
+485 togate2 0
+490 togate2 0
+495 togate2 0
+500 check gates2 = 4
+500 check gates = 0
+505 picture duel
+510 togate2 0
+515 togate2 0
+520 togate2 0
+525 togate2 0
+530 togate2 0
+535 togate2 0
+540 togate2 0
+545 togate2 0
+555 check victory > 0
+560 picture won
+562 end

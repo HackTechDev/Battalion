@@ -38,7 +38,7 @@ void startModes(void)
 
 int withoutArmy(void)
 {
-    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF)));
+    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF) || (specialGame == GAMERACE)));
 }
 
 /* those where the monster has an opponent, a friend or the computer */
@@ -73,7 +73,7 @@ int soloMode(int which)
 
 int endsItself(void)
 {
-    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing());
+    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing() || racing());
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -81,7 +81,7 @@ int endsItself(void)
 /* scores, and its ghost in a file of its own (ghost.c)             */
 
 #define TIMESFILE   "battalion_chrono"
-#define MAXCITIES   40
+#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40 */
 
 static void readTimes(int * times)
 {
@@ -150,7 +150,7 @@ char * showTime(int steps)
 
 int modeClock(void)
 {
-    return(((specialGame == GAMECHRONO) || (specialGame == GAMEBOSSES)) ? spent :
+    return(((specialGame == GAMECHRONO) || (specialGame == GAMEBOSSES) || (specialGame == GAMERACE)) ? spent :
 	   (specialGame == GAMELAND) ? LANDTIME - spent : -1);
 }
 
@@ -183,6 +183,8 @@ char * modeResult(void)
 	snprintf(line, sizeof(line), T(bossesdone), beaten, showTime(spent));
     else if ((specialGame == GAMELAND) && victory && (winner == 0))
 	snprintf(line, sizeof(line), T(tie), lands[0], lands[1]);
+    else if ((specialGame == GAMERACE) && victory && winner)
+	snprintf(line, sizeof(line), T(arenawon), winner, gatesPassed(winner - 1), gatesPassed(2 - winner));
     else if ((specialGame == GAMELAND) && victory)
 	snprintf(line, sizeof(line), T(arenawon), winner, lands[winner - 1], lands[2 - winner]);
     else if ((specialGame == GAMEGOLF) && victory)
@@ -190,7 +192,7 @@ char * modeResult(void)
 	record = golfRecord();
 	snprintf(line, sizeof(line), T(golfdone), golfStrokes(), golfPar());
 	}
-    else if ((specialGame == GAMECHRONO) && victory)
+    else if (((specialGame == GAMECHRONO) || (specialGame == GAMERACE)) && victory)
 	snprintf(line, sizeof(line), T(citytime), levelNames[currentLevel], showTime(spent));
     else
 	return(NULL);
@@ -204,8 +206,8 @@ char * modeResult(void)
 /* the energy is not given back, but each one is worth an improvement */
 
 #define AFTERBOSS   60
-#define COUNTPLACE  (MAXCITIES - 2)	/* the record, after those of the cities */
-#define TIMEPLACE   (MAXCITIES - 1)
+#define COUNTPLACE  38	/* the record, after those of the cities */
+#define TIMEPLACE   39
 
 int bossesBeaten(void)
 {
@@ -234,6 +236,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
     else if ((gameMode == GAMEBOSSES) && (bestTime(COUNTPLACE) > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
+    else if ((gameMode == GAMERACE) && (raceBest(startCity) > 0))
+	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(raceBest(startCity)));
     else if ((gameMode == GAMEGOLF) && (golfBest(startCity) > 0))
 	snprintf(line, sizeof(line), "%s: %d", T(newrecord), golfBest(startCity));
     else if (gameMode == GAMEWEEK)
@@ -396,7 +400,7 @@ char * modeRule(void)
 {
     return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
 	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) :
-	   (specialGame == GAMEGOLF) ? T(golfrule) : NULL);
+	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : NULL);
 }
 
 /* a city is loaded: its first vehicles go away */
@@ -416,6 +420,7 @@ void planModes(void)
 	free(t);
 	}
     planGolf();
+    planRace();
 }
 
 /* one step, after everything has moved */
@@ -428,7 +433,7 @@ void updateModes(void)
 	return;
 
     /* the fall of the last building stops the clock */
-    if ((buildingsToDestroy > 0) || (specialGame == GAMEBOSSES))
+    if ((buildingsToDestroy > 0) || (specialGame == GAMEBOSSES) || racing())
 	spent += 1;
 
     if (specialGame == GAMECALM)
@@ -443,4 +448,13 @@ void updateModes(void)
 	updateLand();
     else if (golfing() && updateGolf())
 	winMode();
+    else if (racing() && ((winner = updateRace()) > 0))
+	{
+	if (duoGame == ONEPLAYER)
+	    winner = 0;
+	record = raceRecord(spent);
+	if (record && !replaying())
+	    keepGhost();
+	winMode();
+	}
 }

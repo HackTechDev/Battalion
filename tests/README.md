@@ -59,6 +59,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `bringmountain x z`, `bringdam x z`, `bringperched x z`, `bringbus x z`, `bringmonument x z`, `bringmetro x z`, `bringstation x z` | Le même, pour la montagne, le barrage, le monument, le métro, une de ses stations, un véhicule posté ou un de ceux qui évacuent |
 | `heat n` | L'alerte monte comme pour n bâtiments détruits |
 | `medal ville n` | La médaille déjà gagnée dans une ville |
+| `togate d` | Le joueur, à cette distance de sa prochaine porte ; `togate2` : le second, sur la sienne |
 | `watch` | Suit le dernier véhicule arrivé : `check watcheddistance` |
 | `secondhill` | Pose le second joueur au sommet d'une colline |
 | `bringboss x z` | Déplace le monde pour amener le boss en x, z |

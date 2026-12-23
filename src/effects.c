@@ -167,6 +167,11 @@ void showMiniMap(void)
 	    mapPoint(x, z, 0.035);
 	    }
 
+    if (nextGate(0, &x, &z))
+	{
+	glColor3f(1, 0.85, 0.1);
+	mapPoint(x, z, 0.09);
+	}
     if (ghostPlace(&x, &z))
 	{
 	glColor3f(0.5, 0.95, 1);

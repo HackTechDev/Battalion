@@ -614,6 +614,8 @@ static double boltsNow(void)
 static double strokesNow(void) { return(golfStrokes()); }
 static double parNow(void) { return(golfPar()); }
 static double bestGolfNow(void) { return(golfBest(0)); }
+static double gatesNow(void) { return(gatesPassed(0)); }
+static double gates2Now(void) { return(gatesPassed(1)); }
 static double salvoNow(void) { return(salvoLeft()); }
 static double flyingNow(void)
 {
@@ -1034,6 +1036,23 @@ static void run(char * line)
 
 	if (!strcmp(cmd, "bringmetro") ? metroThere(&x, &z) : (metroStation(0, &x, &z) || metroStation(1, &x, &z)))
 	    scrollWorld(x - atof(a), z - atof(b));
+	}
+    else if (!strcmp(cmd, "togate"))	/* togate <d>: at this distance of the next gate */
+	{
+	float x, z;
+
+	if (nextGate(0, &x, &z))
+	    scrollWorld(x, z - atof(a));
+	}
+    else if (!strcmp(cmd, "togate2"))	/* the second player, on its next gate */
+	{
+	float x, z;
+
+	if (secondPlayer() && nextGate(1, &x, &z))
+	    {
+	    secondPlayer()->x = x;
+	    secondPlayer()->z = z;
+	    }
 	}
     else if (!strcmp(cmd, "bringdam"))	/* bringdam <x> <z>: the middle of the dam */
 	{

@@ -882,6 +882,7 @@ static void drawWorld(int eyeball, float still)
     drawArena();
     drawLand();
     drawGolf();
+    drawRace();
     drawBlazes(still);
     drawGhost(still);
     drawVolcanoFire(still);

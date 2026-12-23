@@ -221,6 +221,12 @@ Un cercle jaune entoure un quartier de la ville choisie : rasez-le en aussi peu 
 
 Marcher, crier, charger dans une pente ou laisser une tour tomber sur ses voisines ne compte pas : les réactions en chaîne sont vos meilleures alliées.
 
+### Course
+
+Douze **portes** à franchir dans l'ordre à travers la ville choisie, l'une proche, l'autre éloignée ; la dernière porte le damier. La flèche au-dessus du monstre et le carré jaune de la mini-carte montrent la prochaine. L'armée reste chez elle et l'énergie est toujours pleine : abattez ce qui vous barre la route, ou contournez-le. Le temps record de chaque ville est gardé, et son **fantôme** court à côté de vous.
+
+À deux (`T` dans le menu), chacun a ses portes, jaunes ou bleues, et le premier au bout gagne. L'écran se partage, et tous les coups sont permis.
+
 ### Territoire
 
 Deux monstres dans la même ville, contre l'ordinateur ou contre un ami (`T` dans le menu). Chaque bâtiment détruit plante un drapeau à la couleur de son monstre, jaune ou bleu. Au bout de trois minutes, ou quand plus rien n'est debout, le plus grand nombre de drapeaux gagne. Les coups font mal : un monstre à terre perd quatre secondes, puis revient avec la moitié de son énergie. L'armée reste chez elle.

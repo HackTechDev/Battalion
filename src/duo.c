@@ -13,6 +13,7 @@ int duoGame;		    /* the same for the current game */
 int winner;		    /* of a duel: 1, 2, or 0 as long as nobody has won */
 
 #define LEASH	    8.0	    /* the ally stays near the player */
+#define RACELEASH   40
 #define LONGLEASH   16	    /* two players: the screen is shared when they are far, see split.c */
 #define HELPTIME    250	    /* steps */
 #define FOLLOWFAR   5.5	    /* the ally comes back when it is farther */
@@ -65,6 +66,8 @@ void changePlayers(void)
 {
     if (facesFoe(gameMode))
 	players = (arenaDuo() == DUEL) ? ONEPLAYER : DUEL;
+    else if (gameMode == GAMERACE)
+	players = (players == ONEPLAYER) ? DUEL : ONEPLAYER;
     else
 	players = (players + 1) % NUMDUOS;
     firstMonster = -1;
@@ -151,6 +154,8 @@ void startDuo(void)
     duoGame = ((mode == PLAYMODE) && !challengeGame && !defendGame && !soloMode(specialGame)) ? players : ONEPLAYER;
     if (facesFoe(gameMode) && (mode == PLAYMODE))
 	duoGame = arenaDuo();
+    if ((specialGame == GAMERACE) && (duoGame != ONEPLAYER))
+	duoGame = DUEL;
     winner = 0;
     keys = pad = 0;
     helpTime = twoHumans() ? HELPTIME : 0;
@@ -329,6 +334,9 @@ void updateDuo(void)
     struct targetInfo * t = secondPlayer();
     float d, leash = (twoHumans() || (specialGame == GAMELAND)) ? LONGLEASH : LEASH;
 
+    if (racing())
+	leash = RACELEASH;
+
     if ((duoGame == ONEPLAYER) || victory)
 	return;
 
@@ -368,7 +376,7 @@ void updateDuo(void)
 	second = t->monster;
 	}
 
-    if ((duoGame == DUEL) && !arenaGame && (specialGame != GAMELAND) && (winner == 0))
+    if ((duoGame == DUEL) && !arenaGame && !endsItself() && (winner == 0))
 	{
 	if (Googelon.monsterIsDead)
 	    endDuel(2);

@@ -61,6 +61,8 @@ void demoKeys(int key)
 				players = ONEPLAYER;
 				forgetChoice();
 				}
+			    else if ((gameMode == GAMERACE) && (players != ONEPLAYER))
+				players = DUEL;
 			    loadModeScores();
 			    saveSettings();
 			    }

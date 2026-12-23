@@ -120,6 +120,7 @@
     TEXT(weekmode, "semana", "semaine", "weekly") \
     TEXT(tourmode, "mis ciudades", "mes villes", "my cities") \
     TEXT(golfmode, "golf", "golf", "golf") \
+    TEXT(racemode, "carrera", "course", "race") \
     TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(chronorule, "Arr\341salo todo, r\341pido!", "Rasez tout, vite !", "Raze it all, fast!") \
     TEXT(newrecord, "r\351cord", "record", "record") \
@@ -130,6 +131,7 @@
     TEXT(golfrule, "Arrasa este barrio en pocos golpes", "Rasez ce quartier en peu de coups", "Raze this quarter in few strokes") \
     TEXT(golfscore, "golpes %d", "coups %d", "strokes %d") \
     TEXT(golfdone, "%d golpes, par %d", "%d coups, par %d", "%d strokes, par %d") \
+    TEXT(racerule, "Cruza las puertas, en orden", "Franchissez les portes, dans l'ordre", "Go through the gates, in order") \
     TEXT(tie, "Empate: %d a %d", "Egalit\351 : %d \340 %d", "A draw: %d to %d") \
     TEXT(story, "Historia", "Histoire", "Story") \
     TEXT(round, "Asalto", "Manche", "Round") \

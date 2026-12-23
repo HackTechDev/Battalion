@@ -214,6 +214,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Golf (`golf.c`)**: one of `modes.c`; every attack of the player must call `golfStroke()` where it starts. The records are kept by `writeTime()`, after the times of the cities. `endsItself()` tells the modes where the last building does not end the city.
 
+**Race (`race.c`)**: one of `modes.c`; `planRace()` places the gates from the city, without any random number, so that the ghost and the record of a city stay right.
+
 **Arena (`arena.c`)**: in the mode `GAMEARENA`, `arenaGame` is set and `duoGame` is `DUEL` or `VERSUS`, where `driveFoe()` plays the opponent. `updateArena()` counts the rounds; `loadLevel()` is called again for each of them.
 
 **Disasters (`disaster.c`)**: `planDisaster()` draws the moment and the kind when a city is loaded, with its own random numbers (seeded once by the program, except in the city of the day).
