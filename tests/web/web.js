@@ -346,7 +346,7 @@ const tests = {
         await tap(13);
         await tap(0);
         await p.is('mode', 1);
-        await p.is('monster', 4);
+        await p.is('monster', 10);     // Kongar, just under Googelon
         await press([0], 0, -1);
         await p.until(async () => (await p.get('moved')) > 0.3, 'la manette fait avancer');
         await p.page.evaluate(() => { Pad = null; });
