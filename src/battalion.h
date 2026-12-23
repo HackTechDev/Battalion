@@ -1119,6 +1119,8 @@ void  showMapName(float x, float y, char * name);
 /* for a hill: the volcano, and what stops the walkers around it */
 #define VOLCANOSHAPE	20
 #define SLOPESHAPE	21
+#define MOUNTAINSHAPE	22	/* and its rocks, see mountain.c */
+#define CRAGSHAPE	23
 #define PALMSHAPE	2	/* for a tree */
 void  drawLandmark(int shape, int counter);
 void  lightLandmark(struct tree * t, float x, float z);
@@ -1463,6 +1465,7 @@ void  waveOfDish(void);		    /* roar.c */
 /* the hills under the monsters, see hills.c */
 int   climbsHills(struct monsterInfo * m);
 int   isHill(struct tree * t);
+int   walkedOn(struct tree * t);
 float hillHeight(struct monsterInfo * m, float now);
 void  updateHills(void);
 float slopeSpeed(void);
@@ -1549,6 +1552,15 @@ void  placePerched(int city);
 int   perchedLeft(void);
 void  throwDown(float x, float z, struct monsterInfo * m);
 void  drawSandbags(void);
+
+/* the mountain, see mountain.c */
+void  placeMountain(int city);
+int   mountainPlace(float * x, float * z);
+int   hasTunnel(void);
+float mountainHeight(float x, float z);
+int   cliffStops(struct monsterInfo * m, float x, float z, float angle);
+float mountainUnder(struct monsterInfo * m, float x, float z);
+void  drawMountain(void);
 
 /* what falls from the hills, see slide.c */
 void  resetSlides(void);

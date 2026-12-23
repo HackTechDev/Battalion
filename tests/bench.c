@@ -354,6 +354,13 @@ static double perchedNow(void)
     return(perchedLeft());
 }
 
+static double mountainNow(void)
+{
+    float x, z;
+
+    return(mountainPlace(&x, &z) + hasTunnel());
+}
+
 static double chargingNow(void)
 {
     return(runningDown());
@@ -941,6 +948,13 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "army"))	/* army <type> <x> <z>: a vehicle which attacks */
 	addNewTank(targets, atof(b), atof(c), atoi(a), tanklist, treelist, mainCounter, firingDelay, &Googelon);
+    else if (!strcmp(cmd, "bringmountain"))	/* bringmountain <x> <z>: its middle */
+	{
+	float x, z;
+
+	if (mountainPlace(&x, &z))
+	    scrollWorld(x - atof(a), z - atof(b));
+	}
     else if (!strcmp(cmd, "bringperched"))	/* bringperched <x> <z>: the first vehicle posted on a hill */
 	{
 	struct tank * v;

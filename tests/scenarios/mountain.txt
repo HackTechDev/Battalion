@@ -1,0 +1,62 @@
+# Googelon monte la première pente, à reculons, jusqu'à la première terrasse
+1 window 800 600
+2 set tutorial 0
+3 press 6
+6 city 2
+9 set arrival 100000
+12 check mountain = 2
+70 bringmountain 0 -5.4
+72 set energy 100
+73 press down
+105 release down
+112 picture terrace
+112 check hill > 0.75
+112 check hill < 0.85
+# la falaise suivante l'arrête
+113 press down
+150 release down
+151 check hill < 0.85
+152 leave
+# de l'autre côté, la falaise l'arrête en bas
+260 press 6
+262 city 2
+310 bringmountain 0 4.6
+312 set energy 100
+315 press up
+350 release up
+350 check hill < 0.1
+350 picture cliff
+352 leave
+# Kongar l'escalade, de terrasse en terrasse, jusqu'au sommet
+460 press g
+462 city 2
+510 bringmountain 0 4.6
+512 set energy 100
+515 press up
+540 check hill > 0.7
+545 picture kongar
+558 check hill > 1.5
+568 check hill > 2.3
+568 picture top
+569 release up
+603 leave
+# Techs n'y monte pas, même par la pente
+710 press 7
+712 city 2
+760 bringmountain 0 -5.4
+762 set energy 100
+763 press down
+800 release down
+800 check hill = 0
+802 leave
+# partout où elle est prévue, un tunnel pour le train
+910 press 6
+912 city 3
+916 check mountain = 2
+920 city 6
+924 check mountain = 2
+930 city 8
+934 check mountain = 2
+940 city 4
+944 check mountain = 0
+950 end

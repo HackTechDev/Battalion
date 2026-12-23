@@ -98,6 +98,7 @@
 {"hill", NULL, &Googelon.hill},
 {"rocks", NULL, NULL, rocksNow},
 {"perched", NULL, NULL, perchedNow},
+{"mountain", NULL, NULL, mountainNow},
 {"charging", NULL, NULL, chargingNow},
 {"hill2", NULL, NULL, hill2Now},
 {"bottom", NULL, &Googelon.bottom},

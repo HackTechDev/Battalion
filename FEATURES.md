@@ -84,6 +84,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Incendies** poussés par le vent, et pompiers à arrêter (121).
 - **Jour qui avance** : le soir puis la nuit tombent pendant la partie, avec leurs effets (119).
 - **Lacustria, Sablonia et Luna-Park** : une ville sur pilotis, une cité du désert avec ses tempêtes de sable, un parc d'attractions dont la grande roue se détache et roule (118).
+- **Vraies montagnes** : dans quatre villes, trois terrasses, des falaises, des pentes d'un étage à l'autre et un tunnel pour le train (160).
 
 ## Armée et boss
 

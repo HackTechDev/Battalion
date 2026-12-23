@@ -681,6 +681,12 @@ En **descendant** une colline droit devant soi, le monstre prend de l'élan : il
 
 Un **coup** (`F`) donné sur une colline, ou tout près, fait rouler huit rochers : devant le monstre s'il est dessus, de l'autre côté de la colline sinon. Ils traversent les véhicules et les arbres, et s'arrêtent contre un bâtiment, qu'ils abîment. Sous la neige, c'est une **avalanche** : les véhicules qui y résistent restent bloqués 5 secondes. Il faut attendre 10 secondes avant la suivante.
 
+### La montagne
+
+Garden-City, Port-Vapeur, Base-Polaire et Lacustria ont une vraie montagne : trois terrasses, séparées par des falaises, et la voie ferrée qui passe dessous dans un tunnel.
+
+Googelon et Mekagon montent par les pentes de terre, une par étage : du sommet de l'une, faites le tour de la terrasse pour trouver la suivante. Arachna et Kongar escaladent aussi les falaises, tout droit. Les autres monstres et les véhicules doivent la contourner. Les obus s'écrasent contre elle : c'est un bon abri. En sautant d'une falaise, on ne se blesse pas, et on prend de l'élan.
+
 ### Attaques spéciales
 
 La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 % par bâtiment, 4 % par véhicule. Pleine, elle devient jaune : appuyez sur `C`. L'attaque ne coûte pas d'énergie. La jauge recommence à se remplir 4 secondes plus tard.

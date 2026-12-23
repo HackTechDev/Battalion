@@ -202,6 +202,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Posted vehicles (`perch.c`)**: `placePerched()` puts them on the hills, their field `perched` keeps `updateTanks()` from moving them, and `throwDown()` brings them down.
 
+**Mountain (`mountain.c`)**: `placeMountain()` puts it over the railway of the cities of `inCity()`. `mountainHeight()` is the ground (added by `groundHeight()` in `hills.c`), `cliffStops()` holds those who walk up, and the invisible `CRAGSHAPE` stop the others: what looks at the scenery must not take them for hills (`isHill()`, `walkedOn()`).
+
 **Missile (`missile.c`)**: at five stars, a radar (a building of shape `RADARSHAPE`, one of those of `isDefense()`) must be destroyed before `strikeGround()`.
 
 **Egg (`egg.c`)**: the egg and the little monster are neither in `targets` nor in a list. `updateTanks()` asks `eggHunted()`, which gives a false `monsterInfo` to aim at; `takeShots()` counts the shells. Its energy is kept in `saved`.

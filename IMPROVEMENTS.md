@@ -4,7 +4,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Relief
 
-- **160. Vraies montagnes** : des sommets à plusieurs étages, avec des cols, des falaises et des tunnels pour le train. Gros chantier : presque tout le jeu suppose un sol plat.
 
 ## Villes et armée
 

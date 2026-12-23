@@ -82,7 +82,7 @@ float buildingHeight(int type,  int shape)
 	case 2:	    height = -0.8;
 		    break;
 		    
-	case 3:	    if ((shape == VOLCANOSHAPE) || (shape == SLOPESHAPE))
+	case 3:	    if ((shape == VOLCANOSHAPE) || (shape == SLOPESHAPE) || (shape == MOUNTAINSHAPE) || (shape == CRAGSHAPE))
 			height = 0.8;
 		    else if (shape == 0)
 			height = -0.4;   

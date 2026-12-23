@@ -312,7 +312,7 @@ void updateTargets()
 		    trad = sqrt((ttree.x - tx) * (ttree.x - tx) + (ttree.z - tz) * (ttree.z - tz));
 
 		    if ((trad < mRad) && !((ttree.type == 2) && canSwim(&thaMonster)) && !isBridge(&ttree) &&
-			!(isHill(&ttree) && climbsHills(&thaMonster)))
+			!(walkedOn(&ttree) && climbsHills(&thaMonster)))
 			{
 			obsangle = computeAngle(ttree.z,  tz, ttree.x,  tx);
     
@@ -407,7 +407,7 @@ void updateTargets()
 		    }
 		}
 
-	    if (!blocked)
+	    if (!blocked && !cliffStops(&thaMonster, tx, tz, mAngle))
 		{
 		temptarget->z += cos(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1);
 		temptarget->x += sin(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1);

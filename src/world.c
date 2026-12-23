@@ -352,6 +352,12 @@ void updateProjectiles()
 	    /**********************************/
 	    /* check for a tree hit           */
 	    /**********************************/
+
+	    if ((pproj->type != PROJSCAR) && (pproj->type != PROJWATER) && !dead && (mountainHeight(px, pz) > py - PLANEY + 0.05))
+		{
+		addBoom(px, py, pz, pproj->mine);
+		dead = 1;
+		}
 	    
 	    if ((pproj->type != PROJSCAR) && (pproj->type != PROJWATER))
 		{
@@ -359,7 +365,8 @@ void updateProjectiles()
 
 		while (treeCounter < numTreesEverywhere)
 		    {
-		    if ((fabs(allTreesEverywhere[treeCounter].x - px) < TREEBLASTR) &&
+		    if (((allTreesEverywhere[treeCounter].type != 3) || !walkedOn(&allTreesEverywhere[treeCounter]) || isHill(&allTreesEverywhere[treeCounter])) &&
+			(fabs(allTreesEverywhere[treeCounter].x - px) < TREEBLASTR) &&
 			(fabs(allTreesEverywhere[treeCounter].z - pz) < TREEBLASTR) &&
 			(fabs(allTreesEverywhere[treeCounter].y + allTreesEverywhere[treeCounter].height - py) < TREEBLASTHEIGHTR)
 			)
@@ -847,7 +854,7 @@ void doUpdate()
 		ttree = *temptree;
 		
 		if ((ttree.rad < mRad) && !((ttree.type == 2) && canSwim(&Googelon)) && !isBridge(&ttree) &&
-		    !(isHill(&ttree) && climbsHills(&Googelon)))
+		    !(walkedOn(&ttree) && climbsHills(&Googelon)))
 		    {
 		    obsangle = ttree.theta;
 		    if (obsangle < 0)
@@ -918,7 +925,7 @@ void doUpdate()
 	/* update position of everything else  */
 	/***************************************/
 	
-	if (!blocked && !underNet())
+	if (!blocked && !underNet() && !cliffStops(&Googelon, 0, 0, mAngle))
 	    {
 	    zv = cos(mAngle) * Googelon.speed * speedFactor() * swimSpeed() * modSpeed() * stormSpeed();
 	    xv = sin(mAngle) * Googelon.speed * speedFactor() * swimSpeed() * modSpeed() * stormSpeed();

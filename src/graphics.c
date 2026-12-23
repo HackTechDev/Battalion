@@ -2927,7 +2927,10 @@ void paintGround(int kind)
     switch(shape){
 	case VOLCANOSHAPE:  drawVolcano();
 			    break;
-	case SLOPESHAPE:    break;
+	case SLOPESHAPE:
+	case CRAGSHAPE:	    break;
+	case MOUNTAINSHAPE: drawMountain();
+			    break;
 
 	case 0:	    drawHill0(itsChristmas);
 		    break;

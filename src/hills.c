@@ -21,6 +21,13 @@ int isHill(struct tree * t)
     return((t->type == 3) && (t->treeshape <= 12));
 }
 
+/* the mountain does not stop them either: its cliffs do, see mountain.c */
+
+int walkedOn(struct tree * t)
+{
+    return(isHill(t) || ((t->type == 3) && ((t->treeshape == CRAGSHAPE) || (t->treeshape == MOUNTAINSHAPE))));
+}
+
 /* height of a part, x and z from its middle: the slopes of drawHills() */
 
 static float partHeight(int shape, float x, float z)
@@ -55,10 +62,10 @@ static float partHeight(int shape, float x, float z)
     return((h < 0) ? 0 : (h > HILLTOP) ? HILLTOP : h);
 }
 
-static float groundHeight(float x, float z)
+static float groundHeight(struct monsterInfo * m, float x, float z)
 {
     struct tree * t;
-    float h, highest = 0;
+    float h, highest = mountainUnder(m, x, z);
 
     for (t = treelist->next; t != NULL; t = t->next)
 	if (isHill(t) && ((h = partHeight(t->treeshape, x - t->x, z - t->z)) > highest))
@@ -132,7 +139,7 @@ static void walkOne(struct monsterInfo * m, float x, float z, int away)
 	return;
 
     /* in the air, the hill does not count any more */
-    wanted = away ? 0 : groundHeight(x, z) * (1 - ((m->monster == MEKAGON) ? m->dig : 0));
+    wanted = away ? 0 : groundHeight(m, x, z) * (1 - ((m->monster == MEKAGON) ? m->dig : 0));
     if (wanted > m->hill + STEEP)
 	wanted = m->hill + STEEP;
     if (wanted < m->hill - STEEP)
