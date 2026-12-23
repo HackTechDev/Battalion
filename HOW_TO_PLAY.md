@@ -375,6 +375,8 @@ Dans les menus, cliquez sur un monstre, une ligne ou une amélioration ; un clic
 
 Le pointeur est caché pendant la partie ; la pause le rend, et on clique dans son menu.
 
+**Caméra libre** : tant que la souris ne dirige pas le monstre, gardez un bouton enfoncé et déplacez-la pour **tourner autour de lui**, et rapprochez ou éloignez-vous avec la molette. La vue reste là où vous l'avez mise ; elle revient d'elle-même à sa place habituelle quand le monstre se remet à marcher. Si la souris dirige le monstre, ce sont les touches `I`, `J`, `K` et `L` qui tournent la vue.
+
 ### Manette
 
 Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu'aucun n'a servi, elle est ignorée. Les boutons sont donnés dans l'ordre habituel des manettes de type Xbox.

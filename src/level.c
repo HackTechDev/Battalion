@@ -511,6 +511,7 @@ void setPlayConditions()
     resetKongar();
     resetMorphax();
     resetArmy();
+    resetCamera();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame && !trekking()) ? currentLevel : 0);
     prepareDefend();
     startGhost();

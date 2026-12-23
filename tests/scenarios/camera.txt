@@ -1,0 +1,34 @@
+# La caméra libre : la souris la tourne et la rapproche, elle revient quand le monstre marche
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 press 6
+70 picture usual
+71 click 0 500 500
+72 mouse 200 -40
+73 mouse 300 -60
+74 check camera > 800
+75 check heading = 0
+76 up 0
+77 click 3 500 500
+78 click 3 500 500
+79 click 3 500 500
+80 picture around
+# immobile, elle reste là
+180 check camera > 800
+# la pause aussi
+181 press p
+183 press enter
+# le monstre marche : elle revient
+210 press up
+300 check camera < 20
+300 check moved > 0.5
+300 picture back
+301 release up
+# la molette dans l'autre sens
+302 click 4 500 500
+303 click 4 500 500
+304 click 4 500 500
+305 click 4 500 500
+306 picture far
+310 end

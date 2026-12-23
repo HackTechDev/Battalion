@@ -144,6 +144,8 @@ void mouseMoved(int x, int y)
 	pausePointer(px, py, 0);
 	return;
 	}
+    if (!hidden && driving() && cameraMoved(x, y))
+	return;
     if (editing)
 	{
 	editorDrag(x, y);
@@ -300,6 +302,7 @@ void mouseButton(int button, int state, int x, int y)
 	}
     if (state == GLUT_UP)
 	{
+	cameraButton(button, 0, x, y);
 	keycontrol &= ~bit;
 	return;
 	}
@@ -319,7 +322,10 @@ void mouseButton(int button, int state, int x, int y)
 	return;
 	}
     if (!mouse)
+	{
+	cameraButton(button, 1, x, y);
 	return;
+	}
 
     keycontrol |= bit;
     if (bit == KEY_FIRE)

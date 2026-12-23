@@ -164,6 +164,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Rediffusion exportée** dans un fichier, ou en vidéo dans le navigateur (131).
 - **Glossaire en jeu** : les véhicules et les boss rencontrés, avec leur point faible une fois touché (134).
 - **Menu de pause** : continuer, recommencer la ville, options, touches et menu principal (171).
+- **Caméra libre en jeu** : la souris la tourne et la rapproche, et elle revient quand le monstre marche (172).
 
 ## Version web
 

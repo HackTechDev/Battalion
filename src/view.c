@@ -789,7 +789,7 @@ static void drawWorld(int eyeball, float still)
 	shakeCamera(blend);
 
     if (view == OMNISCIENTVIEW)
-	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance() + slowZoom(still) + replayZoom());
+	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance() + slowZoom(still) + replayZoom() + freeZoom());
 
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
@@ -1289,6 +1289,7 @@ void doDisplay(void)
 {
     blendStep();
     swapCamera(1);
+    swapFree(1);
     paintSky();
 
     if (!mode3D)
@@ -1351,6 +1352,7 @@ void doDisplay(void)
 	doDrawing(1);
 	}
 
+    swapFree(0);
     swapCamera(0);
     restoreStep();
  }

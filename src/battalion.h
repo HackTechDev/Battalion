@@ -1265,6 +1265,12 @@ char * scenarioScore(void);
 int   scenarioPeace(void);
 float scenarioArrival(void);
 int   scenarioSends(int type);
+void  resetCamera(void);	    /* camera.c */
+int   cameraButton(int button, int down, int x, int y);
+int   cameraMoved(int x, int y);
+void  swapFree(int on);
+float freeZoom(void);
+float cameraYaw(void);
 int   pauseMenu(void);		    /* pause.c */
 int   pauseKey(int key);
 int   pauseArrow(int key);

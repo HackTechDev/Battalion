@@ -117,6 +117,7 @@
 {"clash", NULL, NULL, clashNow},
 {"menu", &showOptions},
 {"quit", &quitAsked},
+{"camera", NULL, NULL, cameraNow},
 {"drive", NULL, NULL, driveNow},
 {"settings", &showSettings},
 {"roar", NULL, NULL, roarNow},
