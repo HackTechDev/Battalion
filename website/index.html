@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battalion 2004</title>
+<meta name="description" content="Incarnez un monstre géant et rasez onze villes pendant que l'armée tente de vous arrêter. Douze monstres, des boss, un éditeur de villes, et une version pour le navigateur.">
+<link rel="icon" href="images/icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<img src="images/hero.webp" width="1280" height="800" alt="Kongar, un gorille géant à gant mécanique, debout sur une tour de Lacustria et entouré d'hélicoptères" fetchpriority="high">
+<nav aria-label="Sections"><a href="#monstres">Monstres</a><a href="#jeu">En jeu</a><a href="#villes">Villes</a><a href="#modes">Modes</a><a href="#jouer">Jouer</a></nav>
+<div class="title">
+<h1 aria-label="Battalion 2004"><svg viewBox="-1 0 85 15" style="--w:85" aria-hidden="true"><path d="M0 10L3 10L4 9L4 8L3 7L0 7M3 7L4 6L4 5L3 4L0 4L0 10M7 6L9 6L10 7L10 10L7 10L6 9L7 8L10 8M12 6L16 6M14 4L14 9L15 10L16 10M18 6L22 6M20 4L20 9L21 10L22 10M25 6L27 6L28 7L28 10L25 10L24 9L25 8L28 8M31 10L31 4M38 10L38 7M38 6L38 5M42 9L42 7L43 6L45 6L46 7L46 9L45 10L43 10L42 9M48 10L48 6L49 7L50 6L51 6L52 7L52 10M60 5L61 4L63 4L64 5L64 6L60 10L64 10M66 9L70 5L69 4L67 4L66 5L66 9L67 10L69 10L70 9L70 5M72 9L76 5L75 4L73 4L72 5L72 9L73 10L75 10L76 9L76 5M81 10L81 4L78 7L78 8L82 8"/></svg></h1>
+<p>Vous êtes le monstre. La ville est à vous, et l’armée n’est pas d’accord.</p>
+<a class="go" href="#jouer">Installer le jeu</a>
+</div>
+</header>
+<main>
+<section class="monsters" id="monstres">
+<h2 aria-label="Douze monstres"><svg viewBox="-1 0 85 15" style="--w:85" aria-hidden="true"><path d="M0 10L3 10L4 9L4 5L3 4L0 4M1 4L1 10M6 9L6 7L7 6L9 6L10 7L10 9L9 10L7 10L6 9M12 6L12 9L13 10L15 10L16 9L16 6M18 6L22 6L18 10L22 10M27 10L25 10L24 9L24 7L25 6L27 6L28 7L27 8L24 8M36 10L36 6L37 6L38 7L39 6L40 7L40 10M38 10L38 7M42 9L42 7L43 6L45 6L46 7L46 9L45 10L43 10L42 9M48 10L48 6L49 7L50 6L51 6L52 7L52 10M54 10L57 10L58 9L57 8L55 8L54 7L55 6L58 6M60 6L64 6M62 4L62 9L63 10L64 10M66 10L66 6M66 8L68 6L69 6L70 7M75 10L73 10L72 9L72 7L73 6L75 6L76 7L75 8L72 8M78 10L81 10L82 9L81 8L79 8L78 7L79 6L82 6"/></svg></h2>
+<div class="roster">
+<div class="list" role="tablist" aria-label="Choisir un monstre"><a href="#googelon" id="t-googelon" role="tab">Googelon<kbd>6</kbd></a><a href="#kongar" id="t-kongar" role="tab">Kongar<kbd>G</kbd></a><a href="#mekagon" id="t-mekagon" role="tab">Mekagon<kbd>0</kbd></a><a href="#techs" id="t-techs" role="tab">Techs<kbd>7</kbd></a><a href="#florax" id="t-florax" role="tab">Florax<kbd>3</kbd></a><a href="#hydrax" id="t-hydrax" role="tab">Hydrax<kbd>H</kbd></a><a href="#vapour" id="t-vapour" role="tab">La Vapeur<kbd>8</kbd></a><a href="#arachna" id="t-arachna" role="tab">Arachna<kbd>5</kbd></a><a href="#vermis" id="t-vermis" role="tab">Vermis<kbd>4</kbd></a><a href="#flutter" id="t-flutter" role="tab">Flutter<kbd>9</kbd></a><a href="#kraken" id="t-kraken" role="tab">Kraken<kbd>K</kbd></a><a href="#morphax" id="t-morphax" role="tab">Morphax<kbd>L</kbd></a></div>
+<div class="panels"><article id="googelon" role="tabpanel" aria-labelledby="t-googelon">
+<img src="images/googelon.webp" width="1200" height="800" alt="Googelon dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Googelon</h3><p>Le premier de la lignée. Son rayon bleu porte loin, il grimpe aux tours et monte sur les collines : le monstre idéal pour commencer.</p><dl><div><dt>Vitesse</dt><dd><i style="width:62%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:47%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:50%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Onde de choc qui rase tout autour de lui</p></div>
+</article>
+<article id="kongar" role="tabpanel" aria-labelledby="t-kongar">
+<img src="images/kongar.webp" width="1200" height="800" alt="Kongar dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Kongar</h3><p>Gorille géant au dos argenté. Il martèle le sol de ses deux poings et monte sur n’importe quel bâtiment pour attraper les avions. La touche T lui fait mettre le Glove, une armure jaune qui double la force de ses coups.</p><dl><div><dt>Vitesse</dt><dd><i style="width:65%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:56%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:30%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Il se frappe la poitrine : cinq ondes étourdissent l’armée</p></div>
+</article>
+<article id="mekagon" role="tabpanel" aria-labelledby="t-mekagon">
+<img src="images/mekagon.webp" width="1200" height="800" alt="Mekagon dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Mekagon</h3><p>Une machine de guerre à réacteurs. Au sol, il combine rayon et missiles ; en l’air, il file à plat ventre au-dessus des toits, attrape les hélicoptères et pique sur sa cible.</p><dl><div><dt>Vitesse</dt><dd><i style="width:58%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:47%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:19%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Cinq volées de missiles en éventail</p></div>
+</article>
+<article id="techs" role="tabpanel" aria-labelledby="t-techs">
+<img src="images/techs.webp" width="1200" height="800" alt="Techs dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Techs</h3><p>Le robot mitrailleur. Lent, mais sa portée est la plus longue du jeu : il vide une rue avant même d’y entrer.</p><dl><div><dt>Vitesse</dt><dd><i style="width:46%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:56%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:100%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Tir tournant dans toutes les directions</p></div>
+</article>
+<article id="florax" role="tabpanel" aria-labelledby="t-florax">
+<img src="images/florax.webp" width="1200" height="800" alt="Florax dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Florax</h3><p>Une plante carnivore. Immobile, elle prend racine : elle guérit deux fois plus vite et ses lianes choisissent seules leur proie. Abattue enracinée, elle repousse une fois par ville.</p><dl><div><dt>Vitesse</dt><dd><i style="width:50%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:47%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:32%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Des ronces percent le sol jusqu’à 5 pas</p></div>
+</article>
+<article id="hydrax" role="tabpanel" aria-labelledby="t-hydrax">
+<img src="images/hydrax.webp" width="1200" height="800" alt="Hydrax dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Hydrax</h3><p>Dragon doré à trois têtes. Il lui suffit d’avancer pour s’envoler, et chaque tête lance son éclair sur sa propre proie.</p><dl><div><dt>Vitesse</dt><dd><i style="width:42%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:44%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:42%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Un orage en spirale tombe du ciel</p></div>
+</article>
+<article id="vapour" role="tabpanel" aria-labelledby="t-vapour">
+<img src="images/vapour.webp" width="1200" height="800" alt="La Vapeur dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>La Vapeur</h3><p>Un nuage brûlant, presque invulnérable. Rien ne l’arrête, mais il faut aller au contact : tout ce qu’il traverse prend feu.</p><dl><div><dt>Vitesse</dt><dd><i style="width:92%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:96%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:10%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Tornade de feu qui s’élargit</p></div>
+</article>
+<article id="arachna" role="tabpanel" aria-labelledby="t-arachna">
+<img src="images/arachna.webp" width="1200" height="800" alt="Arachna dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Arachna</h3><p>Araignée rapide et fragile. Elle grimpe aux tours, escalade les collines, et son fil de soie frappe de loin.</p><dl><div><dt>Vitesse</dt><dd><i style="width:77%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:17%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:50%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Une toile immobilise les véhicules pendant 8 secondes</p></div>
+</article>
+<article id="vermis" role="tabpanel" aria-labelledby="t-vermis">
+<img src="images/vermis.webp" width="1200" height="800" alt="Vermis dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Vermis</h3><p>Un ver géant qui se déplace sous la terre, où aucune arme ne l’atteint, et ressort sous ses ennemis en crachant de l’acide.</p><dl><div><dt>Vitesse</dt><dd><i style="width:69%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:61%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:44%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Le sol s’ouvre sur 7 pas devant lui</p></div>
+</article>
+<article id="flutter" role="tabpanel" aria-labelledby="t-flutter">
+<img src="images/flutter.webp" width="1200" height="800" alt="Flutter dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Flutter</h3><p>Ailes déployées, elle survole les rues à toute vitesse. Un coup bien placé suffit à la blesser : il faut frapper et repartir.</p><dl><div><dt>Vitesse</dt><dd><i style="width:92%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:6%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:50%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Bourrasque qui rase tout devant elle</p></div>
+</article>
+<article id="kraken" role="tabpanel" aria-labelledby="t-kraken">
+<img src="images/kraken.webp" width="1200" height="800" alt="Kraken dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Kraken</h3><p>Maladroite sur la terre, terrible dans l’eau. Ses tentacules jaillissent de n’importe quel lac pour saisir ce qui passe près de la rive.</p><dl><div><dt>Vitesse</dt><dd><i style="width:38%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:51%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:28%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Seize tentacules sortent du sol</p></div>
+</article>
+<article id="morphax" role="tabpanel" aria-labelledby="t-morphax">
+<img src="images/morphax.webp" width="1200" height="800" alt="Morphax dans une ville du jeu" loading="lazy">
+<div class="sheet"><h3>Morphax</h3><p>Une chenille affamée. Quand elle a assez détruit, elle tisse un cocon et devient un papillon géant dont la poudre étourdit tout ce qu’elle touche.</p><dl><div><dt>Vitesse</dt><dd><i style="width:48%"></i></dd></div><div><dt>Résistance</dt><dd><i style="width:54%"></i></dd></div><div><dt>Portée</dt><dd><i style="width:25%"></i></dd></div></dl><p class="special"><b>Attaque spéciale</b> Un nuage de soie, ou de poudre</p></div>
+</article>
+</div>
+</div>
+</section>
+<section class="game" id="jeu">
+<h2 aria-label="Une ville contre vous"><svg viewBox="-1 0 127 15" style="--w:127" aria-hidden="true"><path d="M0 9L0 4M4 4L4 9L3 10L1 10L0 9M6 10L6 6L7 7L8 6L9 6L10 7L10 10M15 10L13 10L12 9L12 7L13 6L15 6L16 7L15 8L12 8M24 6L24 8L26 10L28 8L28 6M32 10L32 7M32 6L32 5M37 10L37 4M43 10L43 4M51 10L49 10L48 9L48 7L49 6L51 6L52 7L51 8L48 8M64 7L63 6L61 6L60 7L60 9L61 10L64 10M66 9L66 7L67 6L69 6L70 7L70 9L69 10L67 10L66 9M72 10L72 6L73 7L74 6L75 6L76 7L76 10M78 6L82 6M80 4L80 9L81 10L82 10M84 10L84 6M84 8L86 6L87 6L88 7M93 10L91 10L90 9L90 7L91 6L93 6L94 7L93 8L90 8M102 6L102 8L104 10L106 8L106 6M108 9L108 7L109 6L111 6L112 7L112 9L111 10L109 10L108 9M114 6L114 9L115 10L117 10L118 9L118 6M120 10L123 10L124 9L123 8L121 8L120 7L121 6L124 6"/></svg></h2>
+<p class="lead">Les immeubles se fissurent, penchent, brûlent et tombent sur leurs voisins. L’armée observe votre façon de jouer et envoie ce qui vous gêne le plus : chars, masers, hélicoptères, bombardiers, et un missile si vous restez trop longtemps à cinq étoiles.</p>
+<div class="shots"><figure><img src="images/jeu-eruption.webp" width="1200" height="750" alt="Le volcan de Volcania en éruption" loading="lazy"><figcaption>À Volcania, le volcan finit par se réveiller. Ses rochers et sa lave frappent tout le monde.</figcaption></figure><figure><img src="images/jeu-boss.webp" width="1200" height="750" alt="Kongar face au cuirassé de Port-Vapeur" loading="lazy"><figcaption>Le dernier immeuble tombé, le boss arrive : ici, le cuirassé de Port-Vapeur.</figcaption></figure><figure><img src="images/jeu-nuit.webp" width="1200" height="750" alt="Mekagon attaque Monstropolis la nuit" loading="lazy"><figcaption>La nuit, l’armée vous voit mal, sauf quand vous tirez.</figcaption></figure><figure><img src="images/jeu-deux.webp" width="1200" height="750" alt="Écran partagé entre deux joueurs" loading="lazy"><figcaption>À deux sur le même clavier, l’écran se partage quand les monstres s’éloignent.</figcaption></figure><figure><img src="images/jeu-journal.webp" width="1200" height="750" alt="Le journal télévisé entre deux villes" loading="lazy"><figcaption>Entre deux villes, le journal raconte vos exploits à sa façon.</figcaption></figure><figure><img src="images/jeu-editeur.webp" width="1200" height="750" alt="L’éditeur de villes" loading="lazy"><figcaption>L’éditeur : dessinez jusqu’à cinq villes, puis allez les raser.</figcaption></figure></div>
+</section>
+<section class="cities" id="villes">
+<h2 aria-label="Onze villes à raser"><svg viewBox="-1 0 115 15" style="--w:115" aria-hidden="true"><path d="M0 9L0 5L1 4L3 4L4 5L4 9L3 10L1 10L0 9M6 10L6 6L7 7L8 6L9 6L10 7L10 10M12 6L16 6L12 10L16 10M21 10L19 10L18 9L18 7L19 6L21 6L22 7L21 8L18 8M30 6L30 8L32 10L34 8L34 6M38 10L38 7M38 6L38 5M43 10L43 4M49 10L49 4M57 10L55 10L54 9L54 7L55 6L57 6L58 7L57 8L54 8M60 10L63 10L64 9L63 8L61 8L60 7L61 6L64 6M73 3L74.5 4.5M73 6L75 6L76 7L76 10L73 10L72 9L73 8L76 8M84 10L84 6M84 8L86 6L87 6L88 7M91 6L93 6L94 7L94 10L91 10L90 9L91 8L94 8M96 10L99 10L100 9L99 8L97 8L96 7L97 6L100 6M105 10L103 10L102 9L102 7L103 6L105 6L106 7L105 8L102 8M108 10L108 6M108 8L110 6L111 6L112 7"/></svg></h2>
+<p class="lead">La météo change les règles : la neige ralentit les chars, la pluie éteint les incendies, le sable aveugle tout le monde.</p>
+<ol><li><img src="images/ville-kasperville.webp" width="900" height="600" alt="Vue de Kasperville" loading="lazy"><h3>Kasperville</h3><p>Plein jour</p></li><li><img src="images/ville-andyville.webp" width="900" height="600" alt="Vue de Andyville" loading="lazy"><h3>Andyville</h3><p>Soleil couchant</p></li><li><img src="images/ville-garden-city.webp" width="900" height="600" alt="Vue de Garden-City" loading="lazy"><h3>Garden-City</h3><p>Pluie</p></li><li><img src="images/ville-port-vapeur.webp" width="900" height="600" alt="Vue de Port-Vapeur" loading="lazy"><h3>Port-Vapeur</h3><p>Neige</p></li><li><img src="images/ville-monstropolis.webp" width="900" height="600" alt="Vue de Monstropolis" loading="lazy"><h3>Monstropolis</h3><p>Nuit</p></li><li><img src="images/ville-volcania.webp" width="900" height="600" alt="Vue de Volcania" loading="lazy"><h3>Volcania</h3><p>Pluie de cendres</p></li><li><img src="images/ville-base-polaire.webp" width="900" height="600" alt="Vue de Base-Polaire" loading="lazy"><h3>Base-Polaire</h3><p>Neige</p></li><li><img src="images/ville-neopolis.webp" width="900" height="600" alt="Vue de Neopolis" loading="lazy"><h3>Neopolis</h3><p>Nuit de néon</p></li><li><img src="images/ville-lacustria.webp" width="900" height="600" alt="Vue de Lacustria" loading="lazy"><h3>Lacustria</h3><p>Soleil couchant</p></li><li><img src="images/ville-sablonia.webp" width="900" height="600" alt="Vue de Sablonia" loading="lazy"><h3>Sablonia</h3><p>Tempêtes de sable</p></li><li><img src="images/ville-luna-park.webp" width="900" height="600" alt="Vue de Luna-Park" loading="lazy"><h3>Luna-Park</h3><p>Nuit de fête</p></li></ol>
+</section>
+<section class="modes" id="modes">
+<h2 aria-label="Treize façons de jouer"><svg viewBox="-1 0 133 15" style="--w:133" aria-hidden="true"><path d="M0 4L4 4M2 4L2 10M6 10L6 6M6 8L8 6L9 6L10 7M15 10L13 10L12 9L12 7L13 6L15 6L16 7L15 8L12 8M20 10L20 7M20 6L20 5M24 6L28 6L24 10L28 10M33 10L31 10L30 9L30 7L31 6L33 6L34 7L33 8L30 8M43 10L43 5L44 4L45 4L46 5M44 7L42 7M49 6L51 6L52 7L52 10L49 10L48 9L49 8L52 8M56 10L56.5 11M56.5 11L55.5 12M58 7L57 6L55 6L54 7L54 9L55 10L58 10M60 9L60 7L61 6L63 6L64 7L64 9L63 10L61 10L60 9M66 10L66 6L67 7L68 6L69 6L70 7L70 10M72 10L75 10L76 9L75 8L73 8L72 7L73 6L76 6M88 4L88 10L85 10L84 9L84 7L85 6L88 6M93 10L91 10L90 9L90 7L91 6L93 6L94 7L93 8L90 8M102 11L103 12L105 12L106 11L106 7M106 6L106 5M108 9L108 7L109 6L111 6L112 7L112 9L111 10L109 10L108 9M114 6L114 9L115 10L117 10L118 9L118 6M123 10L121 10L120 9L120 7L121 6L123 6L124 7L123 8L120 8M126 10L126 6M126 8L128 6L129 6L130 7"/></svg></h2>
+<ul><li><b>Campagne</b> Onze villes, un boss au bout de chacune, et une route calme ou gardée à choisir après chacune.</li><li><b>Survie</b> La ville se reconstruit et les vagues de renforts grossissent.</li><li><b>Ville du jour</b> La même pour tous, avec le fantôme de votre meilleure partie.</li><li><b>Défi de la semaine</b> Une ville et des règles changées, pendant sept jours.</li><li><b>Défis</b> Six missions courtes, de « sans tirer » au siège à cinq étoiles.</li><li><b>Défense</b> Le jeu à l’envers : vous commandez l’armée.</li><li><b>Arène</b> Deux monstres, un ring, deux manches gagnantes.</li><li><b>Contre la montre</b> Raser la ville le plus vite possible.</li><li><b>Suite de boss</b> Tous les boss à la file, sans récupérer d’énergie.</li><li><b>Territoire</b> Le plus de drapeaux plantés en trois minutes.</li><li><b>Tranquille</b> Pas d’armée : pour se promener ou laisser jouer un enfant.</li><li><b>Ma ville</b> Celle que vous avez dessinée dans l’éditeur.</li><li><b>Mes villes</b> Vos cinq villes à la suite, avec leur histoire.</li></ul>
+</section>
+<section class="play" id="jouer">
+<h2 aria-label="Jouer"><svg viewBox="-1 0 31 15" style="--w:31" aria-hidden="true"><path d="M0 9L1 10L3 10L4 9L4 4M6 9L6 7L7 6L9 6L10 7L10 9L9 10L7 10L6 9M12 6L12 9L13 10L15 10L16 9L16 6M21 10L19 10L18 9L18 7L19 6L21 6L22 7L21 8L18 8M24 10L24 6M24 8L26 6L27 6L28 7"/></svg></h2>
+<div class="cols">
+<div>
+<h3>Sur Linux</h3>
+<p>Sous Ubuntu ou Debian, installez les bibliothèques puis compilez depuis le dossier du jeu.</p>
+<pre><code>sudo apt install build-essential libglu1-mesa-dev \
+    freeglut3-dev libopenal-dev libalut-dev
+./buildBattalion.sh --run</code></pre>
+<h3>Dans le navigateur</h3>
+<p>Le même jeu se compile en page web. Il marche alors sans connexion, à la manette comme sur l’écran d’un téléphone. Installez d’abord les outils décrits dans <code>INSTALL_WEB.md</code>.</p>
+<pre><code>./buildBattalion.sh --web --run</code></pre>
+<p>Ouvrez ensuite <code>http://127.0.0.1:8000/</code>.</p>
+<p><a class="go" href="https://github.com/HackTechDev/Battalion">Code source sur GitHub</a></p>
+</div>
+<div>
+<h3>Commandes</h3>
+<dl class="keys"><div><dt>Flèches</dt><dd>Avancer, reculer, tourner</dd></div><div><dt>X</dt><dd>Attaquer</dd></div><div><dt>F</dt><dd>Frapper autour de soi</dd></div><div><dt>G</dt><dd>Saisir, puis lancer</dd></div><div><dt>E</dt><dd>Escalader</dd></div><div><dt>C, V</dt><dd>Attaques spéciales</dd></div><div><dt>T</dt><dd>Voler (Mekagon), mettre le Glove (Kongar)</dd></div><div><dt>H</dt><dd>Esquiver</dd></div><div><dt>P</dt><dd>Pause</dd></div></dl>
+<p>Toutes les touches se changent dans le jeu. La souris et la manette marchent aussi. Le jeu parle français, espagnol et anglais.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>Battalion a été écrit par Andrew Johnson (1994-1996). La version 2004 est l’œuvre de Jaime Alemany.</p>
+<p>Redistribution non commerciale uniquement ; une version modifiée ne peut être distribuée sans l’accord de l’auteur.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

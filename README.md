@@ -18,6 +18,8 @@ La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Gar
 
 Le jeu existe en deux versions : pour ordinateur, ci-dessous, et [pour le navigateur](#version-web).
 
+Le dossier `website/` contient un site de présentation, avec d'autres captures : ouvrez `website/index.html` dans un navigateur. Il n'a besoin de rien d'autre pour marcher.
+
 ## Installation
 
 Sous Ubuntu ou Debian :
