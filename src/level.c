@@ -341,6 +341,7 @@ void loadLevel(int level)
     resetGeneral();
     resetConvoy();
     resetFunfair();
+    resetSlides();
     loadSky(level);
     resetDay();
 

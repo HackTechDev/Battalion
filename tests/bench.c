@@ -344,6 +344,11 @@ static double shieldedNow(void)
 static int television;		/* nor the news */
 static int easyRoads = 1;	/* the scenarios do not see the map, unless they ask for it */
 
+static double rocksNow(void)
+{
+    return(rocksRolling());
+}
+
 static double chargingNow(void)
 {
     return(runningDown());

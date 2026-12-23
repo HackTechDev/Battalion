@@ -109,6 +109,7 @@ static void strike(struct monsterInfo * m, float x, float z)
 	range = CLUBRANGE;
 	}
 
+    startSlide(m, x, z);
     for (tree = treelist->next; tree != NULL; tree = tree->next)
 	if ((tree->type <= 1) && (tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < range))
 	    hitTree(tree, m, force);

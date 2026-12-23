@@ -1,0 +1,32 @@
+# un coup au sommet d'une colline fait rouler des rochers sur les chars
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 bringhill 0 0
+75 check hill > 0.55
+76 army 0 0.4 3
+76 army 0 -0.4 3
+77 set killtanks 0
+78 press f
+92 check rocks > 4
+95 picture rocks
+115 check killtanks > 0
+150 check rocks = 0
+# il faut attendre avant le suivant
+152 press f
+170 check rocks = 0
+171 leave
+# sous la neige, une avalanche ; d'en bas, elle part de l'autre côté
+270 press 6
+272 city 6
+330 bringhill 0 1.2
+331 army 0 0 4
+335 press f
+352 check rocks > 4
+356 picture snow
+358 leave
+# sans colline, rien
+460 press 6
+520 press f
+535 check rocks = 0
+540 end

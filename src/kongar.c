@@ -85,7 +85,7 @@ static int underFists(float dx, float dz, int horz, float reach, float angle)
     return(((a > PI) ? TWOPI - a : a) < angle);
 }
 
-static void hurtRival(struct targetInfo * r, int energy, struct monsterInfo * m)
+void hurtRival(struct targetInfo * r, int energy, struct monsterInfo * m)
 {
     int i;
 

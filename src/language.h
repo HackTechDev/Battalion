@@ -489,6 +489,8 @@
     TEXT(kongar, "Kongar-g", "Kongar-g", "Kongar-g") \
     TEXT(kongardest, "Kongar destruyo", "Kongar a d\351truit", "Kongar destroyed") \
     TEXT(chargenews, "\241Con impulso!", "Quel \351lan !", "What a run-up!") \
+    TEXT(rockslide, "\241Desprendimiento!", "\311boulement !", "Rockslide!") \
+    TEXT(avalanche, "\241Avalancha!", "Avalanche !", "Avalanche!") \
     TEXT(gloveon, "El Glove: golpes dobles", "Le Glove : coups doubl\351s", "The Glove: double blows") \
     TEXT(gloveoff, "Sin el Glove", "Sans le Glove", "Without the Glove") \
     TEXT(noroof, "Ning\372n edificio cerca", "Aucun b\342timent \340 port\351e", "No building nearby") \

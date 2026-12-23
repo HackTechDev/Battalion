@@ -1495,6 +1495,7 @@ int   specialTime(void);	/* powers.c */
 void  drawKongar(struct monsterInfo m, int counter, int detail);
 void  drawKongarThings(float still);
 
+void hurtRival(struct targetInfo * r, int energy, struct monsterInfo * m);
 int   sweep(float x, float z, int horz, struct monsterInfo * m, float reach, float angle, float height, int energy, int force, int dazed);
 
 /* Morphax, see morphax.c */
@@ -1542,6 +1543,13 @@ void  drawKraken(struct monsterInfo m, int counter, int detail);
 void  drawKrakenArms(float still);
 
 /* the big wheel which rolls, see funfair.c */
+/* what falls from the hills, see slide.c */
+void  resetSlides(void);
+int   rocksRolling(void);
+void  startSlide(struct monsterInfo * m, float x, float z);
+void  updateSlides(void);
+void  drawSlides(float still);
+
 void  resetFunfair(void);
 void  updateFunfair(void);
 void  drawFunfair(float still);
