@@ -28,7 +28,7 @@ Sous Ubuntu ou Debian :
 sudo apt install build-essential libglu1-mesa-dev freeglut3-dev libopenal-dev libalut-dev
 ```
 
-Compilation avec le script fourni :
+Compilation avec le script fourni, qui prépare en même temps la version Linux (`./battalion`) et la version web (`web/`) :
 
 ```sh
 ./buildBattalion.sh
@@ -36,15 +36,16 @@ Compilation avec le script fourni :
 
 | Option | Effet |
 |---|---|
-| `--web` | Compile la version pour le navigateur, dans `web/`, une fois les outils installés ([INSTALL_WEB.md](INSTALL_WEB.md)) |
-| `--no-sound` | Compile sans le son (OpenAL et ALUT inutiles) |
+| `--linux` | Compile seulement la version Linux |
+| `--web` | Compile seulement la version web |
+| `--no-sound` | Version Linux sans le son (OpenAL et ALUT inutiles) ; la version web l'a toujours |
 | `--spanish` | Démarre en espagnol |
 | `--french` | Démarre en français |
 | `--run` | Lance le jeu après la compilation ; avec `--web`, le sert sur <http://127.0.0.1:8000/> |
-| `--clean` | Supprime les fichiers compilés, sans compiler ; avec `--web`, le dossier `web/` |
+| `--clean` | Supprime les fichiers compilés, sans compiler : ceux des deux versions, ou d'une seule avec `--linux` ou `--web` |
 | `--help` | Affiche l'aide |
 
-Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-sound --run`. Le script ne recompile que ce qui a changé et signale les bibliothèques manquantes.
+Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-sound --run`. Le script ne recompile que ce qui a changé et signale les bibliothèques manquantes. La version web demande des outils de plus ([INSTALL_WEB.md](INSTALL_WEB.md)) : s'ils manquent, il le dit et compile seulement la version Linux.
 
 Le code source est dans `src/`, les données du jeu dans `battalion.data/`, et les outils qui préparent les villes, les sons et la page web dans `tools/`.
 
