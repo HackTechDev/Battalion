@@ -42,12 +42,12 @@ void demoKeys(int key)
 
 	case 'c':	if (showOptions && (gameMode == GAMEOWN))
 			    nextOwnCity();
-			else if (showOptions)
+			else if (showOptions && (gameMode < FIRSTSPECIAL))
 			    continueGame();
 			break;
 
 	/* the challenges are for one player */
-	case 't':	if (showOptions && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND))
+	case 't':	if (showOptions && (gameMode != GAMECHALLENGE) && (gameMode != GAMEDEFEND) && !soloMode(gameMode))
 			    changePlayers();
 			break;
 
@@ -56,7 +56,7 @@ void demoKeys(int key)
 	case 'b':	if (showOptions)
 			    {
 			    gameMode = (gameMode + ((key == 'b') ? 1 : NUMGAMEMODES - 1)) % NUMGAMEMODES;
-			    if ((gameMode == GAMECHALLENGE) || (gameMode == GAMEDEFEND))
+			    if ((gameMode == GAMECHALLENGE) || (gameMode == GAMEDEFEND) || soloMode(gameMode))
 				{
 				players = ONEPLAYER;
 				forgetChoice();

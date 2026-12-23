@@ -1,0 +1,25 @@
+# Contre la montre : l'horloge, le record, puis le fantôme de la partie suivante
+2 set tutorial 0
+3 press space
+4 set gamemode 8
+5 press 6
+6 set arrival 100000
+6 press up
+20 check clock > 5
+60 picture clock
+100 release up
+100 raze
+103 check boss = -1
+103 check besttime > 80
+103 check besttime < 110
+190 check victory > 0
+200 picture end
+210 press space
+212 picture menu
+215 press 6
+216 set arrival 100000
+240 check ghost > -99999
+240 check clock < 40
+250 raze
+253 check besttime < 60
+290 end

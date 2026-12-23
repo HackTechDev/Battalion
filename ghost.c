@@ -1,7 +1,7 @@
 /*
  * ghost.c
- * in the city of the day, the monster of the best game walks again beside
- * the player, as it did. It touches nothing
+ * in the city of the day and in a time trial, the monster of the best game
+ * walks again beside the player, as it did. It touches nothing
  */
 
 #include "game.h"
@@ -21,12 +21,27 @@ static int mineCount, bestCount, bestMonster, bestScore, steps, running;
 
 static void ghostPath(char * path, int size)
 {
-    snprintf(path, size, "%s_ghost", dailyFullPath);
+    char name[40];
+
+    if (specialGame != GAMECHRONO)
+	{
+	snprintf(path, size, "%s_ghost", dailyFullPath);
+	return;
+	}
+    snprintf(name, sizeof(name), "battalion_chrono_ghost%02d", currentLevel);
+    besideScores(path, size, name);
+}
+
+/* a ghost is the one of a day, or of a city */
+
+static int subject(void)
+{
+    return((specialGame == GAMECHRONO) ? currentLevel : dailyDate);
 }
 
 static void readGhost(void)
 {
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 32];
     FILE * f;
     int date, count, i;
 
@@ -35,7 +50,7 @@ static void readGhost(void)
     f = fopen(path, "r");
     if (f == NULL)
 	return;
-    if ((fscanf(f, "%d %d %d %d", &date, &bestMonster, &bestScore, &count) == 4) && (date == dailyDate) &&
+    if ((fscanf(f, "%d %d %d %d", &date, &bestMonster, &bestScore, &count) == 4) && (date == subject()) &&
 	(bestMonster >= 0) && (bestMonster < NUMMONSTERS))
 	for (i = 0; (i < count) && (i < MAXPLACES) &&
 		    (fscanf(f, "%f %f %d %d", &best[i].x, &best[i].z, &best[i].angle, &best[i].score) == 4); i++)
@@ -47,7 +62,7 @@ static void readGhost(void)
 
 static void writeGhost(void)
 {
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 32];
     FILE * f;
     int i;
 
@@ -58,7 +73,7 @@ static void writeGhost(void)
 	showError("Could not save the ghost\n");
 	return;
 	}
-    fprintf(f, "%d %d %d %d\n", dailyDate, Googelon.monster, Googelon.monsterScore, mineCount);
+    fprintf(f, "%d %d %d %d\n", subject(), Googelon.monster, Googelon.monsterScore, mineCount);
     for (i = 0; i < mineCount; i++)
 	fprintf(f, "%.2f %.2f %d %d\n", mine[i].x, mine[i].z, mine[i].angle, mine[i].score);
     fclose(f);
@@ -68,7 +83,7 @@ static void writeGhost(void)
 
 void startGhost(void)
 {
-    running = dailyGame && !duoGame && (mode == PLAYMODE);
+    running = (dailyGame || (specialGame == GAMECHRONO)) && !duoGame && (mode == PLAYMODE);
     mineCount = steps = bestCount = 0;
     if (running)
 	readGhost();
@@ -96,7 +111,7 @@ void keepGhost(void)
     if (!running)
 	return;
     running = 0;
-    if ((mineCount > 0) && (Googelon.monsterScore > bestScore))
+    if ((mineCount > 0) && ((specialGame == GAMECHRONO) ? modeRecord() : Googelon.monsterScore > bestScore))
 	writeGhost();
 }
 

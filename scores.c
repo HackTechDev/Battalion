@@ -163,7 +163,8 @@ void recordScore(void)
     if (replaying())
 	return;
     saveStats();
-    keepGhost();
+    if (specialGame != GAMECHRONO)
+	keepGhost();
 
     /* the score of two players cannot be compared with those of one */
     if (duoGame || challengeGame || defendGame || ownGame || arenaGame || modGame || specialGame)

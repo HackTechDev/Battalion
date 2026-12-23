@@ -45,6 +45,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Modificateurs de partie** : gravité faible, armée géante et monstre minuscule, gagnés avec les succès (110).
 - **Fantôme de la ville du jour** : la meilleure partie se rejoue à côté du joueur (111).
 - **Mode tranquille** : les villes sans armée ni boss, avec une énergie toujours pleine (129).
+- **Chrono** : raser une ville le plus vite possible, contre le fantôme de son record (124).
 
 ## Villes
 

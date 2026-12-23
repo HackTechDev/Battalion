@@ -998,6 +998,8 @@ void showEffects(void)
 	glColor3fv(colorwhite);
 	drawTextAt(-0.7, 4.4, line);
 	}
+    if (modeClock() >= 0)
+	drawTextAt(-0.7, 4.4, showTime(modeClock()));
     if (stillUnhurt())
 	{
 	glColor3fv(coloryellow);
@@ -1856,6 +1858,16 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	drawTextAt(-4.4, -4.8, textline);
 	glColor3fv(colorwhite);
 	}
+    else if (gameMode >= FIRSTSPECIAL)
+	{
+	if ((gameMode == GAMECHRONO) && (bestTime(startCity) > 0))
+	    {
+	    snprintf(textline, sizeof(textline), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
+	    glColor3fv(coloryellow);
+	    drawTextAt(-4.4, -4.8, textline);
+	    glColor3fv(colorwhite);
+	    }
+	}
     else if (canContinue())
 	{
 	snprintf(textline, sizeof(textline), "c-%s: %s, %d", T(continuegame), savedCity(), savedScore());
@@ -2018,6 +2030,8 @@ static    float summaryBox[4][3] = {
     else if (challengeGame)
 	snprintf(monsterString, sizeof(monsterString), "%s: %s", challengeName(challenge),
 		 challengeWon() ? T(challengewon) : T(challengelost));
+    else if (modeResult() != NULL)
+	snprintf(monsterString, sizeof(monsterString), "%s", modeResult());
     else if (victory)
 	{
 	 snprintf(monsterString, sizeof(monsterString), "%s %d", T(victory), score);

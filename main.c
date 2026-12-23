@@ -857,7 +857,7 @@ void stepGame(void)
                         loadLevel(currentLevel);	/* the city is rebuilt */
                         earnUpgrade();
                         }
-                    else if (!dailyGame && !ownGame && (currentLevel < maxLevels-1))
+                    else if (!dailyGame && !ownGame && (specialGame != GAMECHRONO) && (currentLevel < maxLevels-1))
                     {
                         if (mode == PLAYMODE)
                             askRoad();
@@ -1193,6 +1193,7 @@ void stepGame(void)
              if (mode == PLAYMODE)
              {
                  winMedal();
+                 modeCityDone();
                  noteSuccess();
                  countCity(bossBonus > 0);
                  Googelon.monsterScore += bossBonus + medalPoints() +

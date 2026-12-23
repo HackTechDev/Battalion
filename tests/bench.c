@@ -462,6 +462,16 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double clockNow(void)
+{
+    return(modeClock());
+}
+
+static double bestTimeNow(void)
+{
+    return(bestTime(currentLevel));
+}
+
 static double hurtNow(void)
 {
     return(hurtLevel(&Googelon, 0));

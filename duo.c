@@ -92,14 +92,14 @@ void chooseMonster(int monster)
 	return;
 	}
 
-    if (((players != ONEPLAYER) || (gameMode == GAMEARENA)) && (firstMonster < 0))
+    if (((players != ONEPLAYER) || (gameMode == GAMEARENA)) && (firstMonster < 0) && !soloMode(gameMode))
 	{
 	firstMonster = monster;
 	showOptions = 1;
 	return;
 	}
 
-    if ((players != ONEPLAYER) || (gameMode == GAMEARENA))
+    if (((players != ONEPLAYER) || (gameMode == GAMEARENA)) && !soloMode(gameMode))
 	{
 	second.monster = monster;
 	monster = firstMonster;
@@ -144,7 +144,7 @@ int friends(struct monsterInfo * a, struct monsterInfo * b)
 
 void startDuo(void)
 {
-    duoGame = ((mode == PLAYMODE) && !challengeGame && !defendGame) ? players : ONEPLAYER;
+    duoGame = ((mode == PLAYMODE) && !challengeGame && !defendGame && !soloMode(specialGame)) ? players : ONEPLAYER;
     if (arenaGame)
 	duoGame = arenaDuo();
     winner = 0;

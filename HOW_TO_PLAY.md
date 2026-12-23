@@ -188,6 +188,10 @@ Dans la version web, `E` copie aussi un **lien** : envoyez-le, et le jeu s'ouvri
 
 L'armée, la base militaire et le train sont ajoutés par le jeu, et aussi les tourelles si vous n'en posez aucune. Plus la ville a de bâtiments, plus son boss est redoutable, si vous ne l'avez pas choisi : MechaG, puis héros géant à partir de 25, train blindé à partir de 50 et soucoupe volante à partir de 90. Ces parties ne donnent ni score, ni médaille, ni succès.
 
+### Contre la montre
+
+Le mode **chrono** ne demande qu'une chose : raser la ville choisie avec `V` le plus vite possible, sans boss. L'horloge s'arrête à la chute du dernier immeuble. Votre meilleur temps s'affiche à côté du nom de la ville dans le menu, et le **fantôme** bleu de ce record rejoue la partie à côté de vous. Une seule ville, un seul joueur, et ni score ni médaille.
+
 ### Mode tranquille
 
 Pas d'armée, pas de boss, pas de compte à rebours, et une énergie toujours pleine : de quoi apprendre les attaques, laisser jouer un enfant ou se promener. Ces parties ne comptent ni pour les scores, ni pour les succès. À deux aussi, avec `T`.
