@@ -46,6 +46,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Terrain destructible** : cratères, routes coupées et ponts qui s'effondrent (55).
 - **Civils et circulation** : des voitures, des passants qui fuient et des trains (39).
 - **Éruption du volcan de Volcania** : des roches et des coulées de lave, quand on reste près de lui ou qu'un rayon l'atteint (90).
+- **Catastrophes** : une fois par ville, un séisme, une tornade ou une éruption frappe les immeubles, l'armée et les monstres (79).
 
 ## Armée et boss
 

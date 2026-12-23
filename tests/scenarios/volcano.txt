@@ -8,8 +8,12 @@
 60 check eruption = 0
 150 check eruption > 0
 200 picture rocks
+250 set energy 100
 300 picture lava
+330 set energy 100
 330 check craters > 0
+400 set energy 100
+460 set energy 100
 500 check eruption = 0
 520 set energy 100
 521 city 5

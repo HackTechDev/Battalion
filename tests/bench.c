@@ -378,6 +378,11 @@ static double eruptionNow(void)
     return erupting();
 }
 
+static double disasterNow(void)
+{
+    return currentDisaster();
+}
+
 static double rageNow(void)
 {
     return rageTime();
@@ -717,6 +722,8 @@ static void run(char * line)
 		break;
 		}
 	}
+    else if (!strcmp(cmd, "disaster"))	/* 1: earthquake, 2: tornado, 3: eruption */
+	startDisaster(atoi(a));
     else if (!strcmp(cmd, "killboss"))
 	{
 	for (tank = tanklist->next; tank != NULL; tank = tank->next)

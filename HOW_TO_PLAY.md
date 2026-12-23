@@ -66,6 +66,16 @@ Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais s
 - **Neige** : les chars, les lance-missiles et les masers roulent un tiers moins vite.
 - **Nuit** : les véhicules ne vous voient qu'aux deux tiers de leur portée habituelle, tant que vous ne tirez pas. Un tir vous trahit pendant deux secondes. Les boss ne sont pas concernés.
 
+### Catastrophes
+
+Une fois par ville, entre une et trois minutes après votre arrivée, une catastrophe frappe tout le monde :
+
+- **Séisme** : pendant 6 secondes, des immeubles se fissurent et s'effondrent, le sol se crevasse et les véhicules au sol s'arrêtent. Les monstres qui volent ne sentent rien.
+- **Tornade** : elle arrive de l'horizon et traverse la ville en 20 secondes. Elle arrache les arbres, détruit les véhicules, abîme les immeubles et vous attire : écartez-vous.
+- **Éruption** : à Volcania seulement.
+
+Trois secondes d'avertissement les précèdent. Il n'y en a ni dans les défis, ni quand vous défendez la ville. Un immeuble qu'elles détruisent ne rapporte rien, mais n'est plus à abattre. Celle de la ville du jour est la même pour tous.
+
 ### Mode survie
 
 La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, avec le même bonus de 500 points et les 50 points d'énergie. Toutes les 30 secondes, une vague de renforts arrive. Chacune est plus grosse que la précédente, et les ennemis tirent plus vite et plus juste. Les scores ont leur propre classement.

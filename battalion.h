@@ -1080,6 +1080,15 @@ int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
 
+/* the disasters, see disaster.c */
+enum disaster { QUAKE = 1, TORNADO, ERUPTION };
+void  seedDisasters(unsigned int value);
+void  planDisaster(int city);
+int   currentDisaster(void);
+void  startDisaster(int which);
+void  updateDisaster(void);
+void  drawDisaster(float still);
+
 /* the volcano, see volcano.c */
 void  findVolcano(int city);
 int   volcanoHere(void);

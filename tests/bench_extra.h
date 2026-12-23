@@ -94,3 +94,4 @@
 {"dazed", NULL, NULL, dazedNow},
 {"cows", NULL, NULL, cowsNow},
 {"eruption", NULL, NULL, eruptionNow},
+{"disaster", NULL, NULL, disasterNow},

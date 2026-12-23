@@ -138,6 +138,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
+**Disasters (`disaster.c`)**: `planDisaster()` draws the moment and the kind when a city is loaded, with its own random numbers (seeded once by the program, except in the city of the day).
+
 **Volcano (`volcano.c`)**: `startEruption()` wakes it up; its rocks and its lava hurt everybody, with their own random numbers. The flows go on from those of the slopes, drawn in `landmarks.c`.
 
 **Cows (`herd.c`)**: drawn like the traffic, with their own random numbers. `grab()` can take one, and `eatHeld()` (`melee.c`) eats what is held.

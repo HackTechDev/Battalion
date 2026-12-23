@@ -952,6 +952,8 @@ void doDrawing (int eyeball)
 	    drawBooms(projectboom, lod);
 	}
 
+    drawDisaster(still);
+
     /* smoke is transparent: it comes after everything else */
     if (lod >= 1)
 	drawSmoke(scrollX, scrollZ, still);

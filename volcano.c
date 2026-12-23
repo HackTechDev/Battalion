@@ -116,7 +116,7 @@ static int inLava(float x, float z)
 static void hurt(struct monsterInfo * m, float energy)
 {
     if (!m->monsterIsDead && !isHidden(m))
-	m->energyRemaining -= woundOf(m, energy);
+	m->energyRemaining -= energy * rageWound(m) * plantWound(m);	/* the resistance does not help */
 }
 
 static void throwRock(void)
@@ -154,7 +154,7 @@ static void rockFalls(float x, float z)
     struct targetInfo * target;
 
     addBoom(x, PLANEY + 0.15, z, NULL);
-    addCrater(x, z, 0.4);
+    addCrater(x, z, 0.25);
     shakeGround(x, z, 0.5);
 #ifdef SOUND
     doSoundAt(getFreeSource(), CRASH, AL_FALSE, x, 0, z);
@@ -185,9 +185,9 @@ static void burn(void)
 	    hitTank(tank, 1, NULL);
     for (target = targets->next; target != NULL; target = target->next)
 	if ((target->monster.bottom < PLANEY + 0.3) && inLava(target->x, target->z))
-	    hurt(&target->monster, 0.4);
+	    hurt(&target->monster, 0.25);
     if ((Googelon.bottom < PLANEY + 0.3) && inLava(0, 0))
-	hurt(&Googelon, 0.4);
+	hurt(&Googelon, 0.25);
     if (cooling % 10 == 0)
 	for (t = treelist->next; t != NULL; t = t->next)
 	    if ((t->type <= 1) && (t->treeshape != 33) && inLava(t->x, t->z))

@@ -1,7 +1,7 @@
 [Project]
 FileName=battalion2004_es.dev
 Name=battalion2004
-UnitCount=58
+UnitCount=59
 Type=1
 Ver=1
 ObjFiles=
@@ -619,6 +619,16 @@ BuildCmd=
 
 [Unit58]
 FileName=volcano.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit59]
+FileName=disaster.c
 CompileCpp=0
 Folder=battalion2004
 Compile=1

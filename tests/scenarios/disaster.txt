@@ -1,0 +1,24 @@
+# Un séisme puis une tornade abîment la ville et le monstre
+3 press 6
+4 press 2
+5 set arrival 100000
+70 bring 1 0 -1.2
+72 disaster 1
+73 check disaster = 1
+73 show energy
+74 show buildings
+180 picture quake
+290 check energy < 99
+290 show energy
+320 check disaster = 0
+320 check craters > 3
+320 check buildings < 57
+321 show buildings
+330 set energy 100
+331 disaster 2
+480 picture tornado
+560 picture tornado2
+920 check disaster = 0
+920 show buildings
+920 show energy
+921 end

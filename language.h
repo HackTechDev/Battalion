@@ -281,6 +281,8 @@
     TEXT(shielded, "Edificios protegidos: destruye el generador", "Quartier prot\351g\351 : visez le g\351n\351rateur", "Shielded: destroy the generator") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
+    TEXT(quake, "Terremoto !", "S\351isme !", "Earthquake!") \
+    TEXT(tornado, "Tornado !", "Tornade !", "Tornado!") \
     TEXT(eruption, "Entra en erupci\363n !", "\311ruption !", "Eruption!") \
     TEXT(rage, "Rabia", "Rage !", "Rage!") \
     TEXT(clash, "Pulsa %s r\341pido!", "Martelez la touche %s !", "Hammer the %s key!") \

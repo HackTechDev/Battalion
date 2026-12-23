@@ -578,6 +578,8 @@ void initialization()
     /**************************************/
 
     srand( (unsigned) today);
+    seedDisasters(rand());
+    srand( (unsigned) today);	/* the games do not depend on it */
 
      
     /************************************/
@@ -1092,6 +1094,7 @@ static void stepGame(void)
 	             updateHerds();
 	             updateLandmarks();
 	             updateVolcano();
+	             updateDisaster();
 	             updateObjectives();
 	             updateStats();
              }
