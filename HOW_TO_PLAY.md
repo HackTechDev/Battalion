@@ -611,6 +611,10 @@ Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, mon
 
 Les **pompiers** arrivent par la route et l'éteignent en quelques secondes ; leur camion vaut 50 points. Une route coupée les arrête.
 
+### Le jour avance
+
+Dans une ville au ciel clair, le soir tombe après une minute environ, puis la nuit une minute plus tard : les fenêtres et les phares s'allument, et l'armée ne voit plus aussi loin tant que vous ne tirez pas. En survie, le jour se lève ensuite, et ainsi de suite. Vos propres villes gardent le ciel que vous leur avez choisi.
+
 ### Centrale électrique
 
 À partir de la deuxième ville, une centrale (un point jaune clair sur la mini-carte), et deux à partir de la cinquième, alimentent les quartiers. Reconnaissable à ses deux tours de refroidissement, elle tient quatre coups et explose en tombant. Tout son quartier, à huit pas autour d'elle, est alors dans le noir : les **tourelles baissent leurs canons**, les fenêtres et les néons s'éteignent. Les boucliers ont leur propre bobine et tiennent toujours.

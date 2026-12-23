@@ -67,6 +67,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Éditeur complet** : annuler, ponts, tourelles, boucliers et choix du boss (97).
 - **Réseau électrique** : la chute d'une centrale éteint son quartier, ses tourelles et ses néons (120).
 - **Incendies** poussés par le vent, et pompiers à arrêter (121).
+- **Jour qui avance** : le soir puis la nuit tombent pendant la partie, avec leurs effets (119).
 
 ## Armée et boss
 

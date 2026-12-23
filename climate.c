@@ -4,10 +4,13 @@
  * fires, the snow slows the vehicles down, and the army is short-sighted
  * at night
  *
+ * The hour advances too: the evening, then the night.
+ *
  * It follows the sky of the city, even when the weather is not drawn.
  */
 
 #include "game.h"
+#include "language.h"
 
 #define SNOWSPEED   0.65    /* of the vehicles on the ground */
 #define NIGHTRANGE  0.65    /* of what they see */
@@ -15,6 +18,62 @@
 #define RAINFALL    0.0010  /* added to the fall of the fires: they go out */
 
 static int seen;	    /* steps left */
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the day goes on in the clear cities: the evening, then the night, and */
+/* in survival mode the morning and another day                          */
+
+#define DAYLENGTH   1750    /* steps before the light changes: 70 s */
+#define FADETIME    500	    /* steps of the change */
+
+static const int hours[] = {SKYDAY, SKYSUNSET, SKYNIGHT, SKYSUNSET};
+#define NUMHOURS    4
+
+static int hour = -1;	    /* place in hours[], -1 = the sky never changes */
+int dayTime;		    /* steps since the last change */
+
+/* the sky of the city has just been loaded */
+
+void resetDay(void)
+{
+    dayTime = 0;
+    hour = -1;
+    if ((mode == PLAYMODE) && !editing && !ownGame && !challengeGame && (currentSky() <= SKYSUNSET))
+	hour = (currentSky() == SKYDAY) ? 0 : 1;
+}
+
+/* the sky which comes, and how much of it is already there, from 0 to 1; */
+/* -1 if nothing changes                                                   */
+
+int nextSky(float * part)
+{
+    if ((hour < 0) || (dayTime < DAYLENGTH) || ((hours[hour] == SKYNIGHT) && !survivalGame))
+	return(-1);
+    *part = (float) (dayTime - DAYLENGTH) / FADETIME;
+    return(hours[(hour + 1) % NUMHOURS]);
+}
+
+static void updateDay(void)
+{
+    float part;
+    int next;
+
+    if (hour < 0)
+	return;
+    dayTime += 1;
+    next = nextSky(&part);
+    if (next < 0)
+	return;
+    if ((part == 0) && (next != SKYDAY))
+	announce((next == SKYNIGHT) ? T(nightfalls) : (hour == 2) ? T(dawn) : T(dusk));
+    if (part >= 1)
+	{
+	setSky(next);
+	hour = (hour + 1) % NUMHOURS;
+	dayTime = 0;
+	}
+}
+
 
 void resetClimate(void)
 {
@@ -25,6 +84,7 @@ void resetClimate(void)
 
 void updateClimate(void)
 {
+    updateDay();
     if (Googelon.beamOn)
 	seen = SEENTIME;
     else if (seen > 0)

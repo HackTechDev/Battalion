@@ -330,6 +330,7 @@ void loadLevel(int level)
     forgetThrow();
     startObjectives(buildingsToDestroy);
     loadSky(level);
+    resetDay();
 
     placeSecond();
     planModes();

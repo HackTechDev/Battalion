@@ -431,6 +431,28 @@ int currentSky(void)
     return(sky);
 }
 
+void setSky(int which)
+{
+    sky = which;
+}
+
+/* the colors of the hour, between those of two skies */
+
+static const float * skyColor(int light)
+{
+    static float mix[2][4];
+    const float * from = light ? skies[sky].light : skies[sky].sky, * to;
+    float part;
+    int i, next = nextSky(&part);
+
+    if (next < 0)
+	return(from);
+    to = light ? skies[next].light : skies[next].sky;
+    for (i = 0; i < 4; i++)
+	mix[light][i] = from[i] + (to[i] - from[i]) * part;
+    return(mix[light]);
+}
+
 /* find the sky of a city, the first one being 0 */
 
 void loadSky(int level)
@@ -471,7 +493,7 @@ void loadSky(int level)
 
 void paintSky(void)
 {
-    const float * color = skies[(lod == -1) ? 0 : sky].sky;
+    const float * color = (lod == -1) ? skies[0].sky : skyColor(0);
 
     paintGround((lod != -1) && (sky == SKYASH));
     glClearColor(color[0], color[1], color[2], 1);
@@ -494,7 +516,10 @@ static float dropValue(int i, int which)
 
 int isNight(void)
 {
-    return((lod != -1) && (strcmp(skies[sky].name, "night") == 0));
+    float part;
+
+    /* the lights are already on when it falls */
+    return((lod != -1) && ((sky == SKYNIGHT) || (nextSky(&part) == SKYNIGHT)));
 }
 
 /* the darkness covers the world before its lights are drawn */
@@ -514,7 +539,7 @@ void darkenWorld(void)
     glPushMatrix();
     glLoadIdentity();
 
-    glColor4fv(skies[sky].light);
+    glColor4fv(skyColor(1));
     glRectf(-1, -1, 1, 1);
 
     glPopMatrix();
@@ -535,7 +560,7 @@ void drawWeather(float blend)
     float x, y, speed;
     int i, drops, weather = skies[sky].weather;
 
-    if ((lod == -1) || (sky == 0))
+    if ((lod == -1) || (skyColor(1)[3] == 0))
 	return;
 
     glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_LINE_BIT);
@@ -543,7 +568,7 @@ void drawWeather(float blend)
     glDisable(GL_CULL_FACE);
     glEnable(GL_BLEND);
 
-    glColor4fv(skies[sky].light);
+    glColor4fv(skyColor(1));
     if (!isNight())
 	glRectf(-width, -height, width, height);
 

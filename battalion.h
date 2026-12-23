@@ -1556,6 +1556,12 @@ float woundOf(struct monsterInfo * m, float energy);
 float strongWound(struct monsterInfo * m);
 
 /* effects of the weather on the game, see climate.c; same order as skies[] */
+/* the hour changes in the clear cities, see climate.c */
+extern int dayTime;
+int   nextSky(float * part);
+void  setSky(int which);
+void  resetDay(void);
+
 enum sky { SKYDAY, SKYSUNSET, SKYNIGHT, SKYRAIN, SKYSNOW, SKYASH };
 
 void  resetClimate(void);

@@ -340,6 +340,9 @@
     TEXT(hardreward, "2 mejoras, puntos x2, alerta 2", "2 am\351liorations, points x2, alerte 2", "2 improvements, score x2, alert 2") \
     TEXT(shielded, "Edificios protegidos: destruye el generador", "Quartier prot\351g\351 : visez le g\351n\351rateur", "Shielded: destroy the generator") \
     TEXT(powerdown, "Barrio sin electricidad", "Quartier sans \351lectricit\351", "District without power") \
+    TEXT(dusk, "Atardece", "Le soir tombe", "The sun goes down") \
+    TEXT(nightfalls, "De noche el ej\351rcito ve menos lejos", "La nuit : l'arm\351e voit moins loin", "Night: the army sees less far") \
+    TEXT(dawn, "Amanece", "Le jour se l\350ve", "The sun rises") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
     TEXT(mission, "Misi\363n !", "Mission !", "Mission!") \

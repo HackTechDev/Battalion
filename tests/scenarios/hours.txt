@@ -1,0 +1,27 @@
+# L'après-midi devient le soir, puis la nuit ; sous la pluie, rien ne change
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+4 set shadows 1
+5 army 0
+5 check sky = 0
+6 set daytime 1740
+120 set energy 100
+200 check sky = 0
+201 picture dusk
+220 set daytime 2245
+230 check sky = 1
+231 set daytime 1740
+350 set energy 100
+480 picture falling
+481 check sky = 1
+482 set daytime 2245
+490 check sky = 2
+491 picture night
+500 set daytime 5000
+505 check sky = 2
+506 city 2
+508 check sky = 3
+509 set daytime 5000
+520 check sky = 3
+525 end

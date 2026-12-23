@@ -28,6 +28,24 @@ static const struct { float x, z, dark; } suns[] =
 	{0, 0, 0}		/* SKYASH */
     };
 
+/* the hour changes them little by little; which: 0 = x, 1 = z, 2 = dark */
+
+static float sunNow(int which)
+{
+    const float * from = &suns[currentSky()].x;
+    float part;
+    int next = nextSky(&part);
+
+    if (next < 0)
+	return(from[which]);
+    /* a sun which has set keeps its last place */
+    if ((which < 2) && (suns[next].dark == 0))
+	return(from[which]);
+    if ((which < 2) && (suns[currentSky()].dark == 0))
+	return((&suns[next].x)[which]);
+    return(from[which] + ((&suns[next].x)[which] - from[which]) * part);
+}
+
 /* -1: not known yet */
 static int stencil = -1;
 
@@ -45,7 +63,7 @@ int shadeOn(void)
 
 int castShadows(void)
 {
-    return(shadeOn() && (suns[currentSky()].dark > 0));
+    return(shadeOn() && (sunNow(2) > 0));
 }
 
 /* only what is near: drawing twice is slow */
@@ -145,7 +163,7 @@ static void drawCast(float still)
 {
     int i, j;
     float size = 2.0 * PLANESIZE / SHADEGRID, y = PLANEY + 0.004;
-    float sx = suns[currentSky()].x, sz = suns[currentSky()].z;
+    float sx = sunNow(0), sz = sunNow(1);
     float crush[16] = {1, 0, 0, 0,  0, 0.001, 0, 0,  0, 0, 1, 0,  0, 0, 0, 1};
 
     crush[4] = sx;
@@ -171,7 +189,7 @@ static void drawCast(float still)
     glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    glColor4f(0, 0, 0.05, suns[currentSky()].dark);
+    glColor4f(0, 0, 0.05, sunNow(2));
     glTranslatef(eyeX, 0, eyeZ);
     glBegin(GL_QUADS);
     for (i = 0; i < SHADEGRID; i++)
