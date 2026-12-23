@@ -657,6 +657,8 @@ void updateTanks(struct tank * allTanks, float width, float height,
 
 	if ((ttank->strength > 0) && moveBoss(ttank))
 	    ;
+	else if (ttank->dazed > 0)
+	    ;
 	else if (ttank->boat)
 	    moveBoat(ttank);
 	else if ((ttank->rad > ttank->finalR) || tooFar(ttank, nearestMonster) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
@@ -727,7 +729,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	}
 #endif
 	
-	if ((!dead) && (nearestMonster->monsterIsDead != 1) && (ttank->rad <= sightRange(ttank, nearestMonster)) && (ttank->rad >= ttank->minrange))
+	if ((!dead) && (ttank->dazed <= 0) && (nearestMonster->monsterIsDead != 1) && (ttank->rad <= sightRange(ttank, nearestMonster)) && (ttank->rad >= ttank->minrange))
 	{
 	/**********************************/
 	/* mechaGoogelon firing           */

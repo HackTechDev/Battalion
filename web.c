@@ -175,7 +175,7 @@ void glutJoystickFunc(void (* function)(unsigned int, int, int, int), int interv
 static void readPad(void)
 {
     /* the buttons of the browser, in the order of enum pad (input.c) */
-    static const int order[] = {0, 1, 2, 3, 4, 5, 8, 9, 10};
+    static const int order[] = {0, 1, 2, 3, 4, 5, 8, 9, 10, 11};
     static int plugged;
     EmscriptenGamepadEvent pad;
     int i, j, x, y, buttons = 0;

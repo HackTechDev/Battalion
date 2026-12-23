@@ -1,0 +1,18 @@
+# Le cri immobilise les véhicules proches, fait fuir les passants, puis se recharge
+3 press 6
+5 set arrival 100000
+6 army 0 2 1
+6 army 1 -2 1
+6 army 0 9 9
+8 check dazed = 0
+10 press r
+11 check dazed = 2
+11 check roar > 370
+15 picture ring
+30 picture stars
+40 press r
+84 check dazed > 0
+90 check dazed = 0
+420 press r
+421 check roar > 370
+425 end

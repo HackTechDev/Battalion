@@ -167,6 +167,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
 | `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
 | `E` | Escalader la tour la plus proche, ou en descendre |
+| `R` | Crier : immobilise les véhicules proches et fait fuir la ville |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
 
 ### Vues
@@ -348,6 +349,10 @@ Si elle meurt enracinée, elle **repousse** avec 40 % de son énergie. Cela n'ar
 ### Coup de queue
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
+
+### Cri
+
+`R` fait crier le monstre : les véhicules à moins de 5 pas s'arrêtent et ne tirent plus pendant 3 secondes, et les passants comme les voitures s'enfuient de deux fois plus loin. Les boss, les avions et les chasseurs n'en ont pas peur. Il faut attendre 15 secondes avant le cri suivant, et l'on ne crie pas sous terre ni sous l'eau.
 
 ### Attraper et lancer
 

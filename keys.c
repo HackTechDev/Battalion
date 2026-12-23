@@ -598,6 +598,9 @@ void playNoPauseKeys(int key)
     case 'e':	climbKey();
 			    break;
 
+    case 'r':	startRoar();
+			    break;
+
     case 'c':	startPower();
 			    break;
 

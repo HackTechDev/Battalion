@@ -1067,6 +1067,7 @@ static void stepGame(void)
 	             updateDefenses();
 	             updateWeak();
 	             updateRage();
+	             updateRoar();
 	             updateClimb();
 	             updateClash();
 	             doUpdate();

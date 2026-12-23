@@ -860,6 +860,7 @@ void doDrawing (int eyeball)
     drawEditor();
     if (view != MONSTERVIEW)
 	drawRage(still);
+    drawRoar(still);
 
     /**********************************/
     /* draw the special attack        */

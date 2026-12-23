@@ -38,6 +38,11 @@ static struct
 static int carCount;
 static int roadCount;
 
+static float fear(void)
+{
+    return(frightened() ? 2 * FEAR : FEAR);
+}
+
 /* a piece of road where the cars can go in this direction */
 
 static int isRoad(float x, float z, int dirx, int dirz)
@@ -90,7 +95,7 @@ static void chooseWay(int i)
 {
     static const int ways[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     float x = cars[i].x, z = cars[i].z, value, best = -1000;
-    int k, dx, dz, afraid = distanceFromMonster(x, z) < FEAR, choice = -1;
+    int k, dx, dz, afraid = distanceFromMonster(x, z) < fear(), choice = -1;
 
     for (k = 0; k < 4; k++)
 	{
@@ -180,7 +185,7 @@ static void updateCars(void)
 		continue;
 	    }
 
-	speed = CARSPEED * ((distanceFromMonster(cars[i].x, cars[i].z) < FEAR) ? 2 : 1);
+	speed = CARSPEED * ((distanceFromMonster(cars[i].x, cars[i].z) < fear()) ? 2 : 1);
 	if (speed > cars[i].left)
 	    speed = cars[i].left;
 	cars[i].x += cars[i].dirx * speed;
@@ -274,7 +279,7 @@ static void updatePeople(void)
 	d = hypot(x, z);
 
 	/* they run straight away from the monster */
-	if ((d < FEAR) && (d > 0.01))
+	if ((d < fear()) && (d > 0.01))
 	    {
 	    speed = 0.04 + 0.002 * (i % 8);
 	    people[i].xv = 0.7 * people[i].xv + 0.3 * (x / d * speed + (dice(20) - 10) * 0.002);

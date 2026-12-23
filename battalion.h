@@ -481,6 +481,7 @@ struct tank
 	float path;		    /* distance covered by a boss, or heading of a boat */
 	int boat;		    /* a patrol boat, see swim.c */
 	float goalx, goalz;	    /* where it goes, relative to the ground */
+	int dazed;		    /* steps before it forgets the cry, see roar.c */
 	int stuck;		    /* steps before it gets out of a web */
 	float stuckx, stuckz;	    /* where, relative to the ground */
 	int walking;
@@ -801,7 +802,7 @@ enum action
 	ACTFIRE, ACTSPECIAL, ACTSECOND, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
-	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR,
 	NUMACTIONS
 	};
 
@@ -1078,6 +1079,14 @@ int   climbing(void);
 int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
+
+/* the cry of the player's monster, see roar.c */
+void  resetRoar(void);
+void  startRoar(void);
+void  updateRoar(void);
+int   roarRest(void);
+int   frightened(void);
+void  drawRoar(float still);
 
 /* the last strength of the player's monster, see rage.c */
 void  resetRage(void);

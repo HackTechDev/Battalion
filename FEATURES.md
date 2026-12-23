@@ -23,6 +23,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Évolution** : une amélioration à choisir entre deux villes (34), visible sur le monstre (58).
 - **Bonus à ramasser** : énergie, vitesse ou bouclier (18).
 - **The Vapour contre les rivaux** : son feu les blesse aussi (23).
+- **Cri** : il immobilise les véhicules proches et fait fuir les habitants, touche `R`, toutes les 15 secondes (109).
 
 ## Modes de jeu
 

@@ -353,6 +353,21 @@ static double heldNow(void)
     return holding();
 }
 
+static double roarNow(void)
+{
+    return roarRest();
+}
+
+static double dazedNow(void)
+{
+    struct tank * t;
+    int n = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	n += (t->dazed > 0);
+    return n;
+}
+
 static double rageNow(void)
 {
     return rageTime();

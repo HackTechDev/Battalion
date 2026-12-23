@@ -90,3 +90,5 @@
 {"clash", NULL, NULL, clashNow},
 {"menu", &showOptions},
 {"settings", &showSettings},
+{"roar", NULL, NULL, roarNow},
+{"dazed", NULL, NULL, dazedNow},

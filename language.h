@@ -370,6 +370,7 @@
     TEXT(action_music, "Musica", "Musique", "Music") \
     TEXT(action_minimap, "Minimapa", "Mini-carte", "Mini-map") \
     TEXT(action_climb, "Trepar", "Escalader", "Climb") \
+    TEXT(action_roar, "Rugir", "Crier", "Roar") \
 
 enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 

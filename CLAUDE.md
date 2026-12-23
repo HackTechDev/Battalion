@@ -138,6 +138,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
+**Cry (`roar.c`)**: the field `dazed` of a vehicle stops its movements and its shots; `frightened()` doubles the distance from which the inhabitants run away.
+
 **Rage (`rage.c`)**: once per city, under 15 of energy; it goes through `speedFactor()`, `woundOf()`, `hitTree()` and `hitTank()`.
 
 **Beams which meet (`clash.c`)**: `updateClash()` runs before `doUpdate()` and holds both monsters while they push each other; `clashPush()` must be called by whatever presses the fire key. `beamOf()` gives the length of a beam, instead of `beamLength()`. `provoke()` makes a rival answer.
