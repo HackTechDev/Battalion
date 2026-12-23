@@ -681,7 +681,6 @@ void initialization()
         } 
         else  
         {
-            printf("Niveles: %u\n",maxLevels);
             levelNames = (char**)malloc(sizeof(char*)*maxLevels);
             for(i = 0; i<maxLevels; i++)
             {
@@ -1314,7 +1313,6 @@ int main(int argc, char **argv)
 	  
 	  if (strcmp(argv[1],"-f") == 0 )
 	  {
-	     printf("trying gamemode: %s\n",argv[2]);	
 	     glutGameModeString(argv[2]);
   	     
              // enter full screen
