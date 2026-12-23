@@ -172,6 +172,8 @@
     TEXT(ach_score2, "25000 puntos en una partida", "25000 points en une partie", "25000 points in one game") \
     TEXT(ach_monsters, "Coleccionista", "Collectionneur", "Collector") \
     TEXT(ach_monsters2, "Jugar con cada monstruo", "Jouer chaque monstre", "Play every monster") \
+    TEXT(ach_baby, "Familia", "Famille", "Family") \
+    TEXT(ach_baby2, "Proteger un huevo hasta que se abra", "Prot\351ger un oeuf jusqu'\340 l'\351closion", "Protect an egg until it hatches") \
     TEXT(tv_1, "%s, borrada del mapa", "%s ray\351e de la carte", "%s wiped off the map") \
     TEXT(tv_1b, "El alcalde habla de una simple corriente", "Le maire parle d'un simple courant d'air", "The mayor blames a slight draught") \
     TEXT(tv_2, "Visita sorpresa: %s", "Visite surprise: %s", "Surprise visit: %s") \
@@ -293,6 +295,12 @@
     TEXT(mission_hunt, "Destruye veh\355culos", "D\351truire des v\351hicules", "Destroy vehicles") \
     TEXT(mission_cows, "Come vacas", "Manger des vaches", "Eat cows") \
     TEXT(mission_combo, "Haz un combo", "Faire un combo", "Make a combo") \
+    TEXT(egg, "Huevo", "Oeuf", "Egg") \
+    TEXT(baby, "Peque\361o", "Petit", "Little one") \
+    TEXT(eggfound, "Un huevo ! Prot\351gelo", "Un oeuf ! Prot\351gez-le", "An egg! Protect it") \
+    TEXT(egglost, "El huevo est\341 roto", "L'oeuf est cass\351", "The egg is broken") \
+    TEXT(eggborn, "Ha nacido !", "Il est n\351 !", "It is born!") \
+    TEXT(babylost, "El peque\361o ha ca\355do", "Le petit est tomb\351", "The little one has fallen") \
     TEXT(quake, "Terremoto !", "S\351isme !", "Earthquake!") \
     TEXT(tornado, "Tornado !", "Tornade !", "Tornado!") \
     TEXT(eruption, "Entra en erupci\363n !", "\311ruption !", "Eruption!") \

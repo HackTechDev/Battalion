@@ -26,6 +26,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **The Vapour contre les rivaux** : son feu les blesse aussi (23).
 - **Cri** : il immobilise les véhicules proches et fait fuir les habitants, touche `R`, toutes les 15 secondes (109).
 - **Repas** : dévorer une vache des prés ou un véhicule attrapé rend de l'énergie, touche `B` (107).
+- **L'œuf et le petit** : l'armée cherche l'œuf ; s'il éclôt, le petit se bat aux côtés du monstre, d'une ville à l'autre (93).
 
 ## Modes de jeu
 

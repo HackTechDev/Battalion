@@ -80,6 +80,14 @@ Une fois par ville, une mission surprise s'affiche en jaune à gauche. Elle rapp
 
 Il n'y en a ni dans les défis, ni en défense, ni dans l'arène, ni en duel, ni dans votre propre ville.
 
+### L'œuf et le petit
+
+À partir de la deuxième ville, deux fois sur trois, vous trouvez un œuf de votre espèce près de vous. Protégez-le **50 secondes** : la moitié de l'armée le cherche, où qu'il soit, et ses obus le cassent. Son énergie et le temps qui reste s'affichent en vert à gauche ; il est en blanc cassé sur la mini-carte.
+
+S'il éclôt, le petit vous suit, attaque les véhicules et les immeubles proches de lui, et tout ce qu'il détruit compte pour vous. Il grandit, passe d'une ville à l'autre et se remet peu à peu de ses blessures. Il peut tomber : un autre œuf viendra. Il est gardé avec la campagne sauvegardée.
+
+L'œuf n'apparaît ni à deux, ni dans les défis, la défense, l'arène ou votre propre ville.
+
 ### Catastrophes
 
 Une fois par ville, entre une et trois minutes après votre arrivée, une catastrophe frappe tout le monde :

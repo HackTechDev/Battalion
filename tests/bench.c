@@ -403,6 +403,16 @@ static double missionDoneNow(void)
     return missionDone();
 }
 
+static double eggNow(void)
+{
+    return eggState();
+}
+
+static double babyNow(void)
+{
+    return babyEnergy();
+}
+
 static double rageNow(void)
 {
     return rageTime();
@@ -746,6 +756,12 @@ static void run(char * line)
 	startDisaster(atoi(a));
     else if (!strcmp(cmd, "mission"))
 	giveMission(atoi(a));
+    else if (!strcmp(cmd, "egg"))
+	giveEgg();
+    else if (!strcmp(cmd, "hatch"))	/* hatch <steps>: the egg is older */
+	ageEgg(atoi(a));
+    else if (!strcmp(cmd, "baby"))	/* baby <energy> */
+	giveBaby(atoi(a));
     else if (!strcmp(cmd, "killboss"))
 	{
 	for (tank = tanklist->next; tank != NULL; tank = tank->next)

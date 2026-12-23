@@ -1010,6 +1010,13 @@ void showEffects(void)
 	glColor3fv(colorwhite);
 	}
 
+    if ((eggText() != NULL) && !onHold())
+	{
+	glColor3f(0.6, 1, 0.6);
+	drawTextAt(-4.8, 2.2, eggText());
+	glColor3fv(colorwhite);
+	}
+
     if (breathLeft() > 0)
 	{
 	snprintf(line, sizeof(line), "%s %d%%", T(air), breathLeft());

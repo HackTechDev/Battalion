@@ -596,6 +596,18 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	    centerZ		= 0;
 	}
 
+	/* it prefers the egg, or the little monster */
+	{
+	struct monsterInfo * egg = eggHunted(ttank, radToNearestTarget, &centerX, &centerZ);
+
+	if (egg != NULL)
+	    {
+	    nearestMonster	= egg;
+	    nearestTarget	= NULL;
+	    radToNearestTarget	= hypot(tankx - centerX, tankz - centerZ);
+	    }
+	}
+
 
 	ttank->rad = radToNearestTarget;
 	ttank->goforit = nearestMonster;

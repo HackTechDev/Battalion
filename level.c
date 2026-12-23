@@ -316,6 +316,7 @@ void loadLevel(int level)
     findVolcano(level);
     planDisaster(level);
     planMission(level);
+    planEgg(level);
     forgetThrow();
     startObjectives(buildingsToDestroy);
     loadSky(level);
@@ -420,6 +421,7 @@ void setPlayConditions()
     startChallenge();
     startDefend();
     startArena();
+    forgetEgg();
     countGame();
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
     startDuo();

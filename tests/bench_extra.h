@@ -100,3 +100,5 @@
 {"arena", &arenaGame},
 {"mission", NULL, NULL, missionNow},
 {"missiondone", NULL, NULL, missionDoneNow},
+{"egg", NULL, NULL, eggNow},
+{"baby", NULL, NULL, babyNow},

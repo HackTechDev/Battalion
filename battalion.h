@@ -892,7 +892,7 @@ enum statistic { STATGAMES, STATTIME, STATBUILDINGS, STATVEHICLES, STATTRAINS, S
 /* same order as the texts ach_ */
 enum achievement { ACH100BUILDINGS, ACH1000BUILDINGS, ACHVEHICLES, ACHTRAIN, ACHBOSSES, ACHWEAK,
 		   ACHRIVALS, ACHDUEL, ACHCOMBO, ACHRAGE, ACHCLIMB, ACHGOLD, ACHROAD, ACHWAVES,
-		   ACHDEFENSE, ACHSCORE, ACHMONSTERS, NUMACHIEVEMENTS };
+		   ACHDEFENSE, ACHSCORE, ACHMONSTERS, ACHBABY, NUMACHIEVEMENTS };
 enum trophypage { PAGESTATS, PAGEACHIEVEMENTS, PAGECOLORS, NUMPAGES };
 extern char statsFullPath[MAXPATH];
 extern int showTrophies, achievements;
@@ -1079,6 +1079,20 @@ int   climbing(void);
 int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
+
+/* the egg and the little monster, see egg.c */
+void  forgetEgg(void);
+void  planEgg(int city);
+int   babyEnergy(void);
+int   eggState(void);
+void  giveBaby(int energy);
+void  giveEgg(void);
+void  ageEgg(int steps);
+struct monsterInfo * eggHunted(struct tank * t, float d, float * x, float * z);
+int   eggPlace(float * x, float * z);
+void  updateEgg(void);
+char * eggText(void);
+void  drawEgg(float still);
 
 /* a surprise in each city, see missions.c */
 void  seedMissions(unsigned int value);

@@ -121,6 +121,12 @@ void showMiniMap(void)
 	mapPoint(x, z, 0.07);
 	}
 
+    if (eggPlace(&x, &z))
+	{
+	glColor3f(1, 1, 0.8);
+	mapPoint(x, z, 0.06);
+	}
+
     for (i = 0; getItem(i, &x, &z, &type, &time); i++)
 	if (time > 0)
 	    {

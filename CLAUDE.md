@@ -138,6 +138,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
+**Egg (`egg.c`)**: the egg and the little monster are neither in `targets` nor in a list. `updateTanks()` asks `eggHunted()`, which gives a false `monsterInfo` to aim at; `takeShots()` counts the shells. Its energy is kept in `saved`.
+
 **Missions (`missions.c`)**: a new one needs a line in its `enum`, in `seconds[]`, in `progress()` and in the `mission_` texts, in the same order.
 
 **Arena (`arena.c`)**: in the mode `GAMEARENA`, `arenaGame` is set and `duoGame` is `DUEL` or `VERSUS`, where `driveFoe()` plays the opponent. `updateArena()` counts the rounds; `loadLevel()` is called again for each of them.

@@ -12,14 +12,14 @@ char saveFullPath[MAXPATH];
 
 static struct
     {
-    int city, monster, difficulty, score, energy, choices, hard;
+    int city, monster, difficulty, score, energy, choices, hard, baby;
     int upgrades[NUMUPGRADES];
     } saved;
 
 static int available;	    /* there is a game to continue */
 static int current;	    /* and it is the one which is played */
 
-#define SAVEVERSION 2	    /* the first one had no road */
+#define SAVEVERSION 3	    /* the first one had no road, the second one no little monster */
 
 /* a file which was changed or cut is ignored */
 
@@ -36,9 +36,11 @@ void loadSave(void)
 		   &saved.difficulty, &saved.score, &saved.energy, &saved.choices);
     for (i = 0; i < NUMUPGRADES; i++)
 	count += fscanf(f, "%d", &saved.upgrades[i]);
-    saved.hard = 0;
-    if (version == SAVEVERSION)
+    saved.hard = saved.baby = 0;
+    if (version >= 2)
 	count += fscanf(f, "%d", &saved.hard) - 1;
+    if (version >= 3)
+	count += fscanf(f, "%d", &saved.baby) - 1;
     fclose(f);
 
     if ((count != 7 + NUMUPGRADES) || (version < 1) || (version > SAVEVERSION) ||
@@ -46,7 +48,8 @@ void loadSave(void)
 	(saved.monster < 0) || (saved.monster >= NUMMONSTERS) ||
 	(saved.difficulty < 0) || (saved.difficulty > MAXDIFFICULTY) ||
 	(saved.score < 0) || (saved.energy < 1) || (saved.energy > 1000) ||
-	(saved.choices < 0) || (saved.choices > 100))
+	(saved.choices < 0) || (saved.choices > 100) ||
+	(saved.baby < 0) || (saved.baby > 1000))
 	return;
     for (i = 0; i < NUMUPGRADES; i++)
 	if ((saved.upgrades[i] < 0) || (saved.upgrades[i] > MAXUPGRADE))
@@ -72,6 +75,7 @@ void saveGame(void)
     saved.energy = (Googelon.energyRemaining < 1) ? 1 : (int) Googelon.energyRemaining;
     saved.choices = choicesLeft;
     saved.hard = hardRoad;
+    saved.baby = babyEnergy();
     memcpy(saved.upgrades, upgrades, sizeof(saved.upgrades));
     available = current = 1;
 
@@ -82,7 +86,7 @@ void saveGame(void)
 	    saved.difficulty, saved.score, saved.energy, saved.choices);
     for (i = 0; i < NUMUPGRADES; i++)
 	fprintf(f, "%d ", saved.upgrades[i]);
-    fprintf(f, "%d\n", saved.hard);
+    fprintf(f, "%d %d\n", saved.hard, saved.baby);
     fclose(f);
 }
 
@@ -145,6 +149,7 @@ void continueGame(void)
 
     Googelon.monsterScore = saved.score;
     startCampaign(saved.hard);
+    giveBaby(saved.baby);
     memcpy(upgrades, saved.upgrades, sizeof(saved.upgrades));
     choicesLeft = saved.choices;
     Googelon.energyRemaining = saved.energy;

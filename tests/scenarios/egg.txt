@@ -1,0 +1,27 @@
+# Un œuf que l'armée attaque, un petit qui se bat et qui passe à la ville suivante
+2 set tutorial 0
+3 press 6
+4 press 2
+70 egg
+71 check egg = 1
+80 picture egg
+81 hatch 1200
+122 picture hatching
+140 check egg = 2
+140 check baby = 40
+145 picture baby
+146 army 0 2.2 0.6
+146 set score 0
+260 picture fight
+280 check score > 0
+281 check egg = 2
+290 city 2
+295 check egg = 2
+350 city 0
+# un œuf est oublié à la fin de la partie
+351 egg
+352 check egg = 1
+400 city 0
+401 set mode 0
+405 check egg = 0
+420 end

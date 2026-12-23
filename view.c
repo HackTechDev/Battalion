@@ -824,6 +824,7 @@ void doDrawing (int eyeball)
 	}
     drawWeb(still);
     drawMission(still);
+    drawEgg(still);
     drawArena();
     drawVolcanoFire(still);
 
