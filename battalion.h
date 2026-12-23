@@ -1080,6 +1080,16 @@ int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
 
+/* the volcano, see volcano.c */
+void  findVolcano(int city);
+int   volcanoHere(void);
+int   erupting(void);
+void  startEruption(void);
+void  updateVolcano(void);
+void  drawVolcanoFire(float still);
+void  lightVolcano(void);
+void  shakeGround(float x, float z, float strength);
+
 /* the cows, see herd.c */
 void  placeHerds(int city);
 void  updateHerds(void);

@@ -823,6 +823,7 @@ void doDrawing (int eyeball)
 	drawHerds(still);
 	}
     drawWeb(still);
+    drawVolcanoFire(still);
 
     /**********************************/   
     /* draw monsterBeam               */

@@ -215,6 +215,7 @@ void drawLights(float scrollX, float scrollZ)
 	if ((fabs(boom->x) < PLANESIZE) && (fabs(boom->z) < PLANESIZE))
 	    halo(boom->x, boom->y, boom->z, 0.6, 0.3, 0.22, 0.08);
 
+    lightVolcano();
     lightTraffic(paused ? 1 : blend);
 
     for (tank = tanklist->next; tank != NULL; tank = tank->next)

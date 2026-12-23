@@ -6,7 +6,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 - **79. Catastrophes** : séisme, tornade ou éruption, qui frappent la ville, l'armée et le monstre.
 - **89. Renforcer La Vapeur** : dans les parties simulées, elle marque environ 11 700 points, contre 17 000 à 27 000 pour les autres monstres.
-- **90. Éruption du volcan de Volcania** : des roches et des coulées de lave, à l'approche du monstre ou quand un tir l'atteint.
 - **91. Combat de monstres** : une arène sans armée, en trois manches, contre un ami ou l'ordinateur.
 - **92. Missions secondaires** : un objectif surprise pendant une ville, comme arrêter le train ou épargner le temple.
 - **93. Un œuf à protéger** : l'armée le cherche, et le petit qui en sort combat aux côtés du monstre.

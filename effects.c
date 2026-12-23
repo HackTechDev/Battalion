@@ -215,6 +215,11 @@ static void addShake(float x, float z, float strength)
 	shake = (strength > 1) ? 1 : strength;
 }
 
+void shakeGround(float x, float z, float strength)
+{
+    addShake(x, z, strength);
+}
+
 /* moves the camera for the image between two steps */
 
 void shakeCamera(float blend)

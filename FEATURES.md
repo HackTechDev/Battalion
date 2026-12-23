@@ -45,6 +45,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Réactions en chaîne** : les réservoirs et les centrales explosent et endommagent leurs voisins (40).
 - **Terrain destructible** : cratères, routes coupées et ponts qui s'effondrent (55).
 - **Civils et circulation** : des voitures, des passants qui fuient et des trains (39).
+- **Éruption du volcan de Volcania** : des roches et des coulées de lave, quand on reste près de lui ou qu'un rayon l'atteint (90).
 
 ## Armée et boss
 

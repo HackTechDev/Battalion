@@ -1,0 +1,22 @@
+# Le volcan se réveille quand on reste près de lui, puis quand un rayon l'atteint
+2 set reached 7
+3 press 6
+4 press 2
+5 set arrival 100000
+6 city 5
+10 tovolcano 0 -4.2
+60 check eruption = 0
+150 check eruption > 0
+200 picture rocks
+300 picture lava
+330 check craters > 0
+500 check eruption = 0
+520 set energy 100
+521 city 5
+522 show heading
+523 tovolcano 0 6
+530 press x
+536 check eruption = 0
+575 check eruption > 0
+576 release x
+577 end

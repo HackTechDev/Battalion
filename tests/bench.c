@@ -373,6 +373,11 @@ static double cowsNow(void)
     return countCows();
 }
 
+static double eruptionNow(void)
+{
+    return erupting();
+}
+
 static double rageNow(void)
 {
     return rageTime();
@@ -702,6 +707,15 @@ static void run(char * line)
 
 	if (cowPlace(&x, &z))
 	    scrollWorld(x - atof(a), z - atof(b));
+	}
+    else if (!strcmp(cmd, "tovolcano"))	/* tovolcano <x> <z>: the world moves so that it is there */
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if ((t->type == 3) && (t->treeshape == VOLCANOSHAPE))
+		{
+		scrollWorld(t->x - atof(a), t->z - atof(b));
+		break;
+		}
 	}
     else if (!strcmp(cmd, "killboss"))
 	{

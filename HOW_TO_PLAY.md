@@ -33,6 +33,8 @@ Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :
 
 Volcania est une île : la mer l'entoure, et une digue la relie à la terre au sud. On ne traverse pas son volcan, sauf avec la Vapeur ou Vermis.
 
+Ce volcan se réveille si vous restez 5 secondes près de lui, ou plus vite si votre rayon le touche ; le sol tremble avant. Pendant 12 secondes, il lance des roches sur la ville, l'armée et vous, et quatre coulées de lave brûlent ce qui marche dessus ou s'y trouve construit. Attirez-y l'armée, puis éloignez-vous.
+
 - Le nombre de bâtiments restants s'affiche en haut à droite, sous le score.
 - Une maison tombe du premier coup, un petit immeuble au deuxième et une tour au troisième. Un bâtiment touché noircit, penche et brûle. Les attaques spéciales détruisent tout d'un coup.
 - Les réservoirs de gaz (boules blanches), les usines et les tours de refroidissement explosent en tombant. L'explosion touche les bâtiments, les véhicules et les monstres voisins, et peut en déclencher d'autres. Elle vous coûte 4 d'énergie si vous êtes trop près.
