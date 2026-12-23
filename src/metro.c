@@ -35,7 +35,7 @@ static int came;	    /* vehicles brought by the trains */
 
 static int metroCity(int city)
 {
-    return((city == 3) || (city == 4) || (city == 7) || (city == 10) || (city == 12));
+    return((city == 3) || (city == 4) || (city == 7) || (city == 10) || (city == 12) || (city == MEGACITY));
 }
 
 static int isRoad(float x, float z)

@@ -38,7 +38,7 @@ void placeHerds(int city)
 
     randomState = 1234 + 7 * city;
     memset(cows, 0, sizeof(cows));
-    if (editing)
+    if (editing || underSea())
 	return;
     for (h = 0; h < HERDS; h++)
 	{

@@ -39,7 +39,7 @@ float floodFront(void)
 
 static int damCity(int city)
 {
-    return((city == 1) || (city == 4) || (city == 9) || (city == 10));
+    return((city == 1) || (city == 4) || (city == 9) || (city == 10) || (city == MEGACITY));
 }
 
 /* a place seen from the dam: across the valley, and downstream */

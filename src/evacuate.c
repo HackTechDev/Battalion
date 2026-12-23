@@ -390,6 +390,12 @@ void drawEvacuation(float still)
     glPushMatrix();
     glTranslatef(x, PLANEY + copter.oldy + (copter.y - copter.oldy) * still, z);
     glRotatef(atan2(copter.dirx, copter.dirz) * 180 / PI, 0, 1, 0);
-    drawCopter((copter.age + still) * ((copter.age < BOARDING - 60) ? 7 : 41));
+    if (underSea())
+	{
+	glRotatef(180, 0, 1, 0);
+	drawPocketSubmarine(0);
+	}
+    else
+	drawCopter((copter.age + still) * ((copter.age < BOARDING - 60) ? 7 : 41));
     glPopMatrix();
 }

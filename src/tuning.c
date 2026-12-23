@@ -108,6 +108,6 @@ void loadTuning(void)
 
 int airportCities(void)
 {
-    /* Andyville, Monstropolis, Base-Polaire and Sablonia */
-    return((1 << 1) | (1 << 4) | (1 << 6) | (1 << 9));
+    /* Andyville, Monstropolis, Base-Polaire, Sablonia and Megalopolis */
+    return((1 << 1) | (1 << 4) | (1 << 6) | (1 << 9) | (1 << MEGACITY));
 }

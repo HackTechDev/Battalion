@@ -331,12 +331,14 @@ void loadLevel(int level)
     resetGranitor();
     resetSignature();
     resetAlert();
+    loadSky(level);	/* before what depends on it */
     resetClimate();
     resetSwim();
     forgetCraters();
     resetTraces();
     resetIdle();
     placeTides(level);
+    placeDomes(level);
     startTraffic(level);
     resetEvacuation(level);
     placeMountain(level);
@@ -372,7 +374,6 @@ void loadLevel(int level)
     resetChief();
     resetFunfair();
     resetSlides();
-    loadSky(level);
     resetDay();
 
     placeSecond();

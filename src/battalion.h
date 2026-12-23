@@ -356,7 +356,7 @@
 	    
 #define DAILYBOSSES	    5	    /* those of the city of the day: another number changes every city */
 #define BOSSSCALE	    2	    /* size of a boss, compared to a MechaG */
-#define MAXTREESONPLANE	    800
+#define MAXTREESONPLANE	    1200
 #define MAXFIRESONPLANE	    1200
 #define MAXTANKSONPLANE	    200
 
@@ -1151,7 +1151,8 @@ void  showMapName(float x, float y, char * name);
 #define SKYSHAPE	66	/* see sky.c */
 #define SITESHAPE	67	/* see robot.c */
 #define DRYLAKE		4	/* a type of scenery: water which the tide has left */
-#define TIDECITY	11	/* the only one which has a tide */
+#define TIDECITY	11	/* it has a tide */
+#define MEGACITY	14	/* it has all the infrastructures, and a tide too */
 #define VOLCANOSHAPE	20
 #define SLOPESHAPE	21
 #define MOUNTAINSHAPE	22	/* and its rocks, see mountain.c */
@@ -1931,6 +1932,24 @@ void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
 
+/* at the bottom of the sea, see sea.c */
+#define SEACITY	13	/* the only one which has domes */
+int   underSea(void);
+float seaSpeed(struct monsterInfo * m);
+float seaVehicle(int flies);
+void  placeDomes(int city);
+int   inAir(float x, float z);
+int   domesLeft(void);
+float floodLevel(void);
+int   domeStops(struct tree * t, struct monsterInfo * m, int force);
+int   glassStops(struct monsterInfo * m, float x, float z, float angle);
+void  updateDomes(void);
+void  drawDomeFloors(void);
+void  drawDomes(float now);
+void  drawSeaPlant(float x, float y, float z, int coral);
+void  drawPocketSubmarine(int fast);
+void  drawRuinBubbles(float x, float z);
+
 /* after a long absence, see recall.c */
 extern int lastDay;
 void  welcomeBack(void);
@@ -2349,7 +2368,7 @@ int   nextSky(float * part);
 void  setSky(int which);
 void  resetDay(void);
 
-enum sky { SKYDAY, SKYSUNSET, SKYNIGHT, SKYRAIN, SKYSNOW, SKYASH, SKYSAND, NUMSKIES };
+enum sky { SKYDAY, SKYSUNSET, SKYNIGHT, SKYRAIN, SKYSNOW, SKYASH, SKYSAND, SKYSEA, NUMSKIES };
 
 void  resetClimate(void);
 void  updateClimate(void);

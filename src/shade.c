@@ -26,7 +26,8 @@ static const struct { float x, z, dark; } suns[] =
 	{0, 0, 0},		/* SKYRAIN */
 	{-0.5, -0.3, 0.16},	/* SKYSNOW */
 	{0, 0, 0},		/* SKYASH */
-	{-0.35, -0.25, 0.4}	/* SKYSAND */
+	{-0.35, -0.25, 0.4},	/* SKYSAND */
+	{0, 0, 0}		/* SKYSEA */
     };
 
 /* the hour changes them little by little; which: 0 = x, 1 = z, 2 = dark */

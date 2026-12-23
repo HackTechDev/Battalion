@@ -138,8 +138,8 @@ static int onGround(int type)
 float climateSpeed(int type)
 {
     if (!onGround(type) && (type != MECHAG) && (type != HERO))
-	return(1 - STORMAIR * stormForce());
-    return(((currentSky() == SKYSNOW) && onGround(type)) ? SNOWSPEED : 1);
+	return((1 - STORMAIR * stormForce()) * seaVehicle(1));
+    return(((currentSky() == SKYSNOW) && onGround(type)) ? SNOWSPEED : onGround(type) ? seaVehicle(0) : 1);
 }
 
 /* how far a vehicle sees the monster m; the bosses are not concerned */

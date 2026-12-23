@@ -27,28 +27,36 @@ static int monumentOf(int city)
     return(kinds[city % 3]);
 }
 
-/* always the same place for a city */
-
-void placeMonument(int city)
+static void erect(int shape)
 {
     float r, a;
     int i, before = buildingsToDestroy;
 
-    stopTime = 0;
-    note = 0;
-    if (ownGame || dailyGame || arenaGame || challengeGame || editing || (city < 1) || (specialGame && withoutArmy()))
-	return;
     for (r = NEAREST; r < FARTHEST; r += 0.5)
 	for (i = 0; i < 24; i++)
 	    {
 	    a = (i * 5 + 2) * TWOPI / 24;
 	    if (freePlace(r * sin(a), r * cos(a), ROOM))
 		{
-		addScenery(r * sin(a), r * cos(a), 1, monumentOf(city));
+		addScenery(r * sin(a), r * cos(a), 1, shape);
 		buildingsToDestroy = before;
 		return;
 		}
 	    }
+}
+
+/* always the same place for a city; the big one has the three of them */
+
+void placeMonument(int city)
+{
+    int i;
+
+    stopTime = 0;
+    note = 0;
+    if (ownGame || dailyGame || arenaGame || challengeGame || editing || (city < 1) || (specialGame && withoutArmy()))
+	return;
+    for (i = 0; i < ((city == MEGACITY) ? 3 : 1); i++)
+	erect(monumentOf(city + i));
 }
 
 int isMonument(struct tree * t)

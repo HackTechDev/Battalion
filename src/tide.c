@@ -5,7 +5,8 @@
  * stand there. A freighter sails there too, and a submarine of the army
  *
  * The water is made of pieces of lake (type 2). Those of the shore become
- * dry (DRYLAKE) when the sea is lower than them.
+ * dry (DRYLAKE) when the sea is lower than them. The big city has the same sea
+ * at the same place: see harbour() and mega() in tools/makeCity.py.
  */
 
 #include "game.h"
@@ -79,7 +80,7 @@ void placeTides(int city)
     tileCount = clockNow = 0;
     wasRising = 0;
     memset(&ship, 0, sizeof(ship));
-    if (ownGame || dailyGame || arenaGame || challengeGame || editing || (city != TIDECITY))
+    if (ownGame || dailyGame || arenaGame || challengeGame || editing || ((city != TIDECITY) && (city != MEGACITY)))
 	return;
     for (j = 0; j < ROWS; j++)
 	for (i = 0; i < COLUMNS; i++)

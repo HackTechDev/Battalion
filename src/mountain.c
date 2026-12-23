@@ -31,7 +31,7 @@ static int list, listSnow;
 
 static int inCity(int city)
 {
-    return((city == 2) || (city == 3) || (city == 6) || (city == 8));
+    return((city == 2) || (city == 3) || (city == 6) || (city == 8) || (city == MEGACITY));
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

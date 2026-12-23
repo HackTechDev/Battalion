@@ -53,7 +53,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 
 ## Modes de jeu
 
-- **Campagne** : treize villes, une carte pour choisir sa route (75), le choix de la ville de départ (22) et une partie sauvegardée (49).
+- **Campagne** : quinze villes, une carte pour choisir sa route (75), le choix de la ville de départ (22) et une partie sauvegardée (49).
 - **Survie** : une ville sans fin, des vagues de plus en plus dures et un classement à part (21).
 - **Ville du jour** : tirée au sort à partir de la date, la même pour tous (43).
 - **Défis** : des missions courtes avec une contrainte (60).
@@ -112,6 +112,8 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Haute-Ville** : des gratte-ciel reliés par des passerelles, où l'on passe d'un toit à l'autre (181).
 - **Marées** : la mer se retire et ouvre un chemin, puis recouvre les quais et noie ce qui s'y trouve (182).
 - **Immeubles de plusieurs hauteurs** : les bureaux, les immeubles d'habitation et les tours au néon ont de un à neuf étages, toujours les mêmes à la même place ; les plus hauts résistent mieux, et on peut grimper jusqu'au toit (199).
+- **Abyssia** : une ville au fond de la mer, sous des dômes à percer qui se remplissent d'eau (205).
+- **Megalopolis** : la plus grande ville, avec toutes les formes de bâtiments, toutes leurs hauteurs et toutes les infrastructures.
 
 ## Armée et boss
 

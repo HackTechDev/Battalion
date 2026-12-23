@@ -847,6 +847,41 @@ static double sootNow(void) { return(sootyWalls()); }
 static double idleNow(void) { return(idleAct()); }
 static double memoriesNow(void) { return(memoriesKept()); }
 static double recallNow(void) { return(recalling()); }
+static double monumentsNow(void)
+{
+    struct tree * t;
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	n += isMonument(t);
+    return(n);
+}
+/* the different buildings of the city, and the different heights of all of them */
+static double shapesNow(void)
+{
+    struct tree * t;
+    char seen[256] = {0};
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	if ((t->type == 1) && !seen[t->treeshape & 255])
+	    n += seen[t->treeshape & 255] = 1;
+    return(n);
+}
+static double heightsNow(void)
+{
+    struct tree * t;
+    char seen[256][16] = {{0}};
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	if ((t->type == 1) && !seen[t->treeshape & 255][t->floors + 4])
+	    n += seen[t->treeshape & 255][t->floors + 4] = 1;
+    return(n);
+}
+static double railwayNow(void) { return(fabs(railwayPlace()) < 100); }
+static double domesNow(void) { return(domesLeft()); }
+static double floodedNow(void) { return(floodLevel()); }
 static double hideLivesNow(void) { return(hideLives()); }
 static double hideEatenNow(void) { return(hideEaten()); }
 static double pageNow(void) { return(pageWaits()); }

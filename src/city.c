@@ -173,7 +173,7 @@ void bigBlast(float x, float z)
 
 void hitTree(struct tree * t, struct monsterInfo * m, int force)
 {
-    if (!t->intact || isDisguise(t) || shieldStops(t, m))
+    if (!t->intact || isDisguise(t) || domeStops(t, m, force) || shieldStops(t, m))
 	return;
 
     if (t->type == 1)

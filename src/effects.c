@@ -436,7 +436,7 @@ void drawSmoke(float scrollX, float scrollZ, float blend)
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* hour and weather of the city                                     */
 
-enum weather { WEATHERNONE, WEATHERRAIN, WEATHERSNOW, WEATHERSAND };
+enum weather { WEATHERNONE, WEATHERRAIN, WEATHERSNOW, WEATHERSAND, WEATHERSEA };
 
 static const struct
     {
@@ -452,6 +452,7 @@ static const struct
 	{"snow",    {0.84, 0.86, 0.9,  1}, {0.9, 0.92, 1,   0.1},  WEATHERSNOW},
 	{"ash",	    {0.62, 0.4,  0.34, 1}, {0.6, 0.15, 0.05, 0.13}, WEATHERNONE},
 	{"sand",    {0.95, 0.85, 0.66, 1}, {1, 0.75, 0.35, 0.08}, WEATHERSAND},
+	{"sea",	    {0.04, 0.3,  0.45, 1}, {0,	 0.25, 0.5,  0.24}, WEATHERSEA},
 	{NULL}};
 
 static int sky;
@@ -525,7 +526,7 @@ void paintSky(void)
 {
     const float * color = (lod == -1) ? skies[0].sky : skyColor(0);
 
-    paintGround((lod == -1) ? 0 : (sky == SKYASH) ? 1 : (sky == SKYSAND) ? 2 : 0);
+    paintGround((lod == -1) ? 0 : (sky == SKYASH) ? 1 : (sky == SKYSAND) ? 2 : (sky == SKYSEA) ? 3 : 0);
     glClearColor(color[0], color[1], color[2], 1);
     glFogfv(GL_FOG_COLOR, color);
 }
@@ -588,7 +589,7 @@ void drawWeather(float blend)
     float width = 5.4 * ((aspect > 1) ? aspect : 1);
     float height = 5.4 * ((aspect < 1) ? 1 / aspect : 1);
     float x, y, speed;
-    int i, drops, weather = skies[sky].weather;
+    int i, j, drops, weather = skies[sky].weather;
 
     if ((lod == -1) || (skyColor(1)[3] == 0))
 	return;
@@ -639,6 +640,36 @@ void drawWeather(float blend)
 	    glVertex2f(x + 0.3 + 0.5 * dropValue(i, 4), y - 0.04);
 	    }
 	glEnd();
+	}
+    else if (weather == WEATHERSEA)
+	{
+	/* the light of the surface, then the bubbles */
+	glBegin(GL_QUADS);
+	for (i = 0; i < 6; i++)
+	    {
+	    x = (dropValue(i, 1) * 2 - 1) * width + 0.4 * sin(time * 0.012 + i);
+	    speed = 0.15 + 0.3 * dropValue(i, 2);
+	    glColor4f(0.7, 1, 1, 0.07 + 0.04 * sin(time * 0.03 + 2 * i));
+	    glVertex2f(x, height);
+	    glVertex2f(x + speed, height);
+	    glColor4f(0.7, 1, 1, 0);
+	    glVertex2f(x + 3 * speed - 1.2, -0.3 * height);
+	    glVertex2f(x - 1.2, -0.3 * height);
+	    }
+	glEnd();
+	glLineWidth(1.01);
+	for (i = 0; i < drops / 5; i++)
+	    {
+	    speed = 0.004 + 0.006 * dropValue(i, 1);
+	    y = (fmod(dropValue(i, 2) + time * speed, 1) * 2.2 - 1.1) * height;
+	    x = (dropValue(i, 3) * 2.2 - 1.1) * width + 0.08 * sin(time * 0.1 + i);
+	    speed = 0.02 + 0.045 * dropValue(i, 4);
+	    glColor4f(0.8, 1, 1, 0.35);
+	    glBegin(GL_LINE_LOOP);
+	    for (j = 0; j < 8; j++)
+		glVertex2f(x + speed * cos(j * TWOPI / 8), y + speed * sin(j * TWOPI / 8));
+	    glEnd();
+	    }
 	}
     else if (weather == WEATHERSNOW)
 	{

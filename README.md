@@ -179,7 +179,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, des campagnes sauvegardées `battalion_save`, `battalion_save2` et `battalion_save3`, des statistiques `battalion_stats` et de votre ville `battalion_city` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
 | `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
 
-Dix villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, Monstropolis, une métropole en damier, Volcania, une île volcanique, Base-Polaire, une station dans la neige, Neopolis, une ville de néon, Lacustria, sur pilotis, Sablonia, dans le désert, Luna-Park, un parc d'attractions, Grand-Large, un port où la mer monte et descend, et Haute-Ville, des gratte-ciel reliés par des passerelles.
+Douze villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, Monstropolis, une métropole en damier, Volcania, une île volcanique, Base-Polaire, une station dans la neige, Neopolis, une ville de néon, Lacustria, sur pilotis, Sablonia, dans le désert, Luna-Park, un parc d'attractions, Grand-Large, un port où la mer monte et descend, Haute-Ville, des gratte-ciel reliés par des passerelles, Abyssia, au fond de la mer, et Megalopolis, qui réunit tous les bâtiments et toutes les infrastructures.
 
 Le script `tools/makeCity.py` crée les fichiers d'une nouvelle ville, par exemple tirée au sort : `tools/makeCity.py random --number 5`.
 

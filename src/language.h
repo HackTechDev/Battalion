@@ -492,6 +492,9 @@
     TEXT(glosstip_25, "Derr\355balo, o sal de la luz", "Abattez-le, ou sortez de la lumi\350re", "Shoot it down, or leave the light") \
     TEXT(glosstip_26, "Sin \351l, la ciudad siguiente no tiene t\341ctica", "Sans lui, la ville suivante n'a pas de tactique", "Without him, the next city has no tactic") \
     TEXT(sandstorm, "Tormenta de arena", "Temp\352te de sable", "Sandstorm") \
+    TEXT(domecracks, "La c\372pula se agrieta", "Le d\364me se fissure", "The dome cracks") \
+    TEXT(domebreaks, "La c\372pula cede: entra el agua!", "Le d\364me est perc\351 : l'eau entre !", "The dome is pierced: the water comes in!") \
+    TEXT(domefull, "La c\372pula est\341 inundada", "Le d\364me est noy\351", "The dome is flooded") \
     TEXT(tv_1, "%s, borrada del mapa", "%s ray\351e de la carte", "%s wiped off the map") \
     TEXT(tv_1b, "El alcalde habla de una simple corriente", "Le maire parle d'un simple courant d'air", "The mayor blames a slight draught") \
     TEXT(tv_2, "Visita sorpresa: %s", "Visite surprise: %s", "Surprise visit: %s") \
@@ -971,6 +974,7 @@
     TEXT(sky_snow, "nieve", "neige", "snow") \
     TEXT(sky_ash, "cenizas", "cendres", "ashes") \
     TEXT(sky_sand, "arena", "sable", "sand") \
+    TEXT(sky_sea, "fondo del mar", "fond marin", "deep sea") \
     TEXT(filterword, "Filtro", "Filtre", "Filter") \
     TEXT(filter_none, "ninguno", "aucun", "none") \
     TEXT(filter_sepia, "sepia", "s\351pia", "sepia") \

@@ -288,7 +288,9 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Airport (`airport.c`)**: in the cities of `airportCities()` (`tuning.c`), a strip where nothing is built, kept free by `freePlace()`; one airliner, with its own random numbers. `TOWERSHAPE` is one of `isDefense()`; `airShare()` makes the planes of the army rarer.
 
-**Tides (`tide.c`)**: only in `TIDECITY`. `placeTides()` adds the pieces of water of the shore, whose type changes between 2 and `DRYLAKE`: what blocks somebody must not count the dry ones. The freighter, the containers and the submarine (a boat whose `kind` is `SUBMARINE`, `isUnder()` when nothing can hit it) are there too.
+**Sea bottom (`sea.c`)**: what follows the sky (`underSea()`: speeds, no fire, submarines instead of aircraft) also works in a city of the editor; the domes are only in `SEACITY`, at the places of `DOMES` in `tools/makeCity.py`. `domeStops()` is asked by `hitTree()`, `glassStops()` holds those who walk.
+
+**Tides (`tide.c`)**: only in `TIDECITY` and `MEGACITY`, which has all the infrastructures: add there each new one. `placeTides()` adds the pieces of water of the shore, whose type changes between 2 and `DRYLAKE`: what blocks somebody must not count the dry ones. The freighter, the containers and the submarine (a boat whose `kind` is `SUBMARINE`, `isUnder()` when nothing can hit it) are there too.
 
 **Skyscrapers (`sky.c`)**: two `SKYSHAPE` on the same line are linked, nothing is stored; `walkAcross()` (`climb.c`) takes the monster from a roof to the next one.
 

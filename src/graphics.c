@@ -485,6 +485,11 @@ void drawHelo(float percent,  int slag)
     {
     GLint shadeNow;
     
+    if (underSea())
+	{
+	drawPocketSubmarine(0);
+	return;
+	}
     glGetIntegerv(GL_SHADE_MODEL, &shadeNow);
     
     /*************/
@@ -530,6 +535,11 @@ void drawAirplane(int counter)
     {
     float percent;
 
+    if (underSea())
+	{
+	drawPocketSubmarine(1);
+	return;
+	}
     percent = counter * 10.0;
 
     glCallList(airplaneBody);
@@ -559,6 +569,11 @@ void drawAirplane(int counter)
 
 void drawFighter(void)
     {
+    if (underSea())
+	{
+	drawPocketSubmarine(1);
+	return;
+	}
     glCallList(fighterBody);    
     }
 	
@@ -2905,12 +2920,13 @@ void paintGround(int kind)
     static const float grass[3][3] = {{0.21, 0.49, 0}, {0.25, 0.6, 0}, {0.1, 0.25, 0}};
     static const float lava[3][3] = {{0.24, 0.2, 0.2}, {0.32, 0.27, 0.26}, {0.16, 0.12, 0.12}};
     static const float sand[3][3] = {{0.8, 0.66, 0.4}, {0.87, 0.73, 0.46}, {0.55, 0.44, 0.27}};
+    static const float bottom[3][3] = {{0.34, 0.42, 0.36}, {0.4, 0.48, 0.4}, {0.2, 0.28, 0.28}};
     float * colors[3] = {planeGreen, planeGreen2, planeGreen3};
     int i, j;
 
     for (i = 0; i < 3; i++)
 	for (j = 0; j < 3; j++)
-	    colors[i][j] = (kind == 1) ? lava[i][j] : (kind == 2) ? sand[i][j] : grass[i][j];
+	    colors[i][j] = (kind == 1) ? lava[i][j] : (kind == 2) ? sand[i][j] : (kind == 3) ? bottom[i][j] : grass[i][j];
     }
 
  void drawHills(int shape,  int itsChristmas)
@@ -3077,7 +3093,9 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 
 	    if (allTreesOnPlane[treeCounter].type == 0)
 		{	    
-		if (allTreesOnPlane[treeCounter].treeshape == PALMSHAPE)
+		if (underSea())
+		    drawSeaPlant(x, y, z, allTreesOnPlane[treeCounter].treeshape == 1);
+		else if (allTreesOnPlane[treeCounter].treeshape == PALMSHAPE)
 		    drawPalm(x, y, z);
 		else if ((allTreesOnPlane[treeCounter].treeshape == 0) || (itsChristmas))
 		    {
@@ -4941,7 +4959,9 @@ void drawProjectiles(struct projectile * allProjs, int counter,
     for (i=0;i<fireCounter;i++)
 	{
 	col[1] = fires[i].col;
-	if ((fabs(fires[i].x) <= PLANESIZE) && (fabs(fires[i].z) <= PLANESIZE))
+	if (underSea())
+	    drawRuinBubbles(fires[i].x, fires[i].z);
+	else if ((fabs(fires[i].x) <= PLANESIZE) && (fabs(fires[i].z) <= PLANESIZE))
 	    makeitPyr(12, col, fires[i].x, PLANEY+fires[i].height, fires[i].z,
 		fires[i].xwid, fires[i].height, fires[i].zwid);
 	}

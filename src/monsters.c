@@ -418,10 +418,10 @@ void updateTargets()
 		    }
 		}
 
-	    if (!blocked && !cliffStops(&thaMonster, tx, tz, mAngle))
+	    if (!blocked && !cliffStops(&thaMonster, tx, tz, mAngle) && !glassStops(&thaMonster, tx, tz, mAngle))
 		{
-		temptarget->z += cos(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1);
-		temptarget->x += sin(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1);
+		temptarget->z += cos(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1) * seaSpeed(&thaMonster);
+		temptarget->x += sin(mAngle) * thaMonster.speed * (thaMonster.human ? upgradeSpeed() : 1) * seaSpeed(&thaMonster);
 		}
 	}
 

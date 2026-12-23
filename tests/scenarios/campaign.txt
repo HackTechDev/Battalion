@@ -1,4 +1,4 @@
-# Les huit villes à la suite, jusqu'à la victoire, puis une nouvelle partie
+# Les villes à la suite, jusqu'à la victoire, puis une nouvelle partie
 5 press 6
 6 check mode = 1
 6 check buildings = 57
@@ -85,14 +85,28 @@
 1200 press 4
 1201 raze
 1205 killboss
-1300 check victory > 0
-1300 check mode = 0
-1300 check medal = 3
-1300 check score > 70999
-1305 press 7
-1310 check mode = 1
-1310 check level = 0
-1310 check score = 0
-1310 check monster = 2
-1310 check maxenergy = 100
-1310 end
+1300 check level = 13
+1300 press 1
+1300 press 2
+1300 press 3
+1300 press 4
+1301 raze
+1305 killboss
+1400 check level = 14
+1400 press 1
+1400 press 2
+1400 press 3
+1400 press 4
+1401 raze
+1405 killboss
+1500 check victory > 0
+1500 check mode = 0
+1500 check medal = 3
+1500 check score > 70999
+1505 press 7
+1510 check mode = 1
+1510 check level = 0
+1510 check score = 0
+1510 check monster = 2
+1510 check maxenergy = 100
+1510 end

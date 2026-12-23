@@ -1,0 +1,34 @@
+# Abyssia : les dômes, percés à coups de rayon ou en poussant, se remplissent d'eau
+2 set tutorial 0
+3 press 6
+5 check levels = 15
+9 city 13
+10 set choices 0
+11 set arrival 100000
+11 notanks
+12 check sky = 7
+12 check domes = 6
+12 check buildings > 90
+80 picture start
+81 press 4
+83 picture map
+84 press 2
+90 go 6 -1.5
+92 picture dome
+# rien dedans n'est touché tant que le verre tient
+100 hit 5 1
+101 check domes = 6
+105 check buildings > 90
+# le monstre pousse le verre : quatre coups
+110 go 6 -2.2
+111 set heading 1800
+112 press up
+140 picture cracks
+230 check domes = 5
+232 picture burst
+235 release up
+400 check flooded > 0.5
+402 picture water
+520 check flooded = 1
+521 picture drowned
+530 end

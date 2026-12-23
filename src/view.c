@@ -844,6 +844,7 @@ static void drawWorld(int eyeball, float still)
     glTranslatef(-eyeX, 0, -eyeZ);
     drawMud();
     drawRunway();
+    drawDomeFloors();
     drawTraces();
     drawCraters();
     drawTraps();
@@ -967,6 +968,7 @@ static void drawWorld(int eyeball, float still)
 	drawShield(Googelon.height, footOf(&Googelon), itemEffect(ITEMSHIELD), lod);
 
     drawShields(still);
+    drawDomes(still);
     drawWeak();
     drawCursor();
     drawEditor();

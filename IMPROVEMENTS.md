@@ -12,7 +12,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Villes et armée
 
 - **204. Parc préhistorique** : une ville dont les enclos cèdent ; ses créatures attaquent tout le monde.
-- **205. Ville sous la mer** : des dômes à percer, qui se remplissent d'eau, et des déplacements plus lents.
 - **206. Ponts suspendus et autoroutes surélevées** : on passe dessous, on les fait tomber sur les convois.
 - **207. Train blindé géant** : un boss mobile qui fait le tour de la ville, à détruire wagon par wagon.
 - **208. Population qui choisit son camp** : selon les actes du joueur, les habitants fuient, jettent des pierres, ou l'acclament et sabotent l'armée.

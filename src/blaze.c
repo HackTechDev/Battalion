@@ -102,7 +102,7 @@ void startBlaze(float x, float z, int mine)
 
 void catchFire(struct tree * t, struct monsterInfo * m)
 {
-    if ((mode != PLAYMODE) || challengeGame || defendGame || arenaGame || (currentSky() == SKYRAIN) || (t->type > 1))
+    if ((mode != PLAYMODE) || challengeGame || defendGame || arenaGame || (currentSky() == SKYRAIN) || underSea() || (t->type > 1))
 	return;
     if ((jumping >= 0) || (dice(100) < ((currentSky() == SKYSNOW) ? CHANCE / 2 : CHANCE)))
 	startBlaze(t->x, t->z, m == &Googelon);

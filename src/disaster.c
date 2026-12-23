@@ -63,6 +63,8 @@ void startDisaster(int which)
 
     if ((which == ERUPTION) && !volcanoHere())
 	which = QUAKE;
+    if ((which == TORNADO) && underSea())
+	which = QUAKE;
     if (which == ERUPTION)
 	{
 	startEruption();

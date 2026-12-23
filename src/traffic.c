@@ -266,7 +266,7 @@ static void updatePeople(void)
 	for (t = treelist->next; (t != NULL) && (i > 0); t = t->next)
 	    if ((t->type == 1) && t->intact && (fabs(t->x) < 9) && (fabs(t->z) < 9))
 		i -= 1;
-	if ((t != NULL) && (t->type == 1) && (hypot(t->x, t->z) < 9) && (t->treeshape != 33))
+	if ((t != NULL) && (t->type == 1) && inAir(t->x, t->z) && (hypot(t->x, t->z) < 9) && (t->treeshape != 33))
 	    addPerson(t->x - globalxshift + 0.45, t->z - globalzshift + 0.45, WALKTIME);
 	}
 
@@ -278,6 +278,11 @@ static void updatePeople(void)
 	x = people[i].x + globalxshift;
 	z = people[i].z + globalzshift;
 	d = hypot(x, z);
+	if (!inAir(x, z))
+	    {
+	    people[i].life = 0;
+	    continue;
+	    }
 
 	/* they run straight away from the monster */
 	if ((d < fear()) && (d > 0.01))
@@ -324,7 +329,7 @@ static void findRailway(void)
     int i, j, k, along, clear;
 
     railway = 0;
-    if (training())
+    if (training() || underSea())
 	return;
     for (i = 6; (i < 40) && !railway; i++)
 	for (k = -1; (k < 2) && !railway; k += 2)

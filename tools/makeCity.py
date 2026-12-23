@@ -13,6 +13,8 @@ Exemples, depuis la racine du dépôt :
     tools/makeCity.py funfair --number 10    (la ville Luna-Park)
     tools/makeCity.py harbour --number 11    (la ville Grand-Large)
     tools/makeCity.py vertical --number 12   (la ville Haute-Ville)
+    tools/makeCity.py abyss --number 13      (la ville Abyssia)
+    tools/makeCity.py mega --number 14       (la ville Megalopolis)
 
 Il reste ensuite à ajouter le nom de la ville, sans espace, dans
 battalion.data/data/battalion.levels, et à augmenter le nombre au début. L'heure et la météo se choisissent dans
@@ -26,7 +28,7 @@ import sys
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'battalion.data', 'data')
 MAX_ROADS = 1000        # MAXROADSONPLANE dans battalion.h
-MAX_TREES = 700         # MAXTREESONPLANE vaut 800, mais une colline compte pour 9
+MAX_TREES = 700         # MAXTREESONPLANE vaut 1200, mais le jeu ajoute des collines, une montagne et la marée
 
 
 def read_help(name, start, end=None):
@@ -466,6 +468,119 @@ def vertical(seed):
     return c
 
 
+DOMES = ((-6, -6), (6, -6), (-6, 6), (6, 6), (0, -13), (0, 13))     # places[] de sea.c
+
+
+def abyss(seed):
+    """Abyssia : au fond de la mer, six quartiers sous des dômes (voir sea.c)."""
+    c = City(seed)
+    c.h(0, -13, 13); c.v(0, -14.5, 14.5); c.h(-6, -8, 8); c.h(6, -8, 8); c.v(-6, -8, 8); c.v(6, -8, 8)
+    themes = ((SPIRE, 22, 24, 37, 36, 23), (5, 13, 6, 5, 28, 10), (24, 1, 34, 22, 36, 2), (BIODOME, 0, 18, 34, 29, 5),
+              (NEON, 37, SPIRE, 24, 1, 23), (12, 30, 35, 8, 4, 12))
+    for (dx, dz), shapes in zip(DOMES, themes):
+        n = 0
+        for x, z in ((-.9, -.9), (.9, -.9), (-.9, .9), (.9, .9), (-1.9, -.8), (1.9, -.8), (-1.9, .8), (1.9, .8), (-.8, -1.9),
+                     (.8, -1.9), (-.8, 1.9), (.8, 1.9)):
+            c.put(dx + x, dz + z, 1, shapes[n % len(shapes)]); n += 1
+        c.section('')
+    # hors des dômes : des stations, des serres, des réservoirs et des épaves
+    for x, z, sh in ((-11.5, -1.6, STATION), (-11.5, 1.6, STATION), (11.5, -1.6, STATION), (11.5, 1.6, STATION), (-3, -1.6, BIODOME),
+                     (3, 1.6, BIODOME), (-13.5, -1.5, 35), (-13.5, 1.5, 35), (13.5, -1.5, 35), (13.5, 1.5, 35), (-11, -11, CARGO),
+                     (11, 11, CARGO), (10.5, -11, 11), (-10.5, 11, 25), (-15.5, 0, 31), (15.5, 0, 32), (-12.5, -6, IGLOO),
+                     (-12.5, 6, IGLOO), (12.5, -6, IGLOO), (12.5, 6, IGLOO), (5.5, -13, STATION), (-5.5, -13, STATION),
+                     (5.5, 13, STATION), (-5.5, 13, STATION), (-8, -13, TEMPLE), (8, 13, TEMPLE), (3, -1.7, 9), (-3, 1.7, 9)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    for x, z in ((-16, -9), (16, 9), (15, -11), (-15, 11)):
+        c.put(x, z, 3, 13)
+    for _ in range(150):                              # les algues et les coraux
+        x, z = c.rnd.uniform(-18, 18), c.rnd.uniform(-18, 18)
+        if all(math.hypot(x - a, z - b) > 3.5 for a, b in DOMES):
+            c.put(x, z, 0, c.rnd.randint(0, 1), .6)
+    c.k = [(x, 24, 0) for x in (-8, -4, 0, 4, 8)] + [(x, -26, 7) for x in (-6, 0, 6)] + [(24, z, 1) for z in (-5, 0, 5)] + \
+          [(-24, z, 1) for z in (-5, 0, 5)] + [(-18, -24, 2), (18, -24, 2), (-18, 24, 2), (18, 24, 2), (0, 28, 3), (24, 14, 4),
+                                             (20, 20, 5)]
+    return c
+
+
+FLOORS = {1: (-2, -1, 0, 0, 1, 2, 3, 5), 22: (-1, 0, 0, 1, 1, 2, 3, 4), 23: (-1, 0, 0, 1, 1, 2, 3, 4),
+          24: (-1, 0, 0, 1, 1, 2, 3, 4), 34: (0, 0, 0, 0, 0, 1, 1, 1), 36: (-1, 0, 0, 0, 0, 1, 1, 2),
+          37: (-1, 0, 0, 0, 1, 1, 2, 3), NEON: (-1, 0, 0, 0, 1, 1, 2, 3)}
+
+
+def floors(shape, x, z):
+    """Les étages en plus d'un immeuble à cette place : le même calcul que chooseFloors() (floors.c)."""
+    n = (math.floor(10 * x + .5) * 7919 + math.floor(10 * z + .5) * 104729 + 31) & 0xffffffff
+    n = ((n ^ (n >> 7)) * 2654435761) & 0xffffffff
+    return FLOORS[shape][(n >> 16) % 8]
+
+
+def mega(seed):
+    """Megalopolis : toutes les formes de bâtiments, de toutes les hauteurs, et toutes les infrastructures."""
+    c = City(seed)
+    for a in (-8, 0, 8):
+        c.h(a, -14, 14)
+    for a in (-9, 0, 9):
+        c.v(a, -8, 10)
+    c.grey(-10, 10, -10.5, -8.5)                      # les quais et la mer de harbour() : tide.c ajoute la rive
+    for i in range(31):
+        for j in range(7):
+            x, z = round(-9 + .6 * i, 2), round(-17 + .6 * j, 2)
+            if not (-6.1 < x < -4.7 and z > -16):
+                c.put(x, z, 2, 0, force=True)
+    c.section('')
+    c.put(-5.4, -15, 1, 14, .3)
+    for x in (-7, -2.4, 2.4, 6.6):
+        c.put(x, -11.7, 1, CARGO, force=True)
+        c.put(x, -9.7, 1, GANTRY, force=True)
+    c.section('')
+    X = (-13.4, -11.9, -10.3, -7.8, -6.4, -4.8, -3.2, -1.6, 1.6, 3.2, 4.8, 6.4, 7.8, 10.3, 11.9, 13.4)
+    # aux places marquées T, chaque sorte d'immeuble avec chacune de ses hauteurs (floors.c)
+    T, wanted = None, {(sh, f) for sh, choice in FLOORS.items() for f in choice}
+
+    def tower(x, z):
+        """L'immeuble et sa place, décalée un peu pour obtenir d'abord les hauteurs les plus rares."""
+        here = [(FLOORS[sh].count(floors(sh, x + dx, z)), c.rnd.random(), sh, x + dx) for sh in FLOORS for dx in (0, -.1, .1)]
+        sh, x = min([p for p in here if (p[2], floors(p[2], p[3], z)) in wanted] or here[c.rnd.randrange(len(here)):])[2:]
+        wanted.discard((sh, floors(sh, x, z)))
+        return x, z, 1, sh
+
+    rows = {
+        -6.7: (STACK, 30, 12, STACK, 8, STACK, 30, STACK, STACK, 12, STACK, 8, STACK, 11, 12, 4),
+        -5.1: (35, 11, 30, 10, T, T, 2, 18, 0, T, T, 10, 30, 12, 35, 4),
+        -3.3: (T,) * 16,
+        -1.5: (T,) * 16,
+        1.5: (T, T, T, T, T, T, T, T, SKY, 0, SKY, 2, SKY, T, T, T),
+        3.6: (6, 28, 7, 0, 0, 0, 0, 0, SKY, 29, SKY, 18, SKY, SPIRE, BIODOME, SPIRE),
+        5.4: (5, 13, 5, 0, 0, 0, 0, 0, T, T, 25, T, T, T, TEMPLE, T),
+        6.9: (5, 5, 13, 9, 5, 13, 28, 6, 10, 5, 13, 5, 9, HUT, HUT, ADOBE),
+        9.3: (STILTS, HUT, ADOBE, 5, 13, 5, 13, 5, 13, 5, 13, 5, 13, IGLOO, IGLOO, STATION)}
+    for z, shapes in rows.items():
+        for x, sh in zip(X, shapes):
+            if z in (3.6, 5.4) and -9 < x < 0:
+                continue                              # le parc
+            c.put(*tower(x, z) if sh is T else (x, z, 1, sh))
+        c.section('')
+    c.lake(-6.4, 3, 9, 4, skip=(4,)); c.grey(-4, -4, 3, 5)      # l'étang et son pont
+    c.put(-4, 3.9, 1, 39, force=True)
+    for i, h in enumerate((19, 20, 21)):              # l'hôtel de ville
+        c.put(-7.9, 3 + .6 * i, 1, h, force=True)
+    c.section('')                                     # à l'est, les loisirs
+    for x, z, sh in ((16.6, -7, PYRAMID), (16.6, -3.6, WHEEL), (16.6, -.6, TENT), (16.6, 1.6, CAROUSEL), (15, 3.4, 26), (16.6, 3.4, 27),
+                     (15, -5.2, 15), (15, -4.45, 16), (15, -3.7, 17), (-15.6, 1.4, 31), (-15.6, 3.4, 32), (-15.6, 5, 4)):
+        c.put(x, z, 1, sh)
+    c.section('')
+    for x in range(-14, 15, 4):
+        c.put(x, 10.4, 1, 3)                          # la ligne électrique
+    c.trees(12, -8.5, -.8, 2.4, 6)
+    missing = {*range(33), *range(34, 38), 39, *range(42, 49), *range(52, 58), *range(63, 67)} - {t[3] for t in c.t if t and t[2] == 1}
+    assert not missing and not wanted, f'il manque les formes {missing} et les hauteurs {wanted}'
+    c.k = [(x, 26, 0) for x in (-8, -4, 0, 4, 8)] + [(x, -28, 2) for x in (-6, 6)] + [(26, z, 1) for z in (-6, 0, 6)] + \
+          [(-26, z, 1) for z in (-6, 0, 6)] + [(x, 30, 7) for x in (-6, 0, 6)] + [(-20, 24, 2), (20, 24, 2), (24, 14, 4), (-24, -14, 4),
+                                             (0, 32, 3), (20, 20, 5), (-17, 20, 5), (26, 26, 8)]
+    return c
+
+
 def random_city(seed):
     """Un damier irrégulier, avec un thème tiré au sort pour chaque quartier."""
     c = City(seed)
@@ -522,7 +637,8 @@ def random_city(seed):
 
 CITIES = {'port': (port, 3), 'metropolis': (metropolis, 4), 'volcano': (volcano, 5), 'polar': (polar, 6),
           'future': (future, 7), 'lagoon': (lagoon, 8),
-          'desert': (desert, 9), 'funfair': (funfair, 10), 'harbour': (harbour, 11), 'vertical': (vertical, 12), 'random': (random_city, None)}
+          'desert': (desert, 9), 'funfair': (funfair, 10), 'harbour': (harbour, 11), 'vertical': (vertical, 12),
+          'abyss': (abyss, 13), 'mega': (mega, 14), 'random': (random_city, None)}
 
 
 def main():

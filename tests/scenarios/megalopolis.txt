@@ -1,0 +1,37 @@
+# Megalopolis : toutes les formes, toutes les hauteurs et toutes les infrastructures
+2 set tutorial 0
+3 press 6
+9 city 14
+10 set choices 0
+11 set arrival 100000
+11 notanks
+12 check buildings > 150
+12 check shapes = 66
+12 check heights = 99
+12 check floors = 5
+12 check railway = 1
+12 check mountain > 0
+12 check metro = 1
+12 check dam = 1
+12 check airport = 1
+12 check plants = 2
+12 check base > 0
+12 check monuments = 3
+12 check tide < 1
+80 picture start
+81 press 4
+83 picture map
+84 press 2
+90 go 0 -8
+92 picture harbour
+100 go 3 5
+102 picture mixed
+110 bringmountain 0 -4
+112 picture mountain
+120 bringdam 0 -4
+122 picture dam
+130 toairport 0 -4
+132 picture airport
+140 go -4 0.5
+142 picture towers
+150 end
