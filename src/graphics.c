@@ -3622,6 +3622,14 @@ void drawVehicle(int type)
 	glTranslatef(0, 0.2, 0);
 	drawHelo((mainCounter * 9) % 360, 0);
 	}
+    else if ((type == AIRPLANE) || (type == FIGHTER))
+	{
+	glTranslatef(0, 0.2, 0);
+	if (type == AIRPLANE)
+	    drawAirplane((mainCounter * 9) % 360);
+	else
+	    drawFighter();
+	}
     else
 	glCallList(plaintank);
     glPopMatrix();

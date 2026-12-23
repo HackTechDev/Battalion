@@ -558,6 +558,12 @@ Chaque tête lance son **éclair** sur sa propre proie, à 3,4 pas, au sol comme
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
 
+### Combats aériens
+
+En vol, Hydrax et Mekagon attrapent avec `G` les hélicoptères, les chasseurs et les bombardiers à moins de 2,2 pas, et les jettent comme le reste. `F` les fait **piquer vers le sol** : l'atterrissage écrase tout à 1,8 pas et frappe les bâtiments deux fois plus fort qu'un atterrissage normal. On ne pique pas au-dessus de l'eau.
+
+Flutter attrape aussi ce qui vole, et ses serres frappent plus loin que les autres coups de queue.
+
 ### Parade
 
 Un coup de queue donné **juste avant** qu'un obus ou une roquette ne touche le monstre le renvoie sur le véhicule le plus proche. Les rayons des masers reviennent aussi sur leur tireur. Seul le premier quart de seconde du coup compte.

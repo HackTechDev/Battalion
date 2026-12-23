@@ -1406,6 +1406,8 @@ void  resetGeneral(void);
 void  generalLoses(void);
 void  updateGeneral(void);
 
+void  startDive(int who);		    /* hydrax.c */
+
 /* the shells which a strike sends back, see parry.c */
 void  resetParry(void);
 int   parriesMade(void);

@@ -13,6 +13,7 @@ static void dropClub(void);
 #define STRIKEHIT   5	    /* step when it hits */
 #define TOPRANGE    2.2	    /* reach of a monster which is on a tower */
 #define STRIKERANGE 1.2
+#define FLUTTERRANGE 1.8
 
 #define PYLONSHAPE  3
 #define CLUBHITS    6	    /* strikes before the pylon breaks */
@@ -60,8 +61,13 @@ void startStrike(int who)
 	    return;
 	m = &second->monster;
 	}
-    if ((strikeTime[who] > 0) || isFlying(m) || m->monsterIsDead)
+    if ((strikeTime[who] > 0) || m->monsterIsDead)
 	return;
+    if (isFlying(m))
+	{
+	startDive(who);
+	return;
+	}
     if ((who == 0) && fireGun())
 	return;
 
@@ -92,6 +98,8 @@ static void strike(struct monsterInfo * m, float x, float z)
 	}
 
     /* the heavy ones hit harder */
+    if (m->monster == FLUTTER)	/* it dives with its claws forward */
+	range = FLUTTERRANGE;
     force = ((m->monster == GOOGELON) || (m->monster == MEKAGON)) ? 2 : 1;
     if ((m == &Googelon) && (club > 0))
 	{
@@ -348,14 +356,16 @@ static void grab(void)
 {
     struct tree * tree, * bestTree = NULL;
     struct tank * tank, * bestTank = NULL;
-    float d, best = climbing() ? TOPRANGE : GRABRANGE;
-    int cow = -1;
+    int cow = -1, flies = isFlying(&Googelon), high = climbing() || flies;
+    float d, best = high ? TOPRANGE : GRABRANGE;
 
     /* the pointers are those which precede what is grabbed */
     for (tank = tanklist; tank->next != NULL; tank = tank->next)
 	{
 	d = hypot(tank->next->x, tank->next->z);
 	if ((d < best) && (tank->next->damage > 0) && (climbing() ? onTop() && (tank->next->type == HELO) && !tank->next->kind :
+	    ((flies || (Googelon.monster == FLUTTER)) && !tank->next->kind &&
+	     ((tank->next->type == HELO) || (tank->next->type == AIRPLANE) || (tank->next->type == FIGHTER))) ? 1 : flies ? 0 :
 	    (tank->next->type == TANK) || (tank->next->type == LAUNCHER) || (tank->next->type == MASERTANK)))
 	    {
 	    best = d;
@@ -366,7 +376,7 @@ static void grab(void)
     for (tree = treelist; (tree->next != NULL) && !climbing(); tree = tree->next)
 	{
 	d = hypot(tree->next->x, tree->next->z);
-	if ((d < best) && (tree->next->type == 0) && tree->next->intact)
+	if ((d < best) && !high && (tree->next->type == 0) && tree->next->intact)
 	    {
 	    best = d;
 	    bestTree = tree;
@@ -377,7 +387,7 @@ static void grab(void)
     for (tree = treelist; (tree->next != NULL) && !climbing(); tree = tree->next)
 	{
 	d = hypot(tree->next->x, tree->next->z);
-	if ((d < best) && (tree->next->type == 1) && tree->next->intact && !isShielded(tree->next) &&
+	if ((d < best) && !high && (tree->next->type == 1) && tree->next->intact && !isShielded(tree->next) &&
 	    ((tree->next->treeshape == PYLONSHAPE) || (tree->next->treeshape == GASTANK) ||
 	     (tree->next->treeshape == TURRETSHAPE) || (tree->next->treeshape == RADARSHAPE)))
 	    {
@@ -387,7 +397,7 @@ static void grab(void)
 	    }
 	}
 
-    if (!climbing() && ((d = nearestCow(&cow)) < best))
+    if (!high && ((d = nearestCow(&cow)) < best))
 	{
 	held = HELDCOW;
 	heldShape = cow % 3;
@@ -455,7 +465,7 @@ void grabOrThrow(void)
     float angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
 
     recordCall(CALLGRAB, 0, 0, 0);
-    if (isFlying(&Googelon) || Googelon.monsterIsDead || (eatTime > 0))
+    if (Googelon.monsterIsDead || (eatTime > 0))
 	return;
 
     if ((held == NOTHING) && gripKey())

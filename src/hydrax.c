@@ -20,6 +20,10 @@
 
 #define JETSPEED    0.4	    /* the same for Mekagon */
 #define JETENERGY   0.1
+#define DIVESTEP    0.2	    /* a dive goes down faster, */
+#define DIVERANGE   1.8	    /* and hits harder and farther */
+#define DIVEFORCE   4
+
 #define NOFUEL	    5	    /* it comes down with less energy */
 
 #define HEADS	    3
@@ -37,6 +41,7 @@
 static struct { float x, y, z, toX, toY, toZ; int time; } bolts[NUMBOLTS];
 static int nextBolt;
 static float spinAngle;
+static int dives[2];	    /* the player, or the second one, falls on what is under */
 
 static int isDragon(struct monsterInfo * m)
 {
@@ -51,7 +56,7 @@ static int canFly(struct monsterInfo * m)
 void resetHydrax(void)
 {
     memset(bolts, 0, sizeof(bolts));
-    nextBolt = 0;
+    nextBolt = dives[0] = dives[1] = 0;
     spinAngle = 0;
 }
 
@@ -111,18 +116,43 @@ void flyKey(int who)
 #endif
 }
 
+/* the key which strikes, in the air */
+
+void startDive(int who)
+{
+    struct monsterInfo * m = who ? &secondPlayer()->monster : &Googelon;
+
+    if (!isFlying(m) || overWater(who ? secondPlayer()->x : 0, who ? secondPlayer()->z : 0))
+	return;
+    dives[who] = 1;
+#ifdef SOUND
+    doSoundAt(getFreeSource(), CRY + m->monster, AL_FALSE, 0, 0, 0);
+#endif
+}
+
+static int * diveOf(struct monsterInfo * m)
+{
+    static int none;
+
+    none = 0;
+    return((m == &Googelon) ? &dives[0] : m->human ? &dives[1] : &none);
+}
+
 static void land(struct monsterInfo * m, float x, float z)
 {
+    float range = *diveOf(m) ? DIVERANGE : LANDRANGE;
     struct tree * tree;
     struct tank * t;
     int i;
 
     for (tree = treelist->next; tree != NULL; tree = tree->next)
-	if ((tree->type <= 1) && (tree->treeshape != 33) && !isBridge(tree) && (hypot(tree->x - x, tree->z - z) < LANDRANGE))
-	    hitTree(tree, m, LANDFORCE);
+	if ((tree->type <= 1) && (tree->treeshape != 33) && !isBridge(tree) && (hypot(tree->x - x, tree->z - z) < range))
+	    hitTree(tree, m, *diveOf(m) ? DIVEFORCE : LANDFORCE);
     for (t = tanklist->next; t != NULL; t = t->next)
-	if ((t->y < PLANEY + 0.9) && (hypot(t->x - x, t->z - z) < LANDRANGE))
-	    hitTank(t, 6, m);
+	if ((t->y < PLANEY + 0.9) && (hypot(t->x - x, t->z - z) < range))
+	    hitTank(t, *diveOf(m) ? 15 : 6, m);
+    if (*diveOf(m))
+	addCrater(x, z, 0.8);
     for (i = 0; i < 6; i++)
 	addProjectile(x + randy(0.3), PLANEY + 0.1, z + randy(0.3), PROJSCAR,
 		      randy(0.03), 0.04 + randy(0.02), randy(0.03), 0, NULL);
@@ -134,7 +164,7 @@ static void land(struct monsterInfo * m, float x, float z)
 static void flyOne(struct monsterInfo * m, float x, float z)
 {
     float before, up;
-    int on;
+    int on, dives;
 
     if (!canFly(m))
 	return;
@@ -158,6 +188,9 @@ static void flyOne(struct monsterInfo * m, float x, float z)
 	    m->burst = 0;
 	on = m->burst;
 	}
+    dives = *diveOf(m) && !m->monsterIsDead;
+    if (dives)
+	on = 0;
 
     if (on)
 	{
@@ -166,12 +199,13 @@ static void flyOne(struct monsterInfo * m, float x, float z)
 	}
     else
 	{
-	m->dig = (m->dig - WINGSTEP < 0) ? 0 : m->dig - WINGSTEP;
+	m->dig = (m->dig - (dives ? DIVESTEP : WINGSTEP) < 0) ? 0 : m->dig - (dives ? DIVESTEP : WINGSTEP);
 	if (m->dig == 0)
 	    {
 	    if ((m->oldDig > 0) && !m->monsterIsDead && !overWater(x, z))
 		land(m, x, z);
 	    m->burst = 0;
+	    *diveOf(m) = 0;
 	    }
 	}
     if (m->dig > 0)

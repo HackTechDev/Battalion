@@ -1,0 +1,22 @@
+# Mekagon attrape un avion en vol, puis pique vers le sol
+2 set tutorial 0
+3 press 0
+9 set arrival 100000
+64 press t
+95 check flying = 1
+96 tank 2 0.5 1
+97 press g
+98 check held = 1
+100 picture caught
+101 press g
+102 check held = 0
+# des chars dessous
+120 tank 0 1.4 0
+121 tank 0 -1.4 0
+122 build 22 0 1.5
+123 set killtanks 0
+124 press f
+125 picture dive
+140 check flying = 0
+140 check killtanks = 2
+150 end
