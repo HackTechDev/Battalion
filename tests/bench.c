@@ -552,6 +552,13 @@ static double ghostGap(void)
     return(ghostLead(&lead) ? lead : -99999);
 }
 
+/* thousandths */
+
+static double mySpeedNow(void)
+{
+    return(floor(1000 * Googelon.speed + 0.5));
+}
+
 static double albumNow(void)
 {
     return(albumCount());

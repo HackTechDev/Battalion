@@ -69,7 +69,7 @@ void resetMorphax(void)
     Googelon.dig = Googelon.oldDig = 0;
     Googelon.regrown = LARVA;
     Googelon.sprout = Googelon.burst = Googelon.vine = 0;
-    Googelon.speed = monsterTuning(MORPHAX)->speed;
+    Googelon.speed = playerTuning().speed;
 }
 
 static void say(struct monsterInfo * m, const char * text)
@@ -89,7 +89,7 @@ static void hatch(struct monsterInfo * m, float x, float z)
 {
     m->regrown = BUTTERFLY;
     m->sprout = 0;
-    m->speed = monsterTuning(MORPHAX)->speed * WINGPART;
+    m->speed = ((m == &Googelon) ? playerTuning().speed : monsterTuning(MORPHAX)->speed) * WINGPART;
     sweep(x, z, 0, m, HATCHRANGE, PI, 3, 5, 1, 100);
     say(m, T(butterfly));
 #ifdef SOUND

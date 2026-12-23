@@ -729,7 +729,21 @@
     TEXT(sheet_second, "Segunda", "Seconde", "Second") \
     TEXT(sheet_tip, "Consejo", "Conseil", "Advice") \
     TEXT(sheetsmenu, "f-Fichas", "f-Fiches", "f-Info") \
-    TEXT(sheethelp, "Flechas  Intro: jugar  g: glosario  Esc", "Fl\350ches  Entr\351e : jouer  g : glossaire  Echap", "Arrows  Enter: play with it  g: glossary  Esc") \
+    TEXT(workshop, "Taller", "Atelier", "Workshop") \
+    TEXT(build_speed, "Velocidad", "Vitesse", "Speed") \
+    TEXT(build_turn, "Giro", "Agilit\351", "Turning") \
+    TEXT(build_resist, "Resistencia", "R\351sistance", "Resistance") \
+    TEXT(build_energy, "Energ\355a", "Energie", "Energy") \
+    TEXT(build_red, "Rojo", "Rouge", "Red") \
+    TEXT(build_green, "Verde", "Vert", "Green") \
+    TEXT(build_blue, "Azul", "Bleu", "Blue") \
+    TEXT(build_tint, "Intensidad", "Intensit\351", "Strength") \
+    TEXT(build_reset, "Como antes (Intro)", "Tout remettre (Entr\351e)", "Reset (Enter)") \
+    TEXT(built, "Monstruo modificado", "Monstre modifi\351", "Changed monster") \
+    TEXT(builtnorank, "Monstruo modificado: sin clasificaci\363n, medallas ni logros", "Monstre modifi\351 : sans classement, m\351dailles ni succ\350s", "Changed monster: no ranking, medals nor achievements") \
+    TEXT(buildmodes, "Campa\361a, supervivencia y mi ciudad; el color, en todas partes", "Campagne, survie et ma ville ; la couleur, partout", "Campaign, survival and my city; the color, everywhere") \
+    TEXT(buildhelp, "Flechas: cambiar   Intro: jugar   Esc: volver", "Fl\350ches : changer   Entr\351e : jouer   Echap : retour", "Arrows: change   Enter: play   Esc: back") \
+    TEXT(sheethelp, "Flechas  Intro: jugar  g: glosario  e: taller", "Fl\350ches  Entr\351e : jouer  g : glossaire  e : atelier", "Arrows  Enter: play  g: glossary  e: workshop") \
     TEXT(handtitle, "%d derrotas en esta ciudad", "%d \351checs dans cette ville", "%d defeats in this city") \
     TEXT(handquestion, "Quieres una ayuda?", "Un coup de pouce ?", "A helping hand?") \
     TEXT(handyes, "S\355, por favor", "Oui, merci", "Yes, please") \

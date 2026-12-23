@@ -66,7 +66,8 @@ struct event { int step, call, a; float x, z; };
 
 /* what changes a game among the settings: the other ones stay as they are */
 static int * const choices[] = {&lod, &difficulty, &gameMode, &tutorial, &players, &failedCity,
-    &defeats, &monsterColor, &modifiers, &ownSlot, &challenge, &challengesDone, &startCity, &reachedCity, &achievements};
+    &defeats, &monsterColor, &modifiers, &ownSlot, &challenge, &challengesDone, &startCity, &reachedCity, &achievements,
+    &builds[0], &builds[1], &builds[2], &builds[3], &builds[4], &builds[5], &builds[6], &builds[7], &builds[8], &builds[9], &builds[10], &builds[11]};
 #define NUMCHOICES ((int) (sizeof(choices) / sizeof(choices[0])))
 
 struct choices
@@ -257,7 +258,7 @@ static void recordStep(void)
 /* point must not change at all. What is read may come from anybody: */
 /* nothing is used before it has been checked                        */
 
-#define FILMVERSION 4	    /* to change with the rules of the game */
+#define FILMVERSION 5	    /* to change with the rules of the game */
 #define MAXEVENTS   400000
 #define MAXFILM	    (4 * 3600 * 1000 / STEPTIME)
 
@@ -271,7 +272,9 @@ static void recordStep(void)
 
 static const struct { int min, max; } ranges[NUMCHOICES] = {
     {-1, 2}, {0, MAXDIFFICULTY}, {0, NUMGAMEMODES - 1}, {0, 1}, {0, NUMDUOS - 1}, {-1, 99},
-    {0, 1000000}, {0, NUMCOLORS - 1}, {0, INT_MAX}, {0, 0}, {0, NUMCHALLENGES - 1}, {0, INT_MAX}, {0, 99}, {0, 99}, {INT_MIN, INT_MAX}};
+    {0, 1000000}, {0, NUMCOLORS - 1}, {0, INT_MAX}, {0, 0}, {0, NUMCHALLENGES - 1}, {0, INT_MAX}, {0, 99}, {0, 99}, {INT_MIN, INT_MAX},
+    {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD},
+    {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}, {0, MAXBUILD}};
 
 static void putWords(FILE * f, const void * from, int first, int last)
 {

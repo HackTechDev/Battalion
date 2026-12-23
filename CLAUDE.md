@@ -78,6 +78,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Modifiers (`mods.c`)**: `modifiers` is the choice of the player, `modGame` the ones of the current game, which counts for nothing. What starts from a monster at some height must multiply it by `monsterSize()`, what hits a vehicle uses `vehicleSize()`, and `GRAVITY` is not a constant.
 
+**Workshop (`workshop.c`)**: the monsters changed by the player (`builds[]`, `tints[]`: one number each, 0 = nothing changed), from their sheet. In a game, the bit `NUMMODS` of `modGame` tells that they are used: take the values of `Googelon` from `playerTuning()`, not from `monsterTuning()`. A new monster needs its lines in `settings[]` and in `choices[]` and `ranges[]` of `replay.c`.
+
 **Ghost (`ghost.c`)**: the places of the best game of the city of the day, kept next to its scores (`battalion_daily_ghost`); `drawAMonster()` receives 2 instead of 1 for it.
 
 **Helping hand (`hand.c`)**: `noteFailure()` counts the defeats in the same city; `offering` is one of the questions of `onHold()`, `helping` is the answer, for the current city.

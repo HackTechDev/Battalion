@@ -76,6 +76,23 @@ int currentColor(void)
 /* The fog mixes a color with whatever is drawn, at the same rate wherever */
 /* it is: see also blacken(). To be followed by endColor()                  */
 
+static void mixColor(const float * color, float part)
+{
+    glEnable(GL_FOG);
+    glFogi(GL_FOG_MODE, GL_LINEAR);
+    glFogfv(GL_FOG_COLOR, color);
+    glFogf(GL_FOG_START, -10000 * part);
+    glFogf(GL_FOG_END, 10000 * (1 - part));
+}
+
+void beginTint(float r, float g, float b, float part)
+{
+    float color[4] = {r, g, b, 1};
+
+    glPushAttrib(GL_FOG_BIT | GL_ENABLE_BIT);
+    mixColor(color, part);
+}
+
 void beginColor(int which)
 {
     float color[4], part = colors[which].part, t = mainCounter * 0.08;
@@ -97,11 +114,7 @@ void beginColor(int which)
 	color[1] = 0.5 + 0.5 * sin(t * 0.5 + TWOPI / 3);
 	color[2] = 0.5 + 0.5 * sin(t * 0.5 + 2 * TWOPI / 3);
 	}
-    glEnable(GL_FOG);
-    glFogi(GL_FOG_MODE, GL_LINEAR);
-    glFogfv(GL_FOG_COLOR, color);
-    glFogf(GL_FOG_START, -10000 * part);
-    glFogf(GL_FOG_END, 10000 * (1 - part));
+    mixColor(color, part);
 }
 
 void endColor(void)

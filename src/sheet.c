@@ -22,7 +22,7 @@ static const float reach[NUMMONSTERS] = {0, 1.5, 8, 0, 0, 0, 3.5, 2.6, 2.2, 3.4,
 void openSheets(void)
 {
     showSheets = 1;
-    showGlossary = 0;
+    showGlossary = showWorkshop = 0;
 }
 
 static void move(int change)
@@ -41,7 +41,9 @@ int shownSheet(void)
 
 void sheetArrow(int key)
 {
-    if (showGlossary)
+    if (showWorkshop)
+	workshopArrow(key);
+    else if (showGlossary)
 	glossaryArrow(((key == GLUT_KEY_LEFT) || (key == GLUT_KEY_UP)) ? -1 : 1);
     else if ((key == GLUT_KEY_LEFT) || (key == GLUT_KEY_UP))
 	move(-1);
@@ -53,7 +55,17 @@ void sheetArrow(int key)
 
 void sheetKey(int key)
 {
-    if (key == 'g')
+    if (showWorkshop)
+	{
+	if (!workshopKey(key))
+	    {
+	    showSheets = 0;
+	    chooseMonster(shown);
+	    }
+	}
+    else if ((key == 'e') && !showGlossary)
+	openWorkshop();
+    else if (key == 'g')
 	showGlossary = !showGlossary;
     else if (((key == 13) || (key == ' ')) && !showGlossary)
 	{
@@ -66,8 +78,12 @@ void sheetKey(int key)
 
 void clickSheet(float x, float y)
 {
-    if ((fabs(x) > 5) || (y > 3) || (y < -4.6))
+    if (showWorkshop)
+	clickWorkshop(x, y);
+    else if ((fabs(x) > 5) || (y > 3) || (y < -4.6))
 	showSheets = 0;
+    else if ((y < -3.8) && (x > 1.5) && !showGlossary)
+	openWorkshop();
     else if (y < -3.8)
 	showGlossary = !showGlossary;
     else if (showGlossary)
@@ -80,20 +96,20 @@ void clickSheet(float x, float y)
 
 static float strengthOf(int monster, int bar)
 {
-    const struct monsterTuning * t = monsterTuning(monster);
+    struct monsterTuning t = canBuild() ? builtTuning(monster) : *monsterTuning(monster);
     float value = 0;
 
     switch (bar)
 	{
-	case 0:	value = t->speed / 0.13;
+	case 0:	value = t.speed / 0.13;
 		break;
 	/* the damage which it takes goes from 0.08 to 1.6 */
-	case 1:	value = 1 - log(t->wound / 0.07) / log(1.9 / 0.07);
+	case 1:	value = 1 - log(t.wound / 0.07) / log(1.9 / 0.07);
 		break;
-	case 2:	value = ((reach[monster] > 0) ? reach[monster] : t->beam) / 8;
+	case 2:	value = ((reach[monster] > 0) ? reach[monster] : t.beam) / 8;
 		break;
 	/* what it gets when it stands still, less what it loses when it walks */
-	case 3:	value = 0.5 + 3.5 * (t->energy - t->cost);
+	case 3:	value = 0.5 + 3.5 * (t.energy - t.cost);
 		break;
 	}
     return((value < 0.05) ? 0.05 : (value > 1) ? 1 : value);
@@ -119,7 +135,9 @@ static void drawModel(int monster, float x, float y, float size)
     glDisable(GL_BLEND);
     glTranslatef(x, y, 7.2);
     glScalef(size, size, size);
+    beginPlayerColor(monster);
     drawAMonster(0, m, 0, 1, OMNISCIENTVIEW);
+    endColor();
     glPopMatrix();
 }
 
@@ -176,6 +194,13 @@ void showSheetScreen(void)
     glDisable(GL_CULL_FACE);
     showPanel(-5, 5, -4.6, 3, lod);
     glColor3f(1, 1, 1);
+    if (showWorkshop)
+	{
+	showWorkshopScreen();
+	drawModel(shown, -0.68, 0, 0.26);
+	glPopAttrib();
+	return;
+	}
     snprintf(line, sizeof(line), "<  %s  >", monsterName(shown));
     showTitle(2.3, line);
 

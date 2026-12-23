@@ -598,7 +598,12 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 		glTranslatef(0, -PLANEY, 0);
 		}
 	    if (isTarget != 2)	/* the ghost has its own color */
-		beginColor(isTarget ? 0 : currentColor());
+		{
+		if (isTarget)
+		    beginColor(0);
+		else
+		    beginPlayerColor(monster.monster);
+		}
 	    switch(monster.monster){
 		case GOOGELON:  if (monster.energyRemaining <= 0)
 				    {

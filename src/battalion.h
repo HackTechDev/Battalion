@@ -932,7 +932,7 @@ enum achievement { ACH100BUILDINGS, ACH1000BUILDINGS, ACHVEHICLES, ACHTRAIN, ACH
 enum trophypage { PAGESTATS, PAGEACHIEVEMENTS, PAGEMODS, PAGECOLORS, NUMPAGES };
 
 /* mods.c: same order as the texts mod_; new ones at the end */
-enum modifier { LOWGRAVITY, GIANTARMY, TINYMONSTER, NUMMODS };
+enum modifier { LOWGRAVITY, GIANTARMY, TINYMONSTER, NUMMODS };	/* the next bit of modGame: see workshop.c */
 extern int modifiers, modGame;
 int   countMods(void);
 void  startMods(void);
@@ -1027,12 +1027,28 @@ void  updateGarden(int step);
 void  drawFlorax(struct monsterInfo m, int counter, int detail, int body);
 void  drawPlants(float now);
 
+/* the monsters changed by the player, see workshop.c */
+#define MAXBUILD    14640	/* four levels of eleven values */
+extern int showWorkshop;
+extern int builds[], tints[];
+struct monsterTuning builtTuning(int monster);
+struct monsterTuning playerTuning(void);
+int   canBuild(void);
+void  buildPlayer(void);
+void  beginPlayerColor(int monster);
+void  openWorkshop(void);
+void  workshopArrow(int key);
+int   workshopKey(int key);
+void  clickWorkshop(float x, float y);
+void  showWorkshopScreen(void);
+
 /* the colors of the player's monster, see colors.c */
 #define NUMCOLORS 9
 extern int monsterColor;
 int   colorWon(int which);
 int   currentColor(void);
 void  beginColor(int which);
+void  beginTint(float r, float g, float b, float part);
 void  endColor(void);
 void  openColors(void);
 void  moveColor(int change);

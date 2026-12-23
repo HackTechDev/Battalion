@@ -16,6 +16,5 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 - **135. Qualité automatique** : baisser le détail et les ombres quand l'affichage ralentit, surtout sur téléphone.
 - **136. Essais dans Firefox et Safari** : étendre les essais de la version web à d'autres navigateurs.
 - **137. Rediffusions comme tests** : garder quelques parties enregistrées, et signaler toute modification qui change leur déroulement.
-- **152. Éditeur de monstres** : régler vitesse, énergie et couleurs dans le jeu, plutôt que dans `battalion.monsters`.
 - **153. Tests ciblés** : ne rejouer que les scénarios touchés par une modification, et la suite complète avant de pousser.
 - **174. Équilibre des nouveautés** : mesurer l'effet des collines et du vol de Mekagon, puis régler l'énergie qu'ils coûtent.

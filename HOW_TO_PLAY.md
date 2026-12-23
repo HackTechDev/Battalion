@@ -492,7 +492,9 @@ La relecture ne compte ni pour les scores, ni pour les succès. Elle est oublié
 
 Dans le menu, `F` montre la fiche de chaque monstre : vitesse, résistance, portée, endurance, ses trois attaques et un conseil. Les flèches passent au suivant, et `Entrée` lance la partie avec lui.
 
-Depuis ces fiches, `G` (ou un clic en bas du panneau) ouvre le **glossaire** : les treize véhicules de l'armée et les huit boss, avec leur attaque, leur résistance, leurs points et un conseil. Une page reste vide tant que vous n'avez pas croisé celui dont elle parle, et le point faible d'un boss s'y inscrit quand vous l'avez touché une première fois.
+`E` ouvre l'**atelier** : réglez la vitesse, l'agilité, la résistance et l'énergie de ce monstre, et donnez-lui la couleur de votre choix (rouge, vert, bleu et intensité). `↑` / `↓` choisissent la ligne, `←` / `→` la changent, `Entrée` lance la partie, et la dernière ligne remet tout comme avant. La couleur sert partout et passe avant celle des trophées. Les autres réglages ne comptent qu'en campagne, en survie et dans votre ville, sans classement, médailles ni succès.
+
+Depuis ces fiches, `G` (ou un clic en bas à gauche du panneau) ouvre le **glossaire** : les treize véhicules de l'armée et les huit boss, avec leur attaque, leur résistance, leurs points et un conseil. Une page reste vide tant que vous n'avez pas croisé celui dont elle parle, et le point faible d'un boss s'y inscrit quand vous l'avez touché une première fois.
 
 ## Médailles
 

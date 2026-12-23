@@ -169,6 +169,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Menu de pause** : continuer, recommencer la ville, options, touches et menu principal (171).
 - **Caméra libre en jeu** : la souris la tourne et la rapproche, et elle revient quand le monstre marche (172).
 - **Accessibilité, suite** : jeu à une seule main et éclairs atténués (151).
+- **Atelier** : vitesse, agilité, résistance, énergie et couleur de chaque monstre, réglées dans le jeu (152).
 
 ## Version web
 

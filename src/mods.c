@@ -57,6 +57,8 @@ char * modNames(int bits)
 	if ((bits >> i) & 1)
 	    snprintf(line + strlen(line), sizeof(line) - strlen(line), "%s%s", line[0] ? ", " : "",
 		     texts[TEXT_mod_gravity + 2 * i][language]);
+    if ((bits >> NUMMODS) & 1)
+	snprintf(line + strlen(line), sizeof(line) - strlen(line), "%s%s", line[0] ? ", " : "", T(built));
     return(line);
 }
 
@@ -79,6 +81,8 @@ void startMods(void)
     for (i = 0; i < NUMMODS; i++)
 	if (((modifiers >> i) & 1) && modWon(i))
 	    modGame |= 1 << i;
+    if (canBuild() && (builds[Googelon.monster] != 0))
+	modGame |= 1 << NUMMODS;
     if (modGame)
 	announce(modNames(modGame));
 }

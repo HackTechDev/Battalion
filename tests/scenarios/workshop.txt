@@ -1,0 +1,65 @@
+# L'atelier : un monstre plus rapide et bleu, dont la partie ne compte pas
+2 set tutorial 0
+2 set language 1
+3 press space
+4 press f
+5 press e
+6 check workshop = 1
+7 press right
+7 release right
+8 press right
+8 release right
+9 press down
+9 release down
+10 press down
+10 release down
+11 press left
+11 release left
+12 press down
+12 release down
+13 press down
+13 release down
+14 press down
+14 release down
+15 press down
+15 release down
+16 press right
+16 release right
+17 press right
+17 release right
+18 picture bench
+18 check build > 0
+18 check tint > 0
+19 press escape
+20 check workshop = 0
+20 check sheets = 1
+21 picture sheet
+22 press enter
+24 check modgame = 8
+24 check mode = 1
+24 check myspeed = 90
+30 press up
+100 picture play
+110 release up
+# la même partie rejouée
+111 press escape
+112 press m
+113 press w
+115 check replay = 1
+130 check myspeed = 90
+200 check replaybroken = 0
+230 press escape
+# remis comme avant : la partie compte
+240 press space
+241 press f
+242 press e
+243 press up
+243 release up
+244 press enter
+245 check build = 0
+245 check tint = 0
+246 press escape
+247 press enter
+250 check modgame = 0
+250 check myspeed = 80
+252 end

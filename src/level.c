@@ -500,6 +500,7 @@ void setPlayConditions()
 	    buildingBoomSoFarCounter = 0;
 
     Googelon = resetMonsterParameters(Googelon);
+    buildPlayer();
     shrinkMonster();
     Googelon.human = (duoGame != ONEPLAYER);
     startCampaign(0);
