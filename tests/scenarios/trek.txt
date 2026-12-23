@@ -1,0 +1,70 @@
+# Expédition : sept villes au hasard, et ce que donnent les routes
+1 window 800 600
+2 set tutorial 0
+2 roads 1
+3 press space
+4 set gamemode 16
+5 press 6
+10 check special = 16
+10 check legs = 0
+10 check choices = 0
+10 picture begin
+20 set energy 100
+21 raze
+24 killboss
+120 check legs = 1
+120 check road = 1
+122 picture map1
+124 press 2
+126 check road = 0
+126 check choices = 0
+130 set energy 100
+131 raze
+134 killboss
+230 check legs = 2
+230 check road = 1
+232 picture map2
+234 press 1
+236 check road = 0
+236 check choices = 0
+240 set energy 100
+241 raze
+244 killboss
+340 check legs = 3
+340 check road = 1
+344 press 2
+346 check road = 0
+346 check choices = 0
+350 set energy 100
+351 raze
+354 killboss
+450 check legs = 4
+450 check road = 1
+454 press 1
+456 check road = 0
+456 check choices = 0
+460 set energy 100
+461 raze
+464 killboss
+560 check legs = 5
+560 check road = 1
+564 press 2
+566 check road = 0
+566 check choices = 0
+570 set energy 100
+571 raze
+574 killboss
+670 check legs = 6
+670 check road = 1
+674 press 1
+676 check road = 0
+676 check choices = 0
+680 set energy 100
+681 raze
+684 killboss
+790 check legs = 7
+790 check victory > 0
+792 picture end
+820 press space
+822 picture menu
+823 end

@@ -463,7 +463,7 @@ void setPlayConditions()
     startModes();
     forgetEgg();
     countGame();
-    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : (specialGame == GAMEBOSSES) ? 0 : startCity;
+    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : trekking() ? startTrek() : (specialGame == GAMEBOSSES) ? 0 : startCity;
     startDuo();
     startMods();
     dailyGame = isDaily(gameMode) && (mode == PLAYMODE);
@@ -510,7 +510,7 @@ void setPlayConditions()
     resetKongar();
     resetMorphax();
     resetArmy();
-    resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame) ? currentLevel : 0);
+    resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame && !trekking()) ? currentLevel : 0);
     prepareDefend();
     startGhost();
     if (isWeak())
@@ -720,7 +720,7 @@ void giveCityEnergy(void)
 
 int bossGone(void)
 {
-    if ((mode != PLAYMODE) || survivalGame || (specialGame && (specialGame != GAMETOUR)))
+    if ((mode != PLAYMODE) || survivalGame || (specialGame && (specialGame != GAMETOUR) && (specialGame != GAMETREK)))
 	return(1);
 
     if (bossState == 0)

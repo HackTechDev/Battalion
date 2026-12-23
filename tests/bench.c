@@ -618,6 +618,7 @@ static double gatesNow(void) { return(gatesPassed(0)); }
 static double gates2Now(void) { return(gatesPassed(1)); }
 static double summit1Now(void) { return(summitTime(0)); }
 static double summit2Now(void) { return(summitTime(1)); }
+static double legsNow(void) { return(trekDone()); }
 static double salvoNow(void) { return(salvoLeft()); }
 static double flyingNow(void)
 {

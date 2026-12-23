@@ -1040,6 +1040,11 @@ void showEffects(void)
 	}
     if (modeClock() >= 0)
 	drawTextAt(-0.7, 4.4, showTime(modeClock()));
+    if (trekking())
+	{
+	snprintf(line, sizeof(line), "%d/%d", trekDone() + 1, trekLegs());
+	drawTextAt(-0.7, 4.4, line);
+	}
     if (racing())
 	{
 	snprintf(line, sizeof(line), "%d/%d", gatesPassed(0), gatesInAll());
@@ -1320,7 +1325,10 @@ void showMapTexts(int road, int detail)
 	snprintf(line, sizeof(line), "%d %s: %s", i + 1, i ? T(hardroad) : T(easyroad), levelNames[roadCity(i)]);
 	drawTextAt(-4.6, -0.6 - 0.95 * i, line);
 	glColor3fv((i == road) ? colorwhite : colorgrey2);
-	drawTextAt(-4.1, -1.02 - 0.95 * i, i ? T(hardreward) : T(easyreward));
+	if (trekking())
+	    drawTextAt(-4.1, -1.02 - 0.95 * i, trekReward(i));
+	else
+	    drawTextAt(-4.1, -1.02 - 0.95 * i, i ? T(hardreward) : T(easyreward));
 	}
     glColor3fv(colorwhite);
     drawTextAt(strlen(T(maphelp)) * CHARWIDTH * -0.5, -2.8, T(maphelp));
@@ -1888,7 +1896,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(owncity), T(edit));
     else if (gameMode == GAMECHALLENGE)
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
-    else if (gameMode == GAMEBOSSES)
+    else if ((gameMode == GAMEBOSSES) || (gameMode == GAMETREK))
 	textline[0] = '\0';
     else
 	snprintf(textline, sizeof(textline), "v-%s: %s", isDaily(gameMode) ? T(city) : T(startcity),

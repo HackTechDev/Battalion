@@ -862,7 +862,7 @@ void stepGame(void)
                         }
                     else if ((specialGame == GAMETOUR) && leaveTourCity())
                         ;
-                    else if (!dailyGame && !ownGame && (specialGame != GAMECHRONO) && (currentLevel < maxLevels-1))
+                    else if (!dailyGame && !ownGame && (specialGame != GAMECHRONO) && (trekking() ? trekGoesOn() : (currentLevel < maxLevels-1)))
                     {
                         if (mode == PLAYMODE)
                             askRoad();

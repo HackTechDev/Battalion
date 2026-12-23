@@ -5,7 +5,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Modes de jeu
 
 - **146. Campagne de l'armée** : la défense, avec un budget, des recherches et un monstre différent à chaque ville.
-- **147. Expédition** : villes et améliorations tirées au sort, une seule vie, un parcours nouveau à chaque partie.
 - **170. Scénarios dans l'éditeur** : objectif, durée et renforts choisis par l'auteur de la ville.
 
 ## Image, son et confort

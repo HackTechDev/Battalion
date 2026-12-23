@@ -73,7 +73,7 @@ int isOwn(int which)
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK));
 }
 
 /* those where the last building does not end the city */
@@ -88,7 +88,7 @@ int endsItself(void)
 /* scores, and its ghost in a file of its own (ghost.c)             */
 
 #define TIMESFILE   "battalion_chrono"
-#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40 */
+#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40, the expedition at 55 */
 
 static void readTimes(int * times)
 {
@@ -188,6 +188,11 @@ char * modeResult(void)
 
     if (specialGame == GAMEBOSSES)
 	snprintf(line, sizeof(line), T(bossesdone), beaten, showTime(spent));
+    else if (specialGame == GAMETREK)
+	{
+	record = trekRecord();
+	snprintf(line, sizeof(line), T(trekover), trekDone(), trekLegs(), Googelon.monsterScore);
+	}
     else if ((specialGame == GAMELAND) && victory && (winner == 0))
 	snprintf(line, sizeof(line), T(tie), lands[0], lands[1]);
     else if ((specialGame == GAMEHILL) && victory && winner)
@@ -247,6 +252,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(bestTime(startCity)));
     else if ((gameMode == GAMEBOSSES) && (bestTime(COUNTPLACE) > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
+    else if ((gameMode == GAMETREK) && (trekBestScore() > 0))
+	snprintf(line, sizeof(line), "%s: %d/%d, %d", T(newrecord), trekBest(), trekLegs(), trekBestScore());
     else if ((gameMode == GAMERACE) && (raceBest(startCity) > 0))
 	snprintf(line, sizeof(line), "%s: %s", T(newrecord), showTime(raceBest(startCity)));
     else if ((gameMode == GAMEGOLF) && (golfBest(startCity) > 0))
@@ -264,6 +271,8 @@ void modeLost(void)
 {
     if (specialGame == GAMEBOSSES)
 	endBosses();
+    else if (specialGame == GAMETREK)
+	endTrek();
 }
 
 /* the end of a game which is won, without its score */
@@ -429,7 +438,7 @@ char * modeRule(void)
 {
     return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
 	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) :
-	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : (specialGame == GAMEHILL) ? T(hillrule) : NULL);
+	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : (specialGame == GAMEHILL) ? T(hillrule) : ((specialGame == GAMETREK) && (trekDone() == 0)) ? T(trekrule) : NULL);
 }
 
 /* a city is loaded: its first vehicles go away */

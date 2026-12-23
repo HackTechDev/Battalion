@@ -235,6 +235,15 @@ Deux monstres dans la même ville, contre l'ordinateur ou contre un ami (`T` dan
 
 Deux monstres et une butte, contre l'ordinateur ou contre un ami (`T` dans le menu). Restez **seul au sommet** pour marquer : le premier à 40 secondes gagne, ou celui qui en a le plus au bout de trois minutes. Le drapeau et le cercle prennent la couleur du roi, jaune ou bleue ; ils passent au rouge quand les deux monstres sont en haut, et personne ne marque alors. Tous les monstres peuvent gravir la butte. Un monstre à terre revient quelques secondes plus tard, en bas, avec la moitié de son énergie. Celui qui se cache sous la terre ne tient pas le sommet.
 
+### Expédition
+
+Sept villes **tirées au sort**, chacune avec son boss, et une seule vie : pas de sauvegarde, pas de coup de main. Aucune partie ne ressemble à la précédente. Après chaque ville, la carte propose deux routes, et dit ce que chacune donne :
+
+- la **route calme** : une amélioration, tirée au sort ;
+- la **route gardée** : la même deux fois, les points de la ville en double, mais deux étoiles d'alerte dès le départ, et parfois une règle étrange, comme la faible gravité ou l'armée géante.
+
+Vous ne choisissez pas d'autre amélioration. Le menu garde votre record : le plus de villes rasées, puis le meilleur score.
+
 ### Mode tranquille
 
 Pas d'armée, pas de boss, pas de compte à rebours, et une énergie toujours pleine : de quoi apprendre les attaques, laisser jouer un enfant ou se promener. Ces parties ne comptent ni pour les scores, ni pour les succès. À deux aussi, avec `T`.

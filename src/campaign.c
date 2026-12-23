@@ -42,6 +42,8 @@ int roadCity(int which)
 {
     int city = currentLevel + 1 + (which != 0);
 
+    if (trekking())
+	return(trekCity(which));
     return((city >= maxLevels) ? maxLevels - 1 : city);
 }
 
@@ -66,7 +68,9 @@ void takeRoad(int which)
 	return;
 
     city = roadCity(which);
-    for (i = 0; i < (hardRoad ? 1 + HARDUPGRADES : 1); i++)
+    if (trekking())
+	trekLeaves(which);
+    for (i = 0; !trekking() && (i < (hardRoad ? 1 + HARDUPGRADES : 1)); i++)
 	earnUpgrade();
 
     stopNews();

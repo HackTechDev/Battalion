@@ -175,6 +175,7 @@
 {"gates2", NULL, NULL, gates2Now},
 {"summit1", NULL, NULL, summit1Now},
 {"summit2", NULL, NULL, summit2Now},
+{"legs", NULL, NULL, legsNow},
 {"salvo", NULL, NULL, salvoNow},
 {"swimming", NULL, NULL, swimmingNow},
 {"wheels", NULL, NULL, wheelsNow},
