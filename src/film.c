@@ -75,7 +75,7 @@ void openFilms(void)
 void exportFilm(void)
 {
     static const char * const monsters[NUMMONSTERS] = {
-	"googelon", "vapour", "techs", "flutter", "mekagon", "arachna", "vermis", "florax", "kraken", "hydrax", "kongar"};
+	"googelon", "vapour", "techs", "flutter", "mekagon", "arachna", "vermis", "florax", "kraken", "hydrax", "kongar", "morphax"};
     char path[MAXPATH + 100], name[FILMNAME + 10], date[30];
     time_t now = time(NULL);
     FILE * f;

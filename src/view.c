@@ -685,6 +685,16 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 				    drawKongar(monster, mainCounter, lod);
 				break;
 
+		case MORPHAX:	if (monster.energyRemaining <= 0)
+				    {
+				    glTranslatef(0, PLANEY + 0.2 - monster.deadCount * 0.006, 0);
+				    glRotatef(monster.deadCount * 3.4, 0, 0, 1);
+				    glTranslatef(0, -PLANEY - 0.2, 0);
+				    }
+				if (isTarget || (view != MONSTERVIEW))
+				    drawMorphax(monster, mainCounter, lod);
+				break;
+
 		case KRAKEN:	if (monster.energyRemaining <= 0)
 				    {
 				    /* it goes flat */

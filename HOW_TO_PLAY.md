@@ -478,6 +478,7 @@ L'énergie remonte toute seule, mais avancer, reculer et attaquer en consomment.
 | Arachna | +2,5 | +0,75 | −0,5 | −2,25 |
 | Vermis | +2,5 | −1 | 0 | −3,5 |
 | Hydrax | +2,5 | 0, puis −1,25 en vol | −1 | −3,5, puis −4,75 en vol |
+| Morphax | +2,5, puis +7,5 dans le cocon | +0,5, puis −0,75 en vol | −0,5 | −2,5, puis −3,75 en vol |
 | Kongar | +2,5 | +0,25 | −0,5, puis −2,75 avec le Glove | −2,75, puis −5 avec le Glove |
 | Kraken | +2,5, puis +6 dans l'eau | +0,25 | −0,5 | −2,75 |
 | Florax | +2,5, puis +5,5 enraciné | 0 | −0,5, puis +2,5 enraciné | −3 |
@@ -492,6 +493,7 @@ Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que
 | Kraken | 1,05 |
 | Hydrax | 1,35 |
 | Googelon, Mekagon, Florax | 1,2 (0,6 pour Florax enraciné) |
+| Morphax | 0,95 (0,2 dans le cocon) |
 | Arachna | 3,3 |
 | Flutter | 4,8 |
 
@@ -563,6 +565,16 @@ Gorille géant au dos argenté, rapide et solide. Il marche appuyé sur ses poin
 
 C'est le meilleur **grimpeur** : avec `E`, il monte sur **n'importe quel bâtiment**, pas seulement sur les tours, et deux fois plus vite que les autres. De là-haut, ses poings atteignent ce qui vole à 3 pas, et aussi les véhicules au sol depuis un toit bas, et `G` attrape les hélicoptères, les chasseurs et les bombardiers. Il monte aussi sur les collines.
 
+### Morphax (`L`)
+
+Il change de forme au cours de chaque ville :
+
+1. **Chenille** : lente, elle mord tout ce qui est devant elle à 2 pas, et chaque proie la nourrit un peu.
+2. **Cocon** : après 1 000 points gagnés dans la ville, elle s'y enferme pendant 4 à 5 secondes. Elle ne bouge plus, souffre cinq fois moins des tirs et reprend beaucoup de forces.
+3. **Papillon géant** : jusqu'à la fin de la ville, il va bien plus vite, s'envole comme Hydrax quand il avance, et sa **poudre** étourdit et ronge tout à 3,4 pas, même en l'air.
+
+La seconde attaque spéciale lance la métamorphose sans attendre.
+
 ### Coup de queue
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon, Mekagon et Kongar frappent deux fois plus fort que les autres.
@@ -589,6 +601,7 @@ Trois touches tapées vite, à moins d'une seconde l'une de l'autre et dans le b
 | Florax | prise, tir, coup | Sève vive : autour d'elle, et chaque cible la soigne |
 | Kraken | prise, coup, tir | Étreinte : attire les véhicules contre lui |
 | Hydrax | tir, prise, coup | Trident : une large ligne de 7 pas |
+| Morphax | tir, tir, prise | Pluie de soie : étourdit tout à 4,5 pas |
 | Kongar | coup, coup, prise | Poings de pierre : très fort, tout ce qui est devant lui à 3 pas |
 
 ### Mutation
@@ -679,6 +692,7 @@ La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 %
 | Vermis | Faille : le sol s'ouvre sur 7 pas devant lui |
 | Florax | Ronces : elles percent le sol tout autour d'elle, jusqu'à 5 pas |
 | Hydrax | Orage : quatorze éclairs tombent du ciel en spirale, jusqu'à 4,8 pas |
+| Morphax | Nuage de soie, ou de poudre : de plus en plus large, jusqu'à 4,8 pas, il étourdit pendant 5 secondes |
 | Kongar | Il se frappe la poitrine : cinq ondes de plus en plus larges, jusqu'à 4,2 pas, qui étourdissent les véhicules |
 | Kraken | Seize tentacules jaillissent du sol, en deux cercles, à 1,7 et 3,4 pas |
 
@@ -694,6 +708,7 @@ Dès que le monstre a reçu **deux améliorations**, il apprend une seconde atta
 | Arachna | Venin : pendant 6 secondes, il touche l'un après l'autre les véhicules les plus proches |
 | Vermis | Sables mouvants : pendant 4 secondes, ils attirent les véhicules au sol vers sa gueule ; chacun lui rend 3 d'énergie |
 | Hydrax | Trois rayons, un par tête, tournent ensemble et balaient tout jusqu'à 6 pas |
+| Morphax | Métamorphose : la chenille entre tout de suite dans son cocon, pour moins de 2 secondes ; le papillon regagne 30 d'énergie et souffle tout à 4 pas |
 | Kongar | Rocher roulant : il écrase tout sur 10 pas, droit devant |
 | Kraken | Raz-de-marée : une vague grandit autour de lui jusqu'à 7 pas, emporte les véhicules et abîme les bâtiments |
 | Florax | Jardin carnivore : cinq fleurs poussent autour d'elle et mangent ce qui passe pendant 8 secondes ; chaque bouchée lui rend 1 d'énergie |

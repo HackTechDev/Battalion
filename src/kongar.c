@@ -75,14 +75,14 @@ static void ring(float radius)
 
 /* is this place in front of the fists? */
 
-static int underFists(float dx, float dz, int horz, float reach)
+static int underFists(float dx, float dz, int horz, float reach, float angle)
 {
     float d = hypot(dx, dz), a;
 
     if ((d > reach) || (d < 0.5))
 	return(d <= 0.5);
     a = fabs(fmod(atan2(dx, dz) - horz * BIG_DEG_TO_RAD, TWOPI));
-    return(((a > PI) ? TWOPI - a : a) < POUNDANGLE);
+    return(((a > PI) ? TWOPI - a : a) < angle);
 }
 
 static void hurtRival(struct targetInfo * r, int energy, struct monsterInfo * m)
@@ -97,6 +97,45 @@ static void hurtRival(struct targetInfo * r, int energy, struct monsterInfo * m)
 	addScore(MONSTER, m);
 }
 
+/* hit all that is in front of the monster m, which is in x, z, up to this */
+/* height; dazed: for how many steps. Returns how many were hit            */
+
+int sweep(float x, float z, int horz, struct monsterInfo * m, float reach, float angle, float height, int energy, int force, int dazed)
+{
+    struct tank * t;
+    struct tree * b;
+    struct targetInfo * r;
+    int hits = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if ((t->damage > 0) && (t->y < PLANEY + height) && underFists(t->x - x, t->z - z, horz, reach, angle))
+	    {
+	    if ((t->strength == 0) && (t->dazed < dazed))
+		t->dazed = dazed;
+	    hitTank(t, energy + hitWeak(t, t->x, t->y + 0.3, t->z), m);
+	    hits += 1;
+	    }
+    for (b = treelist->next; b != NULL; b = b->next)
+	if ((b->type <= 1) && b->intact && (b->treeshape != 33) && !isBridge(b) && underFists(b->x - x, b->z - z, horz, reach, angle))
+	    {
+	    hitTree(b, m, force);
+	    hits += 1;
+	    }
+    for (r = targets->next; r != NULL; r = r->next)
+	if ((&r->monster != m) && !friends(m, &r->monster) && !r->monster.monsterIsDead && !isHidden(&r->monster) &&
+	    underFists(r->x - x, r->z - z, horz, reach, angle))
+	    {
+	    hurtRival(r, energy, m);
+	    hits += 1;
+	    }
+    if ((m != &Googelon) && !friends(m, &Googelon) && !Googelon.monsterIsDead && !isHidden(&Googelon) && underFists(-x, -z, horz, reach, angle))
+	{
+	Googelon.energyRemaining -= energy;
+	hits += 1;
+	}
+    return(hits);
+}
+
 /* the usual attack, while the key is held; the monster m is in x, z */
 
 void updatePound(float x, float z, int horz, struct monsterInfo * m)
@@ -105,8 +144,6 @@ void updatePound(float x, float z, int horz, struct monsterInfo * m)
     float reach = POUNDREACH * ((m == &Googelon) ? upgradeRange() * mutantRange(m) : 1);
     int glove = hasGlove(m), energy = glove ? GLOVEENERGY : POUNDENERGY;
     struct tank * t;
-    struct tree * b;
-    struct targetInfo * r;
 
     if (glove)
 	m->energyRemaining -= GLOVECOST;
@@ -126,18 +163,7 @@ void updatePound(float x, float z, int horz, struct monsterInfo * m)
 	return;
 	}
 
-    for (t = tanklist->next; t != NULL; t = t->next)
-	if ((t->damage > 0) && (t->y < PLANEY + 2.2) && underFists(t->x - x, t->z - z, horz, reach))
-	    hitTank(t, energy + hitWeak(t, t->x, t->y + 0.3, t->z), m);
-    for (b = treelist->next; b != NULL; b = b->next)
-	if ((b->type <= 1) && b->intact && (b->treeshape != 33) && !isBridge(b) && underFists(b->x - x, b->z - z, horz, reach))
-	    hitTree(b, m, glove ? GLOVEFORCE : 1);
-    for (r = targets->next; r != NULL; r = r->next)
-	if ((&r->monster != m) && !friends(m, &r->monster) && !r->monster.monsterIsDead && !isHidden(&r->monster) &&
-	    underFists(r->x - x, r->z - z, horz, reach))
-	    hurtRival(r, energy, m);
-    if ((m != &Googelon) && !friends(m, &Googelon) && !Googelon.monsterIsDead && !isHidden(&Googelon) && underFists(-x, -z, horz, reach))
-	Googelon.energyRemaining -= energy;
+    sweep(x, z, horz, m, reach, POUNDANGLE, 2.2, energy, glove ? GLOVEFORCE : 1, 0);
 }
 
 /* the special attack: each beat on its chest is a wave, wider and wider */

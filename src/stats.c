@@ -288,7 +288,7 @@ int trophiesPage(void)
 char * monsterName(int monster)
 {
     static const int names[NUMMONSTERS] = {TEXT_googelon, TEXT_vapour, TEXT_techs, TEXT_flutter,
-					   TEXT_mekagon, TEXT_arachna, TEXT_vermis, TEXT_florax, TEXT_kraken, TEXT_hydrax, TEXT_kongar};
+					   TEXT_mekagon, TEXT_arachna, TEXT_vermis, TEXT_florax, TEXT_kraken, TEXT_hydrax, TEXT_kongar, TEXT_morphax};
     static char line[40];
 
     snprintf(line, sizeof(line), "%s", texts[names[monster]][language]);

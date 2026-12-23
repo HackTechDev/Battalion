@@ -167,6 +167,7 @@ extern struct score L[3];
 extern struct score K[3];
 extern struct score Y[3];
 extern struct score A[3];
+extern struct score morphScores[3];
 extern int multipleHighScores;
 extern struct projectile * tproj,  *deadproj;
 extern struct boom * tboom, *deadboom;

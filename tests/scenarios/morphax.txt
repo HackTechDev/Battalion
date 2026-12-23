@@ -1,0 +1,44 @@
+# Morphax : chenille, cocon, papillon
+1 set tutorial 0
+2 press space
+4 picture menu
+5 press l
+8 check monster = 11
+9 set arrival 100000
+60 army 0 0 1.4
+61 set energy 80
+64 check stage = 0
+65 press x
+70 picture bite
+90 release x
+92 press left
+110 release left
+111 picture side
+115 set score 5000
+118 check stage = 1
+120 press up
+140 picture cocoon
+150 check moved < 0.1
+150 release up
+250 check stage = 2
+254 picture perched
+260 press up
+300 check flying = 1
+304 picture fly
+310 press x
+316 picture powder
+330 release x
+334 release up
+# sa métamorphose repart de zéro dans une autre ville
+360 city 1
+370 check stage = 0
+370 check flying = 0
+372 set arrival 100000
+380 evolve 2
+480 fillpower
+482 press v
+486 check stage = 1
+550 check stage = 2
+560 set energy 0
+580 picture dead
+640 end

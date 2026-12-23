@@ -16,6 +16,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Hydrax** : un dragon doré à trois têtes, qui vole au-dessus de tout et lance un éclair par tête, touche `H` (154).
 - **Kongar** : un gorille géant qui martèle le sol, grimpe sur tous les bâtiments, et met le **Glove**, un gant mécanique jaune, avec `T` ; touche `G` du menu.
 - **Le Kraken** : un neuvième monstre, lent sur la terre, rapide dans l'eau, dont les tentacules sortent de n'importe quel lac et noient les patrouilleurs (113).
+- **Morphax** : une chenille qui mange, tisse un cocon, puis devient un papillon géant à la poudre étourdissante ; touche `L` (138).
 
 ## Attaques et pouvoirs
 

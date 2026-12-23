@@ -312,6 +312,8 @@ void loadLevel(int level)
     resetGrip();
     resetParry();
     resetMutation();
+    resetKongar();
+    resetMorphax();
     resetSignature();
     resetAlert();
     resetClimate();
@@ -497,6 +499,7 @@ void setPlayConditions()
     resetKraken();
     resetHydrax();
     resetKongar();
+    resetMorphax();
     resetArmy();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame) ? currentLevel : 0);
     prepareDefend();

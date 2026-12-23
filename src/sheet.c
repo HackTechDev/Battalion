@@ -13,11 +13,11 @@ int showSheets;		    /* is it on the screen? */
 static int shown = GOOGELON;
 
 /* same order as the menu */
-static const int order[NUMMONSTERS] = {GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN};
+static const int order[NUMMONSTERS] = {GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN, MORPHAX};
 
 /* reach of the usual attack, in steps; 0 for the beams, whose length can be */
 /* changed (see tuning.c)                                                     */
-static const float reach[NUMMONSTERS] = {0, 1.5, 8, 0, 0, 0, 3.5, 2.6, 2.2, 3.4, 2.4};
+static const float reach[NUMMONSTERS] = {0, 1.5, 8, 0, 0, 0, 3.5, 2.6, 2.2, 3.4, 2.4, 2};
 
 void openSheets(void)
 {
@@ -111,7 +111,7 @@ static void drawModel(int monster, float x, float y, float size)
     m.energyRemaining = 100;
     m.monsterIsDead = m.deadCount = m.human = m.beamOn = 0;
     m.hill = m.oldHill = m.dig = m.oldDig = m.root = m.oldRoot = 0;
-    m.headVertRotate = m.burst = m.vine = 0;
+    m.headVertRotate = m.burst = m.vine = m.regrown = 0;
     m.headHorzRotate = mainCounter * 20 % 3600;
     glPushMatrix();
     glEnable(GL_DEPTH_TEST);

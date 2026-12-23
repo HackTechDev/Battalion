@@ -164,6 +164,15 @@ def kongar():
     return out
 
 
+def morphax():
+    """stridulation d'insecte qui monte, avec un battement d'ailes"""
+    chirp = tone(1.5, lambda t: 520 + 380 * t + 40 * math.sin(90 * t), [(1, 1), (2, 0.5), (3, 0.3)], 0.02, 51)
+    chirp = [s * (0.5 + 0.5 * math.sin(2 * math.pi * 28 * i / RATE)) for i, s in enumerate(chirp)]
+    wings = lowpass(noise(1.5, 52), 900)
+    wings = [s * max(0, math.sin(2 * math.pi * 9 * i / RATE)) for i, s in enumerate(wings)]
+    return shape(mix((chirp, 0.8), (wings, 1)), 0.1, 0.5)
+
+
 def clawstep():
     """pattes griffues"""
     taps = [0.0] * int(0.3 * RATE)
@@ -260,7 +269,7 @@ def tense():
     return track
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, kongar, calm, tense]
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, kongar, morphax, calm, tense]
 VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4, radio: 0.25, calm: 0.5, tense: 0.95}
 MUSIC = {calm: 2, tense: 1}     # une boucle calme n'a pas besoin de toute la qualité
 

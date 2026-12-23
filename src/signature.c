@@ -34,7 +34,8 @@ static const struct
     [FLORAX] = {{MOVEGRAB, MOVEFIRE, MOVESTRIKE}, AROUND, HEALS, 3, 0, 2, {0.4, 1, 0.3}},
     [KRAKEN] = {{MOVEGRAB, MOVESTRIKE, MOVEFIRE}, AROUND, PULLS, 5, 0, 1, {0.2, 0.6, 1}},
     [HYDRAX] = {{MOVEFIRE, MOVEGRAB, MOVESTRIKE}, LINE, DAZES, 7, 1.1, 3, {1, 0.9, 0.3}},
-    [KONGAR] = {{MOVESTRIKE, MOVESTRIKE, MOVEGRAB}, AHEAD, NONE, 3, 1.1, 5, {1, 0.75, 0.4}}};
+    [KONGAR] = {{MOVESTRIKE, MOVESTRIKE, MOVEGRAB}, AHEAD, NONE, 3, 1.1, 5, {1, 0.75, 0.4}},
+    [MORPHAX] = {{MOVEFIRE, MOVEFIRE, MOVEGRAB}, AROUND, DAZES, 4.5, 0, 1, {1, 0.9, 0.5}}};
 
 static int last[3], since;  /* the last keys, and the steps since the last one */
 static int rest, fired, made;

@@ -11,7 +11,7 @@ int menuMonster;	    /* line of the menu which is shown */
 
 /* the monsters, in the order of the menu: two columns, see showMonsters() */
 static const int menuOrder[NUMMONSTERS] = {
-    GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN};
+    GOOGELON, KONGAR, MEKAGON, TECHS, FLORAX, HYDRAX, VAPOUR, ARACHNA, VERMIS, FLUTTER, KRAKEN, MORPHAX};
 #define LISTROWS    ((NUMMONSTERS + 1) / 2)
 #define LISTTOP	    0.95    /* first line */
 #define LISTSTEP    0.52

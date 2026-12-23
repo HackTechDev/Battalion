@@ -128,7 +128,7 @@ float woundOf(struct monsterInfo * m, float energy)
     energy *= plantWound(m) * dodgeWound(m);
     if (defendGame && (m == &Googelon))
 	return(energy * defendWound(m) * rageWound(m));
-    return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m) * modWound(m) * handWound(m) * mutantWound(m));
+    return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m) * modWound(m) * handWound(m) * mutantWound(m) * cocoonWound(m));
 }
 
 /* a shot of a boss: the resistance does not help */
@@ -239,6 +239,13 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
 			Googelon.bottom	    = PLANEY;
 			Googelon.dig = Googelon.oldDig = Googelon.burst = 0;
 			Googelon.vine = 0;
+			break;
+			
+	case MORPHAX:	Googelon.height	    = PLANEY + 1.4;
+			Googelon.width	    = 0.35;
+			Googelon.bottom	    = PLANEY;
+			Googelon.dig = Googelon.oldDig = Googelon.burst = Googelon.vine = 0;
+			Googelon.regrown = Googelon.sprout = 0;
 			break;
 			
 	case KONGAR:	Googelon.height	    = PLANEY + 1.4;
@@ -624,6 +631,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case FLORAX:
 		case KRAKEN:
 		case KONGAR:
+		case MORPHAX:
 		case HYDRAX:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))
@@ -699,6 +707,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 		case FLORAX:
 		case KRAKEN:
 		case KONGAR:
+		case MORPHAX:
 		case HYDRAX:
 		case TECHS:    if ((tankz >= 0) && (tankz <= (beamz+0.2)) &&
 				    (fabs(tankx) < 0.25) && (fabs(tanky) < 0.55))

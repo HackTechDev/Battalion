@@ -384,6 +384,11 @@ static double boulderNow(void)
     return(boulderTime());
 }
 
+static double stageNow(void)
+{
+    return(morphStage());
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);

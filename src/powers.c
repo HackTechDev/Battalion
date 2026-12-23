@@ -424,6 +424,9 @@ static void updatePower(void)
 	case KONGAR:	beatChest(step);
 	    break;
 
+	case MORPHAX:	spreadCloud(step);
+	    break;
+
 	case KRAKEN:	/* tentacles in two circles */
 	    for (i = 0; ((step % 5) == 0) && (i < 2); i++)
 		{

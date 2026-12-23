@@ -203,6 +203,7 @@ struct score L[3];
 struct score K[3];
 struct score Y[3];
 struct score A[3];
+struct score morphScores[3];
 int multipleHighScores;
 
 struct projectile * tproj,  *deadproj;
@@ -1063,6 +1064,7 @@ void stepGame(void)
                      temptarget->monster = autopilot(temptarget->x, temptarget->z, temptarget->monster);
                      followTemper(temptarget);
                      retaliate(temptarget);
+                     holdCocoon(&temptarget->monster);
                      }
                  if (isGripped(&temptarget->monster))
                      temptarget->monster.monsterGo = temptarget->monster.monsterBack = temptarget->monster.beamOn = 0;
@@ -1094,6 +1096,7 @@ void stepGame(void)
 	             updateClash();
 	             updateDodge();
 	             updateParry();
+	             holdCocoon(&Googelon);
 	             doUpdate();
 	             updatePowers();
 	             updateFeel();
@@ -1113,6 +1116,7 @@ void stepGame(void)
 	             updateKraken();
 	             updateHydrax();
 	             updateKongar();
+	             updateMorphax();
 	             updateHills();
 	             updateChallenge();
 	             updateDefend();

@@ -45,7 +45,7 @@ static int dives[2];	    /* the player, or the second one, falls on what is unde
 
 static int isDragon(struct monsterInfo * m)
 {
-    return(m->monster == HYDRAX);
+    return((m->monster == HYDRAX) || isButterfly(m));	/* they fly when they walk */
 }
 
 static int canFly(struct monsterInfo * m)

@@ -482,6 +482,7 @@
     TEXT(blow9, "Abrazo!", "\311treinte !", "Embrace!") \
     TEXT(blow10, "Tridente!", "Trident !", "Trident!") \
     TEXT(blow11, "Pu\361os de piedra!", "Poings de pierre !", "Fists of stone!") \
+    TEXT(blow12, "Lluvia de seda!", "Pluie de soie !", "Rain of silk!") \
     TEXT(temper1, "Un rival te desafia!", "Un rival vous d\351fie !", "A rival challenges you!") \
     TEXT(temper2, "Este rival te tiene miedo", "Ce rival a peur de vous", "This rival is afraid of you") \
     TEXT(temper3, "Un rival se une a ti!", "Un rival se joint \340 vous !", "A rival joins you!") \
@@ -490,6 +491,10 @@
     TEXT(gloveon, "El Glove: golpes dobles", "Le Glove : coups doubl\351s", "The Glove: double blows") \
     TEXT(gloveoff, "Sin el Glove", "Sans le Glove", "Without the Glove") \
     TEXT(noroof, "Ning\372n edificio cerca", "Aucun b\342timent \340 port\351e", "No building nearby") \
+    TEXT(morphax, "Morphax-l", "Morphax-l", "Morphax-l") \
+    TEXT(morphaxdest, "Morphax destruyo", "Morphax a d\351truit", "Morphax destroyed") \
+    TEXT(cocoon, "Morphax teje su capullo", "Morphax tisse son cocon", "Morphax spins its cocoon") \
+    TEXT(butterfly, "La mariposa sale !", "Le papillon s'envole !", "The butterfly comes out!") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \
@@ -533,6 +538,7 @@
     TEXT(second_kraken, "maremoto", "raz-de-mar\351e", "tidal wave") \
     TEXT(second_hydrax, "tres rayos", "trois rayons", "three rays") \
     TEXT(second_kongar, "roca rodante", "rocher roulant", "rolling boulder") \
+    TEXT(second_morphax, "metamorfosis", "m\351tamorphose", "metamorphosis") \
     TEXT(challenge, "Desaf\355o", "D\351fi", "Challenge") \
     TEXT(challengewon, "Desaf\355o superado", "D\351fi r\351ussi", "Challenge completed") \
     TEXT(challengelost, "Desaf\355o fallido", "D\351fi manqu\351", "Challenge failed") \
@@ -609,6 +615,7 @@
     TEXT(attack_kraken, "Tent\341culos, tambi\351n de los lagos", "Tentacules, m\352me depuis les lacs", "Tentacles, even out of the lakes") \
     TEXT(attack_hydrax, "Un rayo por cabeza, tres presas", "Un \351clair par t\352te, trois proies", "Three heads, three bolts") \
     TEXT(attack_kongar, "Golpea el suelo con los pu\361os", "Martelle le sol de ses poings", "Pounds the ground with its fists") \
+    TEXT(attack_morphax, "Mand\355bulas, luego polvo que aturde", "M\342choires, puis poudre qui \351tourdit", "Jaws, then a powder which stuns") \
     TEXT(special_googelon, "Onda de choque alrededor", "Onde de choc tout autour", "Shock wave all around") \
     TEXT(special_vapour, "Tornado de fuego", "Tornade de feu", "Tornado of fire") \
     TEXT(special_techs, "Disparos en c\355rculo", "Tir tournant", "Shots in all directions") \
@@ -620,6 +627,7 @@
     TEXT(special_kraken, "Tent\341culos por todas partes", "Des tentacules tout autour", "Tentacles all around") \
     TEXT(special_hydrax, "Tormenta de rayos alrededor", "Un orage tout autour", "A thunderstorm all around") \
     TEXT(special_kongar, "Se golpea el pecho: ondas", "Se frappe la poitrine : des ondes", "Beats its chest: waves") \
+    TEXT(special_morphax, "Nube de seda o de polvo", "Nuage de soie ou de poudre", "A cloud of silk or powder") \
     TEXT(tip_googelon, "Equilibrado: para empezar", "Equilibr\351 : pour commencer", "Balanced: to begin with") \
     TEXT(tip_vapour, "Casi invulnerable, debe acercarse", "Presque invuln\351rable, mais de pr\350s", "Almost safe, but must come near") \
     TEXT(tip_techs, "Lento y resistente, trepa", "Lent et solide, il grimpe", "Slow and solid, can climb") \
@@ -631,6 +639,7 @@
     TEXT(tip_kraken, "Lento en tierra: busca el agua", "Lent sur terre : cherchez l'eau", "Slow on land: look for water") \
     TEXT(tip_hydrax, "Anda un poco y vuela sobre todo", "Avancez un peu : il s'envole", "Walk for a while, and it flies") \
     TEXT(tip_kongar, "T: el Glove. Trepa a las torres", "T : le Glove. Grimpez aux tours", "T: the Glove. Climb the towers") \
+    TEXT(tip_morphax, "Come, haz un capullo y vuela", "Mangez, tissez un cocon, volez", "Eat, spin a cocoon, then fly") \
     TEXT(sheet_speed, "Velocidad", "Vitesse", "Speed") \
     TEXT(sheet_resist, "Resistencia", "R\351sistance", "Resistance") \
     TEXT(sheet_reach, "Alcance", "Port\351e", "Reach") \

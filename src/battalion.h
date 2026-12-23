@@ -157,7 +157,8 @@
 #define KRAKEN		    8
 #define HYDRAX		    9
 #define KONGAR		    10
-#define NUMMONSTERS	    11
+#define MORPHAX		    11
+#define NUMMONSTERS	    12
 
 /**********************/
 /* misc stuff         */
@@ -550,7 +551,7 @@ struct monsterInfo
 	float root, oldRoot;	    /* Florax: 1 when it is rooted; Kongar: when it stands up */
 	int vine;		    /* steps before another lash */
 	float vineX, vineY, vineZ;  /* what it hits, relative to the monster */
-	int regrown, sprout;	    /* it grows again once in each city */
+	int regrown, sprout;	    /* it grows again once in each city; Morphax: its stage, what it ate */
 	int angry;		    /* steps during which a rival answers, see clash.c */
 	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
 	float hill, oldHill;	    /* height of the hill under it, see hills.c */
@@ -833,7 +834,7 @@ enum action
 #define CODERIGHT	4
 
 /* keys of the menus, which cannot be changed */
-#define MENUKEYS	" ervboctafwkhg"
+#define MENUKEYS	" ervboctafwkhgl"
 
 int  translateKey(int key, int menu);
 int  actionKey(int action);
@@ -1490,6 +1491,21 @@ void  gloveKey(struct monsterInfo * m);
 int   specialTime(void);	/* powers.c */
 void  drawKongar(struct monsterInfo m, int counter, int detail);
 void  drawKongarThings(float still);
+
+int   sweep(float x, float z, int horz, struct monsterInfo * m, float reach, float angle, float height, int energy, int force, int dazed);
+
+/* Morphax, see morphax.c */
+void  resetMorphax(void);
+void  updateMorphax(void);
+void  holdCocoon(struct monsterInfo * m);
+int   inCocoon(struct monsterInfo * m);
+int   isButterfly(struct monsterInfo * m);
+int   morphStage(void);
+float cocoonWound(struct monsterInfo * m);
+void  updateJaws(float x, float z, int horz, struct monsterInfo * m);
+void  spreadCloud(int step);
+void  bloom(void);
+void  drawMorphax(struct monsterInfo m, int counter, int detail);
 
 /* Hydrax, see hydrax.c */
 void  resetHydrax(void);

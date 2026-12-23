@@ -124,6 +124,12 @@ static void playBot(void)
 	range = 3.2;
 	}
 
+    else if (Googelon.monster == MORPHAX)
+	{
+	nearest = isButterfly(&Googelon) ? 2.4 : 1.3;
+	range = isButterfly(&Googelon) ? 3.0 : 1.8;
+	}
+
     else if (Googelon.monster == KONGAR)
 	{
 	nearest = 1.5;

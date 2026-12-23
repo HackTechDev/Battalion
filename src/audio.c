@@ -49,7 +49,7 @@ static const char * soundFiles[] = {
     "sounds/step", "sounds/metalstep", "sounds/flap", "sounds/power", "sounds/item", "sounds/boss",
     "sounds/swipe", "sounds/clawstep", "sounds/siren", "sounds/radio",
     "sounds/googelon", "sounds/vapour", "sounds/techs", "sounds/flutter", "sounds/mekagon", "sounds/arachna",
-    "sounds/vermis", "sounds/florax", "sounds/kraken", "sounds/hydrax", "sounds/kongar",
+    "sounds/vermis", "sounds/florax", "sounds/kraken", "sounds/hydrax", "sounds/kongar", "sounds/morphax",
     "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4",
     "music/calm", "music/tense"};	/* loops which replace the first one, see setMood() */
 
@@ -352,7 +352,7 @@ int stopMusic()
 /* the noise of the player's monster when it moves */
 int doStepSound(int monster)
 {
-    static const int steps[NUMMONSTERS] = {HEAVYSTEP, -1, -1, FLAP, METALSTEP, CLAWSTEP, -1, CLAWSTEP, -1, HEAVYSTEP, HEAVYSTEP};
+    static const int steps[NUMMONSTERS] = {HEAVYSTEP, -1, -1, FLAP, METALSTEP, CLAWSTEP, -1, CLAWSTEP, -1, HEAVYSTEP, HEAVYSTEP, CLAWSTEP};
 
     if (steps[monster] == -1)
 	return -1;

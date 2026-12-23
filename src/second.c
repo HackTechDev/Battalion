@@ -35,7 +35,7 @@ static float strikeX, strikeZ;	/* last strike of Techs, relative to the ground *
 
 static const int durations[NUMMONSTERS] = {
     BREATHTIME, MISTTIME, ORBITTIME, CYCLONETIME, ARMORTIME, VENOMTIME, SANDTIME,
-    GARDENTIME, TIDETIME, SPINTIME, 1};	/* the boulder of Kongar goes on by itself */
+    GARDENTIME, TIDETIME, SPINTIME, 1, 1};	/* Kongar and Morphax: at once */
 
 void resetSecond(void)
 {
@@ -81,6 +81,8 @@ void startSecond(void)
 	giveEffect(ITEMSHIELD, ARMORTIME);
     else if (Googelon.monster == KONGAR)
 	rollBoulder();
+    else if (Googelon.monster == MORPHAX)
+	bloom();
 }
 
 /* flames farther and farther in front of it, which follow its head */
