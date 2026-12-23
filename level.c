@@ -448,7 +448,7 @@ void setPlayConditions()
 	prepareDaily();
 	currentLevel = dailyChoice(3, (maxLevels < DAILYBOSSES) ? maxLevels : DAILYBOSSES);	/* its boss and the bonus */
 	}
-    ownGame = (gameMode == GAMEOWN) && (mode == PLAYMODE);
+    ownGame = isOwn(gameMode) && (mode == PLAYMODE);
     if (ownGame)
 	currentLevel = ownLevel();
     loadLevel(currentLevel);
@@ -691,7 +691,7 @@ void giveCityEnergy(void)
 
 int bossGone(void)
 {
-    if ((mode != PLAYMODE) || survivalGame || specialGame)
+    if ((mode != PLAYMODE) || survivalGame || (specialGame && (specialGame != GAMETOUR)))
 	return(1);
 
     if (bossState == 0)

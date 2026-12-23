@@ -150,6 +150,9 @@ const tests = {
         await p.key('r');
         for (const letter of 'Ma-v.1 #') await p.key(letter, 30);
         await p.key('Enter');
+        await p.key('h');
+        for (const letter of 'Un & deux.') await p.key(letter === ' ' ? SPACE : letter, 30);
+        await p.key('Enter');
         await p.page.mouse.move(300, 440);
         await p.page.mouse.down();
         await p.page.mouse.move(420, 440, { steps: 8 });
@@ -159,7 +162,7 @@ const tests = {
         await p.key('e');
         await p.wait(300);
         const link = await p.page.evaluate(() => navigator.clipboard.readText());
-        p.check(link.length < 600 && /#city=[0-9A-Za-z.%-]+$/.test(link), 'le lien : ' + link);
+        p.check(link.length < 600 && /#city=[0-9A-Za-z.%&-]+$/.test(link), 'le lien : ' + link);
         const city = page => page.evaluate(() => FS.readdir('/home/web_user/.local/share/battalion/cities')
             .filter(f => f.endsWith('.city')).map(f => FS.readFile('/home/web_user/.local/share/battalion/cities/' + f, { encoding: 'utf8' }))[0]);
         const drawn = await city(p.page);

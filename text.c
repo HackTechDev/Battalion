@@ -1843,7 +1843,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
     snprintf(textline, sizeof(textline), "e-%s: %s", T(difficulty),
 	     TDIFFICULTY(difficulty));
     drawTextAt(-4.4, -3.45, textline);
-    if (gameMode == GAMEOWN)
+    if (isOwn(gameMode))
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(owncity), T(edit));
     else if (gameMode == GAMECHALLENGE)
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
@@ -1863,7 +1863,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), texts[TEXT_campaign + gameMode][language]);
     drawTextAt(-4.4, -4.35, textline);
 
-    if (gameMode == GAMEOWN)
+    if (isOwn(gameMode))
 	{
 	snprintf(textline, sizeof(textline), "c-%s: %s", ownCityNumber(), ownCityName());
 	glColor3fv(coloryellow);

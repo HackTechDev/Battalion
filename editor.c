@@ -33,6 +33,14 @@ int ownSlot;		    /* the one which is chosen, a setting */
 static char ownName[NAMELENGTH + 1];	/* empty = none */
 static int naming;	    /* the keys write the name */
 
+#define STORYLENGTH 140	    /* shown when the city begins */
+#define STORYWIDTH  33	    /* letters of a line */
+#define STORYLINES  5
+
+static char story[STORYLENGTH + 1];
+static int telling;	    /* the keys write the story */
+static int tourSlot = -1;   /* the city of the game which plays them all */
+
 /* the files of the other players, see importKey() */
 
 #define SHAREDIR    "cities"
@@ -288,6 +296,13 @@ static int nameLetter(int c)
     return((c >= ' ') && (c < 127) && (c != '%'));
 }
 
+/* the city which is shown or played */
+
+static int slotNow(void)
+{
+    return((tourSlot >= 0) ? tourSlot : ownSlot);
+}
+
 static void slotPath(char * path, int size, int slot)
 {
     if (slot == 0)
@@ -301,7 +316,7 @@ static void slotPath(char * path, int size, int slot)
 
 static void readCityFile(FILE * f)
 {
-    char row[GRIDSIZE + 64];
+    char row[STORYLENGTH + 64];
     int i, j, k, n, number;
 
     if ((fgets(row, sizeof(row), f) == NULL) || (sscanf(row, "%d%n", &number, &n) != 1))
@@ -322,7 +337,19 @@ static void readCityFile(FILE * f)
 	    for (k = 0; k < NUMITEMS; k++)
 		if ((row[i] == items[k].letter) && canPlace(k, i - HALFGRID, j))
 		    setCell(i - HALFGRID, j, k);
+
+    /* the older files have no story */
+    story[0] = '\0';
+    if (fgets(row, sizeof(row), f) != NULL)
+	for (i = 0; (i < STORYLENGTH) && nameLetter(row[i]); i++)
+	    {
+	    story[i] = row[i];
+	    story[i + 1] = '\0';
+	    }
 }
+
+static signed char startCells[GRIDSIZE][GRIDSIZE];	/* those of a city which has no file */
+static int isNew;
 
 void loadOwnCity(void)
 {
@@ -332,11 +359,18 @@ void loadOwnCity(void)
     if (loaded)
 	return;
     loaded = 1;
+    isNew = 0;
+    story[0] = '\0';
     defaultCity();
-    slotPath(path, sizeof(path), ownSlot);
+    slotPath(path, sizeof(path), slotNow());
     f = fopen(path, "r");
     if (f == NULL)
+	{
+	/* it is not written until the player changes something */
+	memcpy(startCells, cells, sizeof(cells));
+	isNew = 1;
 	return;
+	}
     readCityFile(f);
     fclose(f);
 }
@@ -352,12 +386,19 @@ static void writeCityFile(FILE * f)
 	    putc((cellAt(i, j) == EMPTY) ? '.' : items[cellAt(i, j)].letter, f);
 	putc('\n', f);
 	}
+    if (story[0])
+	fprintf(f, "%s\n", story);
 }
 
 static void saveOwnCity(void)
 {
     char path[MAXPATH + 8];
     FILE * f;
+
+    if (isNew && !ownName[0] && !story[0] && (ownSkyNumber == SKYDAY) && (bossChoice == 0) &&
+	!memcmp(startCells, cells, sizeof(cells)))
+	return;
+    isNew = 0;
 
     slotPath(path, sizeof(path), ownSlot);
     f = fopen(path, "w");
@@ -379,7 +420,7 @@ char * ownCityName(void)
     loadOwnCity();
     if (ownName[0])
 	return(ownName);
-    snprintf(line, sizeof(line), "%s %d", T(owncity), ownSlot + 1);
+    snprintf(line, sizeof(line), "%s %d", T(owncity), slotNow() + 1);
     return(line);
 }
 
@@ -428,8 +469,9 @@ void receiveCity(const char * path)
 	return;
     ownSlot = OWNCITIES;
     loaded = 1;
+    isNew = 0;
     clearGrid();
-    ownName[0] = '\0';
+    ownName[0] = story[0] = '\0';
     ownSkyNumber = bossChoice = 0;
     readCityFile(f);
     fclose(f);
@@ -444,6 +486,115 @@ void receiveCity(const char * path)
 void cityLinked(void)
 {
     tell(T(linked));
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* all the cities of the player, one after the other                */
+
+/* the first one after this place where there is something to destroy, */
+/* or -1                                                               */
+
+int nextOfTour(int from)
+{
+    int kept = tourSlot, i, found = -1;
+    char path[MAXPATH + 8];
+    FILE * f;
+
+    for (i = from + 1; (i < OWNCITIES) && (found < 0); i++)
+	{
+	tourSlot = i;
+	loaded = 0;
+	/* the player has never opened the other ones */
+	slotPath(path, sizeof(path), i);
+	f = fopen(path, "r");
+	if (f == NULL)
+	    continue;
+	fclose(f);
+	if (ownBuildings() > 0)
+	    found = i;
+	}
+    tourSlot = kept;
+    loaded = 0;
+    return(found);
+}
+
+/* a game starts, or the demonstration */
+
+void startTour(void)
+{
+    int before = tourSlot;
+
+    tourSlot = -1;
+    if (specialGame == GAMETOUR)
+	tourSlot = nextOfTour(-1);
+    if (tourSlot != before)
+	loaded = 0;
+}
+
+/* the city is destroyed: returns 0 if it was the last one */
+
+int leaveTourCity(void)
+{
+    int next = nextOfTour(tourSlot);
+
+    if (next < 0)
+	return(0);
+    tourSlot = next;
+    currentLevel = ownLevel();
+    loadLevel(currentLevel);
+    earnUpgrade();
+    return(1);
+}
+
+int storyLength(void)
+{
+    loadOwnCity();
+    return(strlen(story));
+}
+
+/* cut between the words; from is the first letter of the line, and the */
+/* next one is returned                                                 */
+
+static int storyLine(int from, char * line)
+{
+    int n = strlen(story + from), i;
+
+    if (n > STORYWIDTH)
+	{
+	for (n = STORYWIDTH; (n > 0) && (story[from + n] != ' '); n--)
+	    ;
+	if (n == 0)
+	    n = STORYWIDTH;
+	}
+    memcpy(line, story + from, n);
+    line[n] = '\0';
+    for (i = from + n; story[i] == ' '; i++)
+	;
+    return(i);
+}
+
+/* returns 0 if there is none: the name of the city is enough */
+
+int showStory(void)
+{
+    char line[STORYWIDTH + 1];
+    int i, at;
+
+    if (!ownGame || (storyLength() == 0))
+	return(0);
+    glPushAttrib(GL_DEPTH_BUFFER_BIT);
+    glDisable(GL_DEPTH_TEST);
+    showPanel(-4.6, 4.6, -2, 2, lod);
+    glColor3f(1, 0.9, 0.1);
+    showTitle(1.3, ownCityName());
+    glColor3f(1, 1, 1);
+    for (i = at = 0; (i < STORYLINES) && story[at]; i++)
+	{
+	at = storyLine(at, line);
+	showTitle(0.6 - 0.5 * i, line);
+	}
+    glPopAttrib();
+    return(1);
 }
 
 /* -1 if the player has not chosen it */
@@ -624,7 +775,7 @@ void openEditor(void)
     cameraX = cameraZ = wantedX = wantedZ = 0;
     held = heldTime = stroke = wantsNew = messageTime = 0;
     keycontrol = 0;
-    naming = importing = undoCount = 0;
+    naming = telling = importing = undoCount = 0;
     isolateTrees();
 }
 
@@ -830,6 +981,21 @@ static void nameKey(int key)
 	}
 }
 
+static void storyKey(int key)
+{
+    int n = strlen(story);
+
+    if ((key == 13) || (key == 27))
+	telling = 0;
+    else if ((key == 8) || (key == 127))
+	story[(n > 0) ? n - 1 : 0] = '\0';
+    else if (nameLetter(key) && (n < STORYLENGTH))
+	{
+	story[n] = key;
+	story[n + 1] = '\0';
+	}
+}
+
 static void undoChange(void)
 {
     if (undoCount == 0)
@@ -850,6 +1016,11 @@ void editorKey(int key)
     if (naming)
 	{
 	nameKey(key);
+	return;
+	}
+    if (telling)
+	{
+	storyKey(key);
 	return;
 	}
     if (importing)
@@ -896,6 +1067,9 @@ void editorKey(int key)
 			break;
 	case 'i':	listFiles();
 			importing = 1;
+			messageTime = 0;
+			break;
+	case 'h':	telling = 1;
 			messageTime = 0;
 			break;
 	case 'r':	naming = 1;
@@ -974,7 +1148,7 @@ void editorButton(int button, int down, int px, int py)
     int which;
 
     stroke = 0;
-    if (!down || importing)
+    if (!down || importing || telling)
 	return;
     if (button == GLUT_LEFT_BUTTON)
 	{
@@ -1172,6 +1346,22 @@ void showEditor(void)
     showSmall(-6.5, -4.09, T(editorhelp2));
     showSmall(-6.5, -4.5, T(editorhelp4));
     showSmall(-6.5, -4.91, T(editorhelp3));
+    if (telling)
+	{
+	char text[STORYWIDTH + 1];
+	int at;
+
+	showPanel(-4.6, 4.6, -1.8, 2, lod);
+	glColor3f(1, 0.9, 0.1);
+	snprintf(line, sizeof(line), "%s (%d)%s", T(story), STORYLENGTH - (int) strlen(story), messageBlink() ? " _" : "");
+	showTitle(1.3, line);
+	glColor3f(1, 1, 1);
+	for (i = at = 0; (i < STORYLINES) && story[at]; i++)
+	    {
+	    at = storyLine(at, text);
+	    showTitle(0.6 - 0.5 * i, text);
+	    }
+	}
     if (importing)
 	showImport();
     if (messageTime > 0)

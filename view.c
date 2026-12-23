@@ -1145,7 +1145,7 @@ textLineWidth = 1.01;
             {
                 if (challengeGame)
                     showMessage(challengeName(challenge), challengeRule(challenge), lod);
-                else
+                else if (!showStory())
                     showMessage(cityName(), defendGame ? T(defendrule) : modeRule(), lod);
             }
             else if (bossCount > 0)

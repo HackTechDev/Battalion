@@ -84,19 +84,21 @@ function cityToLink(text) {
     var cells = lines.slice(1, CITYSIDE + 1).join('').replace(/\.+$/, '').replace(/(.)\1*/g, function (same, letter) {
         return (same.length > 1 ? same.length : '') + (cityLetters[letter] || letter);
     });
-    return location.href.split('#')[0] + '#city=' + first[1] + '.' + encodeURIComponent(first[2]) + '.' + cells;
+    // what follows the cells is the story
+    return location.href.split('#')[0] + '#city=' + first[1] + '.' + encodeURIComponent(first[2]) + '.' + cells +
+        (lines[CITYSIDE + 1] ? '&' + encodeURIComponent(lines[CITYSIDE + 1]) : '');
 }
 
 // null if it is not a city
 function linkToCity(hash) {
-    var parts = hash.match(/^#city=(\d{1,3})\.(.*)\.((?:\d{0,3}[A-Za-z])*)$/), cells, name, rows = [], i;
+    var halves = hash.split('&'), parts = halves[0].match(/^#city=(\d{1,3})\.(.*)\.((?:\d{0,3}[A-Za-z])*)$/), cells, name, story, rows = [], i;
     if (!parts) return null;
-    try { name = decodeURIComponent(parts[2]); } catch (error) { return null; }
+    try { name = decodeURIComponent(parts[2]); story = decodeURIComponent(halves[1] || ''); } catch (error) { return null; }
     cells = parts[3].replace(/(\d*)([A-Za-z])/g, function (all, count, letter) {
         return (linkLetters[letter] || letter).repeat(count === '' ? 1 : +count);
     }).slice(0, CITYSIDE * CITYSIDE).padEnd(CITYSIDE * CITYSIDE, '.');
     for (i = 0; i < CITYSIDE; i++) rows.push(cells.substr(i * CITYSIDE, CITYSIDE));
-    return parts[1] + ' ' + name.replace(/[^ -~]/g, '').slice(0, 40) + '\n' + rows.join('\n') + '\n';
+    return parts[1] + ' ' + name.replace(/[^ -~]/g, '').slice(0, 40) + '\n' + rows.join('\n') + '\n' + story.replace(/[^ -~]/g, '').slice(0, 140) + (story && '\n');
 }
 
 Module.preRun.push(function () {

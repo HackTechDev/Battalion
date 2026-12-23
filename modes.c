@@ -27,7 +27,8 @@ static int flagCount, lands[2];
 
 void startModes(void)
 {
-    specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL) && (gameMode != GAMEWEEK)) ? gameMode : 0;
+    specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL) && (gameMode != GAMEWEEK) && !editing) ? gameMode : 0;
+    startTour();
     spent = record = beaten = fighting = 0;
     bossWait = BEFOREBOSS;
     flagCount = lands[0] = lands[1] = 0;
@@ -52,6 +53,13 @@ int facesFoe(int which)
 int isDaily(int which)
 {
     return((which == GAMEDAILY) || (which == GAMEWEEK));
+}
+
+/* the cities of the player, one or all of them */
+
+int isOwn(int which)
+{
+    return((which == GAMEOWN) || (which == GAMETOUR));
 }
 
 /* those which cannot be played by two */
@@ -382,6 +390,9 @@ void planModes(void)
 {
     struct tank * t;
 
+    /* the time to read what the player has written */
+    if (ownGame && !editing)
+	levelStartCount += 2 * storyLength();
     if (!specialGame || !withoutArmy())
 	return;
     while ((t = tanklist->next) != NULL)

@@ -28,7 +28,7 @@ void demoKeys(int key)
 			    }
 			break;
 
-	case 'v':	if (showOptions && (gameMode == GAMEOWN))
+	case 'v':	if (showOptions && isOwn(gameMode))
 			    openEditor();
 			else if (showOptions)
 			    {
@@ -40,7 +40,7 @@ void demoKeys(int key)
 			    }
 			break;
 
-	case 'c':	if (showOptions && (gameMode == GAMEOWN))
+	case 'c':	if (showOptions && isOwn(gameMode))
 			    nextOwnCity();
 			else if (showOptions && (gameMode < FIRSTSPECIAL))
 			    continueGame();

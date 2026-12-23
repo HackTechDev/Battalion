@@ -86,7 +86,7 @@ void forgetChoice(void)
 void chooseMonster(int monster)
 {
     /* nothing to destroy: it has to be built first */
-    if ((gameMode == GAMEOWN) && (ownBuildings() == 0))
+    if (((gameMode == GAMEOWN) && (ownBuildings() == 0)) || ((gameMode == GAMETOUR) && (nextOfTour(-1) < 0)))
 	{
 	openEditor();
 	return;

@@ -208,6 +208,10 @@ Deux monstres dans la même ville, contre l'ordinateur ou contre un ami (`T` dan
 
 Pas d'armée, pas de boss, pas de compte à rebours, et une énergie toujours pleine : de quoi apprendre les attaques, laisser jouer un enfant ou se promener. Ces parties ne comptent ni pour les scores, ni pour les succès. À deux aussi, avec `T`.
 
+### Mes villes : votre campagne
+
+Le mode **mes villes** enchaîne vos villes, de la première à la cinquième, en sautant celles que vous n'avez pas dessinées. Chacune garde son boss, et vous choisissez une amélioration entre deux. Dans l'éditeur, `H` écrit une **histoire** de 140 lettres, sans accent, qui s'affiche au début de la ville ; elle voyage avec le fichier exporté et avec le lien. Dans le menu, `C` et `V` choisissent la ville à modifier.
+
 ### Arène
 
 Avec `B`, choisissez l'arène : deux monstres, un ring rond, et aucune armée. Prenez votre monstre, puis celui de l'adversaire. Le premier qui gagne **deux manches** l'emporte ; chacun repart avec toute son énergie à chaque manche.

@@ -881,7 +881,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1229,6 +1229,12 @@ int   modeClock(void);
 int   modeRecord(void);
 char * modeBest(void);
 int   isDaily(int which);
+int   isOwn(int which);
+void  startTour(void);		/* editor.c */
+int   nextOfTour(int from);
+int   leaveTourCity(void);
+int   storyLength(void);
+int   showStory(void);
 extern int weekDate;		/* daily.c */
 int   dailyDay(void);
 char * dailyPath(void);

@@ -857,6 +857,8 @@ void stepGame(void)
                         loadLevel(currentLevel);	/* the city is rebuilt */
                         earnUpgrade();
                         }
+                    else if ((specialGame == GAMETOUR) && leaveTourCity())
+                        ;
                     else if (!dailyGame && !ownGame && (specialGame != GAMECHRONO) && (currentLevel < maxLevels-1))
                     {
                         if (mode == PLAYMODE)

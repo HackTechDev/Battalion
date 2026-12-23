@@ -1,0 +1,77 @@
+# Une campagne de deux villes dessinées, avec leur histoire
+2 set tutorial 0
+2 set gamemode 12
+4 press space
+5 press v
+8 check editing = 1
+9 press h
+10 press T
+11 press h
+12 press e
+13 press space
+14 press d
+15 press r
+16 press a
+17 press g
+18 press o
+19 press n
+20 press space
+21 press w
+22 press a
+23 press k
+24 press e
+25 press s
+26 press space
+27 press u
+28 press p
+29 press space
+30 press a
+31 press n
+32 press d
+33 press space
+34 press n
+35 press o
+36 press b
+37 press o
+38 press d
+39 press y
+40 press space
+41 press h
+42 press a
+43 press s
+44 press space
+45 press b
+46 press e
+47 press l
+48 press i
+49 press e
+50 press v
+51 press e
+52 press d
+53 press space
+54 press i
+55 press t
+56 picture writing
+57 press enter
+58 press s
+59 press c
+60 press c
+61 press s
+62 press escape
+64 check editing = 0
+66 press 6
+68 check special = 12
+68 check buildings = 16
+68 set arrival 100000
+76 picture story
+216 raze
+236 killboss
+346 check mode = 1
+346 check choices = 1
+347 press 1
+348 check buildings = 16
+348 check sky = 1
+416 raze
+436 killboss
+546 check victory > 0
+551 end

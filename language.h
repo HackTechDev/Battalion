@@ -118,6 +118,7 @@
     TEXT(bossesmode, "todos los jefes", "suite de boss", "boss rush") \
     TEXT(landmode, "territorio", "territoire", "territory") \
     TEXT(weekmode, "semana", "semaine", "weekly") \
+    TEXT(tourmode, "mis ciudades", "mes villes", "my cities") \
     TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(chronorule, "Arr\341salo todo, r\341pido!", "Rasez tout, vite !", "Raze it all, fast!") \
     TEXT(newrecord, "r\351cord", "record", "record") \
@@ -126,6 +127,7 @@
     TEXT(bossesdone, "%d jefes en %s", "%d boss en %s", "%d bosses in %s") \
     TEXT(landrule, "Cada edificio destruido es tuyo", "Chaque b\342timent d\351truit est \340 vous", "Each building you destroy is yours") \
     TEXT(tie, "Empate: %d a %d", "Egalit\351 : %d \340 %d", "A draw: %d to %d") \
+    TEXT(story, "Historia", "Histoire", "Story") \
     TEXT(round, "Asalto", "Manche", "Round") \
     TEXT(arenawon, "El monstruo %d gana %d a %d !", "Le monstre %d gagne %d \340 %d !", "Monster %d wins %d to %d!") \
     TEXT(computer, "ordenador", "ordinateur", "computer") \
@@ -246,7 +248,7 @@
     TEXT(cityfull, "La ciudad est\341 llena", "La ville est pleine", "The city is full") \
     TEXT(usedroom, "Espacio", "Place", "Room") \
     TEXT(editorhelp, "Clic, Intro: poner    Clic derecho, Z: borrar    Tab, B, V: elemento", "Clic, Entr\351e : poser    Clic droit, Z : effacer    Tab, B, V : \351l\351ment", "Click, Enter: place    Right click, Z: erase    Tab, B, V: item") \
-    TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom", "Fl\350ches, clic central : se d\351placer    + - : zoom", "Arrows, middle click: move    + -: zoom") \
+    TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom    H: historia", "Fl\350ches, clic central : se d\351placer    + - : zoom    H : histoire", "Arrows, middle click: move    + -: zoom    H: story") \
     TEXT(editorhelp3, "S: cielo  R: nombre  C: otra ciudad  N: borrar todo    Esc: guardar y salir", "S : ciel  R : nom  C : autre ville  N : tout effacer    Echap : garder et sortir", "S: sky  R: name  C: other city  N: clear all    Esc: save and leave") \
     TEXT(name, "Nombre", "Nom", "Name") \
     TEXT(exported, "Ciudad copiada", "Ville copi\351e", "City copied") \
