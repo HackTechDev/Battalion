@@ -102,6 +102,8 @@ Trois secondes d'avertissement les précèdent. Il n'y en a ni dans les défis, 
 
 La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, avec le même bonus de 500 points et les 50 points d'énergie. Toutes les 30 secondes, une vague de renforts arrive. Chacune est plus grosse que la précédente, et les ennemis tirent plus vite et plus juste. Les scores ont leur propre classement.
 
+La ville se défend aussi en se reconstruisant : au bout d'une quinzaine de secondes, une **grue** peut s'installer sur une ruine, s'il n'y a pas de monstre tout près. Elle met une vingtaine de secondes à relever l'immeuble. Elles sont deux au plus, trois à partir de la vague 6, et sont en bleu sur la mini-carte. Un coup suffit pour en détruire une ; elle rapporte autant qu'un bâtiment.
+
 ### Ville du jour
 
 Une ville tirée au sort d'après la date : elle est la même pour tous les joueurs, avec la même météo et le même boss, et change chaque jour. La partie s'arrête quand elle est détruite. Le classement est celui du jour : il est effacé le lendemain.

@@ -74,6 +74,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Player's powers (`powers.c`)**: combos, special attacks, items. Their places are stored relative to the ground (local position minus `globalxshift`/`globalzshift`), so they do not have to be scrolled. `addScore()` feeds the combo and the gauge.
 
+**Cranes (`crane.c`)**: in survival mode, `rememberRuin()` keeps what `hitTree()` destroys, and a crane (`CRANESHAPE`, one of `isDefense()`) becomes the building again, in the same `struct tree`.
+
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles. The three of the last cities are in `titans.c`, called when `isTitan()`.
 
 **Two players (`duo.c`)**: the second player is an entry of `targets` whose `monster.human` is set; `driveSecond()` replaces its autopilot. Get it with `secondPlayer()`, which may be NULL. Every weapon must check `friends()` before it hurts a monster. `duoKey()` shares the keyboard; `players` is the choice of the menu, `duoGame` the mode of the current game. In the mode `ALLY` it is driven by the computer (`driveAlly()`): use `twoHumans()` for what depends on a second person.

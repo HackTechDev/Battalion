@@ -247,6 +247,9 @@
     TEXT(automatic, "autom\341tico", "automatique", "automatic") \
     TEXT(noundo, "Nada que deshacer", "Rien \340 annuler", "Nothing to undo") \
     TEXT(editorhelp4, "U: deshacer    K: jefe    E: exportar    I: importar", "U : annuler    K : boss    E : exporter    I : importer", "U: undo    K: boss    E: export    I: import") \
+    TEXT(crane, "Una gr\372a reconstruye la ciudad!", "Une grue rel\350ve la ville !", "A crane rebuilds the city!") \
+    TEXT(rebuilt, "Edificio reconstruido", "Immeuble reconstruit", "Building rebuilt") \
+    TEXT(cranedown, "Gr\372a destruida", "Grue d\351truite", "Crane destroyed") \
     TEXT(item_road, "Carretera", "Route", "Road") \
     TEXT(item_water, "Agua", "Eau", "Water") \
     TEXT(item_tree, "\301rbol", "Arbre", "Tree") \

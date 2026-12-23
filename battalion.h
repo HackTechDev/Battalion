@@ -1161,6 +1161,15 @@ void  lightTitans(void);
 void  bossShell(float x, float z, float centerX, float centerZ);
 void  bossRocket(struct tank * t, float up, float centerX, float centerZ, int sound);
 
+/* crane.c */
+#define CRANESHAPE	    50
+void  resetCranes(void);
+int   craneCount(void);
+void  rememberRuin(struct tree * t);
+void  craneFalls(struct tree * t);
+void  updateCranes(void);
+void  drawCrane(float x, float z, int counter);
+
 void  findVolcano(int city);
 int   volcanoHere(void);
 int   erupting(void);

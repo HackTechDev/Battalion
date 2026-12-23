@@ -314,6 +314,7 @@ void loadLevel(int level)
     placeDefenses(level);
     placeHerds(level);
     resetTitans();
+    resetCranes();
     findVolcano(level);
     planDisaster(level);
     planMission(level);

@@ -413,6 +413,11 @@ static double babyNow(void)
     return babyEnergy();
 }
 
+static double cranesNow(void)
+{
+    return(craneCount());
+}
+
 static double missileNow(void)
 {
     return missileTime();

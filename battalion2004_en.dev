@@ -1,7 +1,7 @@
 [Project]
 FileName=battalion2004_en.dev
 Name=battalion2004
-UnitCount=64
+UnitCount=65
 Type=1
 Ver=1
 ObjFiles=
@@ -679,6 +679,16 @@ BuildCmd=
 
 [Unit64]
 FileName=titans.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit65]
+FileName=crane.c
 CompileCpp=0
 Folder=battalion2004
 Compile=1

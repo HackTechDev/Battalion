@@ -102,5 +102,6 @@
 {"missiondone", NULL, NULL, missionDoneNow},
 {"egg", NULL, NULL, eggNow},
 {"baby", NULL, NULL, babyNow},
+{"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

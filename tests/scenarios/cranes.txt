@@ -1,0 +1,39 @@
+# En survie, les grues relèvent les immeubles si on les laisse travailler
+2 set tutorial 0
+2 set gamemode 1
+4 press 6
+6 check survivalgame = 1
+6 check buildings = 57
+10 speed 5
+10 hit 5 3
+14 check buildings < 57
+14 check cranes = 0
+100 set energy 100
+200 set energy 100
+300 set energy 100
+400 set energy 100
+500 set energy 100
+600 set energy 100
+690 check cranes > 0
+700 set energy 100
+700 bring 50 0 -4
+702 picture crane
+800 set energy 100
+900 set energy 100
+1000 set energy 100
+1000 bring 50 0 -4
+1002 picture crane2
+1100 set energy 100
+1150 bring 50 0 -4
+1152 picture crane3
+1153 check buildings = 42
+1200 set energy 100
+1300 set energy 100
+1300 check buildings > 42
+1301 picture rebuilt
+1400 set energy 100
+1500 set energy 100
+1500 hit 50 1
+1504 check cranes = 0
+1505 end
+1600 set energy 100
