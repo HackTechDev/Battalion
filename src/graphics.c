@@ -3333,6 +3333,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case CRANESHAPE: drawCrane(x, z, counter);
 					break;
+			    case DAMSHAPE: drawDamPart();
+					break;
 			    case RADARSHAPE: drawRadar(counter);
 					break;
 			    case HUTSHAPE:

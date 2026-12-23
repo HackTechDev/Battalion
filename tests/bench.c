@@ -79,9 +79,21 @@ static double rivalEnergy(void)
 
 /* distance of the last vehicle, and how far it sees; the flames */
 
+static int watchedTank;	    /* chosen by the command watch */
+
 static double lastDistance(void)
 {
     return(tanklist->next ? hypot(tanklist->next->x, tanklist->next->z) : -1);
+}
+
+static double watchedDistance(void)
+{
+    struct tank * t;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if (t->number == watchedTank)
+	    return(hypot(t->x, t->z));
+    return(-1);
 }
 
 static double lastSight(void)
@@ -376,6 +388,18 @@ static double escapedNow(void)
 static double stoppedNow(void)
 {
     return(busesStopped());
+}
+
+static double floodNow(void)
+{
+    return(floodFront());
+}
+
+static double damNow(void)
+{
+    float x, z;
+
+    return(damThere(&x, &z));
 }
 
 static double chargingNow(void)
@@ -979,6 +1003,15 @@ static void run(char * line)
 	while (n-- > 0)
 	    raiseAlert(1);
 	}
+    else if (!strcmp(cmd, "bringdam"))	/* bringdam <x> <z>: the middle of the dam */
+	{
+	float x, z;
+
+	if (damThere(&x, &z))
+	    scrollWorld(x - atof(a), z - atof(b));
+	}
+    else if (!strcmp(cmd, "watch"))	/* watch: the last vehicle, for watcheddistance */
+	watchedTank = tanklist->next ? tanklist->next->number : -1;
     else if (!strcmp(cmd, "bringmountain"))	/* bringmountain <x> <z>: its middle */
 	{
 	float x, z;

@@ -1132,6 +1132,7 @@ void stepGame(void)
 	             updateSplit();
 	             updateTraffic();
 	             updateEvacuation();
+	             updateDam();
 	             updateBlazes();
 	             updateHerds();
 	             updateLandmarks();

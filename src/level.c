@@ -322,6 +322,7 @@ void loadLevel(int level)
     startTraffic(level);
     resetEvacuation(level);
     placeMountain(level);
+    placeDam(level);
     placeBase();
     placeDefenses(level);
     placePerched(level);

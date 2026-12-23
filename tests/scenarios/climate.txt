@@ -8,10 +8,10 @@
 45 check lastdistance < 23.3
 # Neige : un tiers de moins
 50 city 3
-55 army 0 0 25
+55 army 0 -25 0
 90 show lastdistance
-90 check lastdistance > 24.2
-90 check lastdistance < 24.95
+90 check lastdistance > 23.6
+90 check lastdistance < 24.3
 # Nuit : la vue est plus courte, sauf après un tir
 100 city 4
 105 army 0 0 25

@@ -788,6 +788,10 @@ Quand l'alerte atteint deux étoiles, une fois par ville, les habitants s'en von
 
 À vous de choisir : chaque départ réussi fait baisser l'alerte de presque une demi-étoile ; chaque départ empêché rapporte 200 points, mais l'alerte monte comme pour un bâtiment. Il n'y a pas d'évacuation dans les défis, ni dans les modes sans armée.
 
+### Barrage
+
+Andyville, Monstropolis, Sablonia et Luna-Park ont un barrage, long mur gris devant un lac. Il faut trois coups sur l'un de ses pans pour que tout cède : une vague descend la vallée sur 13 pas, emporte les véhicules au sol et les arbres, et abîme les bâtiments. Elle vous coûte 8 d'énergie et vous entraîne si vous êtes devant, sauf si vous volez, nagez ou êtes en hauteur. Ensuite, une **rivière** reste là où rien n'était construit. Le barrage ne compte pas parmi les bâtiments à détruire.
+
 ### Incendies
 
 Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, montré par une flèche au bord de la mini-carte, pousse alors les flammes vers ce qui est à portée : les immeubles perdent un coup à chaque passage, et les points sont pour vous si le feu est le vôtre. Un incendie saute trois fois au plus. La pluie l'empêche de prendre, et la neige le freine.

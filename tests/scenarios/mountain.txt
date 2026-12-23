@@ -59,4 +59,22 @@
 934 check mountain = 2
 940 city 4
 944 check mountain = 0
-950 end
+# un char qu'elle arrête la contourne
+950 city 3
+951 set arrival 100000
+955 bringmountain 0 7
+956 army 0 1.5 13
+957 watch
+1056 check watcheddistance > 9.5
+1100 set energy 100
+1150 set energy 100
+1200 set energy 100
+1250 set energy 100
+1300 set energy 100
+1350 set energy 100
+1400 set energy 100
+1450 set energy 100
+1300 show watcheddistance
+1500 check watcheddistance < 7
+1500 check watcheddistance > 0
+1502 end

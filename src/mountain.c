@@ -169,6 +169,21 @@ float mountainHeight(float x, float z)
     return(there ? heightAt(x - midX - globalxshift, z - midZ - globalzshift) : 0);
 }
 
+/* a vehicle which it stops goes round it, by the shortest side */
+
+void goAround(struct tank * t, float speed)
+{
+    float x = t->x - midX - globalxshift, z = t->z - midZ - globalzshift, d = hypot(x, z), side;
+
+    if (!there || (d > radius[0] + slope[0] + 1.5) || (d < 0.1) || (sin(t->theta) * x + cos(t->theta) * z > 0))
+	return;
+    side = (sin(t->theta) * z - cos(t->theta) * x > 0) ? 1 : -1;
+    /* and a little outwards */
+    t->x += 1.5 * speed * (side * z + 0.1 * x) / d;
+    t->z += 1.5 * speed * (-side * x + 0.1 * z) / d;
+    t->walking += 1;
+}
+
 static int climbsCliffs(struct monsterInfo * m)
 {
     return((m->monster == ARACHNA) || (m->monster == KONGAR));

@@ -1,0 +1,34 @@
+# le barrage cassé inonde la vallée
+1 window 800 600
+2 set tutorial 0
+3 press 6
+6 city 4
+9 set arrival 100000
+12 check dam = 1
+70 bringdam 0 2.6
+72 set energy 100
+74 picture dam
+75 bringdam 0 0.8
+76 press f
+92 press f
+108 press f
+124 press f
+140 press f
+156 check dam = 0
+156 check flood > 0
+160 set energy 100
+200 picture wave
+330 check flood = 0
+350 picture river
+352 leave
+# les autres villes
+460 press 6
+462 city 1
+466 check dam = 1
+470 city 9
+474 check dam = 1
+480 city 10
+484 check dam = 1
+490 city 0
+494 check dam = 0
+500 end

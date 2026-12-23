@@ -708,6 +708,8 @@ void updateTanks(struct tank * allTanks, float width, float height,
             //alSource3f( ttank->source, AL_POSITION, ttank->x,ttank->y,ttank->z);
 #endif
 		}
+	    else
+		goAround(ttank, ttank->speed * climateSpeed(tanktype) * terrainSpeed(ttank));
     }
   
 #ifdef SOUND
