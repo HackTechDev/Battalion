@@ -79,6 +79,7 @@ void startSlide(struct monsterInfo * m, float x, float z)
 	    n += 1;
 	    }
     rest = SLIDEREST;
+    throwDown(hill->x, hill->z, m);
     if (m == &Googelon)
 	announce((currentSky() == SKYSNOW) ? T(avalanche) : T(rockslide));
     shakeGround(hill->x, hill->z, 1);

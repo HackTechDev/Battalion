@@ -200,6 +200,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Slides (`slide.c`)**: `strike()` (`melee.c`) calls `startSlide()`, which sends the rocks, or the snow, of the nearest hill (`isHill()`).
 
+**Posted vehicles (`perch.c`)**: `placePerched()` puts them on the hills, their field `perched` keeps `updateTanks()` from moving them, and `throwDown()` brings them down.
+
 **Missile (`missile.c`)**: at five stars, a radar (a building of shape `RADARSHAPE`, one of those of `isDefense()`) must be destroyed before `strikeGround()`.
 
 **Egg (`egg.c`)**: the egg and the little monster are neither in `targets` nor in a list. `updateTanks()` asks `eggHunted()`, which gives a false `monsterInfo` to aim at; `takeShots()` counts the shells. Its energy is kept in `saved`.

@@ -499,6 +499,7 @@ struct tank
 	float path;		    /* distance covered by a boss, or heading of a boat */
 	int boat;		    /* a patrol boat, see swim.c */
 	int kind;		    /* a special vehicle, see convoy.c */
+	int perched;		    /* posted on a hill, see perch.c */
 	float goalx, goalz;	    /* where it goes, relative to the ground */
 	int dazed;		    /* steps before it forgets the cry, see roar.c */
 	int stuck;		    /* steps before it gets out of a web */
@@ -1543,6 +1544,12 @@ void  drawKraken(struct monsterInfo m, int counter, int detail);
 void  drawKrakenArms(float still);
 
 /* the big wheel which rolls, see funfair.c */
+/* the vehicles on the hills, see perch.c */
+void  placePerched(int city);
+int   perchedLeft(void);
+void  throwDown(float x, float z, struct monsterInfo * m);
+void  drawSandbags(void);
+
 /* what falls from the hills, see slide.c */
 void  resetSlides(void);
 int   rocksRolling(void);

@@ -3794,6 +3794,14 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 	    glPushMatrix();
 	    scaleVehicle(&cTank);
 
+	    if (cTank.perched)
+		{
+		glPushMatrix();
+		glTranslatef(cTank.x, cTank.y, cTank.z);
+		drawSandbags();
+		glPopMatrix();
+		}
+
 	    switch (cTank.type)
 		{
 		case TANK:	glTranslatef(cTank.x, cTank.y, cTank.z);

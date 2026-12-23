@@ -772,6 +772,10 @@ Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plu
 - aucun renfort n'arrive pendant 30 secondes ;
 - jusqu'à la fin de la ville, ils mettent moitié plus de temps à venir.
 
+### Postes sur les collines
+
+À partir de la deuxième ville, un à quatre chars tiennent les collines, derrière des sacs de sable ; à partir de Monstropolis, un sur deux est un maser. Ils ne bougent pas, mais voient un tiers plus loin et résistent un peu mieux. Montez jusqu'à eux, tirez en levant la tête (`A`), ou frappez la colline avec `F` : ils tombent avec les rochers.
+
 ### Incendies
 
 Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, montré par une flèche au bord de la mini-carte, pousse alors les flammes vers ce qui est à portée : les immeubles perdent un coup à chaque passage, et les points sont pour vous si le feu est le vôtre. Un incendie saute trois fois au plus. La pluie l'empêche de prendre, et la neige le freine.

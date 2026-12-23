@@ -98,6 +98,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Général adverse** : un nom, des remarques à la radio et une tactique par ville (123).
 - **Nouveaux véhicules** : un train blindé, un dirigeable lance-filets et un camion qui gonfle de faux chars (122).
 - **Caractère des rivaux** : l'un défie, l'autre fuit, un troisième s'allie au joueur (166).
+- **Armée des hauteurs** : des chars et des masers postés sur les collines, qui voient plus loin et qu'il faut déloger (162).
 
 ## Score et progression
 

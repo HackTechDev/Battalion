@@ -675,6 +675,8 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	    ;
 	else if (ttank->dazed > 0)
 	    ;
+	else if (ttank->perched)
+	    ;
 	else if (ttank->boat)
 	    moveBoat(ttank);
 	else if ((ttank->rad > ttank->finalR) || tooFar(ttank, nearestMonster) || (tanktype == AIRPLANE) || (tanktype == FIGHTER))
@@ -884,9 +886,10 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	    else
 		Vplane = sqrt(GRAVITY * ttank->rad) * 0.7071;
 
-	    /* farther, to reach a monster on a hill */
-	    if (ttank->rad > 2 * hillHeight(nearestMonster, 1))
-		Vplane /= sqrt(1 - hillHeight(nearestMonster, 1) / ttank->rad);
+	    /* farther, to reach a monster on a hill, and less from a hill */
+	    float up = hillHeight(nearestMonster, 1) - (ttank->perched ? ttank->y - PLANEY : 0);
+	    if (ttank->rad > 2 * up)
+		Vplane /= sqrt(1 - up / ttank->rad);
 	    
 	    xv = sin(ttank->theta) * Vplane;
 	    zv = cos(ttank->theta) * Vplane;

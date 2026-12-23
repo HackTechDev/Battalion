@@ -1,0 +1,24 @@
+# des chars postés sur les collines : ils ne bougent pas, tirent, et tombent avec les rochers
+2 set tutorial 0
+3 press 6
+6 city 4
+9 set arrival 100000
+12 check perched = 3
+70 bringperched 0 2.4
+72 set energy 100
+74 press down
+76 release down
+80 picture post
+150 check perched > 0
+151 set energy 100
+152 set killtanks 0
+153 bringperched 0 1
+154 set energy 100
+155 press f
+175 check killtanks > 0
+178 picture down
+180 leave
+# la première ville n'en a pas
+290 press 6
+300 check perched = 0
+305 end

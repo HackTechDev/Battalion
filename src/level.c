@@ -322,6 +322,7 @@ void loadLevel(int level)
     startTraffic(level);
     placeBase();
     placeDefenses(level);
+    placePerched(level);
     placePlants(level);
     planBlazes(level);
     placeHerds(level);
