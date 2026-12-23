@@ -335,6 +335,7 @@ void loadLevel(int level)
     resetSwim();
     forgetCraters();
     resetTraces();
+    resetIdle();
     placeTides(level);
     startTraffic(level);
     resetEvacuation(level);

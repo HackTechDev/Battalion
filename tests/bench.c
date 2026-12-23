@@ -843,6 +843,7 @@ static double roundNow(void) { return(tourneyRound()); }
 static double titlesNow(void) { return(tourneyTitles()); }
 static double printsNow(void) { return(tracesLeft()); }
 static double sootNow(void) { return(sootyWalls()); }
+static double idleNow(void) { return(idleAct()); }
 static double hideLivesNow(void) { return(hideLives()); }
 static double hideEatenNow(void) { return(hideEaten()); }
 static double pageNow(void) { return(pageWaits()); }

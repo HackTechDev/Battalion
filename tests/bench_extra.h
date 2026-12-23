@@ -202,6 +202,7 @@
 {"titles", NULL, NULL, titlesNow},
 {"prints", NULL, NULL, printsNow},
 {"soot", NULL, NULL, sootNow},
+{"idle", NULL, NULL, idleNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

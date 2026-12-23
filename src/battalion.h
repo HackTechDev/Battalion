@@ -1927,6 +1927,14 @@ void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
 
+/* what a monster does when nobody plays, see idle.c */
+void  resetIdle(void);
+int   idleAct(void);
+void  updateIdle(void);
+void  idlePose(struct monsterInfo * m, int isTarget, float still);
+void  drawIdle(struct monsterInfo * m, int isTarget, float still);
+void  drawToyCar(int color);
+
 /* what stays on the ground and on the walls, see traces.c */
 void  resetTraces(void);
 int   tracesLeft(void);

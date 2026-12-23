@@ -1,0 +1,38 @@
+# Sans toucher aux commandes, le monstre bâille, joue avec une voiture, se gratte
+1 window 800 600
+2 set tutorial 0
+3 press space
+3 set gamemode 20
+4 press 6
+103 check idle = 0
+244 check idle > 0
+244 picture googelon0
+434 check idle > 0
+434 picture googelon1
+624 check idle > 0
+624 picture googelon2
+626 press left
+629 check idle = 0
+630 release left
+639 leave
+644 press space
+644 set gamemode 20
+645 press g
+885 check idle > 0
+885 picture kongar0
+1075 check idle > 0
+1075 picture kongar1
+1265 check idle > 0
+1265 picture kongar2
+1280 leave
+1285 press space
+1285 set gamemode 20
+1286 press 0
+1526 check idle > 0
+1526 picture mekagon0
+1716 check idle > 0
+1716 picture mekagon1
+1906 check idle > 0
+1906 picture mekagon2
+1921 leave
+1926 end

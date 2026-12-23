@@ -788,6 +788,10 @@ Un monstre qui a perdu plus de la moitié de son énergie se met à boiter et à
 
 `H` fait bondir le monstre de deux pas sur le côté : à gauche ou à droite si vous tournez dans ce sens, sinon à l'opposé de l'obus le plus proche. Rien ne le blesse avant qu'il ne retombe, un tiers de seconde plus tard. Un bond coûte 1,5 d'énergie, et il faut attendre 3 secondes avant le suivant. Un immeuble l'arrête. On n'esquive ni sur une tour, ni sous terre ou sous l'eau, ni enraciné.
 
+### Repos
+
+Si vous ne touchez à rien pendant huit secondes, le monstre s'occupe : il bâille, se gratte, jongle avec une voiture... Chacun a ses habitudes. Cela ne change rien à la partie, et la moindre touche l'interrompt.
+
 ### Cri
 
 `R` fait crier le monstre : les véhicules à moins de 5 pas s'arrêtent et ne tirent plus pendant 3 secondes, et les passants comme les voitures s'enfuient de deux fois plus loin. Les boss, les avions et les chasseurs n'en ont pas peur. Il faut attendre 15 secondes avant le cri suivant, et l'on ne crie pas sous terre ni sous l'eau.

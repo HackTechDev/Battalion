@@ -597,6 +597,8 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 			  cos(monster.headHorzRotate * BIG_DEG_TO_RAD));
 		glTranslatef(0, -PLANEY, 0);
 		}
+	    drawIdle(&monster, isTarget, blend);
+	    idlePose(&monster, isTarget, blend);
 	    if (isTarget != 2)	/* the ghost has its own color */
 		{
 		if (isTarget)

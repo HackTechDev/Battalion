@@ -588,6 +588,14 @@ static void drawRailway(void)
     glPopAttrib();
 }
 
+/* the one with which a monster plays, see idle.c */
+
+void drawToyCar(int color)
+{
+    makercube(0, 0, 0, 0.09, 0.055, 0.19, paint[color]);
+    makercube(0, 0.08, -0.03, 0.07, 0.04, 0.1, windshield);
+}
+
 void drawTraffic(float still)
 {
     float x, z, run, back = 1 - still;

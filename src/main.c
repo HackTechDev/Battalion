@@ -1165,6 +1165,7 @@ void stepGame(void)
 	             updateMissile();
 	             updateObjectives();
 	             updateRadio();
+	             updateIdle();
 	             updateGeneral();
 	             updateConvoy();
 	             updateRobot();

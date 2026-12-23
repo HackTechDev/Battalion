@@ -16,7 +16,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Image, son et confort
 
-- **196. Animations de repos** : chaque monstre bâille, se gratte ou joue avec une voiture.
 - **197. Résumé en images** : à la fin, les moments de l'album défilent avec le score.
 - **198. Aide à la reprise** : après une longue absence, un rappel des touches et de la partie en cours.
 
