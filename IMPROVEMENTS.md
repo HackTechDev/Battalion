@@ -10,7 +10,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Version web
 
-- **101. Commandes tactiles** : un stick et des boutons à l'écran, pour jouer sur téléphone ou tablette.
 - **102. Jouer hors connexion** : la page s'installe comme une application et marche sans Internet.
 - **103. Ville par un lien** : une ville dessinée tient dans une adresse à envoyer à un ami (voir aussi le point 96).
 - **104. Exporter et importer ses sauvegardes** : pour passer d'un navigateur à l'autre, ou du navigateur à l'ordinateur.

@@ -93,6 +93,7 @@ EMSCRIPTEN_KEEPALIVE double webState(int what)
 	case 10: return(mainCounter);
 	case 11: return(viewW);
 	case 12: return(viewH);
+	case 13: return(driveState());
 	default: return(-1);
 	}
 }
@@ -174,13 +175,23 @@ void glutJoystickFunc(void (* function)(unsigned int, int, int, int), int interv
 
 static void readPad(void)
 {
+    /* the fingers, see tools/web.html */
+    static int touched;
     /* the buttons of the browser, in the order of enum pad (input.c) */
     static const int order[] = {0, 1, 2, 3, 4, 5, 8, 9, 10, 11};
     static int plugged;
     EmscriptenGamepadEvent pad;
     int i, j, x, y, buttons = 0;
 
-    if ((padFunction == NULL) || (emscripten_sample_gamepad_data() != EMSCRIPTEN_RESULT_SUCCESS))
+    if (padFunction == NULL)
+	return;
+    if (EM_ASM_INT({ return touchPad.active ? 1 : 0; }) || touched)
+	{
+	touched = EM_ASM_INT({ return touchPad.active ? 1 : 0; });
+	padFunction(EM_ASM_INT({ var b = touchPad.buttons | touchPad.pressed; touchPad.pressed = 0; return b; }), EM_ASM_INT({ return touchPad.x * 1000; }), EM_ASM_INT({ return touchPad.y * 1000; }), 0);
+	return;
+	}
+    if ((emscripten_sample_gamepad_data() != EMSCRIPTEN_RESULT_SUCCESS))
 	return;
     for (i = 0; i < emscripten_get_num_gamepads(); i++)
 	{

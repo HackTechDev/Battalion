@@ -1209,6 +1209,8 @@ void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
 
+int   driveState(void);		/* input.c */
+
 /* split.c */
 extern struct tree * seenTrees;
 extern int seenCount;

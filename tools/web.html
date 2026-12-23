@@ -2,22 +2,33 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Battalion 2004</title>
 <style>
 html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 16px sans-serif; overflow: hidden; }
-canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none; touch-action: none; }
 #status { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1em; background: #111; }
 #status:empty { display: none; }
 #full { position: fixed; top: 8px; left: 8px; width: 40px; height: 40px; padding: 8px; border: 0; border-radius: 6px; background: #0006; color: #fff; opacity: .6; cursor: pointer; }
 #full:hover, #full:focus-visible { opacity: 1; }
 #full svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; }
 :fullscreen #full, #full[hidden] { display: none; }
+/* the controls for the fingers, over the image */
+#touch { position: fixed; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#touch[hidden], #touch [hidden] { display: none; }
+#touch > * { position: absolute; pointer-events: auto; touch-action: none; box-sizing: border-box; border: 2px solid #fff9; border-radius: 50%; background: #0005; color: #fff; }
+#touch button { width: 54px; height: 54px; padding: 0; font: 600 12px sans-serif; }
+#touch button.held { background: #fff7; }
+#stick { left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); width: 132px; height: 132px; }
+#stick i { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: #fff8; }
 </style>
 </head>
 <body>
 <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
 <button id="full" type="button" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+<div id="touch" hidden>
+<div id="stick"><i></i></div>
+</div>
 <div id="status" role="status">Chargement…</div>
 <script>
 var statusBox = document.getElementById('status'), canvas = document.getElementById('canvas');
@@ -38,10 +49,88 @@ full.onclick = function () {
     }, true);
 });
 
+// The fingers: a stick and buttons, which the game reads as those of a gamepad
+// (readPad() in web.c). bit: see enum pad in input.c; right, bottom: pixels.
+// pressed: since the game has read them, as a finger can be faster than an image
+var touchPad = { active: false, x: 0, y: 0, buttons: 0, pressed: 0 };
+var words = { fr: ['Tir', 'Frappe', 'Prendre', 'Spécial', 'Second', 'Grimper', 'Cri', 'Haut', 'Bas', 'Pause'],
+              es: ['Fuego', 'Golpe', 'Coger', 'Especial', 'Segundo', 'Trepar', 'Grito', 'Arriba', 'Abajo', 'Pausa'],
+              en: ['Fire', 'Strike', 'Grab', 'Special', 'Second', 'Climb', 'Roar', 'Up', 'Down', 'Pause'] };
+var touchButtons = [
+    { bit: 0, right: 16, bottom: 16, size: 84 }, { bit: 1, right: 108, bottom: 16 }, { bit: 2, right: 96, bottom: 78 },
+    { bit: 3, right: 34, bottom: 108 }, { bit: 6, right: 34, bottom: 170 }, { bit: 8, right: 158, bottom: 16 },
+    { bit: 9, right: 158, bottom: 78 }, { bit: 4, right: 96, bottom: 140 }, { bit: 5, right: 158, bottom: 140 },
+    { bit: 7, right: 16, bottom: -1 }];
+
+function startTouch() {
+    var layer = document.getElementById('touch'), stick = document.getElementById('stick'), knob = stick.firstChild;
+    var names = words[navigator.language.slice(0, 2)] || words.en;
+    var buttons = touchButtons.map(function (b, i) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.tabIndex = -1;
+        button.textContent = names[i];
+        button.style.right = 'calc(' + b.right + 'px + env(safe-area-inset-right))';
+        if (b.bottom < 0) button.style.top = 'calc(8px + env(safe-area-inset-top))';
+        else button.style.bottom = 'calc(' + b.bottom + 'px + env(safe-area-inset-bottom))';
+        if (b.size) button.style.width = button.style.height = b.size + 'px';
+        hold(button, function (down) {
+            button.classList.toggle('held', down);
+            if (down) touchPad.pressed |= 1 << b.bit;
+            touchPad.buttons = down ? touchPad.buttons | 1 << b.bit : touchPad.buttons & ~(1 << b.bit);
+        });
+        layer.appendChild(button);
+        return button;
+    });
+
+    function hold(element, change, move) {
+        var finger = null;
+        element.addEventListener('pointerdown', function (event) {
+            event.preventDefault();
+            if (finger !== null) return;
+            finger = event.pointerId;
+            element.setPointerCapture(finger);
+            change(true);
+            if (move) move(event);
+        });
+        element.addEventListener('pointermove', function (event) { if (move && event.pointerId === finger) move(event); });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (type) {
+            element.addEventListener(type, function (event) {
+                if (event.pointerId !== finger) return;
+                finger = null;
+                change(false);
+            });
+        });
+        // the first sound waits for a real gesture of the player
+        element.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+    }
+    hold(stick, function (down) { if (!down) { touchPad.x = touchPad.y = 0; knob.style.transform = ''; } }, function (event) {
+        var r = stick.getBoundingClientRect(), x = 2 * (event.clientX - r.left) / r.width - 1, y = 2 * (event.clientY - r.top) / r.height - 1;
+        var far = Math.max(1, Math.hypot(x, y));
+        touchPad.x = x / far;
+        touchPad.y = y / far;
+        knob.style.transform = 'translate(' + touchPad.x * 38 + 'px,' + touchPad.y * 38 + 'px)';
+    });
+
+    // they appear with the first finger, and only when there is something to drive
+    function show() {
+        var what = Module._webState(13);
+        layer.hidden = !touchPad.active || what === 0;
+        stick.hidden = what !== 1;
+        buttons.forEach(function (b, i) { b.hidden = what !== 1 && touchButtons[i].bit !== 7; });
+        // a hidden button never knows that the finger has left it
+        if (what !== 1) { touchPad.x = touchPad.y = 0; touchPad.buttons &= 1 << 7; knob.style.transform = ''; }
+    }
+    window.addEventListener('pointerdown', function (event) { if (event.pointerType === 'touch') touchPad.active = true; }, true);
+    window.addEventListener('keydown', function () { touchPad.active = false; touchPad.x = touchPad.y = touchPad.buttons = 0; }, true);
+    window.addEventListener('blur', function () { touchPad.x = touchPad.y = touchPad.buttons = 0; });
+    setInterval(show, 100);
+}
+
 var Module = {
     canvas: canvas,
     setStatus: function (text) { if (text) statusBox.textContent = 'Chargement…'; },
-    onRuntimeInitialized: function () { statusBox.textContent = ''; canvas.focus(); },
+    onRuntimeInitialized: function () { statusBox.textContent = ''; canvas.focus(); startTouch(); },
     onAbort: function () { statusBox.textContent = 'Le jeu s’est arrêté. Le détail est dans la console (F12).'; },
     onExit: function () { statusBox.textContent = 'Partie terminée. Rechargez la page pour rejouer.'; }
 };

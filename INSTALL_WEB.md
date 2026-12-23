@@ -195,9 +195,10 @@ Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour l
 | Sauvegardes | Elles sont dans le stockage du navigateur (IndexedDB), pour l'adresse de la page : un autre navigateur, un autre port ou une fenêtre privée ont les leurs. Effacer les données du site les supprime |
 | Partie en cours | Son score n'est pas enregistré si vous fermez la page avant la fin ; la campagne, elle, se reprend au début de la ville |
 | Manette | Le navigateur ne la voit qu'après l'appui sur un de ses boutons |
+| Doigts | Sur un téléphone ou une tablette, un stick et des boutons apparaissent sur l'image dès que l'on touche l'écran, et disparaissent quand on se sert du clavier. Le menu, les choix et l'éditeur se touchent directement. Pour un seul joueur ; tenez l'appareil à l'horizontale |
 | Plein écran | Le bouton en haut à gauche, ou `F11` ; `Échap` en sort |
 
-La manette n'a été essayée que simulée, et la page que dans Chromium.
+La manette et les doigts n'ont été essayés que simulés, et la page que dans Chromium.
 
 Au démarrage, la console affiche une fois `OpenGL error 0x502`, qui vient de gl4es, et quelques `INVALID_ENUM` : aucun effet n'a été constaté sur l'image.
 

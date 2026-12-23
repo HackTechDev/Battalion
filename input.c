@@ -72,6 +72,14 @@ static int driving(void)
     return((mode == PLAYMODE) && !replaying() && !editing && !paused && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets);
 }
 
+/* what the controls on the screen of a phone are for: 0 = nothing, */
+/* 1 = a monster, 2 = only a pause or a replay to end               */
+
+int driveState(void)
+{
+    return(driving() ? 1 : ((mode == PLAYMODE) && !editing && (replaying() || paused)) ? 2 : 0);
+}
+
 static void hidePointer(int hide)
 {
     if (hide == hidden)

@@ -8,7 +8,7 @@ const root = process.argv[2], wanted = process.argv.slice(3);
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm',
                 '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 const state = ['mode', 'monster', 'moved', 'difficulty', 'gamemode', 'own', 'keys', 'menu', 'editing', 'heading',
-               'counter', 'width', 'height'];
+               'counter', 'width', 'height', 'drive'];
 const SPACE = ' ';
 
 let failures = 0;
@@ -199,6 +199,38 @@ const tests = {
         await p.is('keys', 0);
     },
 
+    // a phone: the menu with the finger, then the stick and the buttons
+    async touch(p) {
+        await p.open();
+        const visible = what => p.page.isVisible(what);
+        p.check(!await visible('#stick'), 'les commandes sont là avant le jeu');
+        await p.page.touchscreen.tap(390, 180);
+        await p.wait(300);
+        await p.is('menu', 1);
+        await p.page.touchscreen.tap(270, 150);
+        await p.until(async () => (await p.get('mode')) === 1, 'un monstre est choisi du doigt');
+        await p.until(() => visible('#stick'), 'les commandes apparaissent');
+        const fingers = await p.page.context().newCDPSession(p.page);
+        const touch = (type, ...points) => fingers.send('Input.dispatchTouchEvent',
+            { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+        const box = await p.page.locator('#stick').boundingBox(), fire = await p.page.getByText('Tir').boundingBox();
+        const x = box.x + box.width / 2, y = box.y + box.height / 2;
+        await touch('touchStart', [x, y]);
+        await touch('touchMove', [x, y - 60]);
+        await touch('touchStart', [x, y - 60], [fire.x + 20, fire.y + 20]);
+        await p.until(async () => (await p.get('moved')) > 0.3, 'le doigt fait avancer');
+        await p.is('keys', 512 | 16);
+        await p.page.screenshot({ path: process.env.TOUCH_PICTURE || path.join(require('os').tmpdir(), 'battalion-touch.png') });
+        await touch('touchEnd');
+        await p.wait(300);
+        await p.is('keys', 0);
+        await p.page.getByText('Pause').tap();
+        await p.until(async () => (await p.get('drive')) === 2, 'la pause');
+        p.check(!await visible('#stick'), 'le stick reste pendant la pause');
+        await p.page.getByText('Pause').tap();
+        await p.until(async () => (await p.get('drive')) === 1, 'la fin de la pause');
+    },
+
     async capture(p) {
         await p.open();
         const [file] = await Promise.all([p.page.waitForEvent('download', { timeout: 15000 }), p.key('F2')]);
@@ -250,7 +282,9 @@ let address;
         for (let name; (name = names.shift());) {
             if (!tests[name]) { failures++; console.log(`ÉCHEC essai inconnu : ${name}`); continue; }
             const start = Date.now();
-            const context = await browser.newContext({ viewport: { width: 960, height: 600 }, locale: 'fr-FR' });
+            const context = await browser.newContext(name === 'touch' ?
+                { viewport: { width: 780, height: 360 }, hasTouch: true, isMobile: true, locale: 'fr-FR' } :
+                { viewport: { width: 960, height: 600 }, locale: 'fr-FR' });
             const player = new Player(name, await context.newPage());
             try { await tests[name](player); } catch (e) { player.check(false, e.message.split('\n')[0]); }
             player.check(player.errors.length === 0, 'erreur de la page : ' + player.errors[0]);
