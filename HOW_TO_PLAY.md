@@ -410,6 +410,7 @@ Trois lignes servent à l'accessibilité :
 - **Grand texte** : traits plus épais partout, et textes plus grands pendant la partie ;
 - **Tremblements** : normaux, faibles, ou aucun.
 - **Ombres, reflets** : les immeubles, les véhicules et les monstres font de l'ombre quand le ciel est clair et se reflètent dans l'eau (à partir du détail « moyen »). À couper en premier si le jeu est lent : la ville est dessinée deux fois.
+- **Musique** : elle suit la partie, calme quand le monstre est caché, tendue avec l'alerte et les boss. Chaque monstre y ajoute alors son propre **thème**.
 - **Vibrations** : la manette vibre quand le monstre est touché, quand le sol tremble et quand il lance son attaque spéciale ; dans le navigateur, le téléphone aussi. Il faut une manette à moteur reconnue par Linux ou par le navigateur, et le téléphone ne vibre pas sous iOS. Avec un clavier, l'option ne change rien.
 - **Eclairs** : « faibles » atténue les lumières soudaines (missile, bouclier touché, foudre) et les empêche de trembler, pour les yeux sensibles.
 - **Une seule main** : les flèches suffisent. Le monstre vise et attaque de lui-même ce qui est devant lui, à sa portée, les véhicules d'abord ; trop fatigué, il ne fait plus que se défendre. Les touches voisines des flèches font le reste :

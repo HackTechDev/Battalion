@@ -141,6 +141,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Ombres portées** selon le ciel, et **reflets** dans l'eau, que l'on peut couper dans les options (66).
 - **Mode photo** : caméra libre, heure, filtres, et image sans texte (130).
 - **Commentateur** à la radio pendant l'action (132).
+- **Un thème par monstre** : un air court pour chacun, joué avec la musique de tension (150).
 
 ## Confort
 

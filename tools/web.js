@@ -14,7 +14,9 @@ Module.preRun = [].concat(Module.preRun || [], function () {
 
 // The music is five times smaller in MP3 files, which the browser itself can read:
 // the game finds the WAV files which it knows. Without them, there is no music.
-var musicFiles = ['mbatt1', 'mbatt2', 'mbatt3', 'mbatt4', 'calm', 'tense'], musicDir = '/battalion.data/music/';
+// the theme of each monster, then the others
+var musicFiles = ['googelon', 'vapour', 'techs', 'flutter', 'mekagon', 'arachna', 'vermis', 'florax', 'kraken', 'hydrax', 'kongar', 'morphax'].map(function (name) { return 'theme_' + name; })
+    .concat(['mbatt1', 'mbatt2', 'mbatt3', 'mbatt4', 'calm', 'tense']), musicDir = '/battalion.data/music/';
 
 // a file without any tag begins with the header of its first frame
 function mp3Rate(data) {

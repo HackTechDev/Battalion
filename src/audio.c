@@ -32,6 +32,7 @@ int soundOn = 1;
 int musicOn = 1;
 
 extern int soundVolume, musicVolume;
+extern struct monsterInfo Googelon;
 
 int maxSources = 0;
 
@@ -51,7 +52,11 @@ static const char * soundFiles[] = {
     "sounds/googelon", "sounds/vapour", "sounds/techs", "sounds/flutter", "sounds/mekagon", "sounds/arachna",
     "sounds/vermis", "sounds/florax", "sounds/kraken", "sounds/hydrax", "sounds/kongar", "sounds/morphax",
     "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4",
-    "music/calm", "music/tense"};	/* loops which replace the first one, see setMood() */
+    "music/calm", "music/tense",	/* loops which replace the first one, see setMood() */
+    /* the theme of each monster, played with the tense loop */
+    "music/theme_googelon", "music/theme_vapour", "music/theme_techs", "music/theme_flutter", "music/theme_mekagon",
+    "music/theme_arachna", "music/theme_vermis", "music/theme_florax", "music/theme_kraken", "music/theme_hydrax",
+    "music/theme_kongar", "music/theme_morphax"};
 
 #define NUM_BUFFERS  ((int) (sizeof(soundFiles) / sizeof(soundFiles[0])))
 #define NUM_SOURCES  30
@@ -223,6 +228,7 @@ void exitSound()
     return;
 }
 
+#define THEMEPART   0.65	    /* of the volume of the tense loop */
 #define MOODSTEP    0.02	    /* two seconds from one music to another */
 
 static float calmPart, tensePart;
@@ -243,6 +249,7 @@ void setVolumes()
     alSourcef(sources[ID_MUSIC], AL_GAIN, music * music * (1 - calmPart - tensePart));
     alSourcef(sources[ID_CALM], AL_GAIN, music * music * calmPart);
     alSourcef(sources[ID_TENSE], AL_GAIN, music * music * tensePart);
+    alSourcef(sources[ID_THEME], AL_GAIN, THEMEPART * music * music * tensePart);
 }
 
 /* the loop plays only while it can be heard */
@@ -259,6 +266,23 @@ static void playLoop(int source, int buffer, float part)
 	}
     else if ((part <= 0) && !idle)
 	alSourceStop(sources[source]);
+}
+
+/* the theme of the monster begins with the tense loop: they last as long */
+
+static void playTheme(void)
+{
+    static int played = -1;
+
+    if ((played != Googelon.monster) && (played >= 0))
+	{
+	/* another monster: both begin again together */
+	alSourceStop(sources[ID_THEME]);
+	alSourceStop(sources[ID_TENSE]);
+	playLoop(ID_TENSE, MUSIC_OFFSET + TENSE_MUSIC, tensePart);
+	}
+    played = Googelon.monster;
+    playLoop(ID_THEME, MUSIC_OFFSET + THEME_MUSIC + played, tensePart);
 }
 
 /* called at each step: the parts of the music of the game which the calm */
@@ -280,6 +304,7 @@ void setMood(float calm, float tense)
 	setVolumes();
     playLoop(ID_CALM, MUSIC_OFFSET + CALM_MUSIC, calmPart);
     playLoop(ID_TENSE, MUSIC_OFFSET + TENSE_MUSIC, tensePart);
+    playTheme();
 }
 
 /* adds a sound */

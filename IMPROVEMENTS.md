@@ -5,7 +5,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Image, son et confort
 
 - **149. Album** : les photos et les meilleurs moments rangés par ville, à revoir dans le jeu.
-- **150. Musique par monstre** : un thème court pour chacun, mêlé à la musique de tension.
 
 ## Technique
 

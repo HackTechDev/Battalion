@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fabrique par synthèse les sons de battalion.data/sounds/ propres aux
-monstres, aux bonus et aux boss, et deux musiques de battalion.data/music/. Les autres sons datent du jeu d'origine.
+monstres, aux bonus et aux boss, et des musiques de battalion.data/music/. Les autres sons datent du jeu d'origine.
 
 Usage : tools/makeSounds.py [dossier] [son...]
 """
@@ -269,9 +269,71 @@ def tense():
     return track
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, kongar, morphax, calm, tense]
+# Les thèmes des monstres : huit secondes, comme tense() avec laquelle ils se jouent,
+# en mi. Trente-deux croches : "note:durée", en demi-tons depuis le mi, "." = silence.
+SQUARE = [(1, 1), (3, 0.33), (5, 0.2), (7, 0.14)]
+BELL = [(1, 1), (2.76, 0.5), (5.4, 0.25)]
+FLUTE = [(1, 1), (2, 0.2), (3, 0.06)]
+ORGAN = [(1, 1), (2, 0.6), (4, 0.4), (8, 0.2)]
+
+# note la plus basse en Hz, harmoniques, filtre, vibrato, sa vitesse, chute, mélodie
+THEMES = {
+    # une marche lourde
+    "googelon": (82.4, SAW, 900, 0, 6, 1.5, "0:3 .:1 0:1 1:1 3:2 1:3 .:1 0:4 0:3 .:1 0:1 1:1 6:2 5:3 .:1 3:2 1:2"),
+    # un souffle qui glisse d'une note à l'autre
+    "vapour": (329.6, FLUTE, 2000, 0.02, 4, 0.3, "0:6 1:2 3:6 .:2 7:6 6:2 3:4 1:4"),
+    # des impulsions de machine
+    "techs": (164.8, SQUARE, 2600, 0, 6, 9, "0:1 0:1 12:1 0:1 .:1 0:1 10:1 .:1 0:1 0:1 12:1 0:1 .:1 1:1 13:1 .:1 0:1 0:1 12:1 0:1 .:1 0:1 10:1 .:1 3:1 3:1 15:1 1:1 13:1 0:1 12:1 .:1"),
+    # une valse légère et inquiète
+    "flutter": (329.6, FLUTE, 4000, 0.008, 7, 2.5, "0:1 3:1 7:1 12:3 11:1 7:1 1:1 5:1 8:1 13:3 12:1 8:1 0:1 3:1 7:1 12:3 15:1 12:1 11:2 8:2 7:2 5:2"),
+    # des cuivres de robot, à la quarte
+    "mekagon": (123.5, SAW, 1600, 0, 6, 1.2, "0:2 0:1 0:1 5:4 3:2 1:2 0:4 0:2 0:1 0:1 8:4 7:2 5:2 1:4"),
+    # des pattes qui courent
+    "arachna": (329.6, SQUARE, 3200, 0, 6, 16, "0:1 1:1 0:1 3:1 0:1 1:1 .:2 0:1 1:1 0:1 6:1 5:1 3:1 .:2 0:1 1:1 0:1 3:1 0:1 1:1 .:2 8:1 7:1 6:1 5:1 3:1 1:1 0:1 .:1"),
+    # le ver, tout au fond
+    "vermis": (41.2, SAW, 420, 0.03, 9, 0.6, "0:5 1:3 0:5 -2:3 0:5 3:3 1:4 0:4"),
+    # une boîte à musique vénéneuse
+    "florax": (659.3, BELL, 5000, 0, 6, 4, "0:2 3:2 6:2 3:1 1:1 0:4 .:4 0:2 3:2 8:2 6:1 3:1 1:4 .:4"),
+    # une houle d'orgue
+    "kraken": (82.4, ORGAN, 1100, 0.012, 3, 0.4, "0:4 7:4 8:4 7:4 0:4 6:4 5:2 3:2 1:4"),
+    # trois têtes qui se répondent
+    "hydrax": (164.8, SAW, 2200, 0.006, 6, 1.6, "0:1 7:1 12:2 0:1 7:1 13:2 0:1 7:1 15:3 .:3 0:1 7:1 12:2 0:1 8:1 13:2 12:2 8:2 7:2 1:2"),
+    # des tambours et une voix grave
+    "kongar": (61.7, ORGAN, 700, 0, 6, 5, "0:1 0:1 .:1 0:2 .:1 3:1 5:1 0:1 0:1 .:1 0:2 .:3 0:1 0:1 .:1 0:2 .:1 7:1 5:1 3:1 3:1 .:1 1:2 .:3"),
+    # la larve, puis les ailes : la mélodie monte
+    "morphax": (164.8, FLUTE, 3000, 0.01, 5, 0.8, "0:4 1:4 3:4 5:4 7:3 8:1 12:4 13:2 12:2 15:4"),
+}
+
+
+def theme(name):
+    low, harmonics, cutoff, vibrato, rate, fall, melody = THEMES[name]
+    track, at = [0.0] * (8 * RATE), 0
+    for word in melody.split():
+        note, _, beats = word.partition(":")
+        length = int(beats) * 0.25
+        if note != ".":
+            pitch = low * 2 ** (int(note) / 12)
+            # la note dure encore un peu pendant la suivante
+            sound = decay(tone(length + 0.12, lambda t: pitch, harmonics, vibrato, rate), fall)
+            place(track, shape(lowpass(sound, cutoff), 0.015, 0.25), at)
+            # un écho, moins fort
+            place(track, shape(lowpass(sound, 0.6 * cutoff), 0.02, 0.4), at + 0.375, 0.28)
+        at += length
+    assert at == 8, name
+    return track
+
+
+def named(name):
+    def sound():
+        return theme(name)
+    sound.__name__ = "theme_" + name
+    return sound
+
+
+THEMESOUNDS = [named(name) for name in THEMES]
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, radio, vermis, florax, kraken, hydrax, kongar, morphax, calm, tense] + THEMESOUNDS
 VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4, radio: 0.25, calm: 0.5, tense: 0.95}
-MUSIC = {calm: 2, tense: 1}     # une boucle calme n'a pas besoin de toute la qualité
+MUSIC = {calm: 2, tense: 1, **{sound: 2 for sound in THEMESOUNDS}}     # une boucle calme n'a pas besoin de toute la qualité
 
 
 def main():
