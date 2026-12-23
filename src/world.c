@@ -368,7 +368,9 @@ void updateProjectiles()
 		    if (((allTreesEverywhere[treeCounter].type != 3) || !walkedOn(&allTreesEverywhere[treeCounter]) || isHill(&allTreesEverywhere[treeCounter])) &&
 			(fabs(allTreesEverywhere[treeCounter].x - px) < TREEBLASTR) &&
 			(fabs(allTreesEverywhere[treeCounter].z - pz) < TREEBLASTR) &&
-			(fabs(allTreesEverywhere[treeCounter].y + allTreesEverywhere[treeCounter].height - py) < TREEBLASTHEIGHTR)
+			(py < allTreesEverywhere[treeCounter].y + allTreesEverywhere[treeCounter].height + TREEBLASTHEIGHTR) &&
+			/* more floors do not raise the bottom of a building */
+			(py > allTreesEverywhere[treeCounter].y + allTreesEverywhere[treeCounter].height - floorsHeight(&allTreesEverywhere[treeCounter]) - TREEBLASTHEIGHTR)
 			)
 			    {
 			    addBoom(px, py, pz, pproj->mine);

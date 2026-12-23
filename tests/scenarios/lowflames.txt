@@ -1,0 +1,15 @@
+# Les flammes de La Vapeur, au ras du sol, brûlent aussi les tours les plus hautes
+2 set tutorial 0
+3 press 8
+5 city 14
+6 set choices 0
+7 notanks
+7 set arrival 100000
+8 check floors = 5
+10 go 10.2 -3.3
+11 set power 0
+12 check buildings = 166
+20 press x
+90 release x
+95 check buildings = 164
+96 end

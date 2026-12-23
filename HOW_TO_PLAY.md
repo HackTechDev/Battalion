@@ -1134,7 +1134,7 @@ Chaque ville a le sien :
 | Base-Polaire | Brise-glace | Tourne en tirant, puis fonce tout droit à travers la glace : écartez-vous |
 | Neopolis | Robot de néon | Court, tire en éventail et saute d'un coup de l'autre côté de vous |
 
-Le Cuirassé revient à Lacustria et à Grand-Large, le Golem de lave à Sablonia, la Soucoupe volante à Luna-Park et à Abyssia, le Robot de néon à Haute-Ville et le boss de Base-Polaire à Megalopolis, plus résistants.
+Le Cuirassé revient à Lacustria et à Grand-Large, le Golem de lave à Sablonia, la Soucoupe volante à Luna-Park et à Abyssia, le Robot de néon à Haute-Ville et le Héros de Garden-City à Megalopolis, plus résistants.
 
 Il arrive quand le dernier bâtiment tombe, et sa barre rouge s'affiche sous la vôtre. Rien ne l'arrête. Sa résistance est de 100 dans la première ville et augmente de 25 à chaque ville. Il n'apparaît pas en mode survie.
 

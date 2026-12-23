@@ -196,7 +196,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Buildings (`city.c`)**: every weapon that hits a tree or a building must call `hitTree()`, never clear `intact` itself: big buildings need several hits (`buildingStrength()`), and show their `wounds`. Those of `explodes()` damage what is around, a few steps later.
 
-**Heights (`floors.c`)**: `chooseFloors()` gives the field `floors` of a building (more, or fewer, than the usual number) from its place, without any random number; `floorsHeight()` is what it adds: take it for whatever depends on the height of a building (`tallHeight()`, `buildingWalls()`), and give `floors` to what draws a copy of it.
+**Heights (`floors.c`)**: `chooseFloors()` gives the field `floors` of a building (more, or fewer, than the usual number) from its place, without any random number; `floorsHeight()` is what it adds: take it for whatever depends on the height of a building (`tallHeight()`, `buildingWalls()`), without raising its bottom (the shells are tested between both, in `world.c`), and give `floors` to what draws a copy of it.
 
 **Interiors (`inside.c`)**: drawn only, by `drawtrees()`, in the wall `opened` by the first hit (`openWall()`); the walls and the storeys come from `windows[]` of `lights.c`. The hole uses the bit 0x80 of the stencil buffer, so it is not drawn while `shade.c` uses it.
 
