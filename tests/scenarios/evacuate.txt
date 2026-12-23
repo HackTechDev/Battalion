@@ -1,0 +1,30 @@
+# à deux étoiles, les habitants s'en vont ; ceux qui partent calment l'armée
+2 set tutorial 0
+3 press 6
+6 city 3
+9 set arrival 100000
+60 check evacuating = 0
+62 heat 11
+66 check evacuating > 0
+66 check alert = 2
+90 set energy 100
+130 picture street
+300 set energy 100
+500 set energy 100
+700 set energy 100
+900 check escaped > 1
+902 leave
+# un hélicoptère au sol, écrasé, rapporte des points
+1010 press 6
+1012 city 3
+1062 heat 11
+1066 check stopped = 0
+1067 bringbus 0 3
+1070 picture copter
+1072 bringbus 0 0.2
+1080 check stopped > 0
+1080 check score > 199
+1082 bringbus 0 2.2
+1084 picture bus
+1086 leave
+1090 end

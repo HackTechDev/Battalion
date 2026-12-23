@@ -151,6 +151,9 @@ void showMiniMap(void)
 	mapPoint(x, z, 0.1);
 	}
 
+    glColor3f(0.4, 1, 0.5);
+    for (i = 0; evacueePlace(i, &x, &z); i++)
+	mapPoint(x, z, 0.045);
     if (eggPlace(&x, &z))
 	{
 	glColor3f(1, 1, 0.8);

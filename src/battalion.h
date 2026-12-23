@@ -1805,6 +1805,17 @@ void continueGame(void);
 void updateGlue(void);
 void drawWeb(float still);
 
+/* the inhabitants who leave the city, see evacuate.c */
+void resetEvacuation(int city);
+void updateEvacuation(void);
+void drawEvacuation(float still);
+int  evacuating(float * x, float * z);
+int  evacueePlace(int n, float * x, float * z);
+int  peopleSaved(void);
+int  busesStopped(void);
+void calmAlert(float loss);	    /* alert.c */
+int  roadGoes(float x, float z, int dirx, int dirz);	    /* traffic.c */
+
 /* cars, passers-by and trains, see traffic.c */
 void startTraffic(int city);
 void updateTraffic(void);

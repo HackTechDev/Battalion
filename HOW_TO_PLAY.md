@@ -782,6 +782,12 @@ Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plu
 
 À partir de la deuxième ville, un à quatre chars tiennent les collines, derrière des sacs de sable ; à partir de Monstropolis, un sur deux est un maser. Ils ne bougent pas, mais voient un tiers plus loin et résistent un peu mieux. Montez jusqu'à eux, tirez en levant la tête (`A`), ou frappez la colline avec `F` : ils tombent avec les rochers.
 
+### Évacuation
+
+Quand l'alerte atteint deux étoiles, une fois par ville, les habitants s'en vont : quatre **bus** jaunes suivent les rues, et un **hélicoptère** blanc à croix rouge se pose près d'un immeuble, attend 9 secondes, puis s'envole. Ils sont en vert sur la mini-carte.
+
+À vous de choisir : chaque départ réussi fait baisser l'alerte de presque une demi-étoile ; chaque départ empêché rapporte 200 points, mais l'alerte monte comme pour un bâtiment. Il n'y a pas d'évacuation dans les défis, ni dans les modes sans armée.
+
 ### Incendies
 
 Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, montré par une flèche au bord de la mini-carte, pousse alors les flammes vers ce qui est à portée : les immeubles perdent un coup à chaque passage, et les points sont pour vous si le feu est le vôtre. Un incendie saute trois fois au plus. La pluie l'empêche de prendre, et la neige le freine.

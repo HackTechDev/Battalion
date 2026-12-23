@@ -491,6 +491,9 @@
     TEXT(chargenews, "\241Con impulso!", "Quel \351lan !", "What a run-up!") \
     TEXT(rockslide, "\241Desprendimiento!", "\311boulement !", "Rockslide!") \
     TEXT(avalanche, "\241Avalancha!", "Avalanche !", "Avalanche!") \
+    TEXT(evacuation, "\241Evac\372an la ciudad!", "La ville est \351vacu\351e !", "The city is being evacuated!") \
+    TEXT(evacsaved, "Habitantes a salvo: menos alerta", "Habitants sauv\351s : l'alerte baisse", "People saved: less alert") \
+    TEXT(evacstopped, "Evacuaci\363n detenida: +200", "\311vacuation arr\352t\351e : +200", "Evacuation stopped: +200") \
     TEXT(gloveon, "El Glove: golpes dobles", "Le Glove : coups doubl\351s", "The Glove: double blows") \
     TEXT(gloveoff, "Sin el Glove", "Sans le Glove", "Without the Glove") \
     TEXT(noroof, "Ning\372n edificio cerca", "Aucun b\342timent \340 port\351e", "No building nearby") \

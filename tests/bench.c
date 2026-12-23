@@ -361,6 +361,23 @@ static double mountainNow(void)
     return(mountainPlace(&x, &z) + hasTunnel());
 }
 
+static double evacuatingNow(void)
+{
+    float x, z;
+
+    return(evacuating(&x, &z));
+}
+
+static double escapedNow(void)
+{
+    return(peopleSaved());
+}
+
+static double stoppedNow(void)
+{
+    return(busesStopped());
+}
+
 static double chargingNow(void)
 {
     return(runningDown());
@@ -948,6 +965,20 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "army"))	/* army <type> <x> <z>: a vehicle which attacks */
 	addNewTank(targets, atof(b), atof(c), atoi(a), tanklist, treelist, mainCounter, firingDelay, &Googelon);
+    else if (!strcmp(cmd, "bringbus"))	/* bringbus <x> <z>: one of those which leave the city */
+	{
+	float x, z;
+
+	if (evacuating(&x, &z))
+	    scrollWorld(x - atof(a), z - atof(b));
+	}
+    else if (!strcmp(cmd, "heat"))	/* heat <n>: as many buildings destroyed, for the army */
+	{
+	int n = atoi(a);
+
+	while (n-- > 0)
+	    raiseAlert(1);
+	}
     else if (!strcmp(cmd, "bringmountain"))	/* bringmountain <x> <z>: its middle */
 	{
 	float x, z;

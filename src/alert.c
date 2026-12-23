@@ -64,6 +64,15 @@ void raiseAlert(int building)
 	heat = STARHEAT * MAXALERT + STARHEAT / 2;
 }
 
+/* something good for the inhabitants */
+
+void calmAlert(float loss)
+{
+    if (!watched())
+	return;
+    heat = (heat > loss) ? heat - loss : 0;
+}
+
 static int hidden(void)
 {
     struct tank * t;

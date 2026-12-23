@@ -15,9 +15,9 @@
 190 set energy 100
 250 set energy 100
 350 set energy 100
+350 check alert > 0
 450 set energy 100
 600 check alert < 5
-600 check alert > 0
 # une autre ville : l'alerte repart de zéro
 601 city 1
 603 check alert = 0

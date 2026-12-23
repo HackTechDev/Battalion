@@ -46,7 +46,7 @@ static float fear(void)
 
 /* a piece of road where the cars can go in this direction */
 
-static int isRoad(float x, float z, int dirx, int dirz)
+int roadGoes(float x, float z, int dirx, int dirz)
 {
     int i;
 
@@ -102,7 +102,7 @@ static void chooseWay(int i)
 	{
 	dx = ways[k][0];
 	dz = ways[k][1];
-	if (!isRoad(x + dx * TILE, z + dz * TILE, dx, dz))
+	if (!roadGoes(x + dx * TILE, z + dz * TILE, dx, dz))
 	    continue;
 
 	if (afraid)

@@ -218,6 +218,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Volcano (`volcano.c`)**: `startEruption()` wakes it up; its rocks and its lava hurt everybody, with their own random numbers. The flows go on from those of the slopes, drawn in `landmarks.c`.
 
+**Evacuation (`evacuate.c`)**: at two stars, buses and a helicopter, with their own random numbers like the traffic; `calmAlert()` when they leave.
+
 **Cows (`herd.c`)**: drawn like the traffic, with their own random numbers. `grab()` can take one, and `eatHeld()` (`melee.c`) eats what is held.
 
 **Cry (`roar.c`)**: the field `dazed` of a vehicle stops its movements and its shots; `frightened()` doubles the distance from which the inhabitants run away.

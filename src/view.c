@@ -872,6 +872,7 @@ static void drawWorld(int eyeball, float still)
     if (!editing)
 	{
 	drawTraffic(still);
+	drawEvacuation(still);
 	drawHerds(still);
 	}
     drawWeb(still);

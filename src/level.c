@@ -320,6 +320,7 @@ void loadLevel(int level)
     resetSwim();
     forgetCraters();
     startTraffic(level);
+    resetEvacuation(level);
     placeMountain(level);
     placeBase();
     placeDefenses(level);
