@@ -1931,6 +1931,13 @@ void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
 
+/* after a long absence, see recall.c */
+extern int lastDay;
+void  welcomeBack(void);
+int   recalling(void);
+int   recallKey(int key);
+void  showRecall(void);
+
 /* what a monster does when nobody plays, see idle.c */
 void  resetIdle(void);
 int   idleAct(void);

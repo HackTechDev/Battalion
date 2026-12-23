@@ -204,6 +204,7 @@
 {"soot", NULL, NULL, sootNow},
 {"idle", NULL, NULL, idleNow},
 {"memories", NULL, NULL, memoriesNow},
+{"recall", NULL, NULL, recallNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

@@ -1393,6 +1393,7 @@ int main(int argc, char **argv)
     // Init openGL and game parameters
 	initialization();
 	loadSettings();
+	welcomeBack();
 	loadModeScores();
 	setPlayConditions();
 	

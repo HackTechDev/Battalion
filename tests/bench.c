@@ -10,6 +10,7 @@
  */
 
 #include "battalion.h"
+#include <time.h>
 #include <GL/glut.h>
 #include <GL/glx.h>
 #include <ctype.h>
@@ -845,6 +846,7 @@ static double printsNow(void) { return(tracesLeft()); }
 static double sootNow(void) { return(sootyWalls()); }
 static double idleNow(void) { return(idleAct()); }
 static double memoriesNow(void) { return(memoriesKept()); }
+static double recallNow(void) { return(recalling()); }
 static double hideLivesNow(void) { return(hideLives()); }
 static double hideEatenNow(void) { return(hideEaten()); }
 static double pageNow(void) { return(pageWaits()); }
@@ -1463,6 +1465,11 @@ static void run(char * line)
 	padMoved(atoi(a), atoi(b), atoi(c), 0);
     else if (!strcmp(cmd, "bot"))	/* bot <0 or 1>: a simulated player, see bot.h */
 	bot = atoi(a);
+    else if (!strcmp(cmd, "comeback"))	/* comeback <days>: the game starts after an absence */
+	{
+	lastDay = time(NULL) / 86400 - atoi(a);
+	welcomeBack();
+	}
     else if (!strcmp(cmd, "noitems"))	/* neither on the ground nor taken */
 	resetPowers();
     else if (!strcmp(cmd, "item"))	/* item <type> <x> <z> */

@@ -298,6 +298,8 @@ void processSpKey(int key, int x, int y)
 	quitArrow(key);
 	return;
 	}
+    if (recallKey(13))
+	return;
     if (replayKey(key, 1, 1))
 	return;
     if (key == GLUT_KEY_F2)
@@ -462,6 +464,8 @@ void processNormalKey(unsigned char key, int x, int y)
 	quitKey(key);
 	return;
 	}
+    if (recallKey(key))
+	return;
     if (replayKey(key, 0, 1))
 	return;
     if (editing)

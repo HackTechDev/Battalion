@@ -232,7 +232,7 @@ static void clickScreen(int px, int py)
     int line;
 
     textPlace(px, py, &x, &y);
-    if (pausePointer(x, y, 1))
+    if (pausePointer(x, y, 1) || recallKey(13))
 	return;
     if (showAlbum)
 	clickAlbum(x, y);

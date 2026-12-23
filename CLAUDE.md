@@ -120,6 +120,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Idle monsters (`idle.c`)**: drawn only, by `idlePose()` and `drawIdle()` in `drawAMonster()`; a new monster needs its line in `acts[]`.
 
+**Return of the player (`recall.c`)**: `welcomeBack()` compares the setting `last_day` with today, once, when the program starts.
+
 **Traces (`traces.c`)**: drawn only, places relative to the ground; a new monster needs a line in `feet[]`.
 
 **Visual styles (`style.c`)**: `applyStyle()` works on the image once it is drawn, before the texts, with a small copy read from the screen; only blending functions of OpenGL 1.1, for Windows and gl4es.

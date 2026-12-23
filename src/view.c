@@ -1222,6 +1222,8 @@ textLineWidth = 1.01;
 
 	if (quitAsked)
 	    showQuit();
+	else if (recalling())
+	    showRecall();
 	else if (editing || photoMode)
 	    ;
 	else if (pauseMenu())

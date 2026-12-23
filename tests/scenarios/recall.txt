@@ -1,0 +1,24 @@
+# Au retour d'une longue absence, un rappel des touches et de la campagne en cours
+1 window 800 600
+2 set tutorial 0
+3 set language 1
+4 comeback 3
+5 check recall = 0
+6 comeback 23
+7 check recall = 1
+8 picture first
+9 press y
+10 check recall = 0
+11 press 6
+15 raze
+50 killboss
+160 check choices > 0
+161 press 1
+175 leave
+200 comeback 40
+201 check recall = 1
+202 picture saved
+203 press c
+206 check mode = 1
+207 check recall = 0
+210 end

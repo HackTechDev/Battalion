@@ -16,6 +16,8 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 
 Pendant les premières parties, des conseils s'affichent en bas à gauche. Chacun disparaît quand vous l'avez suivi, ou au bout de 12 secondes. Pour les couper ou les revoir : `Espace`, `O`, puis la ligne « Conseils ».
 
+Si vous n'avez pas joué depuis **deux semaines**, un rappel s'affiche au lancement : les touches principales (avec vos réglages) et la campagne qui vous attend. `C` la reprend tout de suite, une autre touche ouvre le menu.
+
 ## But du jeu
 
 Détruisez **tous les bâtiments** d'une ville pour passer à la suivante :

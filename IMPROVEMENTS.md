@@ -1,6 +1,6 @@
 # Améliorations
 
-Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 199.
+Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 200.
 
 ## Monstres et combat
 
@@ -16,7 +16,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Image, son et confort
 
-- **198. Aide à la reprise** : après une longue absence, un rappel des touches et de la partie en cours.
 
 ## Technique
 

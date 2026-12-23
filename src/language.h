@@ -214,6 +214,12 @@
     TEXT(endgeneral0, "Informe: el enemigo se ha retirado. Victoria total. Y devu\351lvanme la gorra.", "Rapport : l'ennemi s'est retir\351. Victoire totale. Et rendez-moi ma casquette.", "Report: the enemy has withdrawn. Total victory. And give me back my cap.") \
     TEXT(endgeneral1, "Se acab\363. D\355ganle a la doctora... que ten\355a raz\363n.", "C'est fini. Dites au docteur... qu'elle avait raison.", "It is over. Tell the doctor... that she was right.") \
     TEXT(storylost, "Historia: derrotado en el cap\355tulo %d", "Histoire : vaincu au chapitre %d", "Story: beaten in chapter %d") \
+    TEXT(welcomeback, "Bienvenido de nuevo!", "Content de vous revoir !", "Welcome back!") \
+    TEXT(daysaway, "%d d\355as sin jugar. Un peque\361o repaso:", "%d jours sans jouer. Petit rappel :", "%d days without playing. A quick reminder:") \
+    TEXT(waitinggame, "Su campa\361a le espera", "Votre campagne vous attend", "Your campaign is waiting") \
+    TEXT(waitingkey, "C: continuarla", "C : la reprendre", "C: go on with it") \
+    TEXT(lastreached, "\332ltima ciudad alcanzada", "Derni\350re ville atteinte", "Last city reached") \
+    TEXT(recallhelp, "Otra tecla: men\372   Esc: cerrar", "Autre touche : menu   Echap : fermer", "Another key: menu   Esc: close") \
     TEXT(style_none, "normal", "normal", "normal") \
     TEXT(style_comic, "c\363mic", "bande dessin\351e", "comic") \
     TEXT(style_film, "pel\355cula vieja", "vieux film", "old film") \
