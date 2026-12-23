@@ -16,7 +16,8 @@
 70 check buildings = 138
 74 picture second
 76 hit 1 1
-80 check buildings = 131
+# les deux plus hauts tiennent encore un coup
+80 check buildings = 133
 82 hit 5 1
-86 check buildings = 123
+86 check buildings = 125
 88 end

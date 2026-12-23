@@ -324,6 +324,8 @@ static void findRailway(void)
     int i, j, k, along, clear;
 
     railway = 0;
+    if (training())
+	return;
     for (i = 6; (i < 40) && !railway; i++)
 	for (k = -1; (k < 2) && !railway; k += 2)
 	    {

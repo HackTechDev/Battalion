@@ -195,6 +195,8 @@
 {"gene", &gene},
 {"hidelives", NULL, NULL, hideLivesNow},
 {"hideeaten", NULL, NULL, hideEatenNow},
+{"drills", NULL, NULL, drillsNow},
+{"damage", NULL, NULL, damageNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

@@ -38,7 +38,7 @@ void startModes(void)
 
 int withoutArmy(void)
 {
-    return((mode == PLAYMODE) && (scenarioPeace() || defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF) || (specialGame == GAMERACE) || (specialGame == GAMEHILL)));
+    return((mode == PLAYMODE) && (scenarioPeace() || defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || (specialGame == GAMEGOLF) || (specialGame == GAMERACE) || (specialGame == GAMEHILL) || training()));
 }
 
 /* those where the monster has an opponent, a friend or the computer */
@@ -73,14 +73,14 @@ int isOwn(int which)
 
 int soloMode(int which)
 {
-    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR) || (which == GAMESTORY) || (which == GAMEHIDE));
+    return((which == GAMECHRONO) || (which == GAMEBOSSES) || (which == GAMEWEEK) || (which == GAMEGOLF) || (which == GAMETREK) || (which == GAMEWAR) || (which == GAMESTORY) || (which == GAMEHIDE) || (which == GAMETRAINING));
 }
 
 /* those where the last building does not end the city */
 
 int endsItself(void)
 {
-    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing() || racing() || (specialGame == GAMEHILL) || storyOn());
+    return((specialGame == GAMEBOSSES) || (specialGame == GAMELAND) || golfing() || racing() || (specialGame == GAMEHILL) || storyOn() || training());
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -88,7 +88,7 @@ int endsItself(void)
 /* scores, and its ghost in a file of its own (ghost.c)             */
 
 #define TIMESFILE   "battalion_chrono"
-#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40, the expedition at 55, the war at 57 */
+#define MAXCITIES   60	    /* 11 cities, the golf from 20, the bosses at 38, the races from 40, the expedition at 55, the war at 57, the training at 58 */
 
 static void readTimes(int * times)
 {
@@ -263,6 +263,8 @@ char * modeBest(void)
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), bestTime(COUNTPLACE), maxLevels);
     else if ((gameMode == GAMEWAR) && (warBest() > 0))
 	snprintf(line, sizeof(line), "%s: %d/%d", T(newrecord), warBest(), battlesInAll());
+    else if ((gameMode == GAMETRAINING) && (trainingBest() > 0))
+	snprintf(line, sizeof(line), "%s: %d", T(newrecord), trainingBest());
     else if ((gameMode == GAMESTORY) && storyEnds)
 	snprintf(line, sizeof(line), "%s: %d/2", T(endsseen), (storyEnds & 1) + (storyEnds >> 1));
     else if ((gameMode == GAMETREK) && (trekBestScore() > 0))
@@ -451,7 +453,7 @@ char * modeRule(void)
 {
     return((scenarioRule() != NULL) ? scenarioRule() : (specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
 	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) :
-	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : (specialGame == GAMEHILL) ? T(hillrule) : ((specialGame == GAMETREK) && (trekDone() == 0)) ? T(trekrule) : NULL);
+	   (specialGame == GAMEGOLF) ? T(golfrule) : (specialGame == GAMERACE) ? T(racerule) : (specialGame == GAMEHILL) ? T(hillrule) : training() ? T(trainingrule) : ((specialGame == GAMETREK) && (trekDone() == 0)) ? T(trekrule) : NULL);
 }
 
 /* a city is loaded: its first vehicles go away */
@@ -476,6 +478,7 @@ void planModes(void)
     planGolf();
     planRace();
     planSummit();
+    planTraining();
 }
 
 /* one step, after everything has moved */
@@ -498,7 +501,9 @@ void updateModes(void)
 	if ((t != NULL) && !t->monster.monsterIsDead)
 	    t->monster.energyRemaining = MAXLIFE;
 	}
-    if (specialGame == GAMEBOSSES)
+    if (training())
+	updateTraining();
+    else if (specialGame == GAMEBOSSES)
 	updateBosses();
     else if (specialGame == GAMELAND)
 	updateLand();

@@ -532,6 +532,7 @@ void grabOrThrow(void)
 	return;
 
     golfStroke(1);
+    noteDrill(DRILLTHROW);
     thrown.what = held;
     thrown.shape = (held == HELDWALL) ? wallLeft() : heldShape;
     dropClub();

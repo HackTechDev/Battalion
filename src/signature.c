@@ -54,6 +54,24 @@ int signaturesMade(void)
     return(made);
 }
 
+/* the sequence of the player's monster, and how many of its keys are right */
+
+int signatureMove(int i)
+{
+    return(blows[Googelon.monster].moves[i]);
+}
+
+int signatureProgress(void)
+{
+    const int * moves = blows[Googelon.monster].moves;
+
+    if (since > BETWEEN)
+	return(0);
+    if ((last[1] == moves[0]) && (last[2] == moves[1]))
+	return(2);
+    return(last[2] == moves[0]);
+}
+
 static int touched(float x, float z)
 {
     float d = hypot(x, z), a, reach = blows[Googelon.monster].reach, wide = blows[Googelon.monster].wide;

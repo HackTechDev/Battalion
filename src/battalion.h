@@ -897,7 +897,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, GAMESTORY, GAMEHIDE, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, GAMEWEEK, GAMETOUR, GAMEGOLF, GAMERACE, GAMEHILL, GAMETREK, GAMEWAR, GAMESTORY, GAMEHIDE, GAMETRAINING, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1926,6 +1926,21 @@ void  geneMeal(struct monsterInfo * m);
 void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
+
+/* the training room, see train.c */
+enum drill { DRILLBLOW, DRILLCOMBO, DRILLPOWER, DRILLSECOND, DRILLTHROW, DRILLDODGE };
+int   training(void);
+void  buildTraining(void);
+void  planTraining(void);
+void  noteDrill(int which);
+int   drillsMade(void);
+int   trainingDamage(void);
+int   trainingBest(void);
+void  updateTraining(void);
+void  drawTraining(float still);
+void  showTraining(void);
+int   signatureMove(int i);
+int   signatureProgress(void);
 
 /* hide and seek, see hide.c */
 int   hiding(void);

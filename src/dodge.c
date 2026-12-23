@@ -79,6 +79,7 @@ void startDodge(int who, int turning)
     leaps[who].side = turning ? turning : 1;
     leaps[who].time = DODGETIME;
     leaps[who].rest = DODGEREST;
+    noteDrill(DRILLDODGE);
     /* the monster looks towards sin, cos: its right is -cos, sin */
     leaps[who].x = -leaps[who].side * cos(angle) * DODGELENGTH / DODGETIME;
     leaps[who].z = leaps[who].side * sin(angle) * DODGELENGTH / DODGETIME;

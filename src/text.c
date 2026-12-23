@@ -1101,6 +1101,7 @@ void showEffects(void)
 	showAlert();
     showClash();
     showShop();
+    showTraining();
     glPopAttrib();
 
     /* a disc for each round which was won */

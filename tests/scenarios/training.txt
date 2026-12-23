@@ -1,0 +1,28 @@
+# Salle d'entraînement : les cibles reviennent, les dégâts se comptent, les coups se cochent
+1 window 800 600
+2 set tutorial 0
+3 press space
+4 set gamemode 20
+5 press 6
+7 check special = 20
+8 check vehicles = 7
+30 picture room
+65 press f
+70 press f
+75 press x
+77 release x
+80 check blows = 1
+82 picture blow
+90 check damage > 5
+92 check drills = 0
+# la jauge est toujours pleine
+100 press c
+160 picture special
+170 check vehicles > 2
+180 press down
+182 press h
+184 release down
+300 check energy > 99
+400 check vehicles = 7
+401 check mode = 1
+420 end

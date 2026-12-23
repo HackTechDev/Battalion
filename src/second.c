@@ -70,6 +70,7 @@ void startSecond(void)
     if (!secondReady() || (timeLeft2 > 0) || !spendPower())
 	return;
     golfStroke(3);
+    noteDrill(DRILLSECOND);
 
     timeLeft2 = durations[Googelon.monster];
     if (Googelon.monster == VAPOUR)

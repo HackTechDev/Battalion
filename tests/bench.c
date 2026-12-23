@@ -837,6 +837,8 @@ static double kindsNow(void)	/* bits of the special vehicles */
 	    bits |= 1 << t->kind;
     return(bits);
 }
+static double drillsNow(void) { return(drillsMade()); }
+static double damageNow(void) { return(trainingDamage()); }
 static double hideLivesNow(void) { return(hideLives()); }
 static double hideEatenNow(void) { return(hideEaten()); }
 static double pageNow(void) { return(pageWaits()); }

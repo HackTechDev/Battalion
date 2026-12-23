@@ -280,6 +280,11 @@ void loadLevel(int level)
 	treeID = buildingsToDestroy = 0;
 	buildArena();
 	}
+    else if (training())
+	{
+	treeID = buildingsToDestroy = 0;
+	buildTraining();
+	}
     else if (ownGame)
 	{
 	treeID = buildingsToDestroy = 0;
@@ -479,7 +484,7 @@ void setPlayConditions()
     forgetEgg();
     countGame();
     warGame = 0;
-    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : trekking() ? startTrek() : storyOn() ? startStory() : (gameMode == GAMEWAR) ? startWar() : (specialGame == GAMEBOSSES) ? 0 : startCity;
+    currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : trekking() ? startTrek() : storyOn() ? startStory() : (gameMode == GAMEWAR) ? startWar() : ((specialGame == GAMEBOSSES) || training()) ? 0 : startCity;
     forgetFusion();
     startDuo();
     startMods();

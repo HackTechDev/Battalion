@@ -126,6 +126,7 @@
     TEXT(warmode, "campa\361a del ej\351rcito", "campagne de l'arm\351e", "army campaign") \
     TEXT(storymode, "historia", "histoire", "story") \
     TEXT(hidemode, "escondite", "cache-cache", "hide and seek") \
+    TEXT(trainingmode, "entrenamiento", "entra\356nement", "training") \
     TEXT(calmrule, "Sin ej\351rcito: destruye en paz", "Pas d'arm\351e : d\351truisez en paix", "No army: destroy in peace") \
     TEXT(chronorule, "Arr\341salo todo, r\341pido!", "Rasez tout, vite !", "Raze it all, fast!") \
     TEXT(newrecord, "r\351cord", "record", "record") \
@@ -212,6 +213,18 @@
     TEXT(endgeneral0, "Informe: el enemigo se ha retirado. Victoria total. Y devu\351lvanme la gorra.", "Rapport : l'ennemi s'est retir\351. Victoire totale. Et rendez-moi ma casquette.", "Report: the enemy has withdrawn. Total victory. And give me back my cap.") \
     TEXT(endgeneral1, "Se acab\363. D\355ganle a la doctora... que ten\355a raz\363n.", "C'est fini. Dites au docteur... qu'elle avait raison.", "It is over. Tell the doctor... that she was right.") \
     TEXT(storylost, "Historia: derrotado en el cap\355tulo %d", "Histoire : vaincu au chapitre %d", "Story: beaten in chapter %d") \
+    TEXT(trainingrule, "Los blancos vuelven siempre", "Les cibles reviennent toujours", "The targets always come back") \
+    TEXT(damagetitle, "Da\361o en 5 s", "D\351g\342ts en 5 s", "Damage in 5 s") \
+    TEXT(drillsdone, "Entrenamiento completo!", "Entra\356nement complet !", "Training completed!") \
+    TEXT(drill0, "Secuencia del monstruo", "Encha\356nement du monstre", "Sequence of the monster") \
+    TEXT(drill1, "Combo x2", "Combo x2", "Combo x2") \
+    TEXT(drill2, "Ataque especial", "Attaque sp\351ciale", "Special attack") \
+    TEXT(drill3, "Segundo ataque especial", "Seconde attaque sp\351ciale", "Second special attack") \
+    TEXT(drill4, "Lanzar algo", "Lancer quelque chose", "Throw something") \
+    TEXT(drill5, "Esquivar", "Esquiver", "Dodge") \
+    TEXT(movestrike, "Golpe", "Coup", "Strike") \
+    TEXT(movegrab, "Agarrar", "Attraper", "Grab") \
+    TEXT(movefire, "Atacar", "Attaquer", "Attack") \
     TEXT(hiderule, "Un edificio es el monstruo", "Un des b\342timents est le monstre", "One building is the monster") \
     TEXT(probehot, "Est\341 muy cerca!", "Il est tout pr\350s !", "It is very near!") \
     TEXT(probewarm, "No est\341 lejos", "Il n'est pas loin", "It is not far") \

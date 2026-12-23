@@ -776,7 +776,7 @@ float x=0.0f, y=20.0f, z=30.0f;
 /* draw everything                                               */
 char * cityName(void)
 {
-    return(arenaGame ? roundName() : dailyGame ? dailyName() : ownGame ? ownCityName() : levelNames[currentLevel]);
+    return(training() ? T(trainingmode) : arenaGame ? roundName() : dailyGame ? dailyName() : ownGame ? ownCityName() : levelNames[currentLevel]);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -913,6 +913,7 @@ static void drawWorld(int eyeball, float still)
     drawMission(still);
     drawEgg(still);
     drawArena();
+    drawTraining(still);
     drawLand();
     drawGolf();
     drawRace();
@@ -1212,7 +1213,7 @@ textLineWidth = 1.01;
 	else
 	    showText(targets, Googelon.energyRemaining,  Googelon.monsterScore,
 	    showframes, paused, pointerGrab,
-	    ((mode == PLAYMODE) && !arenaGame) ? buildingsToDestroy : -1);
+	    ((mode == PLAYMODE) && !arenaGame && !training()) ? buildingsToDestroy : -1);
 
 	if (quitAsked)
 	    showQuit();

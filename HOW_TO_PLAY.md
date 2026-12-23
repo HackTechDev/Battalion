@@ -260,6 +260,17 @@ Dix chapitres, racontés par **Mira**, la scientifique qui comprend le monstre, 
 - Si vous perdez, recommencez au chapitre atteint : `V` dans le menu choisit un chapitre déjà connu.
 - Le dernier chapitre vous laisse **choisir** : suivre Mira, ou se venger. Chaque choix a sa fin, et le menu compte celles que vous avez vues.
 
+### Entraînement
+
+Une salle sans danger : l'énergie ne baisse pas et la jauge se remplit toute seule.
+
+- Dix cibles immobiles (véhicules et immeubles) reviennent trois secondes après avoir été détruites. Le grand robot, devant vous, encaisse tout.
+- Un nombre s'affiche au-dessus de ce que vous touchez : ce sont les **dégâts** du coup. Le panneau donne la somme des cinq dernières secondes et votre record.
+- Les cercles au sol montrent les distances, pour connaître la portée de chaque attaque.
+- Le panneau liste aussi six choses à réussir : l'**enchaînement** du monstre (ses trois touches s'allument l'une après l'autre), un combo, les deux attaques spéciales, un lancer et des esquives.
+
+`Echap` permet de quitter.
+
 ### Cache-cache
 
 Un des bâtiments du quartier est le monstre ! Vous êtes l'armée : trouvez-le avant qu'il n'ait mangé **dix bâtiments**.
