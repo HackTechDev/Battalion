@@ -64,7 +64,7 @@ static const struct
 	{"defeats",	&defeats,	0, 99},
 	{"color",	&monsterColor,	0, NUMCOLORS - 1},
 	{"modifiers",	&modifiers,	0, (1 << NUMMODS) - 1},
-	{"own_city",	&ownSlot,	0, OWNCITIES - 1},
+	{"own_city",	&ownSlot,	0, OWNCITIES},
 	{"challenge",	&challenge,	0, NUMCHALLENGES - 1},
 	{"challenges_done", &challengesDone, 0, (1 << NUMCHALLENGES) - 1},
 	{"city_start",	&startCity,	0, 98},

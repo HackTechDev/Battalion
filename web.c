@@ -110,6 +110,12 @@ static void nextImage(void)
 
 void runWeb(void)
 {
+    /* the page was opened with the link of a city, see tools/web.js */
+    if (EM_ASM_INT({ return FS.analyzePath('/linked.city').exists ? 1 : 0; }))
+	{
+	receiveCity("/linked.city");
+	loadModeScores();
+	}
     resized(0, NULL, NULL);
     emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, NULL, EM_FALSE, resized);
     emscripten_set_visibilitychange_callback(NULL, EM_FALSE, hiddenOrShown);
@@ -547,6 +553,21 @@ void gluSphere(GLUquadric * quadric, GLdouble radius, GLint slices, GLint stacks
 }
 
 #endif
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* a city in the address of the page, for a friend                 */
+
+void shareCity(const char * path)
+{
+    EM_ASM({
+	shareCity(UTF8ToString($0));
+    }, path);
+}
+
+EMSCRIPTEN_KEEPALIVE void linkCopied(void)
+{
+    cityLinked();
+}
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* the browser downloads a file of the game                        */

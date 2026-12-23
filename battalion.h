@@ -976,6 +976,10 @@ int   placeOwnDefenses(void);
 void  buildDefense(float x, float z, int shape);
 extern int ownSlot;
 char * ownCityName(void);
+char * ownCityNumber(void);
+void  receiveCity(const char * path);
+void  cityLinked(void);
+void  shareCity(const char * path);	/* web.c */
 void  nextOwnCity(void);
 void  loadOwnCity(void);
 int   ownBuildings(void);

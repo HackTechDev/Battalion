@@ -1851,7 +1851,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     if (gameMode == GAMEOWN)
 	{
-	snprintf(textline, sizeof(textline), "c-%d/%d: %s", ownSlot + 1, OWNCITIES, ownCityName());
+	snprintf(textline, sizeof(textline), "c-%s: %s", ownCityNumber(), ownCityName());
 	glColor3fv(coloryellow);
 	drawTextAt(-4.4, -4.8, textline);
 	glColor3fv(colorwhite);

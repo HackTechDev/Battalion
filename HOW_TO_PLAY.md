@@ -184,6 +184,8 @@ Il y a 27 éléments : routes, eau, arbres, collines, volcan, 18 bâtiments, don
 
 **Partager une ville** : `E` écrit un petit fichier `.city` dans le dossier `~/.local/share/battalion/cities/`. Envoyez-le ; votre ami le met dans le même dossier chez lui, puis choisit `I` dans l'éditeur, sur un emplacement libre.
 
+Dans la version web, `E` copie aussi un **lien** : envoyez-le, et le jeu s'ouvrira chez votre ami avec votre ville choisie dans le menu. Elle a sa propre place (« reçue »), après ses cinq villes, jusqu'au prochain lien. Un lien ne sert qu'à qui peut ouvrir la même adresse que vous : pas avec `127.0.0.1`.
+
 L'armée, la base militaire et le train sont ajoutés par le jeu, et aussi les tourelles si vous n'en posez aucune. Plus la ville a de bâtiments, plus son boss est redoutable, si vous ne l'avez pas choisi : MechaG, puis héros géant à partir de 25, train blindé à partir de 50 et soucoupe volante à partir de 90. Ces parties ne donnent ni score, ni médaille, ni succès.
 
 ### Arène

@@ -119,6 +119,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Essais automatiques** : la page est jouée et vérifiée dans un navigateur, avec `tests/web/run.sh` (106).
 - **Commandes tactiles** : un stick et dix boutons sur l'image, sur un téléphone ou une tablette (101).
 - **Hors connexion** : la page s'installe comme une application et marche ensuite sans réseau (102).
+- **Ville par un lien** : `E` dans l'éditeur copie une adresse qui contient la ville (103).
 
 ## Technique
 

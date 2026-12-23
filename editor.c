@@ -385,11 +385,65 @@ char * ownCityName(void)
 
 /* from the menu */
 
+static int hasReceived(void)
+{
+    char path[MAXPATH + 8];
+    FILE * f;
+
+    slotPath(path, sizeof(path), OWNCITIES);
+    f = fopen(path, "r");
+    if (f != NULL)
+	fclose(f);
+    return(f != NULL);
+}
+
 void nextOwnCity(void)
 {
-    ownSlot = (ownSlot + 1) % OWNCITIES;
+    ownSlot = (ownSlot + 1) % (OWNCITIES + hasReceived());
     loaded = 0;
     saveSettings();
+}
+
+/* its number, or a word for the one which came by a link */
+
+char * ownCityNumber(void)
+{
+    static char line[40];
+
+    if (ownSlot < OWNCITIES)
+	snprintf(line, sizeof(line), "%d/%d", ownSlot + 1, OWNCITIES);
+    else
+	snprintf(line, sizeof(line), "%s", T(received));
+    return(line);
+}
+
+/* A city which a friend has sent has its own place after those of the */
+/* player, until the next one: nothing is lost. The menu shows it.      */
+
+void receiveCity(const char * path)
+{
+    FILE * f = fopen(path, "r");
+
+    if (f == NULL)
+	return;
+    ownSlot = OWNCITIES;
+    loaded = 1;
+    clearGrid();
+    ownName[0] = '\0';
+    ownSkyNumber = bossChoice = 0;
+    readCityFile(f);
+    fclose(f);
+    saveOwnCity();
+    gameMode = GAMEOWN;
+    showOptions = 1;
+    saveSettings();
+}
+
+/* the browser has copied the link, see shareCity() in web.c */
+
+void cityLinked(void)
+{
+    tell(T(linked));
 }
 
 /* -1 if the player has not chosen it */
@@ -720,6 +774,9 @@ static void exportCity(void)
     fclose(f);
     snprintf(said, sizeof(said), "%s: %s/%s%s", T(exported), SHAREDIR, name, SHAREEND);
     tell(said);
+#ifdef __EMSCRIPTEN__
+    shareCity(path);
+#endif
 }
 
 static void importCity(void)
@@ -1102,7 +1159,7 @@ void showEditor(void)
 	}
     else
 	{
-	snprintf(line, sizeof(line), "%d/%d  %s", ownSlot + 1, OWNCITIES, ownCityName());
+	snprintf(line, sizeof(line), "%s  %s", ownCityNumber(), ownCityName());
 	showTitle(4.4, line);
 	}
     snprintf(line, sizeof(line), "%s: %d %%", T(usedroom), countParts() * 100 / MAXPARTS);

@@ -122,6 +122,50 @@ const tests = {
         p.check(await p.get('own') > buildings, 'la ville dessinée est oubliée');
     },
 
+    // a city drawn here, opened by somebody else
+    async link(p) {
+        const context = p.page.context();
+        await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+        await p.open();
+        await p.key(SPACE);
+        for (let i = 0; i < 12 && await p.get('gamemode') !== 5; i++) await p.key('b');
+        await p.key('v');
+        await p.key('r');
+        for (const letter of 'Ma-v.1 #') await p.key(letter, 30);
+        await p.key('Enter');
+        await p.page.mouse.move(300, 440);
+        await p.page.mouse.down();
+        await p.page.mouse.move(420, 440, { steps: 8 });
+        await p.page.mouse.up();
+        await p.wait(200);
+        const buildings = await p.get('own');
+        await p.key('e');
+        await p.wait(300);
+        const link = await p.page.evaluate(() => navigator.clipboard.readText());
+        p.check(link.length < 600 && /#city=[0-9A-Za-z.%-]+$/.test(link), 'le lien : ' + link);
+        const city = page => page.evaluate(() => FS.readdir('/home/web_user/.local/share/battalion/cities')
+            .filter(f => f.endsWith('.city')).map(f => FS.readFile('/home/web_user/.local/share/battalion/cities/' + f, { encoding: 'utf8' }))[0]);
+        const drawn = await city(p.page);
+        const other = await p.page.context().browser().newContext({ viewport: { width: 960, height: 600 } });
+        const old = p.page;
+        p.page = await other.newPage();
+        await p.open('#city=' + link.split('#city=')[1]);
+        await old.close();
+        await p.is('menu', 1);
+        await p.is('gamemode', 5);
+        await p.is('own', buildings);
+        const got = await p.page.evaluate(() => FS.readFile('/home/web_user/.local/share/battalion/battalion_city6', { encoding: 'utf8' }));
+        p.check(got === drawn, 'la ville reçue est différente');
+        p.check(!(await p.page.evaluate(() => location.hash)), 'le lien reste dans l’adresse');
+        await p.key('6');
+        await p.is('mode', 1);
+        // what is not a city changes nothing
+        await p.page.goto('about:blank');
+        await p.open('#city=9.%E0.zz');
+        await p.is('menu', 0);
+        await other.close();
+    },
+
     async sound(p) {
         await p.page.addInitScript(() => {
             window.Sound = { starts: 0 };

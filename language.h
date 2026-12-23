@@ -237,6 +237,8 @@
     TEXT(editorhelp3, "S: cielo  R: nombre  C: otra ciudad  N: borrar todo    Esc: guardar y salir", "S : ciel  R : nom  C : autre ville  N : tout effacer    Echap : garder et sortir", "S: sky  R: name  C: other city  N: clear all    Esc: save and leave") \
     TEXT(name, "Nombre", "Nom", "Name") \
     TEXT(exported, "Ciudad copiada", "Ville copi\351e", "City copied") \
+    TEXT(linked, "Enlace de la ciudad copiado", "Lien de la ville copi\351", "Link of the city copied") \
+    TEXT(received, "recibida", "re\347ue", "received") \
     TEXT(noexport, "No se puede escribir el archivo", "Impossible d'\351crire le fichier", "The file cannot be written") \
     TEXT(imported, "Ciudad importada", "Ville import\351e", "City imported") \
     TEXT(nocity, "No es una ciudad", "Ce n'est pas une ville", "This is not a city") \
