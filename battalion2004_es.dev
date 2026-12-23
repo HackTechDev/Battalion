@@ -1,7 +1,7 @@
 [Project]
 FileName=battalion2004_es.dev
 Name=battalion2004
-UnitCount=92
+UnitCount=94
 Type=1
 Ver=1
 ObjFiles=
@@ -959,6 +959,26 @@ BuildCmd=
 
 [Unit92]
 FileName=src\hydrax.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit93]
+FileName=src\quit.c
+CompileCpp=0
+Folder=battalion2004
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit94]
+FileName=src\xclose.c
 CompileCpp=0
 Folder=battalion2004
 Compile=1

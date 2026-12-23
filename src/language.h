@@ -456,6 +456,10 @@
     TEXT(clubtaken, "Un poste en la mano! Golpea", "Un pyl\364ne en main : frappez", "A pylon in its hands: strike") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(nojets, "Solo Mekagon tiene reactores", "Seul Mekagon a des r\351acteurs", "Only Mekagon has jets") \
+    TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
+    TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \
+    TEXT(quityes, "S\355", "Oui", "Yes") \
+    TEXT(quitno, "No", "Non", "No") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
     TEXT(mission, "Misi\363n !", "Mission !", "Mission!") \
     TEXT(missionwon, "Misi\363n cumplida ! +1000", "Mission r\351ussie ! +1000", "Mission accomplished! +1000") \

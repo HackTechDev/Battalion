@@ -102,7 +102,7 @@ static int hidden;	    /* the pointer is hidden, and kept in the middle */
 
 static int driving(void)
 {
-    return((mode == PLAYMODE) && !replaying() && !editing && !paused && !photoMode && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms);
+    return((mode == PLAYMODE) && !quitAsked && !replaying() && !editing && !paused && !photoMode && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms);
 }
 
 /* what the controls on the screen of a phone are for: 0 = nothing, */
@@ -130,6 +130,14 @@ static void hoverMenu(int px, int py);
 
 void mouseMoved(int x, int y)
 {
+    float px, py;
+
+    if (quitAsked && !hidden)
+	{
+	textPlace(x, y, &px, &py);
+	quitPointer(px, py, 0);
+	return;
+	}
     if (editing)
 	{
 	editorDrag(x, y);
@@ -266,7 +274,15 @@ static void clickScreen(int px, int py)
 void mouseButton(int button, int state, int x, int y)
 {
     int bit = (button == GLUT_LEFT_BUTTON) ? KEY_FIRE : (button == GLUT_RIGHT_BUTTON) ? KEY_FORW : 0;
+    float px, py;
 
+    if (quitAsked && (state == GLUT_DOWN))
+	{
+	textPlace(x, y, &px, &py);
+	if (button == GLUT_LEFT_BUTTON)
+	    quitPointer(px, py, 1);
+	return;
+	}
     if (replaying())
 	return;
     if (editing)
@@ -360,6 +376,12 @@ static void padMenu(int pressed, int stick)
 	if (stick & arrows[i].bit)
 	    processSpKey(arrows[i].key, 0, 0);
 
+    if (quitAsked)
+	{
+	if (pressed & ((1 << PADA) | (1 << PADB)))
+	    quitKey((pressed & (1 << PADA)) ? 13 : 27);
+	return;
+	}
     if (pressed & (1 << PADB))
 	{
 	if (showControls)

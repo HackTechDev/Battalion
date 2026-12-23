@@ -90,6 +90,7 @@
 {"rage", NULL, NULL, rageNow},
 {"clash", NULL, NULL, clashNow},
 {"menu", &showOptions},
+{"quit", &quitAsked},
 {"settings", &showSettings},
 {"roar", NULL, NULL, roarNow},
 {"dazed", NULL, NULL, dazedNow},

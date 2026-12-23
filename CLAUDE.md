@@ -97,6 +97,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Hydrax (`hydrax.c`)**: it flies when it walks (`dig` from 0 to 1, as Vermis); `flyOne()` moves its `height` and `bottom`, and `climbHeight()` and `footOf()` include `flyHeight()`. The places in `bolts[]` are only drawn. Mekagon flies there too, with `flyKey()`: its `burst` tells that the jets are on. The rivals of the computer do not use them.
 
+**Leaving (`quit.c`, `xclose.c`)**: only `answer()` calls `exit()`; ask with `askQuit()`. While `quitAsked` is set, `runStep()` does nothing. GLUT cannot refuse to close its window, so `xclose.c` takes the message of the cross away from Xlib (X11 only).
+
 **Big wheel (`funfair.c`)**: what rolls once a building of shape `WHEELSHAPE` is destroyed. The sandstorms (`stormForce()`) are in `climate.c`; a new sky goes before `NUMSKIES`, in `skies[]`, in the table of `shade.c` and in the `sky_` texts, but the city of the day only draws those up to `SKYASH`.
 
 **Glossary (`glossary.c`)**: the types of vehicles, then the special ones, then the bosses, with one bit each in `metOnes` (kept with the statistics): a new vehicle goes after the bosses, so that the files stay right, with its `glossattack_` and `glosstip_` texts.

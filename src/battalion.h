@@ -1405,6 +1405,17 @@ void  resetGeneral(void);
 void  generalLoses(void);
 void  updateGeneral(void);
 
+/* before leaving the game, see quit.c and xclose.c */
+extern int quitAsked;
+void  askQuit(void);
+void  updateQuit(void);
+void  quitKey(int key);
+void  quitArrow(int key);
+void  quitPointer(float x, float y, int click);
+void  showQuit(void);
+void  watchClose(void);
+int   closeClicked(void);
+
 /* Hydrax, see hydrax.c */
 void  resetHydrax(void);
 void  updateHydrax(void);

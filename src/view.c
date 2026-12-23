@@ -1127,7 +1127,9 @@ textLineWidth = 1.01;
 	    showframes, paused, pointerGrab,
 	    ((mode == PLAYMODE) && !arenaGame) ? buildingsToDestroy : -1);
 
-	if (editing || photoMode)
+	if (quitAsked)
+	    showQuit();
+	else if (editing || photoMode)
 	    ;
 	else if (showFilms)
 	    showFilmScreen();

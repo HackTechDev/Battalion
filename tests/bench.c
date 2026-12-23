@@ -11,6 +11,7 @@
 
 #include "battalion.h"
 #include <GL/glut.h>
+#include <GL/glx.h>
 #include <ctype.h>
 
 extern int mainCounter, mode, view, buildingsToDestroy, currentLevel, maxLevels;
@@ -896,6 +897,20 @@ static void run(char * line)
 	addNewTank(targets, atof(b), atof(c), (atoi(a) == AIRSHIP) ? HELO : LAUNCHER, tanklist, treelist, mainCounter, firingDelay, &Googelon);
 	if (tanklist->next != NULL)
 	    makeSpecial(tanklist->next, atoi(a));
+	}
+    else if (!strcmp(cmd, "cross"))	/* cross: the button of the window which closes it */
+	{
+	Display * d = glXGetCurrentDisplay();
+	XEvent e;
+
+	memset(&e, 0, sizeof(e));
+	e.xclient.type = ClientMessage;
+	e.xclient.window = glXGetCurrentDrawable();
+	e.xclient.message_type = XInternAtom(d, "WM_PROTOCOLS", False);
+	e.xclient.format = 32;
+	e.xclient.data.l[0] = XInternAtom(d, "WM_DELETE_WINDOW", False);
+	XSendEvent(d, e.xclient.window, False, NoEventMask, &e);
+	XFlush(d);
 	}
     else if (!strcmp(cmd, "boat"))	/* boat <x> <z>: a patrol boat which stays there */
 	{

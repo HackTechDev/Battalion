@@ -161,7 +161,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 | `D` | Changer le niveau de détail |
 | `S` / `M` | Activer ou couper le son / la musique |
 | `P` | Pause |
-| `Échap` | Quitter (sauf dans la version web) |
+| `Échap` | Quitter, après confirmation (sauf dans la version web) |
 
 ## Configuration
 

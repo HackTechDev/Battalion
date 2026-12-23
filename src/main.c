@@ -1255,6 +1255,8 @@ void id()
    }
 #endif
 
+    updateQuit();
+
     /* in slow motion, a step lasts longer */
     stepTime = STEPTIME * slowness();
 
@@ -1282,7 +1284,7 @@ void id()
 
     last_drawing = now_time;
     blend = (float) (now_time - last_time) / stepTime;
-    if (replayFrozen())
+    if (replayFrozen() || quitAsked)
 	blend = 1;
     frames += 1;
 
@@ -1320,6 +1322,7 @@ int main(int argc, char **argv)
          glutInitWindowSize  (640,480);
          glutCreateWindow    ("Battalion-2004");
     }
+    watchClose();
 
 #ifdef __EMSCRIPTEN__
     startWeb();

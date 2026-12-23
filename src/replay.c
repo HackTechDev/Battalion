@@ -579,6 +579,8 @@ void runStep(void)
 {
     int i, waits;
 
+    if (quitAsked)
+	return;
     if (!playing)
 	{
 	if (recording && (mode != PLAYMODE))

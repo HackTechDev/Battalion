@@ -1,0 +1,22 @@
+# Quitter demande toujours une confirmation : la croix de la fenêtre, puis Échap
+2 cross
+40 check quit = 1
+41 press escape
+42 check quit = 0
+50 press space
+51 press 6
+80 press escape
+81 check quit = 1
+82 picture quit
+83 press right
+84 press right
+90 press enter
+91 check quit = 0
+# à la souris
+100 cross
+140 check quit = 1
+146 click 0 650 580
+147 check quit = 0
+150 press up
+175 check moved > 0.3
+180 end

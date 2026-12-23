@@ -269,6 +269,11 @@ void releaseNormalKey(unsigned char key, int x, int y)
 
 void processSpKey(int key, int x, int y)
 {
+    if (quitAsked)
+	{
+	quitArrow(key);
+	return;
+	}
     if (replayKey(key, 1, 1))
 	return;
     if (key == GLUT_KEY_F2)
@@ -400,6 +405,11 @@ void processSpKey(int key, int x, int y)
 }
 void processNormalKey(unsigned char key, int x, int y)
 {
+    if (quitAsked)
+	{
+	quitKey(key);
+	return;
+	}
     if (replayKey(key, 0, 1))
 	return;
     if (editing)
@@ -628,13 +638,8 @@ void processNormalKey(unsigned char key, int x, int y)
 	/* a page cannot close itself */
 	break;
 #endif
-        goto1d();
-        clearAll();
-#ifdef SOUND
-        exitSound();
-        alutExit();
-#endif
-        exit(0); 
+	askQuit();
+	break;
 	}
 }
 void playKeys(int key)

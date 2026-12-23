@@ -11,3 +11,6 @@ package-lock.json
 
 # les fichiers de départ des essais
 !tests/scenarios/*.d/
+
+# les fichiers temporaires de Vim
+.*.sw?

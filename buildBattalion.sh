@@ -115,6 +115,7 @@ need() {
 }
 need GL/glu.h  libglu1-mesa-dev
 need GL/glut.h freeglut3-dev
+need X11/Xlib.h libx11-dev
 if [ "$sound" -eq 1 ]; then
     need AL/al.h   libopenal-dev
     need AL/alut.h libalut-dev
