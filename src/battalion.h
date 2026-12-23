@@ -1909,6 +1909,24 @@ void  breakCombo(void);
 int   armouredTrain(void);
 void  sendTrain(void);
 
+/* what an expedition leaves, see gene.c */
+#define NUMGENES    6
+extern int genes, gene;
+void  startGene(void);
+void  nextGene(void);
+char * geneName(int which);
+char * geneMenu(void);
+void  giveGene(void);
+void  givePower(void);
+float geneWound(struct monsterInfo * m);
+float geneSpeed(void);
+float geneGauge(void);
+int   geneGift(void);
+void  geneMeal(struct monsterInfo * m);
+void  secondHeart(void);
+void  bringGene(int done);
+char * newGene(void);
+
 /* the story, see story.c, and its screens, see pages.c */
 #define NUMCHAPTERS 10
 extern int storyStart, storyReached, storyEnds, pageLine;

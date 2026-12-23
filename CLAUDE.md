@@ -252,6 +252,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Expedition (`trek.c`)**: one of `modes.c`; `trekGoesOn()` draws the two roads with `rand()`, `roadCity()` and `takeRoad()` (`campaign.c`) use them instead of the ones of the campaign.
 
+**Genes (`gene.c`)**: `genes` is how many are known, `gene` the one of the menu; `has()` is only true in an expedition.
+
 **Army campaign (`war.c`)**: `warGame` is set with `defendGame`, whose code it uses; `warGoesOn()` loads the next city. Its researches are chosen on the screen of the improvements: `chooseUpgrade()` writes in `research[]` instead of `upgrades[]`.
 
 **Arena (`arena.c`)**: in the mode `GAMEARENA`, `arenaGame` is set and `duoGame` is `DUEL` or `VERSUS`, where `driveFoe()` plays the opponent. `updateArena()` counts the rounds; `loadLevel()` is called again for each of them.

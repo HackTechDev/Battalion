@@ -194,6 +194,11 @@ char * modeResult(void)
 	{
 	record = trekRecord();
 	snprintf(line, sizeof(line), T(trekover), trekDone(), trekLegs(), Googelon.monsterScore);
+	if (newGene() != NULL)
+	    {
+	    snprintf(line, sizeof(line), "%d/%d - %s: %s", trekDone(), trekLegs(), T(genefound), newGene());
+	    return(line);
+	    }
 	}
     else if ((specialGame == GAMELAND) && victory && (winner == 0))
 	snprintf(line, sizeof(line), T(tie), lands[0], lands[1]);

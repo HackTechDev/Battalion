@@ -269,6 +269,17 @@ Sept villes **tirées au sort**, chacune avec son boss, et une seule vie : pas d
 
 Vous ne choisissez pas d'autre amélioration. Le menu garde votre record : le plus de villes rasées, puis le meilleur score.
 
+Une expédition d'au moins **trois villes** rapporte un **gène**, et une expédition complète en rapporte deux. Choisissez-en un dans le menu avec `V` avant de repartir ; il ne sert que dans les expéditions :
+
+| Gène | Effet |
+|---|---|
+| Peau dure | Un quart de blessures en moins |
+| Affamé | Plus d'énergie au départ, et chaque bâtiment rasé en rend un peu |
+| Rapide | Vitesse augmentée de 20 % |
+| Furieux | Jauge pleine au départ, et qui se remplit plus vite |
+| Chanceux | Une amélioration de plus sur chaque route |
+| Deux coeurs | Le monstre se relève une fois, avec la moitié de son énergie |
+
 ### Campagne de l'armée
 
 Le mode défense, six villes de suite, et un **monstre différent** à chacune : vous choisissez le premier dans le menu, les autres sont tirés au sort et résistent de mieux en mieux. Une ville est sauvée quand le monstre tombe, ou quand trois bâtiments sur quatre sont encore debout au bout de quatre minutes ; une seule perdue, et la campagne s'arrête. Le budget qui reste passe à la ville suivante, avec un supplément.

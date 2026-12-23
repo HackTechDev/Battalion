@@ -1095,6 +1095,7 @@ void doUpdate()
 	lendEnergy(&Googelon, &secondPlayer()->monster);
 
     growAgain();
+    secondHeart();
     if (Googelon.energyRemaining > 0)
 	{
 	Googelon.energyRemaining += Googelon.regenRate;

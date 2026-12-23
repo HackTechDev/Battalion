@@ -196,7 +196,10 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	    }
 	addScore(BUILDING, m);
 	if (!isDefense(t))
+	    {
 	    claimLand(t, m);
+	    geneMeal(m);
+	    }
 	}
 
     t->intact = 0;

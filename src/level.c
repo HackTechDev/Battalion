@@ -533,6 +533,7 @@ void setPlayConditions()
     forgetChief(0);
     resetCamera();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame && !trekking()) ? currentLevel : 0);
+    giveGene();
     prepareDefend();
     startGhost();
     if (isWeak())

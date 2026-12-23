@@ -13,7 +13,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Modes de jeu
 
-- **190. Gènes** : de l'expédition, on rapporte des gènes qui débloquent des départs différents.
 - **191. Cache-cache** : un monstre se cache dans la ville, l'autre joueur le cherche avec l'armée.
 - **192. Entraînement** : une salle avec des cibles, les dégâts affichés et les enchaînements à réussir.
 - **193. Tournoi** : huit monstres, un tableau, à plusieurs sur le même clavier.

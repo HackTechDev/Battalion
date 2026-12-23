@@ -78,6 +78,11 @@ void feedPower(struct monsterInfo * m, int building)
     feedSecond(m, (building ? BUILDINGPOWER : VEHICLEPOWER) * upgradeGauge());
 }
 
+void givePower(void)
+{
+    power = FULLPOWER;
+}
+
 void fillPower(int building)
 {
     /* what a special attack destroys does not give another one, and its */
@@ -85,7 +90,7 @@ void fillPower(int building)
     if (emptyTime > 0)
 	return;
 
-    power += (building ? BUILDINGPOWER : VEHICLEPOWER) * upgradeGauge();
+    power += (building ? BUILDINGPOWER : VEHICLEPOWER) * upgradeGauge() * geneGauge();
     if (power > FULLPOWER)
 	power = FULLPOWER;
 }
@@ -537,7 +542,7 @@ int itemEffect(int type)
 
 float speedFactor(void)
 {
-    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed() * rageSpeed() * wingSpeed() * mutantSpeed() * gloveSpeed() * slopeSpeed();
+    return((effectTime[ITEMSPEED] > 0) ? SPEEDFACTOR : 1) * upgradeSpeed() * rageSpeed() * wingSpeed() * mutantSpeed() * gloveSpeed() * slopeSpeed() * geneSpeed();
 }
 
 /* called before testing whether the monster dies */

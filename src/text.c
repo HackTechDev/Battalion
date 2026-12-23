@@ -1943,6 +1943,8 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	snprintf(textline, sizeof(textline), "v-%s: %s", T(challenge), challengeName(challenge));
     else if (gameMode == GAMESTORY)
 	snprintf(textline, sizeof(textline), "v-%s", storyMenu());
+    else if ((gameMode == GAMETREK) && genes)
+	snprintf(textline, sizeof(textline), "%s", geneMenu());
     else if ((gameMode == GAMEBOSSES) || (gameMode == GAMETREK) || (gameMode == GAMEWAR))
 	textline[0] = '\0';
     else

@@ -211,6 +211,16 @@
     TEXT(endgeneral0, "Informe: el enemigo se ha retirado. Victoria total. Y devu\351lvanme la gorra.", "Rapport : l'ennemi s'est retir\351. Victoire totale. Et rendez-moi ma casquette.", "Report: the enemy has withdrawn. Total victory. And give me back my cap.") \
     TEXT(endgeneral1, "Se acab\363. D\355ganle a la doctora... que ten\355a raz\363n.", "C'est fini. Dites au docteur... qu'elle avait raison.", "It is over. Tell the doctor... that she was right.") \
     TEXT(storylost, "Historia: derrotado en el cap\355tulo %d", "Histoire : vaincu au chapitre %d", "Story: beaten in chapter %d") \
+    TEXT(genetitle, "Gen", "G\350ne", "Gene") \
+    TEXT(genefound, "gen", "g\350ne", "gene") \
+    TEXT(secondheart, "El segundo coraz\363n late!", "Le second coeur bat !", "The second heart beats!") \
+    TEXT(gene0, "ninguno", "aucun", "none") \
+    TEXT(gene1, "piel dura", "peau dure", "thick skin") \
+    TEXT(gene2, "hambriento", "affam\351", "hungry") \
+    TEXT(gene3, "veloz", "rapide", "swift") \
+    TEXT(gene4, "furioso", "furieux", "furious") \
+    TEXT(gene5, "con suerte", "chanceux", "lucky") \
+    TEXT(gene6, "dos corazones", "deux coeurs", "two hearts") \
     TEXT(endsseen, "Finales", "Fins", "Endings") \
     TEXT(pagehelp, "Entrar: seguir   Esc: salir", "Entr\351e : continuer   Echap : quitter", "Enter: go on   Esc: leave") \
     TEXT(study_money, "M\341s presupuesto", "Budget augment\351", "Greater budget") \

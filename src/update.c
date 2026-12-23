@@ -135,7 +135,7 @@ float woundOf(struct monsterInfo * m, float energy)
     energy *= plantWound(m) * dodgeWound(m) * fusionWound(m);
     if (defendGame && (m == &Googelon))
 	return(energy * defendWound(m) * rageWound(m));
-    return(energy * ((m == &Googelon) ? playerTuning().wound : monsterTuning(m->monster)->wound) * rageWound(m) * allyWound(m) * modWound(m) * handWound(m) * mutantWound(m) * cocoonWound(m) * stoneWound(m));
+    return(energy * ((m == &Googelon) ? playerTuning().wound : monsterTuning(m->monster)->wound) * rageWound(m) * allyWound(m) * modWound(m) * handWound(m) * mutantWound(m) * cocoonWound(m) * stoneWound(m) * geneWound(m));
 }
 
 /* a shot of a boss: the resistance does not help */

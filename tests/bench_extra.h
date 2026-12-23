@@ -190,6 +190,8 @@
 {"storystart", &storyStart},
 {"storyreached", &storyReached},
 {"storyends", &storyEnds},
+{"genes", &genes},
+{"gene", &gene},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

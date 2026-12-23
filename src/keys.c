@@ -34,6 +34,8 @@ void demoKeys(int key)
 			    {
 			    if (gameMode == GAMECHALLENGE)
 				challenge = (challenge + 1) % NUMCHALLENGES;
+			    else if (gameMode == GAMETREK)
+				nextGene();
 			    else if (gameMode == GAMESTORY)
 				storyStart = (storyStart + 1) % (storyReached + 1);
 			    else

@@ -38,6 +38,7 @@ int startTrek(void)
     int city;
 
     done = visited = record = 0;
+    startGene();
     city = drawCity(-1);
     visited = 1 << city;
     return(city);
@@ -88,7 +89,7 @@ char * trekReward(int which)
 {
     static char line[80];
 
-    snprintf(line, sizeof(line), "+%d %s%s%s", which ? 2 : 1, texts[TEXT_upgrade_energy + offers[which].gift][language],
+    snprintf(line, sizeof(line), "+%d %s%s%s", (which ? 2 : 1) + geneGift(), texts[TEXT_upgrade_energy + offers[which].gift][language],
 	     offers[which].mod ? ", " : "", offers[which].mod ? modNames(offers[which].mod) : "");
     return(line);
 }
@@ -99,7 +100,7 @@ void trekLeaves(int which)
 {
     int i;
 
-    for (i = 0; i < (which ? 2 : 1); i++)
+    for (i = 0; i < (which ? 2 : 1) + geneGift(); i++)
 	if (upgrades[offers[which].gift] < MAXUPGRADE)
 	    {
 	    upgrades[offers[which].gift] += 1;
@@ -139,4 +140,5 @@ void endTrek(void)
 	writeTime(LEGPLACE, done);
 	writeTime(SCOREPLACE, score);
 	}
+    bringGene(done);
 }
