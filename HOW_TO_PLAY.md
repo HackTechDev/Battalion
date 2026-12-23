@@ -570,7 +570,8 @@ Les monstres n'encaissent pas les coups de la même façon. Voici l'énergie que
 |---|---|
 | The Vapour | 0,2 |
 | Vermis | 0,8 |
-| Techs, Kongar | 0,9 |
+| Kongar | 0,7 |
+| Techs | 0,9 |
 | Kraken | 1,05 |
 | Hydrax | 1,35 |
 | Googelon, Mekagon, Florax | 1,2 (0,6 pour Florax enraciné) |
