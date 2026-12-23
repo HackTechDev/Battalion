@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fabrique par synthèse les sons de battalion.data/sounds/ propres aux
-monstres, aux bonus et aux boss. Les autres sons datent du jeu d'origine.
+monstres, aux bonus et aux boss, et deux musiques de battalion.data/music/. Les autres sons datent du jeu d'origine.
 
 Usage : tools/makeSounds.py [dossier] [son...]
 """
@@ -175,8 +175,53 @@ def swipe():
     return shape(lowpass(n, lambda t: 300 + 5000 * math.sin(math.pi * t / 0.35)), 0.08, 0.6)
 
 
-SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, vermis, florax]
-VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4}
+def place(track, samples, at, gain=1):
+    """ajoute un son à une boucle ; ce qui dépasse revient au début"""
+    start = int(at * RATE)
+    for i, s in enumerate(samples):
+        track[(start + i) % len(track)] += s * gain
+
+
+def calm():
+    """musique du monstre caché : quatre accords lents et quelques gouttes"""
+    track = [0.0] * (16 * RATE)
+    chords = [(110, 164.8, 220, 261.6), (87.3, 174.6, 220, 261.6), (98, 146.8, 196, 246.9), (82.4, 164.8, 196, 246.9)]
+    for n, chord in enumerate(chords):
+        for note in chord:
+            place(track, shape(tone(5, lambda t, f=note: f, [(1, 1), (2, 0.25), (3, 0.08)], 0.004, 4.5), 1.4, 0.4), 4 * n, 0.3)
+    for at, note in ((1.5, 880), (3, 659), (5.5, 698), (7.2, 880), (9.5, 784), (11, 587), (13.5, 659), (14.7, 494)):
+        for echo in range(3):
+            place(track, decay(tone(1.2, lambda t, f=note: f, [(1, 1), (2.01, 0.3)]), 5), at + 0.33 * echo, 0.22 * 0.5 ** echo)
+    return lowpass(track, 2500)
+
+
+def tense():
+    """musique de l'alerte et des boss : percussions et basse obstinée"""
+    track = [0.0] * (8 * RATE)
+    kick = decay(tone(0.3, lambda t: 45 + 110 * math.exp(-30 * t), [(1, 1)]), 11)
+    snare = decay(lowpass(noise(0.22, 11), 4000), 18)
+    hat = decay(noise(0.05, 12), 80)
+    for beat in range(16):
+        place(track, kick, beat * 0.5, 1)
+        if beat % 2:
+            place(track, snare, beat * 0.5, 0.9)
+        if beat % 4 == 3:
+            place(track, kick, beat * 0.5 + 0.25, 0.8)
+        for k in range(2):
+            place(track, hat, beat * 0.5 + 0.25 * k, 0.12 + 0.1 * k)
+    line = [82.4, 82.4, 87.3, 82.4, 98, 82.4, 87.3, 77.8]
+    for n in range(32):
+        note = line[n % 8] * (1 if n < 24 else 1.189)
+        place(track, shape(lowpass(tone(0.23, lambda t, f=note: f, SAW), 900), 0.01, 0.4), n * 0.25, 0.4)
+    for at, note in ((0, 329.6), (2, 349.2), (4, 329.6), (6, 392)):
+        place(track, shape(lowpass(tone(1.9, lambda t, f=note: f, SAW, 0.006, 6), 1800), 0.5, 0.4), at, 0.13)
+        place(track, shape(lowpass(tone(1.9, lambda t, f=note * 1.06: f, SAW, 0.006, 5), 1800), 0.8, 0.4), at, 0.08)
+    return track
+
+
+SOUNDS = [googelon, vapour, techs, flutter, mekagon, step, metalstep, flap, power, item, boss, swipe, arachna, clawstep, siren, vermis, florax, calm, tense]
+VOLUME = {step: 0.5, metalstep: 0.5, flap: 0.35, item: 0.6, swipe: 0.6, siren: 0.4, calm: 0.5, tense: 0.95}
+MUSIC = {calm: 2, tense: 1}     # une boucle calme n'a pas besoin de toute la qualité
 
 
 def main():
@@ -187,11 +232,13 @@ def main():
         samples = sound()
         top = max(abs(s) for s in samples)
         gain = 28000 * VOLUME.get(sound, 0.9) / top
-        with wave.open(f"{folder}/{sound.__name__}.wav", "wb") as f:
+        step = MUSIC.get(sound, 1)
+        where = f"{folder}/../music" if sound in MUSIC else folder
+        with wave.open(f"{where}/{sound.__name__}.wav", "wb") as f:
             f.setnchannels(1)
             f.setsampwidth(2)
-            f.setframerate(RATE)
-            f.writeframes(b"".join(struct.pack("<h", int(s * gain)) for s in samples))
+            f.setframerate(RATE // step)
+            f.writeframes(b"".join(struct.pack("<h", int(s * gain)) for s in samples[::step]))
 
 
 main()

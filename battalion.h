@@ -316,6 +316,9 @@
 /*   music              */
 /************************/ 
 #define ID_MUSIC        1
+#define ID_CALM         2
+#define ID_TENSE        3
+#define FIRSTFREE       4
 
 #define MUSIC_OFFSET   (CRY + NUMMONSTERS)
 
@@ -323,6 +326,8 @@
 #define DEMO_MUSIC      1
 #define DEFEAT_MUSIC    2
 #define SUCCESS_MUSIC   3
+#define CALM_MUSIC      4
+#define TENSE_MUSIC     5
 
 
 
@@ -1196,6 +1201,13 @@ void  sheetArrow(int key);
 void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
+
+/* mood.c */
+void  updateMood(void);
+float wantedMood(int tense);
+#ifdef SOUND
+void  setMood(float calm, float tense);
+#endif
 
 /* capture.c */
 void  askCapture(void);

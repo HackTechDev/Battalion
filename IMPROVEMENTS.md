@@ -11,7 +11,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 - **65. Ralenti et caméra spéciale** : à la chute d'un boss ou d'une grande tour.
 - **66. Ombres portées et reflets** : reflets sur l'eau.
 - **83. Revoir la partie** : enregistrer les touches et le tirage au sort, puis rejouer la partie avec une caméra libre.
-- **84. Musique qui suit l'action** : plus calme quand le monstre se cache, plus tendue avec l'alerte et les boss.
 - **85. Immeubles qui basculent** : ils tombent du côté opposé au coup et écrasent ce qui s'y trouve.
 - **112. Difficulté adaptée** : après plusieurs échecs dans une même ville, un coup de pouce est proposé, que l'on peut refuser.
 

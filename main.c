@@ -813,6 +813,7 @@ static void stepGame(void)
     int held;
 
     rememberStep();
+    updateMood();
 
     if (editing)
 	{

@@ -437,6 +437,16 @@ static double captureSize(void)
     return(size / 1024);
 }
 
+static double calmNow(void)
+{
+    return(wantedMood(0));
+}
+
+static double tenseNow(void)
+{
+    return(wantedMood(1));
+}
+
 static double cranesNow(void)
 {
     return(craneCount());

@@ -1,0 +1,15 @@
+# La musique suit l'action : calme caché, tendue avec le boss
+2 set tutorial 0
+3 press 4
+10 check tense = 0
+12 press up
+60 check calm = 1
+62 release up
+100 check tense = 0
+120 set energy 100
+121 raze
+125 check tense = 1
+200 set energy 100
+201 killboss
+230 check tense = 0
+260 end

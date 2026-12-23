@@ -50,7 +50,8 @@ static const char * soundFiles[] = {
     "sounds/swipe", "sounds/clawstep", "sounds/siren",
     "sounds/googelon", "sounds/vapour", "sounds/techs", "sounds/flutter", "sounds/mekagon", "sounds/arachna",
     "sounds/vermis", "sounds/florax",
-    "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4"};
+    "music/mbatt1", "music/mbatt2", "music/mbatt3", "music/mbatt4",
+    "music/calm", "music/tense"};	/* loops which replace the first one, see setMood() */
 
 #define NUM_BUFFERS  ((int) (sizeof(soundFiles) / sizeof(soundFiles[0])))
 #define NUM_SOURCES  30
@@ -130,8 +131,8 @@ int initSound()
     else
 	    maxSources = NUM_SOURCES;
 	
-	/*  source[0] is the monster source, source[1] is music source */
-   for(i=2; i<maxSources; i++)
+	/*  source[0] is the monster source, source[1] is music source, then the two loops */
+   for(i=FIRSTFREE; i<maxSources; i++)
    {
         alSourcef(sources[i],AL_PITCH,1.0f);
         alSource3f(sources[i],AL_POSITION,0,0,0);
@@ -180,8 +181,8 @@ ALuint getFreeSource()
     
     nsource = 0;
     
-    /* there are three sources reserved to monster and music */
-    for(i=2; i<maxSources  && nsource == 0; i++)
+    /* there are four sources reserved to monster and music */
+    for(i=FIRSTFREE; i<maxSources  && nsource == 0; i++)
    	{
         alGetSourcei(sources[i], AL_SOURCE_STATE, &state);
    	
@@ -222,6 +223,11 @@ void exitSound()
     return;
 }
 
+#define MOODSTEP    0.02	    /* two seconds from one music to another */
+
+static float calmPart, tensePart;
+static int currentMusic = -1;
+
 /* apply the volumes; the ear is more sensitive to low ones */
 void setVolumes()
 {
@@ -230,7 +236,50 @@ void setVolumes()
     int i;
 
     for (i = 0; i < maxSources; i++)
-	alSourcef(sources[i], AL_GAIN, (i == ID_MUSIC) ? music * music : sound * sound);
+	if ((i < ID_MUSIC) || (i >= FIRSTFREE))
+	    alSourcef(sources[i], AL_GAIN, sound * sound);
+    if (maxSources == 0)
+	return;
+    alSourcef(sources[ID_MUSIC], AL_GAIN, music * music * (1 - calmPart - tensePart));
+    alSourcef(sources[ID_CALM], AL_GAIN, music * music * calmPart);
+    alSourcef(sources[ID_TENSE], AL_GAIN, music * music * tensePart);
+}
+
+/* the loop plays only while it can be heard */
+
+static void playLoop(int source, int buffer, float part)
+{
+    int idle = isIdle(sources[source]);
+
+    if ((part > 0) && idle)
+	{
+	alSourcei(sources[source], AL_BUFFER, buffers[buffer]);
+	alSourcei(sources[source], AL_LOOPING, AL_TRUE);
+	alSourcePlay(sources[source]);
+	}
+    else if ((part <= 0) && !idle)
+	alSourceStop(sources[source]);
+}
+
+/* called at each step: the parts of the music of the game which the calm */
+/* and the tense loops take, from 0 to 1. They change slowly               */
+
+void setMood(float calm, float tense)
+{
+    float before = calmPart + 2 * tensePart;
+
+    if (maxSources == 0)
+	return;
+    if ((currentMusic != PLAY_MUSIC) || !musicOn)
+	calm = tense = calmPart = tensePart = 0;
+    calmPart += (calm > calmPart + MOODSTEP) ? MOODSTEP : (calm < calmPart - MOODSTEP) ? -MOODSTEP : calm - calmPart;
+    tensePart += (tense > tensePart + MOODSTEP) ? MOODSTEP : (tense < tensePart - MOODSTEP) ? -MOODSTEP : tense - tensePart;
+    if (calmPart + tensePart > 1)
+	calmPart = 1 - tensePart;
+    if (calmPart + 2 * tensePart != before)
+	setVolumes();
+    playLoop(ID_CALM, MUSIC_OFFSET + CALM_MUSIC, calmPart);
+    playLoop(ID_TENSE, MUSIC_OFFSET + TENSE_MUSIC, tensePart);
 }
 
 /* adds a sound */
@@ -285,6 +334,7 @@ int playMusic(int nmusic, ALboolean loop)
     	alSourcei(sources[ID_MUSIC],AL_BUFFER, buffers[MUSIC_OFFSET+nmusic]);
     	alSourcei(sources[ID_MUSIC], AL_LOOPING, loop);
 	alSourcePlay(sources[ID_MUSIC]);
+	currentMusic = nmusic;
     
     	return 0;
     }
@@ -293,6 +343,7 @@ int playMusic(int nmusic, ALboolean loop)
 
 int stopMusic()
 {
+    currentMusic = -1;
     alSourceStop(sources[ID_MUSIC]);
     
     return 0;
@@ -319,8 +370,8 @@ int stopSound(ALuint source)
 int stopAllSounds()
 {
    register int i;
-   /* there are two sources reserved to monster and music */
-    for(i=2; i<maxSources; i++)
+   /* there are four sources reserved to monster and music */
+    for(i=FIRSTFREE; i<maxSources; i++)
     {
         alSourceStop(sources[i]);
     } 

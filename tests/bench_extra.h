@@ -111,6 +111,8 @@
 {"achievements", &achievements},
 {"ghost", NULL, NULL, ghostGap},
 {"capture", NULL, NULL, captureSize},
+{"calm", NULL, NULL, calmNow},
+{"tense", NULL, NULL, tenseNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

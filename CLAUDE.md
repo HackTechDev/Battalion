@@ -168,7 +168,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Browser (`web.c`)**: compiled only by `make web`. It holds the functions of GLU, GLUT and ALUT which Emscripten lacks (ALUT is declared in `tools/web/AL/alut.h`): a new one used by the game must be added there. The main loop is `id()` called by the browser, so nothing may wait or call `exit()`; guard what differs with `#ifdef __EMSCRIPTEN__`. The page is `tools/web.html`; `tools/web.js` keeps the home directory in IndexedDB, by itself, whenever a file is written. No comma outside parentheses in `EM_ASM`.
 
-**Audio (`audio.c`)**: OpenAL source 0 is the player's monster, source 1 the music, and the rest a pool obtained with `getFreeSource()`. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`, after the cries (`CRY` + monster). The files are listed in `soundFiles[]`; `tools/makeSounds.py` synthesizes those which are not from the original game.
+**Audio (`audio.c`)**: OpenAL source 0 is the player's monster, sources 1 to 3 the music, and the rest a pool obtained with `getFreeSource()`. Two loops (`calm`, `tense`) take the place of the music of the game little by little: `mood.c` decides how much, `setMood()` mixes them. Buffer indices must match the sound constants in `battalion.h`; music starts at `MUSIC_OFFSET`, after the cries (`CRY` + monster). The files are listed in `soundFiles[]`; `tools/makeSounds.py` synthesizes those which are not from the original game.
 
 **Text**: user-visible strings live in `language.h`, one line per text with its Spanish, French and English versions; `T(name)` gives the one of the current `language`. Accented letters are Latin-1 octal escapes, and `font.c` defines their glyphs.
 
