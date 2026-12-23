@@ -69,15 +69,15 @@ static struct tree * towerAt(float x, float z, float range)
 static void setRise(float r)
 {
     rise = r;
-    Googelon.height = baseHeight + rise;
-    Googelon.bottom = baseBottom + rise;
+    Googelon.height = baseHeight + rise + Googelon.hill;
+    Googelon.bottom = baseBottom + rise + Googelon.hill;
 }
 
 /* another city or another monster, which may already have its own height */
 
 void resetClimb(void)
 {
-    if ((state != ONGROUND) && (Googelon.height == baseHeight + rise))
+    if ((state != ONGROUND) && (fabs(Googelon.height - baseHeight - rise - Googelon.hill) < 0.01))
 	setRise(0);
     state = ONGROUND;
     rise = oldRise = part = 0;
@@ -95,14 +95,14 @@ int onTop(void)
 
 float climbHeight(float now)
 {
-    return(oldRise + (rise - oldRise) * now + flyHeight(&Googelon, now));
+    return(oldRise + (rise - oldRise) * now + flyHeight(&Googelon, now) + hillHeight(&Googelon, now));
 }
 
 /* height of what the weapons of a monster start from */
 
 float footOf(struct monsterInfo * m)
 {
-    return(((m == &Googelon) ? rise : 0) + flyHeight(m, 1));
+    return(((m == &Googelon) ? rise : 0) + flyHeight(m, 1) + hillHeight(m, 1));
 }
 
 int canClimb(int monster)
@@ -143,8 +143,8 @@ void climbKey(void)
     part = 0;
     released = 0;
     cracks = CRACKTIME;
-    baseHeight = Googelon.height;
-    baseBottom = Googelon.bottom;
+    baseHeight = Googelon.height - Googelon.hill;
+    baseBottom = Googelon.bottom - Googelon.hill;
     top = towerHeight(t);
     startX = -globalxshift;
     startZ = -globalzshift;

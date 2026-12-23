@@ -846,7 +846,8 @@ void doUpdate()
 		{
 		ttree = *temptree;
 		
-		if ((ttree.rad < mRad) && !((ttree.type == 2) && canSwim(&Googelon)) && !isBridge(&ttree))
+		if ((ttree.rad < mRad) && !((ttree.type == 2) && canSwim(&Googelon)) && !isBridge(&ttree) &&
+		    !(isHill(&ttree) && climbsHills(&Googelon)))
 		    {
 		    obsangle = ttree.theta;
 		    if (obsangle < 0)

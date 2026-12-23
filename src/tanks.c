@@ -883,6 +883,10 @@ void updateTanks(struct tank * allTanks, float width, float height,
 		Vplane = sqrt(GRAVITY * ttank->rad) * 0.8071;
 	    else
 		Vplane = sqrt(GRAVITY * ttank->rad) * 0.7071;
+
+	    /* farther, to reach a monster on a hill */
+	    if (ttank->rad > 2 * hillHeight(nearestMonster, 1))
+		Vplane /= sqrt(1 - hillHeight(nearestMonster, 1) / ttank->rad);
 	    
 	    xv = sin(ttank->theta) * Vplane;
 	    zv = cos(ttank->theta) * Vplane;

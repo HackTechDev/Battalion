@@ -1,0 +1,76 @@
+# Googelon monte sur une colline en marchant, puis en redescend
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 bringhill 0 1.8
+65 check hill = 0
+66 press up
+72 picture slope
+80 check hill > 0.55
+80 check bottom > -0.45
+80 picture top
+108 check moved > 2
+115 check hill < 0.05
+116 release up
+# les chars visent jusqu'en haut
+118 bringhill 0 0
+128 check hill > 0.55
+129 set shadows 1
+129 army 0 0 2.5
+129 army 0 1 2.5
+129 army 0 -1 2.5
+129 army 0 2 2
+129 army 0 -2 2
+129 army 0 2.5 0
+129 army 0 -2.5 0
+129 army 0 0 -2.5
+129 army 0 1.5 -2
+129 army 0 -1.5 -2
+132 picture shadow
+133 set shadows 0
+135 set energy 100
+205 check energy < 98
+205 check hill > 0.55
+206 leave
+# Techs reste en bas
+310 press 7
+370 bringhill 0 1.4
+372 press up
+410 release up
+410 check hill = 0
+410 check bottom = -1
+410 picture techs
+411 leave
+# Arachna monte aussi
+420 press 5
+480 bringhill 0 1.4
+482 press up
+496 check hill > 0.5
+496 picture arachna
+497 release up
+498 leave
+# Mekagon, puis il s'envole du sommet et s'y repose
+510 press 0
+570 bringhill 0 0
+580 check hill > 0.55
+580 picture mekagon
+581 press t
+610 check flying = 1
+610 check hill < 0.01
+611 press t
+640 check flying = 0
+640 check hill > 0.55
+642 leave
+# le second joueur aussi, et son rayon part d'en haut
+650 press t
+651 press 6
+652 press 5
+700 bringhill 2 0
+701 secondhill
+712 check hill2 > 0.55
+713 press x
+715 check beam2 = 1
+715 picture second
+716 release x
+717 leave
+725 end

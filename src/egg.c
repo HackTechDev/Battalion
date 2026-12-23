@@ -366,7 +366,7 @@ void drawEgg(float still)
 	m = Googelon;
 	m.energyRemaining = MAXLIFE;
 	m.monsterIsDead = m.deadCount = m.timeDead = m.beamOn = m.human = 0;
-	m.dig = m.oldDig = 0;
+	m.hill = m.oldHill = m.dig = m.oldDig = 0;
 	m.headHorzRotate = oldAngle + (angle - oldAngle) * still;
 	m.headVertRotate = 0;
 	m.monsterMoving = walks;

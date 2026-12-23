@@ -552,6 +552,7 @@ struct monsterInfo
 	int regrown, sprout;	    /* it grows again once in each city */
 	int angry;		    /* steps during which a rival answers, see clash.c */
 	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
+	float hill, oldHill;	    /* height of the hill under it, see hills.c */
 #ifdef SOUND
     ALuint source;
 #endif
@@ -1404,6 +1405,13 @@ float tacticArrival(void);
 void  resetGeneral(void);
 void  generalLoses(void);
 void  updateGeneral(void);
+
+/* the hills under the monsters, see hills.c */
+int   climbsHills(struct monsterInfo * m);
+int   isHill(struct tree * t);
+float hillHeight(struct monsterInfo * m, float now);
+void  updateHills(void);
+void  resetHills(void);
 
 /* before leaving the game, see quit.c and xclose.c */
 extern int quitAsked;

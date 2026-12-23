@@ -605,6 +605,8 @@ Mais la tour se fissure toutes les 3 secondes et finit par s'effondrer : la chut
 
 Googelon, Techs, Mekagon et Arachna savent grimper ; les tours sont les grands immeubles de bureaux et celles qui ont un toit pointu.
 
+Googelon, Mekagon et Arachna montent aussi sur les collines, simplement en marchant, sans aucune touche. De là-haut, leur tir part de plus haut, et ni la lave ni une inondation ne les atteignent ; mais les chars savent viser jusque-là. Le volcan reste infranchissable.
+
 ### Attaques spéciales
 
 La jauge bleue, sous la barre d'énergie, se remplit quand vous détruisez : 8 % par bâtiment, 4 % par véhicule. Pleine, elle devient jaune : appuyez sur `C`. L'attaque ne coûte pas d'énergie. La jauge recommence à se remplir 4 secondes plus tard.

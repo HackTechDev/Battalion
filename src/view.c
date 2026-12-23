@@ -571,7 +571,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 		glClipPlane(GL_CLIP_PLANE0, ground);
 		glEnable(GL_CLIP_PLANE0);
 		}
-	    glTranslatef(x, (isTarget ? flyHeight(&monster, blend) : climbHeight(blend)) - deep + ((!isTarget || monster.human) && (isTarget != 2) ? dodgeHeight(isTarget, blend) : 0), z);
+	    glTranslatef(x, (isTarget ? flyHeight(&monster, blend) + hillHeight(&monster, blend) : climbHeight(blend)) - deep + ((!isTarget || monster.human) && (isTarget != 2) ? dodgeHeight(isTarget, blend) : 0), z);
 	    if (!isTarget && (monsterSize(&Googelon) != 1))
 		{
 		glTranslatef(0, PLANEY, 0);
@@ -868,11 +868,16 @@ static void drawWorld(int eyeball, float still)
 
     for (temptarget = targets->next;temptarget != NULL;temptarget = temptarget->next)
 	if ((temptarget->monster.beamOn) && hasBeam(temptarget->monster.monster))
+	    {
+	    glPushMatrix();
+	    glTranslatef(0, flyHeight(&temptarget->monster, blend) + hillHeight(&temptarget->monster, blend), 0);
 	    drawBeam(temptarget->x, temptarget->z,
 			temptarget->monster.headHorzRotate,
 			temptarget->monster.headVertRotate,
 			temptarget->monster.monster, lod,
 			beamOf(&temptarget->monster));
+	    glPopMatrix();
+	    }
     drawClash();
 
 

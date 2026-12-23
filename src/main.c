@@ -1108,6 +1108,7 @@ void stepGame(void)
 	             updatePlants();
 	             updateKraken();
 	             updateHydrax();
+	             updateHills();
 	             updateChallenge();
 	             updateDefend();
 	             updateMelee();

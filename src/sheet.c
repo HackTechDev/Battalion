@@ -110,7 +110,7 @@ static void drawModel(int monster, float x, float y, float size)
     m.monster = monster;
     m.energyRemaining = 100;
     m.monsterIsDead = m.deadCount = m.human = m.beamOn = 0;
-    m.dig = m.oldDig = m.root = m.oldRoot = 0;
+    m.hill = m.oldHill = m.dig = m.oldDig = m.root = m.oldRoot = 0;
     m.headVertRotate = 0;
     m.headHorzRotate = mainCounter * 20 % 3600;
     glPushMatrix();

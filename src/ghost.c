@@ -171,7 +171,7 @@ void drawGhost(float still)
     m.monster = bestMonster;
     m.energyRemaining = 100;
     m.monsterIsDead = m.deadCount = m.human = m.beamOn = 0;
-    m.dig = m.oldDig = m.root = m.oldRoot = 0;
+    m.hill = m.oldHill = m.dig = m.oldDig = m.root = m.oldRoot = 0;
     m.headVertRotate = 0;
     m.headHorzRotate = angle;
     glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_FOG_BIT);

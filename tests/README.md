@@ -52,6 +52,8 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `pad boutons x y` | État de la manette : un bit par bouton, manche de -1000 à 1000 |
 | `bring forme x z` | Déplace le monde pour amener en x, z le premier bâtiment de cette forme |
 | `roads 1` | Le scénario choisit lui-même sa route sur la carte de campagne (sinon, la route calme est prise aussitôt) |
+| `bringhill x z` | Déplace le monde pour amener en x, z le sommet d'une colline |
+| `secondhill` | Pose le second joueur au sommet d'une colline |
 | `bringboss x z` | Déplace le monde pour amener le boss en x, z |
 | `provoke` | Les rivaux se tournent vers le joueur et lui tirent dessus |
 | `tv 1`, `tv 2 n` | Montre le journal télévisé (sinon il est passé aussitôt), ou le reportage n |

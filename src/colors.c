@@ -168,7 +168,7 @@ void showColors(void)
     m.monster = GOOGELON;
     m.energyRemaining = 100;
     m.monsterIsDead = m.deadCount = m.human = m.beamOn = 0;
-    m.dig = m.oldDig = 0;
+    m.hill = m.oldHill = m.dig = m.oldDig = 0;
     m.headVertRotate = 0;
     m.headHorzRotate = mainCounter * 20 % 3600;
     glPushMatrix();

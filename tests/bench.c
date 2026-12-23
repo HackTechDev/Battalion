@@ -344,6 +344,11 @@ static double shieldedNow(void)
 static int television;		/* nor the news */
 static int easyRoads = 1;	/* the scenarios do not see the map, unless they ask for it */
 
+static double hill2Now(void)
+{
+    return((secondPlayer() != NULL) ? secondPlayer()->monster.hill : -1);
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);
@@ -973,6 +978,25 @@ static void run(char * line)
 	    if ((t->type == 1) && (t->treeshape == atoi(a)))
 		{
 		scrollWorld(t->x - atof(b), t->z - atof(c));
+		break;
+		}
+	}
+    else if (!strcmp(cmd, "bringhill"))	/* bringhill <x> <z>: the same for the top of the first hill */
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if ((t->type == 3) && (t->treeshape == 0))
+		{
+		scrollWorld(t->x - atof(a), t->z - atof(b));
+		break;
+		}
+	}
+    else if (!strcmp(cmd, "secondhill"))	/* secondhill: the second player goes to the top of the first hill */
+	{
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if ((t->type == 3) && (t->treeshape == 0) && (secondPlayer() != NULL))
+		{
+		secondPlayer()->x = t->x;
+		secondPlayer()->z = t->z;
 		break;
 		}
 	}
