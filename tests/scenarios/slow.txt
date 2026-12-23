@@ -1,0 +1,17 @@
+# Ralenti et caméra spéciale à la mort d'un boss
+2 set tutorial 0
+2 set slowmotion 1
+3 press 6
+5 raze
+7 check boss = 1
+9 boss 2 -4
+90 boss 2 -4
+91 check slow = 0
+92 picture before
+93 killboss
+96 check slow > 0
+125 picture during
+180 picture during2
+212 check slow = 0
+215 picture panel
+218 end

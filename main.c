@@ -843,7 +843,11 @@ static void stepGame(void)
         {
                 updateProjectiles();
                 updateBooms(projectboom, tanklist);
-                levelEndCount -= 1;
+                updateSlow();
+                if (slowLeft() > 0)
+                    updateSlagTanks(slaglist);
+                else
+                    levelEndCount -= 1;
          
                 /* and next level is loaded */
                 if(levelEndCount == 0)
@@ -1096,6 +1100,7 @@ static void stepGame(void)
 	             updateThrow();
 	             updateCity();
 	             updateTopples();
+	             updateSlow();
 	             updateTraffic();
 	             updateHerds();
 	             updateLandmarks();
@@ -1210,6 +1215,8 @@ static void stepGame(void)
 
 void id()
 {
+    unsigned int stepTime;
+
 #ifdef WIN32
     /* Windows code milliseconds since program starts*/
     now_time = GetTickCount();
@@ -1223,14 +1230,18 @@ void id()
    }
 #endif
 
+    /* in slow motion, a step lasts longer */
+    stepTime = STEPTIME * slowness();
+
     /* at the beginning, or when the computer is too slow or was suspended */
-    if (now_time - last_time > MAXSTEPS * STEPTIME)
+    if (now_time - last_time > MAXSTEPS * stepTime)
         last_time = now_time - STEPTIME;
 
-    while (now_time - last_time >= STEPTIME)
+    while (now_time - last_time >= stepTime)
     {
-        last_time += STEPTIME;
+        last_time += stepTime;
         stepGame();
+        stepTime = STEPTIME * slowness();
     }
 
     if (now_time - last_drawing < MINFRAMETIME)
@@ -1245,7 +1256,7 @@ void id()
     }
 
     last_drawing = now_time;
-    blend = (float) (now_time - last_time) / STEPTIME;
+    blend = (float) (now_time - last_time) / stepTime;
     frames += 1;
 
     doDisplay();

@@ -313,6 +313,7 @@ void loadLevel(int level)
     placeBase();
     placeDefenses(level);
     placeHerds(level);
+    resetSlow();
     resetTopples();
     resetTitans();
     resetCranes();

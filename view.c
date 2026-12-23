@@ -751,7 +751,7 @@ void doDrawing (int eyeball)
 	shakeCamera(blend);
 
     if (view == OMNISCIENTVIEW)
-	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance());
+	glTranslatef(0, 0, -duoDistance() - defendDistance() - editorDistance() + slowZoom(still));
 
     if (xrot != 0)
 	    glRotatef(0.1 * xrot, 1,0,0);
@@ -764,6 +764,7 @@ void doDrawing (int eyeball)
 	centerDuo();
 	centerDefend();
 	centerEditor();
+	centerSlow(still);
 	}
 
     aimMiniMap();
@@ -1087,7 +1088,9 @@ textLineWidth = 1.01;
         }
         else
 
-            if(levelEndCount > 0)
+            if((levelEndCount > 0) && (slowLeft() > 0))
+                ;	/* let the player see the fall of the boss */
+            else if(levelEndCount > 0)
                 showCityDestroyed(cityName(),
                     bossBonus + roadBonus() + (survivalGame ? CITYBONUS(0) : CITYBONUS(currentLevel)), lod);
             else if(levelStartCount > 0)

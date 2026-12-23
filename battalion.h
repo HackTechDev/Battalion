@@ -828,10 +828,10 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTSLOW, OPTLANGUAGE, NUMOPTIONS };
 
-#define OPTIONTOP   1.5	    /* first line of the screen, and distance between two */
-#define OPTIONSTEP  0.48
+#define OPTIONTOP   1.6	    /* first line of the screen, and distance between two */
+#define OPTIONSTEP  0.44
 #define MAXSHAKING  2
 
 extern int safeColors, bigText, shaking;
@@ -1201,6 +1201,16 @@ void  sheetArrow(int key);
 void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
+
+/* slow.c */
+extern int slowMotion;
+void  resetSlow(void);
+int   slowLeft(void);
+void  slowTower(float x, float z);
+void  updateSlow(void);
+float slowness(void);
+float slowZoom(float still);
+void  centerSlow(float still);
 
 /* topple.c */
 float tallHeight(int shape);	/* climb.c */

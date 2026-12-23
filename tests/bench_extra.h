@@ -118,6 +118,8 @@
 {"offering", &offering},
 {"helping", &helping},
 {"topples", NULL, NULL, topplesNow},
+{"slowmotion", &slowMotion},
+{"slow", NULL, NULL, slowNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

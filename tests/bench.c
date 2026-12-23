@@ -452,6 +452,11 @@ static double topplesNow(void)
     return(toppleCount());
 }
 
+static double slowNow(void)
+{
+    return(slowLeft());
+}
+
 static double cranesNow(void)
 {
     return(craneCount());
@@ -897,7 +902,13 @@ static void run(char * line)
 
 static void benchIdle(void)
 {
+    static int begun;
     int n;
+
+    /* a scenario counts the steps: they must all last the same time */
+    if (!begun)
+	slowMotion = 0;
+    begun = 1;
 
     /* before the commands of this step, as if the next city came by itself */
     if (newsOnAir && !television)

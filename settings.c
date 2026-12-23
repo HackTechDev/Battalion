@@ -57,6 +57,7 @@ static const struct
 	{"minimap",	&miniMap,	0, 1},
 	{"safe_colors",	&safeColors,	0, 1},
 	{"big_text",	&bigText,	0, 1},
+	{"slow_motion",	&slowMotion,	0, 1},
 	{"shaking",	&shaking,	0, MAXSHAKING},
 	{"failed_city",	&failedCity,	0, 98},
 	{"defeats",	&defeats,	0, 99},
@@ -350,6 +351,7 @@ static const struct
 	{&safeColors,	0, 1},
 	{&bigText,	0, 1},
 	{&shaking,	0, MAXSHAKING},
+	{&slowMotion,	0, 1},
 	{&language,	0, NUMLANGUAGES - 1}};
 
 int optionValue(int option)

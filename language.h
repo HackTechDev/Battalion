@@ -414,6 +414,7 @@
     TEXT(option_colors, "Daltonismo", "Daltonisme", "Color-blind") \
     TEXT(option_text, "Texto grande", "Grand texte", "Large text") \
     TEXT(option_shake, "Temblor", "Tremblements", "Shaking") \
+    TEXT(option_slow, "C\341mara lenta", "Ralenti", "Slow motion") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
     TEXT(weakshake, "suave", "faibles", "slight") \
     TEXT(attack_googelon, "Rayo recto, largo", "Rayon droit, long", "Straight, long beam") \

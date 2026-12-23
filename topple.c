@@ -71,6 +71,8 @@ void topple(struct tree * t, struct monsterInfo * m)
 	    x = target->x;
 	    z = target->z;
 	    }
+    if (topples[i].mine)
+	slowTower(t->x, t->z);
     topples[i].angle = chain ? chainAngle : (m == NULL) ? t->number * 2.4 : atan2(t->x - x, t->z - z);
 }
 
