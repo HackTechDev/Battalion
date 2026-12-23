@@ -1,0 +1,31 @@
+# Les missions : le train, l'immeuble à garder, la chasse, le repas, le combo
+2 set tutorial 0
+3 press 6
+4 press 2
+5 set arrival 100000
+70 mission 1
+71 check mission = 1
+72 picture train
+73 bomb 2
+80 check missiondone = 1
+80 check score > 999
+90 mission 2
+92 check mission = 2
+92 raze
+100 check mission = 0
+100 check missiondone = -1
+230 city 1
+240 set energy 100
+300 mission 3
+301 points 0
+302 points 0
+303 points 0
+304 points 0
+305 points 0
+306 points 0
+310 check missiondone = 1
+311 mission 5
+312 picture combo
+330 check mission = 5
+1830 check missiondone = -1
+1831 end

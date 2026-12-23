@@ -98,3 +98,5 @@
 {"wins", NULL, NULL, winsNow},
 {"loses", NULL, NULL, losesNow},
 {"arena", &arenaGame},
+{"mission", NULL, NULL, missionNow},
+{"missiondone", NULL, NULL, missionDoneNow},

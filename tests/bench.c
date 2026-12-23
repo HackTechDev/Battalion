@@ -393,6 +393,16 @@ static double losesNow(void)
     return arenaWins(1);
 }
 
+static double missionNow(void)
+{
+    return currentMission();
+}
+
+static double missionDoneNow(void)
+{
+    return missionDone();
+}
+
 static double rageNow(void)
 {
     return rageTime();
@@ -734,6 +744,8 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "disaster"))	/* 1: earthquake, 2: tornado, 3: eruption */
 	startDisaster(atoi(a));
+    else if (!strcmp(cmd, "mission"))
+	giveMission(atoi(a));
     else if (!strcmp(cmd, "killboss"))
 	{
 	for (tank = tanklist->next; tank != NULL; tank = tank->next)

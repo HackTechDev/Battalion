@@ -285,6 +285,14 @@
     TEXT(shielded, "Edificios protegidos: destruye el generador", "Quartier prot\351g\351 : visez le g\351n\351rateur", "Shielded: destroy the generator") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
+    TEXT(mission, "Misi\363n !", "Mission !", "Mission!") \
+    TEXT(missionwon, "Misi\363n cumplida ! +1000", "Mission r\351ussie ! +1000", "Mission accomplished! +1000") \
+    TEXT(missionlost, "Misi\363n fallida", "Mission manqu\351e", "Mission failed") \
+    TEXT(mission_train, "Para el tren", "Arr\352ter le train", "Stop the train") \
+    TEXT(mission_spare, "Guarda el edificio marcado para el final", "Garder l'immeuble marqu\351 pour la fin", "Keep the marked building for the end") \
+    TEXT(mission_hunt, "Destruye veh\355culos", "D\351truire des v\351hicules", "Destroy vehicles") \
+    TEXT(mission_cows, "Come vacas", "Manger des vaches", "Eat cows") \
+    TEXT(mission_combo, "Haz un combo", "Faire un combo", "Make a combo") \
     TEXT(quake, "Terremoto !", "S\351isme !", "Earthquake!") \
     TEXT(tornado, "Tornado !", "Tornade !", "Tornado!") \
     TEXT(eruption, "Entra en erupci\363n !", "\311ruption !", "Eruption!") \

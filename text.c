@@ -1003,6 +1003,13 @@ void showEffects(void)
 	glColor3fv(colorwhite);
 	}
 
+    if ((missionText() != NULL) && !onHold())
+	{
+	glColor3fv(coloryellow);
+	drawTextAt(-4.8, 3.1, missionText());
+	glColor3fv(colorwhite);
+	}
+
     if (breathLeft() > 0)
 	{
 	snprintf(line, sizeof(line), "%s %d%%", T(air), breathLeft());

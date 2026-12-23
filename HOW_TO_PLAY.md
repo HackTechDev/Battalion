@@ -66,6 +66,20 @@ Au bout d'une route gardée, l'armée vous attend : l'alerte ne descend jamais s
 - **Neige** : les chars, les lance-missiles et les masers roulent un tiers moins vite.
 - **Nuit** : les véhicules ne vous voient qu'aux deux tiers de leur portée habituelle, tant que vous ne tirez pas. Un tir vous trahit pendant deux secondes. Les boss ne sont pas concernés.
 
+### Missions secondaires
+
+Une fois par ville, une mission surprise s'affiche en jaune à gauche. Elle rapporte **1 000 points et 30 d'énergie** ; la manquer ne coûte rien.
+
+| Mission | Temps |
+|---|---|
+| Arrêter le train | 1 min 30 |
+| Garder l'immeuble marqué d'une flèche pour la fin | sans limite |
+| Détruire 6 véhicules | 1 min |
+| Manger 3 vaches | 1 min 15 |
+| Atteindre un combo de 3 | 1 min |
+
+Il n'y en a ni dans les défis, ni en défense, ni dans l'arène, ni en duel, ni dans votre propre ville.
+
 ### Catastrophes
 
 Une fois par ville, entre une et trois minutes après votre arrivée, une catastrophe frappe tout le monde :

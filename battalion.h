@@ -1080,6 +1080,17 @@ int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
 
+/* a surprise in each city, see missions.c */
+void  seedMissions(unsigned int value);
+void  planMission(int city);
+int   currentMission(void);
+int   missionDone(void);
+void  giveMission(int which);
+void  updateMission(void);
+char * missionText(void);
+void  drawMission(float still);
+int   cowsEaten(void);
+
 /* a fight of two monsters, see arena.c */
 #define ARENAHALF   4.0	    /* from the first monster to the center of the ring */
 extern int arenaGame;

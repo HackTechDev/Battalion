@@ -823,6 +823,7 @@ void doDrawing (int eyeball)
 	drawHerds(still);
 	}
     drawWeb(still);
+    drawMission(still);
     drawArena();
     drawVolcanoFire(still);
 

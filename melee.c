@@ -170,6 +170,7 @@ enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW };
 
 static int held;	    /* what is in its hands */
 static int heldShape;	    /* shape of the tree, or type of the vehicle */
+static int cowMeals;	    /* cows eaten in this city */
 static int eatTime;	    /* steps left to the meal */
 
 static struct
@@ -183,7 +184,7 @@ static struct
 void forgetThrow(void)
 {
     held = thrown.what = NOTHING;
-    eatTime = 0;
+    eatTime = cowMeals = 0;
 }
 
 int holding(void)
@@ -301,6 +302,11 @@ void eatHeld(void)
 #endif
 }
 
+int cowsEaten(void)
+{
+    return(cowMeals);
+}
+
 int eating(void)
 {
     return(eatTime);
@@ -322,7 +328,9 @@ static void updateMeal(void)
     Googelon.energyRemaining += (held == HELDCOW) ? COWFOOD : VEHICLEFOOD;
     if (Googelon.energyRemaining > maxEnergy())
 	Googelon.energyRemaining = maxEnergy();
-    if (held == HELDVEHICLE)
+    if (held == HELDCOW)
+	cowMeals += 1;
+    else
 	addScore(heldShape, &Googelon);
     held = NOTHING;
 }

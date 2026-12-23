@@ -579,6 +579,7 @@ void initialization()
 
     srand( (unsigned) today);
     seedDisasters(rand());
+    seedMissions(rand());
     srand( (unsigned) today);	/* the games do not depend on it */
 
      
@@ -1098,6 +1099,7 @@ static void stepGame(void)
 	             updateLandmarks();
 	             updateVolcano();
 	             updateDisaster();
+	             updateMission();
 	             updateObjectives();
 	             updateStats();
              }

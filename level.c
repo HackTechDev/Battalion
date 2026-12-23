@@ -315,6 +315,7 @@ void loadLevel(int level)
     placeHerds(level);
     findVolcano(level);
     planDisaster(level);
+    planMission(level);
     forgetThrow();
     startObjectives(buildingsToDestroy);
     loadSky(level);
