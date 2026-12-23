@@ -851,10 +851,10 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTSHADE, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTFEEL, OPTSLOW, OPTFLASH, OPTHAND, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTSHADE, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTFEEL, OPTSLOW, OPTFLASH, OPTHAND, OPTSTYLE, OPTLANGUAGE, NUMOPTIONS };
 
 #define OPTIONTOP   1.85	    /* first line of the screen, and distance between two */
-#define OPTIONSTEP  0.37
+#define OPTIONSTEP  0.35
 #define MAXSHAKING  2
 
 extern int safeColors, bigText, shaking;
@@ -1926,6 +1926,11 @@ void  geneMeal(struct monsterInfo * m);
 void  secondHeart(void);
 void  bringGene(int done);
 char * newGene(void);
+
+/* the look of the game, see style.c */
+#define NUMSTYLES   4
+extern int style;
+void  applyStyle(void);
 
 /* the tournament, see tourney.c */
 #define MAXENTRANTS 4

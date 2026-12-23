@@ -1190,6 +1190,7 @@ void doDrawing (int eyeball)
 	if (splitScreen())
 	    drawBorder();
 
+	applyStyle();
 	applyFilter();
 	keepMoment();
 

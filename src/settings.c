@@ -62,6 +62,7 @@ static const struct
 	{"vibration",	&vibration,	0, 1},
 	{"flashes",	&flashes,	0, 1},
 	{"one_hand",	&oneHand,	0, 1},
+	{"style",	&style,		0, NUMSTYLES - 1},
 	{"slow_motion",	&slowMotion,	0, 1},
 	{"shaking",	&shaking,	0, MAXSHAKING},
 	{"failed_city",	&failedCity,	0, 98},
@@ -398,6 +399,7 @@ static const struct
 	{&slowMotion,	0, 1},
 	{&flashes,	0, 1},
 	{&oneHand,	0, 1},
+	{&style,	0, NUMSTYLES - 1},
 	{&language,	0, NUMLANGUAGES - 1}};
 
 int optionValue(int option)

@@ -16,7 +16,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Image, son et confort
 
-- **194. Styles visuels** : bande dessinée, vieux film ou néon, pendant toute la partie.
 - **195. Traces durables** : pas dans la neige et le sable, suie sur les murs.
 - **196. Animations de repos** : chaque monstre bâille, se gratte ou joue avec une voiture.
 - **197. Résumé en images** : à la fin, les moments de l'album défilent avec le score.

@@ -214,6 +214,10 @@
     TEXT(endgeneral0, "Informe: el enemigo se ha retirado. Victoria total. Y devu\351lvanme la gorra.", "Rapport : l'ennemi s'est retir\351. Victoire totale. Et rendez-moi ma casquette.", "Report: the enemy has withdrawn. Total victory. And give me back my cap.") \
     TEXT(endgeneral1, "Se acab\363. D\355ganle a la doctora... que ten\355a raz\363n.", "C'est fini. Dites au docteur... qu'elle avait raison.", "It is over. Tell the doctor... that she was right.") \
     TEXT(storylost, "Historia: derrotado en el cap\355tulo %d", "Histoire : vaincu au chapitre %d", "Story: beaten in chapter %d") \
+    TEXT(style_none, "normal", "normal", "normal") \
+    TEXT(style_comic, "c\363mic", "bande dessin\351e", "comic") \
+    TEXT(style_film, "pel\355cula vieja", "vieux film", "old film") \
+    TEXT(style_neon, "ne\363n", "n\351on", "neon") \
     TEXT(entrantchooses, "Jugador %d, elige:", "Joueur %d, choisis :", "Player %d, choose:") \
     TEXT(entranttitle, "jugador", "joueur", "player") \
     TEXT(entrantstitle, "jugadores", "joueurs", "players") \
@@ -864,6 +868,7 @@
     TEXT(option_slow, "C\341mara lenta", "Ralenti", "Slow motion") \
     TEXT(option_flash, "Destellos", "Eclairs", "Flashes") \
     TEXT(option_hand, "Una mano", "Une seule main", "One hand") \
+    TEXT(option_style, "Estilo visual", "Style visuel", "Visual style") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
     TEXT(weakshake, "suave", "faibles", "slight") \
     TEXT(attack_googelon, "Rayo recto, largo", "Rayon droit, long", "Straight, long beam") \

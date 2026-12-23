@@ -236,6 +236,7 @@
 {"films", &showFilms},
 {"vibration", &vibration},
 {"onehand", &oneHand},
+{"style", &style},
 {"flashes", &flashes},
 {"shocks", NULL, NULL, shocksNow},
 {"club", NULL, NULL, clubNow},

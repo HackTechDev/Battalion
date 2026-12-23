@@ -1298,6 +1298,7 @@ static char * optionText(int option)
 	case OPTDIFFICULTY: return(TDIFFICULTY(value));
 	case OPTDETAIL:	    return((value == -1) ? T(vectors) : (value == 0) ? T(low) :
 				   (value == 1) ? T(medium) : T(high));
+	case OPTSTYLE:	    return(texts[TEXT_style_none + value][language]);
 	case OPTLANGUAGE:   return(T(languagename));
 	case OPTFLASH:	    return(value ? T(yes) : T(weakshake));
 	case OPTSHAKE:	    return((value == 0) ? T(no) : (value < MAXSHAKING) ? T(weakshake) : T(yes));

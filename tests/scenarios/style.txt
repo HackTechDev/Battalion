@@ -1,0 +1,32 @@
+# Les styles visuels : bande dessinée, vieux film et néon, puis leur choix dans les options
+1 window 800 600
+2 set tutorial 0
+3 set reachedcity 3
+3 set startcity 3
+4 press 6
+6 set choices 0
+20 press up
+60 release up
+70 press x
+80 set style 1
+81 picture comic
+82 set style 2
+83 picture film
+84 set style 3
+85 picture neon
+86 set style 0
+87 picture normal
+90 window 1100 500
+92 set style 1
+93 picture wide
+94 set style 0
+95 release x
+95 leave
+100 press space
+101 press o
+102 press up
+103 press up
+104 press right
+105 check style = 1
+106 picture options
+110 end
