@@ -13,11 +13,12 @@
 #define RINGTIME    15
 
 static int rest;	    /* steps before it can cry again */
+static int dishTime;	    /* steps left to the wave of a torn dish */
 static int fright;	    /* steps during which the inhabitants run farther */
 
 void resetRoar(void)
 {
-    rest = fright = 0;
+    rest = fright = dishTime = 0;
 }
 
 int roarRest(void)
@@ -28,6 +29,11 @@ int roarRest(void)
 int frightened(void)
 {
     return(fright > 0);
+}
+
+void waveOfDish(void)
+{
+    dishTime = RINGTIME;
 }
 
 void startRoar(void)
@@ -68,6 +74,8 @@ void updateRoar(void)
 	rest -= 1;
     if (fright > 0)
 	fright -= 1;
+    if (dishTime > 0)
+	dishTime -= 1;
     for (t = tanklist->next; t != NULL; t = t->next)
 	if (t->dazed > 0)
 	    t->dazed -= 1;
@@ -100,7 +108,9 @@ void drawRoar(float still)
 	    }
     glEnd();
 
-    if ((rest > 0) && (age < RINGTIME) && (lod > 0))
+    if (dishTime > 0)
+	age = RINGTIME - dishTime + still;
+    if (((rest > 0) || (dishTime > 0)) && (age < RINGTIME) && (lod > 0))
 	{
 	glEnable(GL_BLEND);
 	glDepthMask(GL_FALSE);
@@ -113,9 +123,9 @@ void drawRoar(float still)
 	    for (j = 0; j <= 32; j++)
 		{
 		a = j * TWOPI / 32;
-		glColor4f(1, 1, 1, 0);
+		glColor4f(dishTime ? 0.3 : 1, 1, 1, 0);
 		glVertex3f((r - 0.3 < 0 ? 0 : r - 0.3) * sin(a), PLANEY + 0.5, (r - 0.3 < 0 ? 0 : r - 0.3) * cos(a));
-		glColor4f(1, 1, 1, 0.6 * (1 - age / RINGTIME));
+		glColor4f(dishTime ? 0.3 : 1, 1, 1, 0.6 * (1 - age / RINGTIME));
 		glVertex3f(r * sin(a), PLANEY + 0.5, r * cos(a));
 		}
 	    glEnd();

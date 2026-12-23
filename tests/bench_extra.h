@@ -87,6 +87,7 @@
 {"hard", &hardRoad},
 {"rise", NULL, NULL, riseNow},
 {"gripped", NULL, NULL, gripNow},
+{"shots", NULL, NULL, shotsNow},
 {"hill", NULL, &Googelon.hill},
 {"hill2", NULL, NULL, hill2Now},
 {"bottom", NULL, &Googelon.bottom},

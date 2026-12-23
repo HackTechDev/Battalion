@@ -354,6 +354,11 @@ static double gripNow(void)
     return(gripping());
 }
 
+static double shotsNow(void)
+{
+    return(gunShots());
+}
+
 static double riseNow(void)
 {
     return climbHeight(1);

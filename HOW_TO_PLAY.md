@@ -579,6 +579,11 @@ La même touche `G` attrape aussi le décor :
 
 Les deux comptent parmi les bâtiments détruits.
 
+Les défenses de l'armée s'arrachent de la même façon :
+
+- le **canon** d'une tourelle tire six obus, avec `F`, droit devant et très loin ;
+- l'**antenne** d'un radar, quatre fois, fait taire les véhicules à moins de 5 pas pendant 4 secondes et abat les hélicoptères et les avions. Arracher le radar annule aussi la frappe du missile.
+
 ### Attraper et lancer
 
 `G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.

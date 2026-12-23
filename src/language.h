@@ -458,6 +458,9 @@
     TEXT(nojets, "Solo Mekagon tiene reactores", "Seul Mekagon a des r\351acteurs", "Only Mekagon has jets") \
     TEXT(toostrong, "A\372n es demasiado fuerte", "Il est encore trop fort", "It is still too strong") \
     TEXT(escaped, "Se ha soltado", "Il s'est d\351gag\351", "It has broken free") \
+    TEXT(guntaken, "Ca\361\363n arrancado: golpea para disparar", "Canon arrach\351 : frappez pour tirer", "Cannon torn off: strike to fire") \
+    TEXT(dishtaken, "Antena arrancada: golpea para aturdir", "Antenne arrach\351e : frappez pour \351tourdir", "Dish torn off: strike to stun") \
+    TEXT(gunempty, "Vac\355a: se rompe", "Plus rien : elle se casse", "Empty: it breaks") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \

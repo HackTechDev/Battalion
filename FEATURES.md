@@ -35,6 +35,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Attaques combinées** : deux attaques spéciales lancées ensemble par une équipe se renforcent (114).
 - **Se servir du décor** : un pylône pour massue, un réservoir à faire rouler (117).
 - **Prises entre monstres** : saisir un rival affaibli, le soulever et le jeter sur un immeuble (139).
+- **Armes arrachées** : le canon d'une tourelle ou l'antenne d'un radar servent quelques coups (140).
 
 ## Modes de jeu
 

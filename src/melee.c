@@ -18,6 +18,17 @@ static void dropClub(void);
 #define CLUBHITS    6	    /* strikes before the pylon breaks */
 #define CLUBRANGE   2.3
 
+#define GUNSHOTS    6	    /* of the cannon of a turret */
+#define DISHSHOTS   4	    /* of the dish of a radar */
+#define DISHRANGE   5
+#define DISHDAZE    100
+#define SHELLSPEED  0.55
+#define GUNRANGE    8
+#define GUNANGLE    0.5
+
+static int shots;	    /* left to the weapon which is torn off, 0 = none */
+static int fireGun(void);
+
 static int club;	    /* strikes left to the pylon which is held, 0 = none */
 
 static int strikeTime[2];   /* steps since the start of the strike of each player, 0 = none */
@@ -43,6 +54,8 @@ void startStrike(int who)
 	m = &second->monster;
 	}
     if ((strikeTime[who] > 0) || isFlying(m) || m->monsterIsDead)
+	return;
+    if ((who == 0) && fireGun())
 	return;
 
     strikeTime[who] = 1;
@@ -198,7 +211,7 @@ void drawStrike(int who, float x, float z, int heading, float still)
 #define COWFOOD	    20	    /* energy which it gives */
 #define VEHICLEFOOD 12
 
-enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON };
+enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON, HELDGUN, HELDDISH, SHELL };
 
 static int held;	    /* what is in its hands */
 static int heldShape;	    /* shape of the tree, or type of the vehicle */
@@ -241,9 +254,14 @@ int tanksRolling(void)
     return(n);
 }
 
+int gunShots(void)
+{
+    return(shots);
+}
+
 static void dropClub(void)
 {
-    club = 0;
+    club = shots = 0;
     held = NOTHING;
 }
 
@@ -309,7 +327,7 @@ static void updateRolling(void)
 void forgetThrow(void)
 {
     held = thrown.what = NOTHING;
-    club = 0;
+    club = shots = 0;
     memset(rolling, 0, sizeof(rolling));
     eatTime = cowMeals = 0;
 }
@@ -353,7 +371,8 @@ static void grab(void)
 	{
 	d = hypot(tree->next->x, tree->next->z);
 	if ((d < best) && (tree->next->type == 1) && tree->next->intact && !isShielded(tree->next) &&
-	    ((tree->next->treeshape == PYLONSHAPE) || (tree->next->treeshape == GASTANK)))
+	    ((tree->next->treeshape == PYLONSHAPE) || (tree->next->treeshape == GASTANK) ||
+	     (tree->next->treeshape == TURRETSHAPE) || (tree->next->treeshape == RADARSHAPE)))
 	    {
 	    best = d;
 	    bestTree = tree;
@@ -372,6 +391,15 @@ static void grab(void)
 	tree = bestTree->next;
 	if (tree->type == 0)
 	    held = HELDTREE;
+	else if ((tree->treeshape == TURRETSHAPE) || (tree->treeshape == RADARSHAPE))
+	    {
+	    /* these do not count among the buildings of the city */
+	    held = (tree->treeshape == TURRETSHAPE) ? HELDGUN : HELDDISH;
+	    shots = (held == HELDGUN) ? GUNSHOTS : DISHSHOTS;
+	    announce((held == HELDGUN) ? T(guntaken) : T(dishtaken));
+	    addScore(BUILDING, &Googelon);
+	    defenseFalls(tree);
+	    }
 	else
 	    {
 	    /* the city has one building less */
@@ -448,6 +476,79 @@ void grabOrThrow(void)
 #ifdef SOUND
     doSoundAt(getFreeSource(), SWIPE, AL_FALSE, 0, 0, 0);
 #endif
+}
+
+/* towards the nearest vehicle which is in front of the monster */
+
+static void aimGun(float angle)
+{
+    struct tank * t;
+    float d, a, near = GUNRANGE, steps;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	{
+	d = hypot(t->x, t->z);
+	a = fabs(fmod(atan2(t->x, t->z) - angle, TWOPI));
+	if ((d < 0.8) || (d > near) || (((a > PI) ? TWOPI - a : a) > GUNANGLE))
+	    continue;
+	near = d;
+	steps = (d - 0.6) / SHELLSPEED;
+	if (steps < 1)
+	    steps = 1;
+	thrown.xv = (t->x - globalxshift - thrown.x) / steps;
+	thrown.zv = (t->z - globalzshift - thrown.z) / steps;
+	thrown.yv = (t->y + 0.15 - thrown.y) / steps + GRAVITY * steps / 2;
+	}
+}
+
+/* instead of a strike: the cannon fires a shell, which flies as what is */
+/* thrown; the dish silences the vehicles and brings down what flies     */
+
+static int fireGun(void)
+{
+    float angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
+    struct tank * t;
+
+    if (((held != HELDGUN) && (held != HELDDISH)) || (shots == 0))
+	return(0);
+    if (held == HELDGUN)
+	{
+	if (thrown.what != NOTHING)
+	    return(1);
+	thrown.what = SHELL;
+	thrown.shape = 0;
+	thrown.x = 0.6 * sin(angle) - globalxshift;
+	thrown.y = PLANEY + 1.3 * monsterSize(&Googelon) + footOf(&Googelon);
+	thrown.z = 0.6 * cos(angle) - globalzshift;
+	thrown.xv = SHELLSPEED * sin(angle);
+	thrown.zv = SHELLSPEED * cos(angle);
+	thrown.yv = -0.05;
+	aimGun(angle);
+	thrown.age = 0;
+#ifdef SOUND
+	doSoundAt(getFreeSource(), TANKFIRE, AL_FALSE, 0, 0, 0);
+#endif
+	}
+    else
+	{
+	strikeTime[0] = STRIKEHIT + 1;	/* a rest, without a strike */
+	for (t = tanklist->next; t != NULL; t = t->next)
+	    if (hypot(t->x, t->z) < DISHRANGE)
+		{
+		if (t->strength == 0)
+		    t->dazed = DISHDAZE;
+		if ((t->type == HELO) || (t->type == AIRPLANE) || (t->type == FIGHTER))
+		    hitTank(t, 3, &Googelon);
+		}
+	waveOfDish();
+	}
+    if (--shots == 0)
+	{
+	held = NOTHING;
+	announce(T(gunempty));
+	smokeTank(0, PLANEY + 1.4, 0, 0);
+	}
+    return(1);
 }
 
 /* a cow or a vehicle, not a tree: this gives energy at the end */
@@ -581,6 +682,16 @@ static void drawThing(int what, int shape)
 {
     static struct tree tree;
 
+    if (what == SHELL)
+	{
+	float ball[4] = {0, 0, 0, 0.09};
+
+	glColor3f(1, 0.75, 0.2);
+	andysphdraw(ball, 3);
+	return;
+	}
+    if ((what == HELDGUN) || (what == HELDDISH))
+	glScalef(0.7, 0.7, 0.7);
     glTranslatef(0, -PLANEY, 0);
     if (what == HELDVEHICLE)
 	drawVehicle(shape);
@@ -589,7 +700,7 @@ static void drawThing(int what, int shape)
     else
 	{
 	tree.y = PLANEY;
-	tree.type = (what == HELDPYLON);
+	tree.type = (what != HELDTREE);
 	tree.treeshape = shape;
 	tree.intact = 1;
 	drawtrees(&tree, 1, mainCounter, (lod > 0) ? 0 : lod, itsChristmas, MAPVIEW);

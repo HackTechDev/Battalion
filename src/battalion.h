@@ -1414,6 +1414,8 @@ float gripHeight(struct monsterInfo * m, float now);
 int   gripKey(void);
 void  updateGrip(void);
 int   holding(void);
+int   gunShots(void);		    /* melee.c */
+void  waveOfDish(void);		    /* roar.c */
 
 /* the hills under the monsters, see hills.c */
 int   climbsHills(struct monsterInfo * m);

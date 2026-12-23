@@ -1,0 +1,30 @@
+# Arracher le canon d'une tourelle, puis l'antenne d'un radar
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+64 build 40 0 1
+66 press g
+67 check shots = 6
+70 tank 0 0 4
+72 press f
+74 picture gun
+80 check killtanks = 1
+90 press f
+105 press f
+120 press f
+135 press f
+150 press f
+151 check shots = 0
+152 check held = 0
+160 build 49 0 1
+162 press g
+163 check shots = 4
+164 tank 2 1 2
+165 tank 0 2 2
+166 press f
+170 check dazed > 0
+168 picture dish
+190 check shots = 3
+191 press g
+192 check held = 0
+200 end
