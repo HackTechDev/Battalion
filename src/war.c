@@ -90,11 +90,11 @@ float warIncome(void)
     return(warGame ? 1 + 0.25 * research[MONEYSTUDY] : 1);
 }
 
-/* the monsters are more and more resistant */
+/* the first monsters are weaker than in the defense, the last ones resist better */
 
 float warShells(void)
 {
-    return(warGame ? (1 + 0.25 * research[SHELLSTUDY]) * (1 - 0.05 * battle) : 1);
+    return(warGame ? (1 + 0.25 * research[SHELLSTUDY]) * (1.3 - 0.1 * battle) : 1);
 }
 
 int warArmor(void)

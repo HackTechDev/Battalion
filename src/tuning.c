@@ -24,7 +24,7 @@ static struct monsterTuning monsters[NUMMONSTERS] = {
     {0.065, 36, 0.1,  0.1,  0.4,  4},	/* Florax */
     {0.05,  38, 0.09, 0.1,  0.35, 4},	/* Kraken */
     {0.055, 34, 0.1,  0.1,  0.45, 4},	/* Hydrax */
-    {0.085, 36, 0.09, 0.1,  0.3,  4},	/* Kongar */
+    {0.085, 36, 0.09, 0.1,  0.24, 4},	/* Kongar */
     {0.062, 38, 0.08, 0.1,  0.32, 4}};	/* Morphax */
 
 static const char * monsterNames[NUMMONSTERS] = {
