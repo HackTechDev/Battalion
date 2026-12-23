@@ -24,11 +24,10 @@ make clean                    # removes the .o files, not the binary
 ```
 
 - The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
-- The sources and headers are all in `src/`: the names of files below are relative to it. A new source goes in `NAMES` of the `Makefile`, and in `Makefile.win` and the two `.dev` files.
+- The sources and headers are all in `src/`: the names of files below are relative to it. A new source goes in `NAMES` of the `Makefile`.
 - The Makefile follows the headers (`.d` files) and the flags (`.flags`): no need for `make clean`.
 - Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
 - Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`: first language, instead of the one of the system), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
-- `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.
 
 `make web` builds the version for the browser in `web/`, with Emscripten and gl4es (see `INSTALL_WEB.md`). `tests/web/run.sh` then checks it in Chromium: run it after any change of `web.c` or of the page.
 
