@@ -518,6 +518,13 @@ void swapCamera(int on)
 	}
 }
 
+/* does the one who watches move the camera? */
+
+int watching(void)
+{
+    return(playing && freeCamera);
+}
+
 float replayZoom(void)
 {
     return((playing && freeCamera) ? zoom : 0);

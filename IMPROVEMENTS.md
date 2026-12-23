@@ -7,7 +7,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Image et confort
 
-- **64. Écran partagé à deux** : une vue par joueur, pour supprimer la limite de 8 pas.
 
 ## Version web
 

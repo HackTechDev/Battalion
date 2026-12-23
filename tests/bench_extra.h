@@ -126,6 +126,7 @@
 {"replaybroken", NULL, NULL, replayBrokenNow},
 {"canreplay", NULL, NULL, canReplayNow},
 {"replaystep", NULL, NULL, replayStepNow},
+{"split", NULL, NULL, splitNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

@@ -1101,6 +1101,7 @@ void stepGame(void)
 	             updateCity();
 	             updateTopples();
 	             updateSlow();
+	             updateSplit();
 	             updateTraffic();
 	             updateHerds();
 	             updateLandmarks();

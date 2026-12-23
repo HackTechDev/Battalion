@@ -202,7 +202,7 @@ Comme à deux joueurs, ces parties ne donnent ni médaille, ni score enregistré
 
 ### À deux joueurs
 
-Dans le menu, `T` choisit entre **1 joueur**, **équipe**, **duel** et **allié**. Le premier joueur prend son monstre, puis le second. La vue recule quand les monstres s'éloignent, jusqu'à 8 pas.
+Dans le menu, `T` choisit entre **1 joueur**, **équipe**, **duel** et **allié**. Le premier joueur prend son monstre, puis le second. La vue recule quand les monstres s'éloignent ; à deux joueurs, au-delà de 8 pas, **l'écran se partage** : chacun a sa moitié, et peut aller jusqu'à 16 pas de l'autre. Il redevient unique quand ils se retrouvent.
 
 | Action | Joueur 1 (marque jaune) | Joueur 2 (marque bleue) |
 |---|---|---|

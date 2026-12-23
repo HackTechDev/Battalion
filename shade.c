@@ -57,8 +57,8 @@ static int nearWater(struct tree * t)
 {
     int i;
 
-    for (i = 0; i < numTreesOnPlane; i++)
-	if ((allTreesOnPlane[i].type == 2) && (fabs(allTreesOnPlane[i].x - t->x) < SHORE) && (fabs(allTreesOnPlane[i].z - t->z) < SHORE))
+    for (i = 0; i < seenCount; i++)
+	if ((seenTrees[i].type == 2) && (fabs(seenTrees[i].x - t->x) < SHORE) && (fabs(seenTrees[i].z - t->z) < SHORE))
 	    return(1);
     return(0);
 }
@@ -68,18 +68,18 @@ static void findSolids(int mirror)
     int i;
 
     solidCount = 0;
-    for (i = 0; (i < numTreesOnPlane) && (solidCount < MAXSOLIDS); i++)
-	if ((allTreesOnPlane[i].type != 2) && (mirror ? nearWater(&allTreesOnPlane[i]) :
-	    (hypot(allTreesOnPlane[i].x, allTreesOnPlane[i].z) < SHADERANGE)))
-	    solids[solidCount++] = allTreesOnPlane[i];
+    for (i = 0; (i < seenCount) && (solidCount < MAXSOLIDS); i++)
+	if ((seenTrees[i].type != 2) && (mirror ? nearWater(&seenTrees[i]) :
+	    (hypot(seenTrees[i].x - eyeX, seenTrees[i].z - eyeZ) < SHADERANGE)))
+	    solids[solidCount++] = seenTrees[i];
 }
 
 static int lakes(void)
 {
     int i;
 
-    for (i = 0; i < numTreesOnPlane; i++)
-	if ((allTreesOnPlane[i].type == 2) && (hypot(allTreesOnPlane[i].x, allTreesOnPlane[i].z) < PLANESIZE))
+    for (i = 0; i < seenCount; i++)
+	if ((seenTrees[i].type == 2) && (hypot(seenTrees[i].x - eyeX, seenTrees[i].z - eyeZ) < PLANESIZE))
 	    return(1);
     return(0);
 }
@@ -94,7 +94,7 @@ static void drawSolids(float still, int mirror)
     glPushMatrix();
     glTranslatef(scrollX, 0, scrollZ);
     /* without the textures, nor what they cost */
-    drawtrees(solids, solidCount, mainCounter, 1, itsChristmas, view);
+    drawtrees(solids, solidCount, mainCounter, 1, itsChristmas, splitScreen() ? MAPVIEW : view);
     glPopMatrix();
     if (tanklist->next != NULL)
 	drawTanks(tanklist, mainCounter, Googelon, targets, 1, view, viewW);
@@ -118,7 +118,7 @@ static void drawMirror(float still)
 {
     glStencilFunc(GL_ALWAYS, MIRRORED, 3);
     glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
-    drawLakes(allTreesOnPlane, numTreesOnPlane, 1, scrollX, scrollZ, itsChristmas);
+    drawLakes(seenTrees, seenCount, 1, scrollX, scrollZ, itsChristmas);
 
     glStencilFunc(GL_EQUAL, MIRRORED, 3);
     glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
@@ -134,7 +134,7 @@ static void drawMirror(float still)
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    drawLakes(allTreesOnPlane, numTreesOnPlane, 0.62, scrollX, scrollZ, itsChristmas);
+    drawLakes(seenTrees, seenCount, 0.62, scrollX, scrollZ, itsChristmas);
     glDisable(GL_BLEND);
 }
 
@@ -172,6 +172,7 @@ static void drawCast(float still)
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glColor4f(0, 0, 0.05, suns[currentSky()].dark);
+    glTranslatef(eyeX, 0, eyeZ);
     glBegin(GL_QUADS);
     for (i = 0; i < SHADEGRID; i++)
 	for (j = 0; j < SHADEGRID; j++)
@@ -182,6 +183,7 @@ static void drawCast(float still)
 	    glVertex3f(-PLANESIZE + (i + 1) * size, y, -PLANESIZE + j * size);
 	    }
     glEnd();
+    glTranslatef(-eyeX, 0, -eyeZ);
 }
 
 /* after the ground and before everything else, without any depth test */

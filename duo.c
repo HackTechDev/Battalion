@@ -12,7 +12,8 @@ int players;		    /* a setting: see enum duo */
 int duoGame;		    /* the same for the current game */
 int winner;		    /* of a duel: 1, 2, or 0 as long as nobody has won */
 
-#define LEASH	    8.0	    /* the players must stay on the same screen */
+#define LEASH	    8.0	    /* the ally stays near the player */
+#define LONGLEASH   16	    /* two players: the screen is shared when they are far, see split.c */
 #define HELPTIME    250	    /* steps */
 #define FOLLOWFAR   5.5	    /* the ally comes back when it is farther */
 #define FOLLOWNEAR  3
@@ -322,7 +323,7 @@ static void endDuel(int who)
 void updateDuo(void)
 {
     struct targetInfo * t = secondPlayer();
-    float d;
+    float d, leash = twoHumans() ? LONGLEASH : LEASH;
 
     if ((duoGame == ONEPLAYER) || victory)
 	return;
@@ -347,10 +348,10 @@ void updateDuo(void)
     if (t != NULL)
 	{
 	d = hypot(t->x, t->z);
-	if ((d > LEASH) && !arenaGame)
+	if ((d > leash) && !arenaGame)
 	    {
-	    t->x *= LEASH / d;
-	    t->z *= LEASH / d;
+	    t->x *= leash / d;
+	    t->z *= leash / d;
 	    }
 
 	/* only one score when they play together */
@@ -446,14 +447,16 @@ float duoDistance(void)
 {
     struct targetInfo * t = secondPlayer();
 
-    return(((t == NULL) || !twoHumans()) ? 0 : 0.6 * hypot(t->x, t->z));
+    return(((t == NULL) || !twoHumans() || splitScreen()) ? 0 : 0.6 * hypot(t->x, t->z));
 }
 
 void centerDuo(void)
 {
     struct targetInfo * t = secondPlayer();
 
-    if ((t != NULL) && twoHumans())
+    if (splitScreen())
+	glTranslatef(-eyeX, 0, -eyeZ);
+    else if ((t != NULL) && twoHumans())
 	glTranslatef(-t->x / 2, 0, -t->z / 2);
 }
 

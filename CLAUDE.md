@@ -90,6 +90,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Replay (`replay.c`)**: a game is recorded as the calls of the players (`recordCall()` at the beginning of each function which they can call, `keycontrol` at each step) and played again from the same state. So: `rand()` is `gameRand()`, whose state is kept, and what is only drawn uses `drawRand()`; a static variable of the game must be reset when a game starts, or be kept in `struct choices`; a new function called by a key needs its `CALL`. `replaying()` guards what is written in the files. A replay which differs stops by itself (`replaybroken` in the test bench).
 
+**Split screen (`split.c`)**: `drawWorld()` (`view.c`) is called once for each half, after `lookAt()`. What is drawn uses `seenTrees` (not `allTreesOnPlane`), and `eyeX`, `eyeZ` when it needs the middle of the image.
+
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles. The three of the last cities are in `titans.c`, called when `isTitan()`.
 
 **Two players (`duo.c`)**: the second player is an entry of `targets` whose `monster.human` is set; `driveSecond()` replaces its autopilot. Get it with `secondPlayer()`, which may be NULL. Every weapon must check `friends()` before it hurts a monster. `duoKey()` shares the keyboard; `players` is the choice of the menu, `duoGame` the mode of the current game. In the mode `ALLY` it is driven by the computer (`driveAlly()`): use `twoHumans()` for what depends on a second person.

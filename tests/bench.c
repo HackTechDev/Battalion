@@ -482,6 +482,11 @@ static double replayStepNow(void)
     return(replayStep());
 }
 
+static double splitNow(void)
+{
+    return(splitScreen());
+}
+
 static double cranesNow(void)
 {
     return(craneCount());

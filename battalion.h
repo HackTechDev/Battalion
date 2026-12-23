@@ -1209,6 +1209,16 @@ void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
 
+/* split.c */
+extern struct tree * seenTrees;
+extern int seenCount;
+extern float eyeX, eyeZ;
+void  updateSplit(void);
+int   splitScreen(void);
+void  lookAt(int half);
+void  drawBorder(void);
+int   watching(void);		/* replay.c */
+
 /* replay.c */
 enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
 	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,

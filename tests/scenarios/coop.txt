@@ -33,7 +33,7 @@
 # l'écran est partagé : pas plus de 8 pas entre les deux
 129 press t
 400 release t
-402 check distance2 < 8.1
+402 check distance2 < 16.1
 403 picture far
 # celui qui a de l'énergie en donne à l'autre
 404 set energy 100

@@ -365,7 +365,7 @@ void goToArmyView(int eyeball)
 
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
-    setPerspective(65);
+    setPerspective(splitScreen() ? 44 : 65);
     glMatrixMode(GL_MODELVIEW);
 	    
     switch(eyeball){
@@ -681,49 +681,12 @@ char * cityName(void)
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-void doDrawing (int eyeball)
-    {
-    GLenum glErrorVal;
-    GLint tmp[4];
+/* the world alone, in the whole window or in one of its halves */
+
+static void drawWorld(int eyeball, float still)
+{
     float waveX, waveZ, waveRadius, waveDirection, waveAngle;
-    float still = paused ? 1 : blend;	/* for what does not move during a pause */
     struct targetInfo * temptarget;
-
-    /***********************/
-    /* check for GL errors */
-    /***********************/
-
-
-/* mac 68K version giving a spurious error mesage here */
-
-    glErrorVal = glGetError();
-#ifndef MACVERSION
-    if (glErrorVal != GL_NO_ERROR)
-    {
-	   showError((char *) gluErrorString(glErrorVal));
-       printf("main.c 1159\n");
-    }
-#endif
-
-    /* if line widths are integral Mesa chokes in a large window */
-
-	if (lod > -1)
-    	glLineWidth(2.01);
-    else
-    	glLineWidth(1.01);
-
-    if (lod >= 2)
-	glShadeModel(GL_SMOOTH);
-    else
-	glShadeModel(GL_FLAT);
-	
-
-    /****************************************************************/
-    /* MUST enable dithering or the 8-bit machines look REALLY ugly */
-    /****************************************************************/
-    
-    glEnable(GL_DITHER);
-
 
     glPushMatrix();
 
@@ -772,8 +735,11 @@ void doDrawing (int eyeball)
 
     glDisable(GL_DEPTH_TEST);
 
-    drawBattlefield(roadSystem, globalxshift + scrollX, globalzshift + scrollZ, lod,
+    /* the ground is always around the middle of the image */
+    glTranslatef(eyeX, 0, eyeZ);
+    drawBattlefield(roadSystem, globalxshift + scrollX - eyeX, globalzshift + scrollZ - eyeZ, lod,
 		itsChristmas || groundIsWhite(), view);
+    glTranslatef(-eyeX, 0, -eyeZ);
     drawCraters();
     drawShade(still);
 
@@ -821,8 +787,8 @@ void doDrawing (int eyeball)
 	    drawtrees(allTreesEverywhere, numTreesEverywhere, mainCounter,
 				lod, itsChristmas, view);
 	else
-	    drawtrees(allTreesOnPlane, numTreesOnPlane, mainCounter,
-				lod, itsChristmas, view);
+	    drawtrees(seenTrees, seenCount, mainCounter,
+				lod, itsChristmas, splitScreen() ? MAPVIEW : view);
 
     glPopMatrix();
 
@@ -985,6 +951,74 @@ void doDrawing (int eyeball)
     glDisable(GL_FOG);
 
     glPopMatrix();
+}
+
+static void drawHalves(int eyeball, float still)
+{
+    int half, wide = viewW;
+
+    viewW = wide / 2;
+    for (half = 0; half < 2; half++)
+	{
+	lookAt(half);
+	glViewport(half * (wide - viewW), 0, viewW, viewH);
+	drawWorld(eyeball, still);
+	}
+    viewW = wide;
+    glViewport(0, 0, viewW, viewH);
+    lookAt(-1);
+}
+
+void doDrawing (int eyeball)
+    {
+    GLenum glErrorVal;
+    GLint tmp[4];
+    float still = paused ? 1 : blend;	/* for what does not move during a pause */
+    struct targetInfo * temptarget;
+
+    /***********************/
+    /* check for GL errors */
+    /***********************/
+
+
+/* mac 68K version giving a spurious error mesage here */
+
+    glErrorVal = glGetError();
+#ifndef MACVERSION
+    if (glErrorVal != GL_NO_ERROR)
+    {
+	   showError((char *) gluErrorString(glErrorVal));
+       printf("main.c 1159\n");
+    }
+#endif
+
+    /* if line widths are integral Mesa chokes in a large window */
+
+	if (lod > -1)
+    	glLineWidth(2.01);
+    else
+    	glLineWidth(1.01);
+
+    if (lod >= 2)
+	glShadeModel(GL_SMOOTH);
+    else
+	glShadeModel(GL_FLAT);
+	
+
+    /****************************************************************/
+    /* MUST enable dithering or the 8-bit machines look REALLY ugly */
+    /****************************************************************/
+    
+    glEnable(GL_DITHER);
+
+
+    if (splitScreen())
+	drawHalves(eyeball, still);
+    else
+	{
+	lookAt(-1);
+	drawWorld(eyeball, still);
+	}
     
     if (!backdrop)
 	{
@@ -1016,6 +1050,8 @@ void doDrawing (int eyeball)
 	    }
 
 	drawWeather(still);
+	if (splitScreen())
+	    drawBorder();
 
 	textLineWidth = (viewR-viewL) / 300.0;
 	if (textLineWidth < 1)

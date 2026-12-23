@@ -183,9 +183,9 @@ void drawLights(float scrollX, float scrollZ)
     glDisable(GL_CULL_FACE);
     glShadeModel(GL_SMOOTH);
 
-    for (i = 0; i < numTreesOnPlane; i++)
-	if ((allTreesOnPlane[i].type == 1) && allTreesOnPlane[i].intact)
-	    lightWindows(&allTreesOnPlane[i], scrollX, scrollZ);
+    for (i = 0; i < seenCount; i++)
+	if ((seenTrees[i].type == 1) && seenTrees[i].intact)
+	    lightWindows(&seenTrees[i], scrollX, scrollZ);
 
     /* what is added must become black in the distance, not blue */
     {
@@ -202,9 +202,9 @@ void drawLights(float scrollX, float scrollZ)
 	halo(fires[i].x, PLANEY + 0.2, fires[i].z, 0.4, 0.22, 0.11, 0.02);
 	}
 
-    for (i = 0; i < numTreesOnPlane; i++)
+    for (i = 0; i < seenCount; i++)
 	{
-	t = &allTreesOnPlane[i];
+	t = &seenTrees[i];
 	if ((t->type == 1) && t->intact)
 	    lightLandmark(t, t->x + scrollX, t->z + scrollZ);
 	if ((t->type == 1) && t->intact && (t->wounds > 0))
