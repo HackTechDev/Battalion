@@ -411,7 +411,11 @@
     TEXT(option_music, "M\372sica", "Musique", "Music") \
     TEXT(option_tutorial, "Consejos", "Conseils", "Advice") \
     TEXT(option_mouse, "Rat\363n", "Souris", "Mouse") \
+    TEXT(option_colors, "Daltonismo", "Daltonisme", "Color-blind") \
+    TEXT(option_text, "Texto grande", "Grand texte", "Large text") \
+    TEXT(option_shake, "Temblor", "Tremblements", "Shaking") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
+    TEXT(weakshake, "suave", "faibles", "slight") \
     TEXT(spacekey, "espacio", "espace", "space") \
     TEXT(arrows, "flechas", "fl\350ches", "arrows") \
     TEXT(keyshelp1, "Intro: cambiar  Esc: volver", "Entr\351e: changer  Echap: retour", "Enter: change   Esc: back") \

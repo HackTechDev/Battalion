@@ -1447,7 +1447,14 @@ GLenum CreateStrokeFont(GLuint fontBase)
 void DrawStr(GLuint base, char *str)
 {
 
-    glPushAttrib(GL_LIST_BIT);
+    glPushAttrib(GL_LIST_BIT | GL_LINE_BIT);
+    if (bigText)
+	{
+	GLfloat width;
+
+	glGetFloatv(GL_LINE_WIDTH, &width);
+	glLineWidth(width * 1.5);
+	}
     glListBase(base);
     glCallLists(strlen(str), GL_UNSIGNED_BYTE, (unsigned char *)str);
     glPopAttrib();

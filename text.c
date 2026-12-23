@@ -159,10 +159,15 @@ static void drawBox(float left, float right, float bottom, float top, int detail
     glPopAttrib();
 }
 
+#define BIGTEXT 1.3
+
+static float textSize = 1;	/* larger during the game, if the player wants it */
+
 static void drawTextAt(float x, float y, char * text)
 {
     glPushMatrix();
 	glTranslatef(x, y, 0);
+	glScalef(textSize, textSize, 1);
 	DrawStr(strokeBase, text);
     glPopMatrix();
 }
@@ -191,6 +196,14 @@ static void showColumn(struct score * scores, float x)
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+static void healthColor(int sign, const float * usual)
+{
+    if (safeColors)
+	signColor(sign);
+    else
+	glColor3fv(usual);
+}
+
 void showText(struct targetInfo * targets, float energy, int score,
 	    long winX, int paused,  int grabbed, int buildings)
     {
@@ -217,11 +230,11 @@ static float energyBar[4][3] = {
 
 
     if (energy > (MAXLIFE / 3))
-	glColor3fv(healthGreen);
+	healthColor(SIGNGOOD, healthGreen);
     else if (energy > (MAXLIFE / 10))
-	glColor3fv(colorbrown); 
+	healthColor(SIGNWARNING, colorbrown); 
     else
-	glColor3fv(colorred); 
+	healthColor(SIGNFOE, colorred); 
 	
     energyBar[2][0] = energyBar[3][0] = energy / maxEnergy() * 3 - 4;
 
@@ -267,11 +280,11 @@ static float energyBar[4][3] = {
 		energy = temptarget->monster.energyRemaining;
     
 		if (energy > (MAXLIFE / 3))
-		    glColor3fv(healthGreen);
+		    healthColor(SIGNGOOD, healthGreen);
 		else if (energy > (MAXLIFE / 10))
-		    glColor3fv(colorbrown); 
+		    healthColor(SIGNWARNING, colorbrown); 
 		else
-		    glColor3fv(colorred); 
+		    healthColor(SIGNFOE, colorred); 
 		    
 		if (energy > MAXLIFE)
 		    energy = MAXLIFE;
@@ -339,7 +352,7 @@ static float energyBar[4][3] = {
     if (bossHealth() >= 0)
 	{
 	drop -= 0.6;
-	glColor3fv(colorred);
+	healthColor(SIGNFOE, colorred);
 	glRectf(-4, 4.39 + drop, -4 + 3 * bossHealth(), 4.81 + drop);
 	glColor3fv(colorwhite);
 	glBegin(GL_LINE_LOOP);
@@ -1002,7 +1015,6 @@ void showEffects(void)
     showClash();
     showShop();
     glPopAttrib();
-    showPlayerEffects();
 
     /* a disc for each round which was won */
     if (arenaGame)
@@ -1013,6 +1025,8 @@ void showEffects(void)
 	    drawDisc(-0.4 + 0.4 * (i % 2), (i < 2) ? 4.55 : 4.1, arenaWins(i / 2) > (i % 2));
 	}
 
+    textSize = bigText ? BIGTEXT : 1;
+    showPlayerEffects();
     if (challengeGame)
 	{
 	challengeProgress(line, sizeof(line));
@@ -1024,7 +1038,7 @@ void showEffects(void)
     if ((missionText() != NULL) && !onHold())
 	{
 	glColor3fv(coloryellow);
-	drawTextAt(-4.8, 3.1, missionText());
+	drawTextAt(-4.8, bigText ? 3.2 : 3.1, missionText());
 	glColor3fv(colorwhite);
 	}
 
@@ -1039,7 +1053,7 @@ void showEffects(void)
 	{
 	snprintf(line, sizeof(line), T(missilein), missileTime());
 	glColor3f(1, (missileTime() < 10) && (missileTime() % 2) ? 1 : 0.2, 0.1);
-	drawTextAt(strlen(line) * CHARWIDTH * -0.5, 2.3, line);
+	drawTextAt(strlen(line) * CHARWIDTH * textSize * -0.5, bigText ? 2.1 : 2.3, line);
 	glColor3fv(colorwhite);
 	}
 
@@ -1054,9 +1068,10 @@ void showEffects(void)
     if ((currentNews() != NULL) && !onHold())
 	{
 	glColor3f(1, 0.75, 0);
-	drawTextAt(strlen(currentNews()) * CHARWIDTH * -0.5, 2.7, (char *) currentNews());
+	drawTextAt(strlen(currentNews()) * CHARWIDTH * textSize * -0.5, 2.7, (char *) currentNews());
 	glColor3fv(colorwhite);
 	}
+    textSize = 1;
 }
 
 static void showPlayerEffects(void)
@@ -1133,11 +1148,19 @@ void showHint(int hint, int detail)
 
     glPushAttrib(GL_DEPTH_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
+    glPushMatrix();
+    if (bigText)
+	{
+	glTranslatef(-5, -4.9, 0);
+	glScalef(BIGTEXT, BIGTEXT, 1);
+	glTranslatef(5, 4.9, 0);
+	}
     drawBox(-5, -4.6 + length * CHARWIDTH, -4.9, (second != NULL) ? -3.7 : -4.2, detail);
     glColor3fv(coloryellow);
     drawTextAt(-4.8, (second != NULL) ? -4.15 : -4.7, text);
     if (second != NULL)
 	drawTextAt(-4.8, -4.7, second);
+    glPopMatrix();
     glColor3fv(colorwhite);
     glPopAttrib();
 }
@@ -1176,6 +1199,7 @@ static char * optionText(int option)
 	case OPTDETAIL:	    return((value == -1) ? T(vectors) : (value == 0) ? T(low) :
 				   (value == 1) ? T(medium) : T(high));
 	case OPTLANGUAGE:   return(T(languagename));
+	case OPTSHAKE:	    return((value == 0) ? T(no) : (value < MAXSHAKING) ? T(weakshake) : T(yes));
 	}
     return(value ? T(yes) : T(no));
 }
@@ -1198,9 +1222,9 @@ void showSettingsScreen(int selected, int detail)
     for (i = 0; i < NUMOPTIONS; i++)
 	{
 	glColor3fv((i == selected) ? coloryellow : colorwhite);
-	drawTextAt(-4.5, 1.3 - 0.6 * i, texts[TEXT_option_difficulty + i][language]);
+	drawTextAt(-4.5, OPTIONTOP - OPTIONSTEP * i, texts[TEXT_option_difficulty + i][language]);
 	snprintf(line, sizeof(line), (i == selected) ? "< %s >" : "  %s", optionText(i));
-	drawTextAt(0.8, 1.3 - 0.6 * i, line);
+	drawTextAt(0.8, OPTIONTOP - OPTIONSTEP * i, line);
 	}
 
     glColor3fv(colorwhite);

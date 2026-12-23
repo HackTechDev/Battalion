@@ -407,9 +407,9 @@ void drawCursor(void)
     glShadeModel(GL_FLAT);
     glLineWidth(2.51);
     if (!hasRoom(unit) || (money < units[unit].cost))
-	glColor3f(1, 0.25, 0.15);
+	signColor(SIGNFOE);
     else
-	glColor3f(0.3, 1, 0.4);
+	signColor(SIGNITEM);
     r = 0.45 + 0.05 * sin(mainCounter * 0.2);
     ring(x, z, r);
     glBegin(GL_LINES);

@@ -101,6 +101,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Tutoriel** : quelques messages pendant la première partie (48).
 - **Mini-carte** : les bâtiments restants et les ennemis (24).
 - **Compteur de bâtiments restants** (6).
+- **Accessibilité** : couleurs pour les personnes daltoniennes, grand texte et tremblements réglables (68).
 
 ## Version web
 

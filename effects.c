@@ -47,6 +47,22 @@ void aimMiniMap(void)
 	}
 }
 
+/* the second line of each one can be told apart by the color-blind (palette */
+/* of Okabe and Ito, lighter on the map)                                     */
+
+void signColor(int sign)
+{
+    static const float colors[NUMSIGNS][2][3] = {
+	{{1, 0.25, 0.1},	{0.9, 0.38, 0}},	/* SIGNFOE */
+	{{0.2, 0.5, 0},		{0, 0.45, 0.8}},	/* SIGNGOOD */
+	{{0.6, 0.4, 0.2},	{0.95, 0.85, 0.2}},	/* SIGNWARNING */
+	{{0.2, 1, 0.3},		{0.35, 0.75, 1}},	/* SIGNITEM */
+	{{0.3, 0.9, 1},		{1, 1, 1}},		/* SIGNSHIELD */
+	{{1, 0.3, 1},		{0.85, 0.6, 0.75}}};	/* SIGNRIVAL */
+
+    glColor3fv(colors[sign][safeColors]);
+}
+
 static void mapPoint(float x, float z, float size)
 {
     float mapx = (x * mapCos + z * mapSin) * MAPSIZE / MAPRANGE;
@@ -105,7 +121,7 @@ void showMiniMap(void)
 	    if (tree->treeshape == TURRETSHAPE)
 		glColor3f(1, 0.5, 0.1);
 	    else
-		glColor3f(0.3, 0.9, 1);
+		signColor(SIGNSHIELD);
 	    mapPoint(tree->x, tree->z, 0.045);
 	    }
 
@@ -137,7 +153,7 @@ void showMiniMap(void)
     for (i = 0; getItem(i, &x, &z, &type, &time); i++)
 	if (time > 0)
 	    {
-	    glColor3f(0.2, 1, 0.3);
+	    signColor(SIGNITEM);
 	    mapPoint(x, z, 0.035);
 	    }
 
@@ -148,7 +164,7 @@ void showMiniMap(void)
 	}
     for (tank = tanklist->next; tank != NULL; tank = tank->next)
 	{
-	glColor3f(1, 0.25, 0.1);
+	signColor(SIGNFOE);
 	mapPoint(tank->x, tank->z, (tank->strength > 0) ? 0.08 : 0.03);
 	}
 
@@ -158,7 +174,7 @@ void showMiniMap(void)
 	if (target->monster.human)
 	    glColor3f(0.2, 0.7, 1);
 	else
-	    glColor3f(1, 0.3, 1);
+	    signColor(SIGNRIVAL);
 	mapPoint(target->x, target->z, target->monster.human ? 0.08 : 0.055);
 	}
 
@@ -244,8 +260,10 @@ void shakeCamera(float blend)
 {
     float time = shakeAge + blend;
 
-    if (shake > 0)
-	glTranslatef(sin(time * 2.6) * shake * 0.07, sin(time * 3.7) * shake * 0.05, 0);
+    float force = shake * shaking / MAXSHAKING;
+
+    if (force > 0)
+	glTranslatef(sin(time * 2.6) * force * 0.07, sin(time * 3.7) * force * 0.05, 0);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/

@@ -1027,9 +1027,9 @@ void drawEditor(void)
     square(0, 0, 1.5, 1.5, PLANEY + 0.03);
 
     if (canPlace(brush, cursorI, cursorJ))
-	glColor4f(0.3, 1, 0.4, 1);
+	signColor(SIGNITEM);
     else
-	glColor4f(1, 0.25, 0.15, 1);
+	signColor(SIGNFOE);
     square(cursorI, cursorJ, r, d, PLANEY + 0.04);
     square(cursorI, cursorJ, r, d, PLANEY + 0.6);
     glPopAttrib();

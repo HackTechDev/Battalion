@@ -823,7 +823,17 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTLANGUAGE, NUMOPTIONS };
+
+#define OPTIONTOP   1.5	    /* first line of the screen, and distance between two */
+#define OPTIONSTEP  0.48
+#define MAXSHAKING  2
+
+extern int safeColors, bigText, shaking;
+
+/* colors which mean something: they change for the color-blind */
+enum sign { SIGNFOE, SIGNGOOD, SIGNWARNING, SIGNITEM, SIGNSHIELD, SIGNRIVAL, NUMSIGNS };
+void signColor(int sign);
 
 int  optionValue(int option);
 void settingsMove(int change);

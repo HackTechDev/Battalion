@@ -296,7 +296,13 @@ Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu
 
 Sauf les chiffres et `Échap`, toutes ces touches se changent : dans le menu, appuyez sur `R`, choisissez une action avec les flèches, validez avec `Entrée`, puis appuyez sur la nouvelle touche. Vous pouvez aussi donner des touches à l'avance, au recul et à la rotation, en plus des flèches. Les tableaux ci-dessus donnent les touches d'origine.
 
-Les options (`O` dans le menu) se choisissent avec `↑` / `↓` et se changent avec `←` / `→` : difficulté, détail, mini-carte, volume des sons, volume de la musique, conseils, souris et langue (français, anglais ou espagnol).
+Les options (`O` dans le menu) se choisissent avec `↑` / `↓` et se changent avec `←` / `→` : difficulté, détail, mini-carte, volume des sons, volume de la musique, conseils, souris, accessibilité et langue (français, anglais ou espagnol).
+
+Trois lignes servent à l'accessibilité :
+
+- **Daltonisme** : les couleurs qui ont un sens (barres d'énergie, mini-carte, curseurs) passent du rouge et du vert à l'orange et au bleu ;
+- **Grand texte** : traits plus épais partout, et textes plus grands pendant la partie ;
+- **Tremblements** : normaux, faibles, ou aucun.
 
 ## Médailles
 

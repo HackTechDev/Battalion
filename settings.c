@@ -26,6 +26,10 @@ int showControls;	/* is it on the screen? */
 int controlsLine;	/* the selected action */
 int controlsWaiting;	/* waiting for its new key */
 
+int safeColors;		/* for the color-blind */
+int bigText;
+int shaking = MAXSHAKING;	/* of the camera, 0 = none */
+
 static char settingsPath[MAXPATH];
 
 /* without sound, they are kept for the version with sound */
@@ -51,6 +55,9 @@ static const struct
 	{"players",	&players,	0, NUMDUOS - 1},	/* see enum duo */
 	{"daily_date",	&dailyDate,	0, 99999999},
 	{"minimap",	&miniMap,	0, 1},
+	{"safe_colors",	&safeColors,	0, 1},
+	{"big_text",	&bigText,	0, 1},
+	{"shaking",	&shaking,	0, MAXSHAKING},
 	{"color",	&monsterColor,	0, NUMCOLORS - 1},
 	{"modifiers",	&modifiers,	0, (1 << NUMMODS) - 1},
 	{"own_city",	&ownSlot,	0, OWNCITIES - 1},
@@ -338,6 +345,9 @@ static const struct
 	{&musicVolume,	0, MAXVOLUME},
 	{&tutorial,	0, 1},
 	{&mouse,	0, 1},
+	{&safeColors,	0, 1},
+	{&bigText,	0, 1},
+	{&shaking,	0, MAXSHAKING},
 	{&language,	0, NUMLANGUAGES - 1}};
 
 int optionValue(int option)

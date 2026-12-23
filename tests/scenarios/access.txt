@@ -1,0 +1,32 @@
+# Accessibilité : couleurs, grand texte et tremblements
+2 set tutorial 1
+3 press space
+4 press o
+5 press up
+5 release up
+6 press up
+6 release up
+7 press left
+7 release left
+8 check shaking = 1
+9 press up
+9 release up
+10 press right
+10 release right
+11 check bigtext = 1
+12 press up
+12 release up
+13 press right
+13 release right
+14 check safecolors = 1
+15 picture options
+16 press escape
+17 press 6
+20 tank 0 2 2
+30 mission 1
+90 picture play
+95 set energy 60
+95 missile
+100 raze
+160 picture boss
+170 end

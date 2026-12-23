@@ -5,7 +5,7 @@
 # la ligne des options, puis celle de la souris
 6 click 0 760 875
 7 check settings = 1
-8 click 0 600 718
+8 click 0 600 630
 9 check mouse = 1
 10 picture options
 11 click 0 20 20

@@ -167,7 +167,7 @@ static void clickScreen(int px, int py)
 	}
     else if (showSettings)
 	{
-	line = floor((1.3 + 0.45 - y) / 0.6);
+	line = floor((OPTIONTOP + 0.36 - y) / OPTIONSTEP);
 	if ((fabs(x) > 5) || (y > 3) || (y < -4.6))
 	    showSettings = 0;
 	else if ((line >= 0) && (line < NUMOPTIONS))
