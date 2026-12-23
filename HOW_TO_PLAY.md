@@ -159,14 +159,16 @@ Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ;
 | `C` | Garder la ville et passer à la suivante |
 | `E` | Copier la ville dans un fichier à donner |
 | `I` | Importer le fichier d'une autre ville, à la place de celle-ci |
+| `U` | Annuler, jusqu'à 60 fois |
+| `K` | Choisir le boss, ou le laisser au jeu |
 | `N`, deux fois | Tout effacer |
 | `Échap` | Garder la ville et revenir au menu |
 
-Il y a 24 éléments : routes, eau, arbres, collines, volcan et 18 bâtiments, dont ceux des nouvelles villes. Le carré orange, au milieu, est réservé à l'arrivée du monstre : seule une route peut y passer. « Place » indique la part de la ville déjà remplie.
+Il y a 27 éléments : routes, eau, arbres, collines, volcan, 18 bâtiments, dont ceux des nouvelles villes, et trois qu'il n'est pas nécessaire de détruire : le pont, long de trois cases du nord au sud, la tourelle et le générateur de bouclier (deux au plus), qui protège ce qui est à moins de 3,5 pas de lui. Le carré orange, au milieu, est réservé à l'arrivée du monstre : seule une route peut y passer. « Place » indique la part de la ville déjà remplie.
 
 **Partager une ville** : `E` écrit un petit fichier `.city` dans le dossier `~/.local/share/battalion/cities/`. Envoyez-le ; votre ami le met dans le même dossier chez lui, puis choisit `I` dans l'éditeur, sur un emplacement libre.
 
-L'armée, la base militaire, les tourelles et le train sont ajoutés par le jeu. Plus la ville a de bâtiments, plus son boss est redoutable : MechaG, puis héros géant à partir de 25, train blindé à partir de 50 et soucoupe volante à partir de 90. Ces parties ne donnent ni score, ni médaille, ni succès.
+L'armée, la base militaire et le train sont ajoutés par le jeu, et aussi les tourelles si vous n'en posez aucune. Plus la ville a de bâtiments, plus son boss est redoutable, si vous ne l'avez pas choisi : MechaG, puis héros géant à partir de 25, train blindé à partir de 50 et soucoupe volante à partir de 90. Ces parties ne donnent ni score, ni médaille, ni succès.
 
 ### Arène
 

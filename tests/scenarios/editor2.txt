@@ -1,0 +1,71 @@
+# L'éditeur : annuler, un pont sur un lac, une tourelle, un bouclier et le boss
+2 set tutorial 0
+2 set gamemode 5
+4 press space
+7 press v
+9 check buildings = 16
+10 press n
+10 press n
+11 check buildings = 0
+12 press u
+13 check buildings = 16
+14 press n
+14 press n
+# un lac au sud-ouest de la route
+15 press v
+15 press v
+15 press v
+15 press v
+15 press v
+16 click 0 400 600
+16 mouse 80 0
+16 up 0
+17 click 0 400 650
+17 mouse 80 0
+17 up 0
+18 picture water
+19 press u
+20 press u
+21 picture dry
+# le pont est l'antépénultième élément
+22 press v
+22 press v
+22 press v
+22 press v
+24 click 0 380 590
+24 up 0
+26 picture bridge
+27 check buildings = 0
+# une maison, puis un bouclier et une tourelle
+28 press b
+29 click 0 650 600
+29 up 0
+30 press b
+31 click 0 600 480
+31 up 0
+32 press b
+33 press b
+33 press b
+33 press b
+33 press b
+33 press b
+33 press b
+34 click 0 560 520
+34 up 0
+35 check buildings = 1
+36 press k
+36 press k
+37 picture defended
+40 press escape
+42 press 6
+44 check mode = 1
+44 check buildings = 1
+60 picture play
+61 hit 40 3
+64 raze
+90 picture shield
+92 hit 41 3
+100 raze
+140 check boss = 1
+160 picture boss
+170 end

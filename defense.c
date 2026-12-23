@@ -154,6 +154,27 @@ void buildTurret(float x, float z)
     build(x, z, TURRETSHAPE);
 }
 
+/* in the city of the player: the generator is in the middle of its shield */
+
+void buildDefense(float x, float z, int shape)
+{
+    int i;
+
+    if (shape != GENERATORSHAPE)
+	{
+	build(x, z, shape);
+	return;
+	}
+    for (i = 0; i < MAXGENERATORS; i++)
+	if (generators[i].tree == NULL)
+	    {
+	    generators[i].x = x;
+	    generators[i].z = z;
+	    generators[i].tree = build(x, z, shape);
+	    return;
+	    }
+}
+
 /* at the beginning of a city, always in the same places */
 
 void placeDefenses(int city)
@@ -163,6 +184,8 @@ void placeDefenses(int city)
     memset(generators, 0, sizeof(generators));
     tellTime = 0;
     if ((mode != PLAYMODE) || challengeGame || editing || arenaGame)
+	return;
+    if (ownGame && placeOwnDefenses())
 	return;
     if (city >= NUMDEFENSES)
 	city = NUMDEFENSES - 1;

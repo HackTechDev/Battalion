@@ -16,7 +16,7 @@
 #define MAXPARTS    650	    /* less than MAXTREESONPLANE: a base and turrets come later */
 #define MAXROADCELLS 320
 #define EMPTY	    -1
-#define LISTLINES   11	    /* items which are shown at once */
+#define LISTLINES   10	    /* items which are shown at once */
 #define LISTTOP	    2.1
 #define LISTSTEP    0.42
 #define HOLDDELAY   8	    /* steps before a held arrow repeats */
@@ -73,12 +73,34 @@ static const struct { char letter; int name, type, shape, radius, parts; } items
     {'q', TEXT_item_station,	1, STATIONSHAPE, 0, 1},
     {'r', TEXT_item_neon,	1, NEONSHAPE,	 0, 1},
     {'s', TEXT_item_spire,	1, SPIRESHAPE,	 0, 1},
-    {'u', TEXT_item_biodome,	1, BIODOMESHAPE, 0, 1}};
+    {'u', TEXT_item_biodome,	1, BIODOMESHAPE, 0, 1},
+    {'B', TEXT_item_bridge,	1, BRIDGESHAPE,	 0, 10},    /* three cells, see deep() */
+    {'T', TEXT_item_turret,	1, TURRETSHAPE,	 0, 1},
+    {'G', TEXT_item_generator,	1, GENERATORSHAPE, 0, 1}};
 
 #define NUMITEMS ((int) (sizeof(items) / sizeof(items[0])))
+#define MAXSHIELDS  2	    /* generators */
+#define NUMUNDO	    60
+
+/* the bosses which can be chosen; the first line is for the one which the */
+/* number of buildings gives, and nobody knows if there is a sea            */
+
+static const int ownBosses[] = {-1, BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSUFO};
+
+#define NUMOWNBOSSES ((int) (sizeof(ownBosses) / sizeof(ownBosses[0])))
 
 static signed char cells[GRIDSIZE][GRIDSIZE];	/* [z][x] */
 static int ownSkyNumber, loaded;
+static int bossChoice;	    /* in ownBosses[] */
+
+/* the previous grids; they turn when there are too many */
+
+static struct
+    {
+    signed char cells[GRIDSIZE][GRIDSIZE];
+    } undo[NUMUNDO];
+
+static int undoCount, undoNext;
 static int brush = 6;
 static int cursorI, cursorJ;	    /* the cell under the cursor, 0 = middle */
 static float cameraX, cameraZ, wantedX, wantedZ, zoom = 5;
@@ -135,6 +157,43 @@ static int countParts(void)
     return(n);
 }
 
+/* half of the length of an item, along the axis z: a bridge is not square */
+
+static int deep(int item)
+{
+    return((items[item].shape == BRIDGESHAPE) ? 1 : items[item].radius);
+}
+
+static int countItems(int shape)
+{
+    int i, j, n = 0;
+
+    for (j = -HALFGRID; j <= HALFGRID; j++)
+	for (i = -HALFGRID; i <= HALFGRID; i++)
+	    n += (cellAt(i, j) != EMPTY) && (items[cellAt(i, j)].type == 1) && (items[cellAt(i, j)].shape == shape);
+    return(n);
+}
+
+/* what nobody has to destroy */
+
+static int isExtra(int item)
+{
+    return((items[item].type == 1) &&
+	   ((items[item].shape == BRIDGESHAPE) || (items[item].shape == TURRETSHAPE) || (items[item].shape == GENERATORSHAPE)));
+}
+
+/* before a change */
+
+static void rememberGrid(void)
+{
+    if ((undoCount > 0) && !memcmp(undo[(undoNext + NUMUNDO - 1) % NUMUNDO].cells, cells, sizeof(cells)))
+	return;
+    memcpy(undo[undoNext].cells, cells, sizeof(cells));
+    undoNext = (undoNext + 1) % NUMUNDO;
+    if (undoCount < NUMUNDO)
+	undoCount += 1;
+}
+
 static int countRoads(void)
 {
     int i, j, n = 0;
@@ -152,7 +211,7 @@ int ownBuildings(void)
     loadOwnCity();
     for (j = -HALFGRID; j <= HALFGRID; j++)
 	for (i = -HALFGRID; i <= HALFGRID; i++)
-	    n += (cellAt(i, j) != EMPTY) && (items[cellAt(i, j)].type == 1) && (cellAt(i, j) != BRUSHROAD);
+	    n += (cellAt(i, j) != EMPTY) && (items[cellAt(i, j)].type == 1) && !isExtra(cellAt(i, j));
     return(n);
 }
 
@@ -166,7 +225,7 @@ static int coveredBy(int i, int j, int * ci, int * cj)
 	for (a = -2; a <= 2; a++)
 	    {
 	    item = cellAt(i + a, j + b);
-	    if ((item != EMPTY) && (abs(a) <= items[item].radius) && (abs(b) <= items[item].radius))
+	    if ((item != EMPTY) && (abs(a) <= items[item].radius) && (abs(b) <= deep(item)))
 		{
 		*ci = i + a;
 		*cj = j + b;
@@ -180,11 +239,13 @@ static int coveredBy(int i, int j, int * ci, int * cj)
 
 static int canPlace(int item, int i, int j)
 {
-    int a, b, ci, cj, r = items[item].radius;
+    int a, b, ci, cj, r = items[item].radius, d = deep(item);
 
-    if (!inGrid(i - r, j - r) || !inGrid(i + r, j + r))
+    if (!inGrid(i - r, j - d) || !inGrid(i + r, j + d))
 	return(0);
-    if ((item != BRUSHROAD) && (abs(i) <= r + 1) && (abs(j) <= r + 1))
+    if ((item != BRUSHROAD) && (abs(i) <= r + 1) && (abs(j) <= d + 1))
+	return(0);
+    if ((items[item].shape == GENERATORSHAPE) && (countItems(GENERATORSHAPE) >= MAXSHIELDS))
 	return(0);
     if (countParts() + items[item].parts > MAXPARTS)
 	return(0);
@@ -192,9 +253,9 @@ static int canPlace(int item, int i, int j)
 	return(0);
 
     /* a small item takes the place of another one */
-    for (b = -r; b <= r; b++)
+    for (b = -d; b <= d; b++)
 	for (a = -r; a <= r; a++)
-	    if (coveredBy(i + a, j + b, &ci, &cj) && ((r > 0) || (items[cellAt(ci, cj)].radius > 0)))
+	    if (coveredBy(i + a, j + b, &ci, &cj) && ((d > 0) || (deep(cellAt(ci, cj)) > 0)))
 		return(0);
     return(1);
 }
@@ -208,6 +269,7 @@ static void defaultCity(void)
 
     clearGrid();
     ownSkyNumber = SKYDAY;
+    bossChoice = 0;
     ownName[0] = '\0';
     for (i = -10; i <= 10; i++)
 	{
@@ -245,6 +307,9 @@ static void readCityFile(FILE * f)
     if ((fgets(row, sizeof(row), f) == NULL) || (sscanf(row, "%d%n", &number, &n) != 1))
 	return;
     clearGrid();
+    /* the tens are the boss */
+    bossChoice = ((number >= 0) && (number / 10 < NUMOWNBOSSES)) ? number / 10 : 0;
+    number %= 10;
     ownSkyNumber = ((number >= 0) && (number <= SKYASH)) ? number : SKYDAY;
     ownName[0] = '\0';
     while (row[n] == ' ')
@@ -280,7 +345,7 @@ static void writeCityFile(FILE * f)
 {
     int i, j;
 
-    fprintf(f, "%d%s%s\n", ownSkyNumber, ownName[0] ? " " : "", ownName);
+    fprintf(f, "%d%s%s\n", ownSkyNumber + 10 * bossChoice, ownName[0] ? " " : "", ownName);
     for (j = -HALFGRID; j <= HALFGRID; j++)
 	{
 	for (i = -HALFGRID; i <= HALFGRID; i++)
@@ -327,6 +392,31 @@ void nextOwnCity(void)
     saveSettings();
 }
 
+/* -1 if the player has not chosen it */
+
+int ownBoss(void)
+{
+    return(ownBosses[bossChoice]);
+}
+
+/* the turrets and the generators of the player, instead of those of the */
+/* game; returns 0 if there are none                                    */
+
+int placeOwnDefenses(void)
+{
+    int i, j, n = 0;
+
+    for (j = -HALFGRID; j <= HALFGRID; j++)
+	for (i = -HALFGRID; i <= HALFGRID; i++)
+	    if ((cellAt(i, j) != EMPTY) && (items[cellAt(i, j)].type == 1) &&
+		((items[cellAt(i, j)].shape == TURRETSHAPE) || (items[cellAt(i, j)].shape == GENERATORSHAPE)))
+		{
+		buildDefense(i, j, items[cellAt(i, j)].shape);
+		n += 1;
+		}
+    return(n);
+}
+
 int ownSky(void)
 {
     return(ownSkyNumber);
@@ -357,6 +447,16 @@ static int addRoad(int n, float x, float z, int type)
 
 /* the roads and the scenery; the lists are empty */
 
+/* does a bridge begin beside this cell? */
+
+static int isBridgeEnd(int i, int j)
+{
+    int a = cellAt(i, j - 2), b = cellAt(i, j + 2);
+
+    return(((a != EMPTY) && (items[a].shape == BRIDGESHAPE) && (items[a].type == 1)) ||
+	   ((b != EMPTY) && (items[b].shape == BRIDGESHAPE) && (items[b].type == 1)));
+}
+
 void buildOwnCity(void)
 {
     int i, j, n = 0, item, alongX, alongZ;
@@ -378,7 +478,7 @@ void buildOwnCity(void)
 	    if (item == BRUSHROAD)
 		{
 		alongX = isRoad(i - 1, j) || isRoad(i + 1, j);
-		alongZ = isRoad(i, j - 1) || isRoad(i, j + 1);
+		alongZ = isRoad(i, j - 1) || isRoad(i, j + 1) || isBridgeEnd(i, j);
 		n = addRoad(n, i, j, (alongX && alongZ) ? 2 : alongZ ? 1 : 0);
 		if (isRoad(i + 1, j))
 		    n = addRoad(n, i + 0.5, j, 0);
@@ -391,6 +491,20 @@ void buildOwnCity(void)
 		addScenery(i + 0.25, j - 0.25, 2, 0);
 		addScenery(i - 0.25, j + 0.25, 2, 0);
 		addScenery(i + 0.25, j + 0.25, 2, 0);
+		}
+	    else if (items[item].shape == BRIDGESHAPE)
+		{
+		addScenery(i, j - 0.45, 1, BRIDGESHAPE);
+		addScenery(i, j + 0.45, 1, BRIDGESHAPE);
+		}
+	    else if (isExtra(item))
+		{
+		/* those of a game come later, see placeOwnDefenses() */
+		if (editing)
+		    {
+		    addScenery(i, j, 1, items[item].shape);
+		    buildingsToDestroy -= 1;
+		    }
 		}
 	    else if (item == BRUSHTREE)
 		addScenery(i, j, 0, (i * 7 + j * 3) & 1);
@@ -456,7 +570,7 @@ void openEditor(void)
     cameraX = cameraZ = wantedX = wantedZ = 0;
     held = heldTime = stroke = wantsNew = messageTime = 0;
     keycontrol = 0;
-    naming = importing = 0;
+    naming = importing = undoCount = 0;
     isolateTrees();
 }
 
@@ -620,6 +734,7 @@ static void importCity(void)
 	return;
 	}
     rewind(f);
+    rememberGrid();
     readCityFile(f);
     fclose(f);
     rebuild();
@@ -653,6 +768,19 @@ static void nameKey(int key)
 	}
 }
 
+static void undoChange(void)
+{
+    if (undoCount == 0)
+	{
+	tell(T(noundo));
+	return;
+	}
+    undoNext = (undoNext + NUMUNDO - 1) % NUMUNDO;
+    undoCount -= 1;
+    memcpy(cells, undo[undoNext].cells, sizeof(cells));
+    rebuild();
+}
+
 void editorKey(int key)
 {
     int sure = wantsNew;
@@ -677,11 +805,13 @@ void editorKey(int key)
 			break;
 	case 13:
 	case ' ':
-	case 'x':	place();
+	case 'x':	rememberGrid();
+			place();
 			break;
 	case 8:
 	case 127:
-	case 'z':	erase();
+	case 'z':	rememberGrid();
+			erase();
 			break;
 	case '\t':
 	case 'b':	changeBrush(1);
@@ -696,6 +826,10 @@ void editorKey(int key)
 	case 's':	ownSkyNumber = (ownSkyNumber + 1) % (SKYASH + 1);
 			loadSky(0);
 			break;
+	case 'u':	undoChange();
+			break;
+	case 'k':	bossChoice = (bossChoice + 1) % NUMOWNBOSSES;
+			break;
 	case 'e':	exportCity();
 			break;
 	case 'i':	listFiles();
@@ -708,12 +842,14 @@ void editorKey(int key)
 	case 'c':	saveOwnCity();
 			nextOwnCity();
 			loadOwnCity();
+			undoCount = 0;
 			rebuild();
 			loadSky(0);
 			break;
 	case 'n':	if (sure)
 			    {
 			    messageTime = 0;
+			    rememberGrid();
 			    clearGrid();
 			    rebuild();
 			    }
@@ -800,6 +936,7 @@ void editorButton(int button, int down, int px, int py)
     else
 	{
 	stroke = (button == GLUT_LEFT_BUTTON) ? 1 : -1;
+	rememberGrid();
 	editorDrag(px, py);
 	}
 }
@@ -843,19 +980,19 @@ void centerEditor(void)
 	glTranslatef(-cameraX, 0, -cameraZ);
 }
 
-static void square(float x, float z, float r, float y)
+static void square(float x, float z, float r, float d, float y)
 {
     glBegin(GL_LINE_LOOP);
-	glVertex3f(x - r, y, z - r);
-	glVertex3f(x + r, y, z - r);
-	glVertex3f(x + r, y, z + r);
-	glVertex3f(x - r, y, z + r);
+	glVertex3f(x - r, y, z - d);
+	glVertex3f(x + r, y, z - d);
+	glVertex3f(x + r, y, z + d);
+	glVertex3f(x - r, y, z + d);
     glEnd();
 }
 
 void drawEditor(void)
 {
-    float r = items[brush].radius + 0.5;
+    float r = items[brush].radius + 0.5, d = deep(brush) + 0.5;
     int i;
 
     if (!editing)
@@ -882,14 +1019,14 @@ void drawEditor(void)
     /* where the monster arrives */
     glLineWidth(2.51);
     glColor4f(1, 0.6, 0.2, 0.9);
-    square(0, 0, 1.5, PLANEY + 0.03);
+    square(0, 0, 1.5, 1.5, PLANEY + 0.03);
 
     if (canPlace(brush, cursorI, cursorJ))
 	glColor4f(0.3, 1, 0.4, 1);
     else
 	glColor4f(1, 0.25, 0.15, 1);
-    square(cursorI, cursorJ, r, PLANEY + 0.04);
-    square(cursorI, cursorJ, r, PLANEY + 0.6);
+    square(cursorI, cursorJ, r, d, PLANEY + 0.04);
+    square(cursorI, cursorJ, r, d, PLANEY + 0.6);
     glPopAttrib();
 }
 
@@ -965,10 +1102,13 @@ void showEditor(void)
 	}
     snprintf(line, sizeof(line), "%s: %d %%", T(usedroom), countParts() * 100 / MAXPARTS);
     showSmall(3.2, 4.4, line);
-    showPanel(-6.7, 6.7, -5.15, -3.65, lod);
+    snprintf(line, sizeof(line), "K-%s: %s", T(editboss), (ownBoss() < 0) ? T(automatic) : texts[TEXT_bossname + ownBoss()][language]);
+    showSmall(3.2, 3.9, line);
+    showPanel(-6.7, 6.7, -5.15, -3.3, lod);
     glColor3f(1, 1, 1);
-    showSmall(-6.5, -4.05, T(editorhelp));
-    showSmall(-6.5, -4.48, T(editorhelp2));
+    showSmall(-6.5, -3.68, T(editorhelp));
+    showSmall(-6.5, -4.09, T(editorhelp2));
+    showSmall(-6.5, -4.5, T(editorhelp4));
     showSmall(-6.5, -4.91, T(editorhelp3));
     if (importing)
 	showImport();

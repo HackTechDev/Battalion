@@ -233,7 +233,7 @@
     TEXT(cityfull, "La ciudad est\341 llena", "La ville est pleine", "The city is full") \
     TEXT(usedroom, "Espacio", "Place", "Room") \
     TEXT(editorhelp, "Clic, Intro: poner    Clic derecho, Z: borrar    Tab, B, V: elemento", "Clic, Entr\351e : poser    Clic droit, Z : effacer    Tab, B, V : \351l\351ment", "Click, Enter: place    Right click, Z: erase    Tab, B, V: item") \
-    TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom   E: exportar   I: importar", "Fl\350ches, clic central : se d\351placer    + - : zoom   E : exporter   I : importer", "Arrows, middle click: move    + -: zoom   E: export   I: import") \
+    TEXT(editorhelp2, "Flechas, clic central: moverse    + -: zoom", "Fl\350ches, clic central : se d\351placer    + - : zoom", "Arrows, middle click: move    + -: zoom") \
     TEXT(editorhelp3, "S: cielo  R: nombre  C: otra ciudad  N: borrar todo    Esc: guardar y salir", "S : ciel  R : nom  C : autre ville  N : tout effacer    Echap : garder et sortir", "S: sky  R: name  C: other city  N: clear all    Esc: save and leave") \
     TEXT(name, "Nombre", "Nom", "Name") \
     TEXT(exported, "Ciudad copiada", "Ville copi\351e", "City copied") \
@@ -243,6 +243,10 @@
     TEXT(importtitle, "Importar una ciudad", "Importer une ville", "Import a city") \
     TEXT(nofile, "Pon los archivos .city en", "Placez les fichiers .city dans", "Put the .city files in") \
     TEXT(importhelp, "Flechas, Intro: importar   Esc: volver", "Fl\350ches, Entr\351e : importer   Echap : retour", "Arrows, Enter: import   Esc: back") \
+    TEXT(editboss, "Jefe", "Boss", "Boss") \
+    TEXT(automatic, "autom\341tico", "automatique", "automatic") \
+    TEXT(noundo, "Nada que deshacer", "Rien \340 annuler", "Nothing to undo") \
+    TEXT(editorhelp4, "U: deshacer    K: jefe    E: exportar    I: importar", "U : annuler    K : boss    E : exporter    I : importer", "U: undo    K: boss    E: export    I: import") \
     TEXT(item_road, "Carretera", "Route", "Road") \
     TEXT(item_water, "Agua", "Eau", "Water") \
     TEXT(item_tree, "\301rbol", "Arbre", "Tree") \
@@ -274,6 +278,9 @@
     TEXT(spare, "Margen", "Marge", "Margin") \
     TEXT(nomoney, "Presupuesto insuficiente", "Budget insuffisant", "Not enough money") \
     TEXT(noroom, "No hay sitio aqu\355", "Pas de place ici", "No room here") \
+    TEXT(item_bridge, "Puente", "Pont", "Bridge") \
+    TEXT(item_turret, "Torreta", "Tourelle", "Turret") \
+    TEXT(item_generator, "Escudo", "Bouclier", "Shield") \
     TEXT(citysaved, "Ciudad salvada! %d edificios", "Ville sauv\351e ! %d b\342timents", "City saved! %d buildings") \
     TEXT(citylost, "La ciudad est\341 perdida", "La ville est perdue", "The city is lost") \
     TEXT(weak, "Punto d\351bil: la cabeza", "Point faible : la t\352te", "Weak point: the head") \

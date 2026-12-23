@@ -28,6 +28,8 @@ int bossOfCity(int city)
     static const int bosses[] = {BOSSMECHAG, BOSSTRAIN, BOSSHERO, BOSSSHIP, BOSSUFO,
 				 BOSSSHIP, BOSSTRAIN, BOSSUFO};
 
+    if (ownGame && (ownBoss() >= 0))
+	return(ownBoss());
     return((rushBoss() >= 0) ? rushBoss() : bosses[city % (int) (sizeof(bosses) / sizeof(bosses[0]))]);
 }
 
