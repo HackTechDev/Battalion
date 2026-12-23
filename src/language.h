@@ -554,6 +554,12 @@
     TEXT(pause_leave, "Men\372 principal", "Menu principal", "Main menu") \
     TEXT(pausewhole, "Repetir la partida", "Recommencer la partie", "Begin the game again") \
     TEXT(pausesure, "Seguro? Una vez m\341s", "S\373r ? Encore une fois", "Sure? Once more") \
+    TEXT(continueone, "c-Continuar (%d)", "c-Continuer (%d)", "c-Continue (%d)") \
+    TEXT(savestitle, "Campa\361as", "Campagnes", "Campaigns") \
+    TEXT(nosave, "lugar libre", "place libre", "free place") \
+    TEXT(saveshelp, "Intro: jugar    Retroceso: suprimir", "Entr\351e : jouer    Retour arri\350re : effacer", "Enter: play    Backspace: delete") \
+    TEXT(savesure, "Una vez m\341s para suprimir esta campa\361a", "Encore une fois pour effacer cette campagne", "Once more to delete this campaign") \
+    TEXT(savesrule, "Si no hay lugar, se borra la m\341s antigua", "Si tout est plein, la plus ancienne s'efface", "If all are taken, the oldest one is replaced") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \

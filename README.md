@@ -174,7 +174,7 @@ Détruisez tous les bâtiments d'une ville, puis le MechaG géant, pour passer �
 |---|---|
 | `BATTALIONDATADIR` | Dossier des données (par défaut `./battalion.data/`) ; les sons sont toujours lus dans `./battalion.data/` |
 | `BATTALIONDATE` | Date de la ville du jour, par exemple `20261222` (par défaut, aujourd'hui) |
-| `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, de la partie sauvegardée `battalion_save`, des statistiques `battalion_stats` et de votre ville `battalion_city` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
+| `BATTALIONSCOREDIR` | Dossier des fichiers de scores `battalion_hiscore`, `battalion_survival` et `battalion_daily`, des campagnes sauvegardées `battalion_save`, `battalion_save2` et `battalion_save3`, des statistiques `battalion_stats` et de votre ville `battalion_city` (par défaut `~/.local/share/battalion/`, ou le dossier courant sous Windows) |
 | `BATTALIONSCOREUNIQUE` | Si définie, ne garde que le meilleur score de chaque joueur |
 
 Huit villes ont été ajoutées depuis la version 2004 : Port-Vapeur, un port avec ses jetées et ses entrepôts, Monstropolis, une métropole en damier, Volcania, une île volcanique, Base-Polaire, une station dans la neige, Neopolis, une ville de néon, Lacustria, sur pilotis, Sablonia, dans le désert, et Luna-Park, un parc d'attractions.

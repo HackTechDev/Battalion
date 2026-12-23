@@ -179,6 +179,7 @@
 {"summit2", NULL, NULL, summit2Now},
 {"legs", NULL, NULL, legsNow},
 {"goaltime", NULL, NULL, goalTime},
+{"saves", NULL, NULL, savesNow},
 {"battle", NULL, NULL, battleValue},
 {"salvo", NULL, NULL, salvoNow},
 {"swimming", NULL, NULL, swimmingNow},

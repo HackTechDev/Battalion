@@ -1758,7 +1758,12 @@ void  aimPhoto(void);
 void  releaseCamera(void);
 
 /* the replay in a file, see replay.c and film.c */
-extern int showFilms;
+extern int showFilms, showSaves;
+void  continueAgain(void);	    /* savegame.c */
+void  savesKey(int key);
+void  savesArrow(int key);
+void  clickSaves(float x, float y);
+void  showSaveScreen(void);
 int   filmAlone(void);
 int   filmMonster(void);
 void  writeFilm(FILE * f);

@@ -102,7 +102,7 @@ static int hidden;	    /* the pointer is hidden, and kept in the middle */
 
 static int driving(void)
 {
-    return((mode == PLAYMODE) && !quitAsked && !replaying() && !editing && !paused && !photoMode && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms);
+    return((mode == PLAYMODE) && !quitAsked && !replaying() && !editing && !paused && !photoMode && !onHold() && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms && !showSaves);
 }
 
 /* what the controls on the screen of a phone are for: 0 = nothing, */
@@ -151,7 +151,7 @@ void mouseMoved(int x, int y)
 	editorDrag(x, y);
 	return;
 	}
-    if (!hidden && (mode == DEMOMODE) && showOptions && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms)
+    if (!hidden && (mode == DEMOMODE) && showOptions && !showSettings && !showControls && !showTrophies && !showSheets && !showFilms && !showSaves)
 	hoverMenu(x, y);
     if (!hidden)
 	return;
@@ -232,7 +232,9 @@ static void clickScreen(int px, int py)
     textPlace(px, py, &x, &y);
     if (pausePointer(x, y, 1))
 	return;
-    if (showFilms)
+    if (showSaves)
+	clickSaves(x, y);
+    else if (showFilms)
 	clickFilms(x, y);
     else if (showSheets)
 	clickSheet(x, y);
@@ -409,6 +411,8 @@ static void padMenu(int pressed, int stick)
 	    showSettings = 0;
 	else if (showTrophies)
 	    showTrophies = 0;
+	else if (showSaves)
+	    showSaves = 0;
 	else if (showFilms)
 	    showFilms = 0;
 	else if (showSheets)
@@ -417,7 +421,7 @@ static void padMenu(int pressed, int stick)
 	    showOptions = 0;
 	return;
 	}
-    if ((mode == PLAYMODE) || showControls || showSettings || showTrophies || showSheets || showFilms)
+    if ((mode == PLAYMODE) || showControls || showSettings || showTrophies || showSheets || showFilms || showSaves)
 	{
 	if ((pressed & (1 << PADSTART)) && (mode == PLAYMODE) && !onHold())
 	    paused = !paused;

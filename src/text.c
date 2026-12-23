@@ -1938,7 +1938,10 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	}
     else if (canContinue())
 	{
-	snprintf(textline, sizeof(textline), "c-%s: %s, %d", T(continuegame), savedCity(), savedScore());
+	if (canContinue() > 1)
+	    snprintf(textline, sizeof(textline), T(continueone), canContinue());
+	else
+	    snprintf(textline, sizeof(textline), "c-%s: %s, %d", T(continuegame), savedCity(), savedScore());
 	glColor3fv(coloryellow);
 	drawTextAt(-4.4, -4.8, textline);
 	glColor3fv(colorwhite);

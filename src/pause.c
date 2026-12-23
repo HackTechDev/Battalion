@@ -45,7 +45,7 @@ static void beginAgain(void)
     runStep();
     if (!whole)
 	{
-	continueGame();
+	continueAgain();
 	return;
 	}
     mode = PLAYMODE;

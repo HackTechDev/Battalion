@@ -305,6 +305,12 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if (showSaves)
+	{
+	savesArrow(key);
+	return;
+	}
+
     if (showFilms)
 	{
 	filmArrow(key);
@@ -428,6 +434,12 @@ void processNormalKey(unsigned char key, int x, int y)
     if (editing)
 	{
 	editorKey(key);
+	return;
+	}
+
+    if (showSaves)
+	{
+	savesKey(key);
 	return;
 	}
 

@@ -622,6 +622,7 @@ static double legsNow(void) { return(trekDone()); }
 static double cameraNow(void) { return(cameraYaw()); }
 static double driveNow(void) { return(driveState()); }
 static double goalTime(void) { return(scenarioTime()); }
+static double savesNow(void) { return(canContinue()); }
 static double battleValue(void) { return(battleNow()); }
 static double salvoNow(void) { return(salvoLeft()); }
 static double flyingNow(void)

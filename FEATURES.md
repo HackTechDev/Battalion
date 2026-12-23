@@ -124,6 +124,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Points pour les monstres rivaux** (8).
 - **Trois niveaux de difficulté** (7).
 - **Scores conservés** : enregistrés même si l'on quitte avec `Échap` (2), dans `~/.local/share/battalion/` (3).
+- **Trois campagnes en parallèle** : une liste avec le monstre, la ville, la difficulté et le score (173).
 
 ## Image et son
 
