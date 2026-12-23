@@ -386,6 +386,9 @@ void processSpKey(int key, int x, int y)
 	return;
 	}
 
+    if (handKey(key))
+	return;
+
     if ((mode == PLAYMODE) && !paused)
     {
         switch(key)
@@ -531,7 +534,7 @@ void processNormalKey(unsigned char key, int x, int y)
 	return;
 	}
 
-    if (defendKey(key))
+    if (handEnter(key) || defendKey(key))
 	return;
 
     if (duoKey(key, 1))

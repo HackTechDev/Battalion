@@ -349,7 +349,7 @@ void drawGenerator(int counter)
 static void drawDome(int i, float now)
 {
     float x = generators[i].x + globalxshift + scrollX, z = generators[i].z + globalzshift + scrollZ;
-    float light = generators[i].flash * 0.06, up, a, r, y;
+    float light = generators[i].flash * 0.06 * flashLight(), up, a, r, y;
     struct tree * t = generators[i].tree;
     int row, j, k;
 

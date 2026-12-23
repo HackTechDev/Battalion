@@ -455,17 +455,17 @@ void drawBolts(float still)
 	    {
 	    glLineWidth(k ? 2 : 6);
 	    if (k)
-		glColor4f(1, 1, 0.9, (float) bolts[i].time / SHOWTIME);
+		glColor4f(1, 1, 0.9, flashLight() * bolts[i].time / SHOWTIME);
 	    else
-		glColor4f(1, 0.8, 0.15, 0.6 * bolts[i].time / SHOWTIME);
+		glColor4f(1, 0.8, 0.15, 0.6 * flashLight() * bolts[i].time / SHOWTIME);
 	    glBegin(GL_LINE_STRIP);
 	    for (j = 0; j <= 10; j++)
 		{
 		float w = ((j == 0) || (j == 10)) ? 0 : size;
 
 		t = j / 10.0;
-		glVertex3f(x + dx * t + w * sin(j * 5.1 + i + bolts[i].time * 2.3), y + dy * t + w * sin(j * 3.7 + 2 * i + bolts[i].time * 1.7),
-			   z + dz * t + w * cos(j * 4.3 + i + bolts[i].time * 2.9));
+		glVertex3f(x + dx * t + w * sin(j * 5.1 + i + flashTime(bolts[i].time) * 2.3), y + dy * t + w * sin(j * 3.7 + 2 * i + flashTime(bolts[i].time) * 1.7),
+			   z + dz * t + w * cos(j * 4.3 + i + flashTime(bolts[i].time) * 2.9));
 		}
 	    glEnd();
 	    }

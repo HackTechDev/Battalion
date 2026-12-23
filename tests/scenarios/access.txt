@@ -4,6 +4,10 @@
 4 press o
 4 press up
 4 release up
+4 press up
+4 release up
+4 press up
+4 release up
 5 press up
 5 release up
 6 press up

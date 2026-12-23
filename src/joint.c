@@ -223,8 +223,8 @@ void drawJoint(float still)
 	    {
 	    t = i / 10.0;
 	    r = (i % 10) ? 0.18 : 0;
-	    glVertex3f(second->x * t + r * sin(mainCounter * 1.7 + i * 2.3 + j), PLANEY + 0.9 + r * sin(mainCounter * 2.9 + i * 1.3 + 2 * j),
-		       second->z * t + r * cos(mainCounter * 1.3 + i * 3.1 + j));
+	    glVertex3f(second->x * t + r * sin(flashTime(mainCounter) * 1.7 + i * 2.3 + j), PLANEY + 0.9 + r * sin(flashTime(mainCounter) * 2.9 + i * 1.3 + 2 * j),
+		       second->z * t + r * cos(flashTime(mainCounter) * 1.3 + i * 3.1 + j));
 	    }
 	glEnd();
 	}

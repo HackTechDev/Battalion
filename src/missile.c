@@ -232,9 +232,9 @@ void drawMissile(float still)
 	    for (i = 0; i <= 24; i++)
 		{
 		a = i * TWOPI / 24;
-		glColor4f(1, 0.95, 0.7, 0.75 * light);
+		glColor4f(1, 0.95, 0.7, 0.75 * light * flashLight());
 		glVertex3f(x + r * cos(j * PI / 12) * sin(a), PLANEY + r * sin(j * PI / 12), z + r * cos(j * PI / 12) * cos(a));
-		glColor4f(1, 0.9, 0.5, 0.75 * light);
+		glColor4f(1, 0.9, 0.5, 0.75 * light * flashLight());
 		glVertex3f(x + r * cos((j + 1) * PI / 12) * sin(a), PLANEY + r * sin((j + 1) * PI / 12), z + r * cos((j + 1) * PI / 12) * cos(a));
 		}
 	    glEnd();

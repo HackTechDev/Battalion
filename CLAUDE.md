@@ -108,6 +108,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Character of the rivals (`temper.c`)**: the field `temper` of a rival, only in an ordinary game; `friends()` knows the allies.
 
+**One hand (`onehand.c`)**: `helpHand()` presses the keys of `keycontrol` before they are recorded, so a replay does not know about it. What flashes multiplies its light by `flashLight()`, and what trembles takes `flashTime()`.
+
 **Free camera (`camera.c`)**: `swapFree()` adds the angles of the mouse to `xrot` and `yrot` around the drawing of an image, after `swapCamera()` of the replay; the game never sees them.
 
 **Menu of the pause (`pause.c`)**: `pauseMenu()` tells when it is open; the options and the keys may be shown over a game, which then stays paused. `beginAgain()` ends the recording, then calls `continueGame()` or starts the same game.

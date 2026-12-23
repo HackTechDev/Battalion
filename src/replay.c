@@ -586,6 +586,7 @@ void runStep(void)
 	return;
     if (!playing)
 	{
+	helpHand();
 	if (recording && (mode != PLAYMODE))
 	    {
 	    recording = 0;

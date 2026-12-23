@@ -961,7 +961,8 @@ static int keyCode(const char * s)
 static int arrowCode(const char * s)
 {
     return(!strcmp(s, "left") ? GLUT_KEY_LEFT : !strcmp(s, "right") ? GLUT_KEY_RIGHT :
-	   !strcmp(s, "f2") ? GLUT_KEY_F2 : !strcmp(s, "f3") ? GLUT_KEY_F3 : !strcmp(s, "up") ? GLUT_KEY_UP : !strcmp(s, "down") ? GLUT_KEY_DOWN : 0);
+	   !strcmp(s, "pageup") ? GLUT_KEY_PAGE_UP : !strcmp(s, "pagedown") ? GLUT_KEY_PAGE_DOWN : !strcmp(s, "home") ? GLUT_KEY_HOME :
+	   !strcmp(s, "end") ? GLUT_KEY_END : !strcmp(s, "insert") ? GLUT_KEY_INSERT : !strcmp(s, "f2") ? GLUT_KEY_F2 : !strcmp(s, "f3") ? GLUT_KEY_F3 : !strcmp(s, "up") ? GLUT_KEY_UP : !strcmp(s, "down") ? GLUT_KEY_DOWN : 0);
 }
 
 static void finish(void)

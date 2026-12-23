@@ -323,7 +323,8 @@
 #define ID_MUSIC        1
 #define ID_CALM         2
 #define ID_TENSE        3
-#define FIRSTFREE       4
+#define ID_THEME        4
+#define FIRSTFREE       5
 
 #define MUSIC_OFFSET   (CRY + NUMMONSTERS)
 
@@ -333,6 +334,7 @@
 #define SUCCESS_MUSIC   3
 #define CALM_MUSIC      4
 #define TENSE_MUSIC     5
+#define THEME_MUSIC     6	/* + number of the monster */
 
 
 
@@ -844,10 +846,10 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTSHADE, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTFEEL, OPTSLOW, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTSHADE, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTFEEL, OPTSLOW, OPTFLASH, OPTHAND, OPTLANGUAGE, NUMOPTIONS };
 
 #define OPTIONTOP   1.85	    /* first line of the screen, and distance between two */
-#define OPTIONSTEP  0.41
+#define OPTIONSTEP  0.37
 #define MAXSHAKING  2
 
 extern int safeColors, bigText, shaking;
@@ -1265,6 +1267,12 @@ char * scenarioScore(void);
 int   scenarioPeace(void);
 float scenarioArrival(void);
 int   scenarioSends(int type);
+extern int oneHand, flashes;	    /* onehand.c */
+void  helpHand(void);
+int   handKey(int key);
+int   handEnter(int key);
+float flashLight(void);
+float flashTime(float time);
 void  resetCamera(void);	    /* camera.c */
 int   cameraButton(int button, int down, int x, int y);
 int   cameraMoved(int x, int y);

@@ -1,0 +1,57 @@
+# Jeu à une main : les flèches suffisent, le monstre vise et attaque seul ; éclairs atténués
+2 set tutorial 0
+3 press space
+4 press o
+5 press up
+5 release up
+6 press up
+6 release up
+7 press right
+8 check onehand = 1
+9 press up
+9 release up
+10 press left
+11 check flashes = 0
+12 picture options
+13 press escape
+14 press 6
+60 check beam = 0
+# un char devant : il est visé et détruit sans aucune touche
+61 tank 0 0 3
+66 check beam = 1
+67 picture aims
+# rien devant : le rayon s'arrête
+150 raze
+# les touches autour des flèches
+160 fillpower
+161 press enter
+163 check power = 0
+200 press pageup
+202 picture strike
+230 press end
+260 press pagedown
+# reculer reste possible, et l'enregistrement est fidèle
+300 press escape
+301 press m
+302 set reached 5
+302 set startcity 1
+303 press 6
+306 press 1
+310 press down
+340 release down
+341 press left
+352 release left
+353 press up
+420 release up
+400 show buildings
+400 picture near
+520 show buildings
+520 check beam = 0
+520 picture walk
+600 press escape
+601 press m
+603 press w
+610 check replay = 1
+890 check replaybroken = 0
+890 check replay = 1
+895 end

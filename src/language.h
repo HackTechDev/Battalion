@@ -667,6 +667,8 @@
     TEXT(option_shake, "Temblor", "Tremblements", "Shaking") \
     TEXT(option_feel, "Vibraciones", "Vibrations", "Vibration") \
     TEXT(option_slow, "C\341mara lenta", "Ralenti", "Slow motion") \
+    TEXT(option_flash, "Destellos", "Eclairs", "Flashes") \
+    TEXT(option_hand, "Una mano", "Une seule main", "One hand") \
     TEXT(option_language, "Idioma", "Langue", "Language") \
     TEXT(weakshake, "suave", "faibles", "slight") \
     TEXT(attack_googelon, "Rayo recto, largo", "Rayon droit, long", "Straight, long beam") \

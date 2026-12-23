@@ -192,6 +192,8 @@
 {"radio", NULL, NULL, radioNow},
 {"films", &showFilms},
 {"vibration", &vibration},
+{"onehand", &oneHand},
+{"flashes", &flashes},
 {"shocks", NULL, NULL, shocksNow},
 {"club", NULL, NULL, clubNow},
 {"rolling", NULL, NULL, rollingNow},

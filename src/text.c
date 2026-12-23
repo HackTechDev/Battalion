@@ -1276,6 +1276,7 @@ static char * optionText(int option)
 	case OPTDETAIL:	    return((value == -1) ? T(vectors) : (value == 0) ? T(low) :
 				   (value == 1) ? T(medium) : T(high));
 	case OPTLANGUAGE:   return(T(languagename));
+	case OPTFLASH:	    return(value ? T(yes) : T(weakshake));
 	case OPTSHAKE:	    return((value == 0) ? T(no) : (value < MAXSHAKING) ? T(weakshake) : T(yes));
 	}
     return(value ? T(yes) : T(no));
@@ -1308,7 +1309,7 @@ void showSettingsScreen(int selected, int detail)
 	}
 
     glColor3fv(colorwhite);
-    drawTextAt(strlen(T(settingshelp)) * CHARWIDTH * -0.5, -4.1, T(settingshelp));
+    drawTextAt(strlen(T(settingshelp)) * CHARWIDTH * -0.5, -4.35, T(settingshelp));
 
     glPopAttrib();
 }
