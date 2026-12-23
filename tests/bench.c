@@ -14,6 +14,7 @@
 #include <GL/glx.h>
 #include <ctype.h>
 
+extern int medals[];
 extern int mainCounter, mode, view, buildingsToDestroy, currentLevel, maxLevels;
 extern int levelEndCount, paused, lod, difficulty, arrivalTime, victory;
 extern int keycontrol, numTanksOnPlane;
@@ -1026,6 +1027,8 @@ static void run(char * line)
 		break;
 		}
 	}
+    else if (!strcmp(cmd, "medal"))	/* medal <city> <n>: the one already won there */
+	medals[atoi(a)] = atoi(b);
     else if (!strcmp(cmd, "bringmountain"))	/* bringmountain <x> <z>: its middle */
 	{
 	float x, z;

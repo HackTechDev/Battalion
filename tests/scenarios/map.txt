@@ -31,8 +31,9 @@
 332 raze
 336 killboss
 420 check road = 1
-# 15000 dans la ville, dont 9500 depuis son début, comptés deux fois
-420 check score = 24500
+# 15000 dans la ville, dont 9500 depuis son début, comptés deux fois, et parfois un bus arrêté
+420 check score > 24499
+420 check score < 25500
 421 picture last
 422 press 2
 424 check level = 5

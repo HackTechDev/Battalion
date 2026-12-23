@@ -1,0 +1,24 @@
+# une ville jamais rasée
+1 window 800 600
+2 set tutorial 0
+3 press 6
+6 city 3
+9 set arrival 100000
+12 check cranes = 0
+12 check buildings = 103
+12 check turrets = 3
+# la même, déjà gagnée une fois : chantiers et tourelles de plus
+14 medal 3 2
+16 city 3
+17 set arrival 100000
+22 check cranes = 5
+22 check buildings = 98
+22 check turrets = 5
+30 press 2
+40 picture sites
+100 set energy 100
+200 set energy 100
+290 set energy 100
+310 check cranes = 4
+310 check buildings = 99
+312 end

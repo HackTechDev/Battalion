@@ -334,6 +334,7 @@ void loadLevel(int level)
     resetTopples();
     resetTitans();
     resetCranes();
+    rebuildCity(level);
     findVolcano(level);
     planDisaster(level);
     planMission(level);

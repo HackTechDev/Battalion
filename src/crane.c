@@ -2,7 +2,8 @@
  * crane.c
  * in survival mode, the cranes raise again the buildings which the monster
  * has destroyed, if it lets them work. A crane is a building of shape
- * CRANESHAPE which nobody has to destroy; it becomes the building in the end
+ * CRANESHAPE which nobody has to destroy; it becomes the building in the end.
+ * There are some too in a city of the campaign which has already been razed
  */
 
 #include "game.h"
@@ -10,6 +11,9 @@
 
 #define RUINS	    80
 #define SITES	    2	    /* cranes at the same time; one more from the wave 6 */
+#define REBUILT	    5	    /* those of a city which was razed once */
+#define ALLSITES    (SITES + 1 + REBUILT)
+#define LATER	    250	    /* steps between the end of two of them */
 #define COOLRUIN    400	    /* steps before a ruin is built again */
 #define EVERY	    225	    /* between two cranes */
 #define WORKTIME    550
@@ -27,9 +31,9 @@ static struct
     {
     struct tree * tree;	    /* NULL = free */
     int shape, work;
-    } sites[SITES + 1];
+    } sites[ALLSITES];
 
-static int nextCrane, told;
+static int nextCrane, told, again;
 
 /* when a city is loaded */
 
@@ -38,14 +42,46 @@ void resetCranes(void)
     memset(ruins, 0, sizeof(ruins));
     memset(sites, 0, sizeof(sites));
     nextCrane = EVERY;
-    told = 0;
+    told = again = 0;
+}
+
+/* a city which has given a medal has not forgotten: it is being built again,
+   and better defended. After the buildings and the defenses */
+
+int cityRemembers(int city)
+{
+    return((mode == PLAYMODE) && !dailyGame && !ownGame && !challengeGame && !specialGame && !arenaGame && !defendGame && !survivalGame &&
+	   !editing && (city < MAXMEDALS) && (medals[city] != NOMEDAL));
+}
+
+void rebuildCity(int city)
+{
+    struct tree * t;
+    int i = 0, n = 0;
+
+    if (!cityRemembers(city))
+	return;
+    again = 1;
+    for (t = treelist->next; (t != NULL) && (i < REBUILT); t = t->next)
+	if ((t->type == 1) && t->intact && !isDefense(t) && !isBridge(t) && (t->treeshape != BASESHAPE) && (t->treeshape != 3) &&
+	    ((t->treeshape < 31) || (t->treeshape > 33)) && (hypot(t->x, t->z) > 3) && (hypot(t->x, t->z) < 14) && (++n % 4 == 0))
+	    {
+	    sites[SITES + 1 + i].tree = t;
+	    sites[SITES + 1 + i].shape = t->treeshape;
+	    sites[SITES + 1 + i].work = WORKTIME / 2 - LATER * i;
+	    t->treeshape = CRANESHAPE;
+	    t->height = buildingHeight(1, CRANESHAPE);
+	    buildingsToDestroy -= 1;
+	    i += 1;
+	    }
+    announce(T(remembers));
 }
 
 int craneCount(void)
 {
     int i, n = 0;
 
-    for (i = 0; i <= SITES; i++)
+    for (i = 0; i < ALLSITES; i++)
 	n += (sites[i].tree != NULL);
     return(n);
 }
@@ -76,7 +112,7 @@ void craneFalls(struct tree * t)
 {
     int i;
 
-    for (i = 0; i <= SITES; i++)
+    for (i = 0; i < ALLSITES; i++)
 	if (sites[i].tree == t)
 	    {
 	    sites[i].tree = NULL;
@@ -130,14 +166,14 @@ void updateCranes(void)
     struct tree * t;
     int i;
 
-    if (!survivalGame || (mode != PLAYMODE) || Googelon.monsterIsDead)
+    if ((!survivalGame && !again) || (mode != PLAYMODE) || Googelon.monsterIsDead)
 	return;
 
     for (i = 0; i < RUINS; i++)
 	if (ruins[i].age)
 	    ruins[i].age += 1;
 
-    if ((nextCrane > 0) && (--nextCrane == 0))
+    if (survivalGame && (nextCrane > 0) && (--nextCrane == 0))
 	{
 	for (i = 0; (i < SITES + (wave > 5)) && (sites[i].tree != NULL); i++)
 	    ;
@@ -146,13 +182,13 @@ void updateCranes(void)
 	nextCrane = EVERY;
 	}
 
-    for (i = 0; i <= SITES; i++)
+    for (i = 0; i < ALLSITES; i++)
 	{
 	t = sites[i].tree;
 	if ((t == NULL) || !t->intact || (hypot(t->x, t->z) < TOONEAR))
 	    continue;
 	sites[i].work += 1;
-	if (sites[i].work < WORKTIME)
+	if ((sites[i].work < WORKTIME) || (buildingsToDestroy <= 0))
 	    continue;
 	/* the crane goes away */
 	t->treeshape = sites[i].shape;
@@ -168,9 +204,9 @@ static float workOf(float x, float z)
 {
     int i;
 
-    for (i = 0; i <= SITES; i++)
+    for (i = 0; i < ALLSITES; i++)
 	if ((sites[i].tree != NULL) && (fabs(sites[i].tree->x - x) < 0.2) && (fabs(sites[i].tree->z - z) < 0.2))
-	    return((float) sites[i].work / WORKTIME);
+	    return((sites[i].work < 0) ? 0 : (sites[i].work > WORKTIME) ? 1 : (float) sites[i].work / WORKTIME);
     return(0);
 }
 

@@ -5,7 +5,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Villes et armée
 
 - **142. Métro** : des rames sous les rues, que l'on éventre en marchant dessus, et par où arrivent des renforts.
-- **145. Villes qui se souviennent** : revenir dans une ville rasée la montre en chantier, mieux défendue.
 
 ## Modes de jeu
 

@@ -74,7 +74,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Player's powers (`powers.c`)**: combos, special attacks, items. Their places are stored relative to the ground (local position minus `globalxshift`/`globalzshift`), so they do not have to be scrolled. `addScore()` feeds the combo and the gauge.
 
-**Cranes (`crane.c`)**: in survival mode, `rememberRuin()` keeps what `hitTree()` destroys, and a crane (`CRANESHAPE`, one of `isDefense()`) becomes the building again, in the same `struct tree`.
+**Cranes (`crane.c`)**: in survival mode, `rememberRuin()` keeps what `hitTree()` destroys, and a crane (`CRANESHAPE`, one of `isDefense()`) becomes the building again, in the same `struct tree`. In the campaign, `rebuildCity()` puts some in a city which has already given a medal (`cityRemembers()`).
 
 **Modifiers (`mods.c`)**: `modifiers` is the choice of the player, `modGame` the ones of the current game, which counts for nothing. What starts from a monster at some height must multiply it by `monsterSize()`, what hits a vehicle uses `vehicleSize()`, and `GRAVITY` is not a constant.
 

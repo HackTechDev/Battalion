@@ -802,6 +802,10 @@ Andyville, Monstropolis, Sablonia et Luna-Park ont un barrage, long mur gris dev
 | **Opéra** | Garden-City, Volcania, Lacustria | Sa dernière note donne un coup à tous les bâtiments à moins de 7 pas |
 | **Stade** | Port-Vapeur, Base-Polaire, Sablonia | Le public vous acclame : la jauge d'attaque spéciale est pleine |
 
+### Une ville qui se souvient
+
+En campagne, une ville où vous avez déjà gagné une médaille n'a pas oublié votre visite : cinq de ses bâtiments sont en **chantier**, sous une grue, et elle a deux tourelles de plus. Les chantiers ne comptent pas, mais chacun devient un bâtiment à détruire quand il est fini, le premier après 11 secondes, puis un toutes les 10 secondes. Un coup suffit pour casser la grue, et vous en débarrasser.
+
 ### Incendies
 
 Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, montré par une flèche au bord de la mini-carte, pousse alors les flammes vers ce qui est à portée : les immeubles perdent un coup à chaque passage, et les points sont pour vous si le feu est le vôtre. Un incendie saute trois fois au plus. La pluie l'empêche de prendre, et la neige le freine.

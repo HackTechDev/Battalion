@@ -1560,6 +1560,8 @@ void  drawSandbags(void);
 /* those whose fall does something, see monuments.c */
 void  placeMonument(int city);
 int   isMonument(struct tree * t);
+int   cityRemembers(int city);	    /* crane.c */
+void  rebuildCity(int city);
 void  monumentFalls(struct tree * t);
 float lastNote(void);
 void  updateMonuments(void);

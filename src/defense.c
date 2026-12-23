@@ -177,6 +177,8 @@ void buildDefense(float x, float z, int shape)
 
 /* at the beginning of a city, always in the same places */
 
+#define MORETURRETS 2	    /* in a city which remembers, see crane.c */
+
 void placeDefenses(int city)
 {
     int i;
@@ -192,7 +194,7 @@ void placeDefenses(int city)
 
     for (i = 0; i < defenses[city].generators; i++)
 	addGenerator(i);
-    for (i = 0; i < defenses[city].turrets; i++)
+    for (i = 0; i < defenses[city].turrets + (cityRemembers(city) ? MORETURRETS : 0); i++)
 	addTurret(i);
 }
 

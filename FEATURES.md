@@ -88,6 +88,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Évacuation** : à deux étoiles, des bus et un hélicoptère emmènent les habitants ; les laisser partir calme l'alerte, les arrêter rapporte des points (144).
 - **Barrage** : le briser inonde la vallée, emporte ce qui s'y trouve et laisse une rivière (143).
 - **Monuments à effet** : la chute de l'horloge arrête l'armée, celle du stade remplit la jauge, celle de l'opéra fissure le quartier (167).
+- **Villes qui se souviennent** : une ville déjà rasée est en chantier, et mieux défendue (145).
 
 ## Armée et boss
 
