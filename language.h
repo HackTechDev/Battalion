@@ -94,8 +94,8 @@
     TEXT(player2, "Jugador 2", "Joueur 2", "Player 2") \
     TEXT(duelwon, "El jugador %d gana! %d - %d", "Le joueur %d gagne ! %d - %d", "Player %d wins! %d - %d") \
     TEXT(duohelp1, "1: flechas, enter: ataque", "1 : fl\350ches, entr\351e : tir", "1: arrows, enter: fire") \
-    TEXT(duohelp2, "l golpe  o especial", "l coup  o sp\351cial", "l strike  o special") \
-    TEXT(duohelp3, "2: tfgh, x ataque, c golpe", "2 : tfgh, x tir, c coup", "2: tfgh, x fire, c strike") \
+    TEXT(duohelp2, "l golpe  , esquivar", "l coup  , esquive", "l strike  , dodge") \
+    TEXT(duohelp3, "2: tfgh, x ataque, c golpe, v", "2 : tfgh, x tir, c coup, v", "2: tfgh, x fire, c strike, v") \
     TEXT(hint_move, "Avanza: %s", "Avancez : %s", "Walk: %s") \
     TEXT(hint_turn, "Gira: %s", "Tournez : %s", "Turn: %s") \
     TEXT(hint_fire, "Ataca con %s", "Attaquez avec %s", "Attack with %s") \
@@ -495,6 +495,7 @@
     TEXT(action_climb, "Trepar", "Escalader", "Climb") \
     TEXT(action_roar, "Rugir", "Crier", "Roar") \
     TEXT(action_eat, "Devorar", "D\351vorer", "Eat") \
+    TEXT(action_dodge, "Esquivar", "Esquiver", "Dodge") \
 
 enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 

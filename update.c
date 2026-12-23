@@ -120,7 +120,7 @@ int different(char * first,  char * second)
 
 float woundOf(struct monsterInfo * m, float energy)
 {
-    energy *= plantWound(m);
+    energy *= plantWound(m) * dodgeWound(m);
     if (defendGame && (m == &Googelon))
 	return(energy * defendWound(m) * rageWound(m));
     return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m) * modWound(m) * handWound(m));
@@ -134,7 +134,7 @@ float strongWound(struct monsterInfo * m)
 
     if (energy < BLASTPOINTS)
 	energy = BLASTPOINTS;
-    return(energy * handWound(m));
+    return(energy * handWound(m) * dodgeWound(m));
 }
 
 struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)

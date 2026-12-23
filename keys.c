@@ -177,6 +177,13 @@ void releaseSpKey(int key, int x, int y)
 			        break;
      }
 }
+/* the side of the turn: -1, 0 or 1 */
+
+int turningNow(int bits)
+{
+    return(((bits & KEY_RIGHT) != 0) - ((bits & KEY_LEFT) != 0));
+}
+
 /* the arrow which does the same as a key chosen by the player */
 
 static int arrowOf(int code)
@@ -659,6 +666,9 @@ void playNoPauseKeys(int key)
 			    break;
 
     case 'r':	startRoar();
+			    break;
+
+    case 'h':	startDodge(0, turningNow(keycontrol));
 			    break;
 
     case 'c':	startPower();

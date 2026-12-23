@@ -130,3 +130,4 @@
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},
+{"dodge", NULL, NULL, dodgeNow},

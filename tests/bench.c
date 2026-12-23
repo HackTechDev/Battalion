@@ -462,6 +462,11 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double dodgeNow(void)
+{
+    return(dodgeRest());
+}
+
 static double replayNow(void)
 {
     return(replaying());

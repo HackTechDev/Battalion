@@ -1,0 +1,20 @@
+# L'esquive : un bond du côté demandé, sans blessure, puis un repos
+2 set tutorial 0
+3 press 6
+5 set arrival 100000
+9 check moved < 0.1
+10 press left
+10 press h
+10 release left
+11 check dodge > 70
+14 picture leap
+20 check moved > 1.8
+20 check moved < 2.2
+21 press h
+30 check moved < 2.2
+90 check dodge = 0
+91 army 0 0 3
+140 picture shells
+141 press h
+142 check dodge > 70
+150 end

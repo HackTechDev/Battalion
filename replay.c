@@ -284,6 +284,8 @@ static void replayCall(struct event * e)
 			    break;
 	case CALLROAR:	    startRoar();
 			    break;
+	case CALLDODGE:	    startDodge(e->a, e->x);
+			    break;
 	case CALLSTRIKE:    startStrike(e->a);
 			    break;
 	case CALLUNIT:	    chooseUnit(e->a);

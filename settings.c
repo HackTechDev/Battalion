@@ -102,7 +102,8 @@ static struct
 	{"key_minimap",	  'n', 'n'},
 	{"key_climb",	  'e', 'e'},
 	{"key_roar",	  'r', 'r'},
-	{"key_eat",	  'b', 'b'}};
+	{"key_eat",	  'b', 'b'},
+	{"key_dodge",	  'h', 'h'}};
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* create the missing directories of a path, one level at a time    */

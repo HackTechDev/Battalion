@@ -1080,6 +1080,7 @@ void stepGame(void)
 	             updateRoar();
 	             updateClimb();
 	             updateClash();
+	             updateDodge();
 	             doUpdate();
 	             updatePowers();
 	             updateDuo();

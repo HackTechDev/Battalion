@@ -67,14 +67,14 @@ full.onclick = function () {
 // (readPad() in web.c). bit: see enum pad in input.c; right, bottom: pixels.
 // pressed: since the game has read them, as a finger can be faster than an image
 var touchPad = { active: false, x: 0, y: 0, buttons: 0, pressed: 0 };
-var words = { fr: ['Tir', 'Frappe', 'Prendre', 'Spécial', 'Second', 'Grimper', 'Cri', 'Haut', 'Bas', 'Pause'],
-              es: ['Fuego', 'Golpe', 'Coger', 'Especial', 'Segundo', 'Trepar', 'Grito', 'Arriba', 'Abajo', 'Pausa'],
-              en: ['Fire', 'Strike', 'Grab', 'Special', 'Second', 'Climb', 'Roar', 'Up', 'Down', 'Pause'] };
+var words = { fr: ['Tir', 'Frappe', 'Prendre', 'Spécial', 'Second', 'Grimper', 'Cri', 'Haut', 'Bas', 'Pause', 'Esquive'],
+              es: ['Fuego', 'Golpe', 'Coger', 'Especial', 'Segundo', 'Trepar', 'Grito', 'Arriba', 'Abajo', 'Pausa', 'Esquivar'],
+              en: ['Fire', 'Strike', 'Grab', 'Special', 'Second', 'Climb', 'Roar', 'Up', 'Down', 'Pause', 'Dodge'] };
 var touchButtons = [
     { bit: 0, right: 16, bottom: 16, size: 84 }, { bit: 1, right: 108, bottom: 16 }, { bit: 2, right: 96, bottom: 78 },
     { bit: 3, right: 34, bottom: 108 }, { bit: 6, right: 34, bottom: 170 }, { bit: 8, right: 158, bottom: 16 },
     { bit: 9, right: 158, bottom: 78 }, { bit: 4, right: 96, bottom: 140 }, { bit: 5, right: 158, bottom: 140 },
-    { bit: 7, right: 16, bottom: -1 }];
+    { bit: 7, right: 16, bottom: -1 }, { bit: 10, right: 96, bottom: 202 }];
 
 function startTouch() {
     var layer = document.getElementById('touch'), stick = document.getElementById('stick'), knob = stick.firstChild;

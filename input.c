@@ -289,7 +289,7 @@ void applyMouse(void)
 
 #define PADTHRESHOLD 400    /* of the stick, from 0 to 1000 */
 
-enum pad { PADA, PADB, PADX, PADY, PADL, PADR, PADBACK, PADSTART, PADSTICK, PADCRY };
+enum pad { PADA, PADB, PADX, PADY, PADL, PADR, PADBACK, PADSTART, PADSTICK, PADCRY, PADDODGE };
 
 static int padButtons, padStick;
 static int padUsed;	    /* a badly adjusted stick alone does nothing */
@@ -408,6 +408,8 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 	    }
 	if ((pressed & (1 << PADB)) && !defendGame)
 	    startStrike(twoHumans());
+	if ((pressed & (1 << PADDODGE)) && !defendGame)
+	    startDodge(twoHumans(), turningNow(stick));
 	if (pressed & (1 << PADSTART))
 	    paused = 1;
 	}

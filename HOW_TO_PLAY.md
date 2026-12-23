@@ -212,6 +212,7 @@ Dans le menu, `T` choisit entre **1 joueur**, **équipe**, **duel** et **allié*
 | Attaquer | `Entrée` | `X` |
 | Coup de queue | `L` | `C` |
 | Viser plus haut, plus bas | `I` `K` | `E` `D` |
+| Esquiver | `,` | `V` |
 | Attraper et lancer | `J` | |
 | Attaque spéciale | `O` | |
 | Seconde attaque spéciale | `U` | |
@@ -237,6 +238,7 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `B` | Dévorer la vache ou le véhicule attrapé |
 | `E` | Escalader la tour la plus proche, ou en descendre |
 | `R` | Crier : immobilise les véhicules proches et fait fuir la ville |
+| `H` | Esquiver : un bond de côté, pour éviter un obus |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
 
 ### Vues
@@ -293,6 +295,7 @@ Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu
 | 8 | Pause | Options |
 | 9 (appui sur le manche) | Escalader, ou dévorer ce qui est attrapé | |
 | 10 (appui sur l'autre manche) | Crier | |
+| 11 (gâchette basse droite dans le navigateur) | Esquiver | |
 
 À deux joueurs, la manette dirige le second monstre.
 
@@ -456,6 +459,10 @@ Si elle meurt enracinée, elle **repousse** avec 40 % de son énergie. Cela n'ar
 ### Coup de queue
 
 Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'un pas. Le coup ne coûte pas d'énergie, mais il faut s'approcher et attendre une seconde avant le suivant. Googelon et Mekagon frappent deux fois plus fort que les autres.
+
+### Esquive
+
+`H` fait bondir le monstre de deux pas sur le côté : à gauche ou à droite si vous tournez dans ce sens, sinon à l'opposé de l'obus le plus proche. Rien ne le blesse avant qu'il ne retombe, un tiers de seconde plus tard. Un bond coûte 1,5 d'énergie, et il faut attendre 3 secondes avant le suivant. Un immeuble l'arrête. On n'esquive ni sur une tour, ni sous terre ou sous l'eau, ni enraciné.
 
 ### Cri
 

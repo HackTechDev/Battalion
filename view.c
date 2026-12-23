@@ -571,7 +571,7 @@ void drawAMonster(float x, struct monsterInfo monster, float z,
 		glClipPlane(GL_CLIP_PLANE0, ground);
 		glEnable(GL_CLIP_PLANE0);
 		}
-	    glTranslatef(x, (isTarget ? 0 : climbHeight(blend)) - deep, z);
+	    glTranslatef(x, (isTarget ? 0 : climbHeight(blend)) - deep + ((!isTarget || monster.human) && (isTarget != 2) ? dodgeHeight(isTarget, blend) : 0), z);
 	    if (!isTarget && (monsterSize(&Googelon) != 1))
 		{
 		glTranslatef(0, PLANEY, 0);

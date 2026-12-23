@@ -815,7 +815,7 @@ enum action
 	ACTFIRE, ACTSPECIAL, ACTSECOND, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
-	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR, ACTEAT,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR, ACTEAT, ACTDODGE,
 	NUMACTIONS
 	};
 
@@ -1215,6 +1215,15 @@ void  showSheetScreen(void);
 
 int   driveState(void);		/* input.c */
 
+/* dodge.c */
+void  resetDodge(void);
+int   dodgeRest(void);
+float dodgeWound(struct monsterInfo * m);
+int   turningNow(int bits);		/* keys.c */
+void  startDodge(int who, int turning);
+void  updateDodge(void);
+float dodgeHeight(int who, float still);
+
 /* split.c */
 extern struct tree * seenTrees;
 extern int seenCount;
@@ -1228,7 +1237,7 @@ int   watching(void);		/* replay.c */
 /* replay.c */
 enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
 	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,
-	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW };
+	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE };
 int   replaying(void);
 int   canReplay(void);
 int   replayStep(void);

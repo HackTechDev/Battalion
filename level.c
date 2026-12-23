@@ -305,6 +305,7 @@ void loadLevel(int level)
     resetClash();
     resetRage();
     resetRoar();
+    resetDodge();
     resetClimb();
     resetAlert();
     resetClimate();
