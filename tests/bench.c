@@ -462,6 +462,16 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double clubNow(void)
+{
+    return(clubLeft());
+}
+
+static double rollingNow(void)
+{
+    return(tanksRolling());
+}
+
 static double jointsNow(void)
 {
     return(jointsMade());

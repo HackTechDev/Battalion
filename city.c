@@ -143,6 +143,18 @@ static void explode(float x, float z, int mine)
 	Googelon.energyRemaining -= BLASTPLAYER;
 }
 
+/* what the player has sent there explodes, and what it touches takes more */
+
+void bigBlast(float x, float z)
+{
+    struct tree * t;
+
+    explode(x, z, 1);
+    for (t = treelist->next; t != NULL; t = t->next)
+	if ((t->type == 1) && (t->treeshape != 33) && (hypot(t->x - x, t->z - z) < 1.1))
+	    hitTree(t, &Googelon, 4);
+}
+
 /* a weapon of the monster m, or of nobody, hits a tree or a building; */
 /* force is the number of hits which the weapon is worth               */
 

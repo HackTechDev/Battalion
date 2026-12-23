@@ -104,7 +104,7 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Traffic (`traffic.c`)**: cars, passers-by and the train of the railway, which is placed by `findRailway()` where nothing is built. They use their own random numbers, so that they do not change the course of a game.
 
-**Attacks of the body (`melee.c`)**: the strike turns the drawing of the monster (`strikeAngle()`), not its head. What is grabbed is removed from its list; `forgetTank()` must be called before freeing a vehicle.
+**Attacks of the body (`melee.c`)**: a pylon taken as a club and the tanks of gas which roll (`rolling[]`) are there too. the strike turns the drawing of the monster (`strikeAngle()`), not its head. What is grabbed is removed from its list; `forgetTank()` must be called before freeing a vehicle.
 
 **Objectives (`objectives.c`)**: `startObjectives()` starts a city, `updateObjectives()` watches the time and the energy, `winMedal()` ends it. The best medals are kept with the settings.
 

@@ -1386,6 +1386,12 @@ void  drawGhost(float still);
 /* crane.c */
 #define CRANESHAPE	    50
 
+/* the scenery as a weapon, see melee.c */
+void  rememberDestroyed(int number);	/* world.c */
+int   clubLeft(void);
+int   tanksRolling(void);
+void  bigBlast(float x, float z);		/* city.c */
+
 /* the fires which spread, see blaze.c */
 #define MAXBLAZES   10
 void  planBlazes(int city);

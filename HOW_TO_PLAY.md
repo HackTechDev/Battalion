@@ -497,6 +497,15 @@ Un monstre qui a perdu plus de la moitié de son énergie se met à boiter et à
 
 `R` fait crier le monstre : les véhicules à moins de 5 pas s'arrêtent et ne tirent plus pendant 3 secondes, et les passants comme les voitures s'enfuient de deux fois plus loin. Les boss, les avions et les chasseurs n'en ont pas peur. Il faut attendre 15 secondes avant le cri suivant, et l'on ne crie pas sous terre ni sous l'eau.
 
+### Se servir du décor
+
+La même touche `G` attrape aussi le décor :
+
+- un **pylône** électrique s'arrache et sert de massue : `F` frappe alors deux fois plus loin et plus fort, six fois, avant qu'il ne casse. `G` le lance, comme un arbre ;
+- un **réservoir** de gaz, la boule blanche sur quatre pieds, se met à rouler droit devant le monstre. Il écrase les arbres et les véhicules, puis explode sur le premier bâtiment : la base militaire y perd la moitié de ses murs.
+
+Les deux comptent parmi les bâtiments détruits.
+
 ### Attraper et lancer
 
 `G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.

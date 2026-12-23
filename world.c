@@ -399,7 +399,7 @@ void updateProjectiles()
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 /* these lists are only read by the network code: drop what does not fit */
-static void rememberDestroyed(int number)
+void rememberDestroyed(int number)
     {
     if (buildingBoomThisFrameCounter < MAXBOOMTHISFRAME)
 	buildingBoomThisFrame[buildingBoomThisFrameCounter++] = number;

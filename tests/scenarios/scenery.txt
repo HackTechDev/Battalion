@@ -1,0 +1,30 @@
+# Se servir du décor : un pylône pour frapper, un réservoir à faire rouler
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 army 0
+6 build 3 0 1
+7 build 2 0 2
+50 press g
+51 check club = 6
+70 picture held
+71 press f
+74 picture swing
+76 check buildings < 60
+90 check club = 5
+100 press f
+140 press f
+142 set energy 100
+150 press g
+155 check club = 0
+200 city 3
+205 army 0
+206 set arrival 100000
+210 bring 35 0 1.2
+211 build 22 0 5.5
+212 check rolling = 0
+213 press g
+215 check rolling = 1
+225 picture roll
+300 check rolling = 0
+305 end

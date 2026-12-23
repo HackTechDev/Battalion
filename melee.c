@@ -4,12 +4,21 @@
  */
 
 #include "game.h"
+#include "language.h"
+
+static void dropClub(void);
 
 #define STRIKETIME  12	    /* steps of a turn */
 #define STRIKEREST  14	    /* then steps before another one */
 #define STRIKEHIT   5	    /* step when it hits */
 #define TOPRANGE    2.2	    /* reach of a monster which is on a tower */
 #define STRIKERANGE 1.2
+
+#define PYLONSHAPE  3
+#define CLUBHITS    6	    /* strikes before the pylon breaks */
+#define CLUBRANGE   2.3
+
+static int club;	    /* strikes left to the pylon which is held, 0 = none */
 
 static int strikeTime[2];   /* steps since the start of the strike of each player, 0 = none */
 
@@ -51,6 +60,7 @@ static void strike(struct monsterInfo * m, float x, float z)
     struct tank * tank;
     struct targetInfo * target;
     int i, force;
+    float range = STRIKERANGE;
 
     /* on a tower, only what flies around it */
     if ((m == &Googelon) && climbing())
@@ -63,18 +73,23 @@ static void strike(struct monsterInfo * m, float x, float z)
 
     /* the heavy ones hit harder */
     force = ((m->monster == GOOGELON) || (m->monster == MEKAGON)) ? 2 : 1;
+    if ((m == &Googelon) && (club > 0))
+	{
+	force += 1;
+	range = CLUBRANGE;
+	}
 
     for (tree = treelist->next; tree != NULL; tree = tree->next)
-	if ((tree->type <= 1) && (tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < STRIKERANGE))
+	if ((tree->type <= 1) && (tree->treeshape != 33) && (hypot(tree->x - x, tree->z - z) < range))
 	    hitTree(tree, m, force);
 
     for (tank = tanklist->next; tank != NULL; tank = tank->next)
-	if ((hypot(tank->x - x, tank->z - z) < STRIKERANGE) && (tank->y < PLANEY + 1.6))
+	if ((hypot(tank->x - x, tank->z - z) < range) && (tank->y < PLANEY + 1.6))
 	    hitTank(tank, 3 * force, m);
 
     for (target = targets->next; target != NULL; target = target->next)
 	if ((&target->monster != m) && !friends(m, &target->monster) && !target->monster.monsterIsDead &&
-	    (hypot(target->x - x, target->z - z) < STRIKERANGE))
+	    (hypot(target->x - x, target->z - z) < range))
 	    {
 	    target->monster.energyRemaining -= 3 * force;
 	    if (m == &Googelon)
@@ -84,12 +99,25 @@ static void strike(struct monsterInfo * m, float x, float z)
 	    }
 
     /* a duel */
-    if ((m != &Googelon) && !friends(m, &Googelon) && !Googelon.monsterIsDead && (hypot(x, z) < STRIKERANGE))
+    if ((m != &Googelon) && !friends(m, &Googelon) && !Googelon.monsterIsDead && (hypot(x, z) < range))
 	{
 	Googelon.energyRemaining -= 3 * force;
 	for (i = 0; i < 3 * force; i++)
 	    addScore(MONSTER, m);
 	}
+}
+
+/* the pylon bends a little more each time */
+
+static void wearClub(void)
+{
+    if ((club == 0) || (--club > 0))
+	return;
+    dropClub();
+    smokeTank(0, PLANEY + 1, 0, 0);
+#ifdef SOUND
+    doSoundAt(getFreeSource(), CRASH, AL_FALSE, 0, 0, 0);
+#endif
 }
 
 void updateMelee(void)
@@ -104,7 +132,10 @@ void updateMelee(void)
 
 	strikeTime[who] += 1;
 	if ((strikeTime[who] == STRIKEHIT) && (who == 0))
+	    {
 	    strike(&Googelon, 0, 0);
+	    wearClub();
+	    }
 	if ((strikeTime[who] == STRIKEHIT) && (who == 1) && (second != NULL))
 	    strike(&second->monster, second->x, second->z);
 	if (strikeTime[who] > STRIKETIME + STRIKEREST)
@@ -167,7 +198,7 @@ void drawStrike(int who, float x, float z, int heading, float still)
 #define COWFOOD	    20	    /* energy which it gives */
 #define VEHICLEFOOD 12
 
-enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW };
+enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW, HELDPYLON };
 
 static int held;	    /* what is in its hands */
 static int heldShape;	    /* shape of the tree, or type of the vehicle */
@@ -182,9 +213,104 @@ static struct
     int age;
     } thrown;
 
+/* the tanks of gas which it has pushed: they roll until they meet */
+/* something hard; the places are relative to the ground           */
+
+#define MAXROLLING  4
+#define ROLLSPEED   0.13
+#define ROLLTIME    110
+#define ROLLHIT	    0.55
+
+static struct
+    {
+    float x, z, xv, zv;
+    int left;		    /* steps, 0 = free */
+    } rolling[MAXROLLING];
+
+int clubLeft(void)
+{
+    return(club);
+}
+
+int tanksRolling(void)
+{
+    int i, n = 0;
+
+    for (i = 0; i < MAXROLLING; i++)
+	n += rolling[i].left > 0;
+    return(n);
+}
+
+static void dropClub(void)
+{
+    club = 0;
+    held = NOTHING;
+}
+
+static void push(float x, float z)
+{
+    float angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
+    int i;
+
+    for (i = 0; i < MAXROLLING; i++)
+	if (rolling[i].left == 0)
+	    {
+	    rolling[i].x = x - globalxshift;
+	    rolling[i].z = z - globalzshift;
+	    rolling[i].xv = ROLLSPEED * sin(angle);
+	    rolling[i].zv = ROLLSPEED * cos(angle);
+	    rolling[i].left = ROLLTIME;
+	    return;
+	    }
+}
+
+static void updateRolling(void)
+{
+    struct tree * t;
+    struct tank * tank;
+    float x, z;
+    int i, stops;
+
+    for (i = 0; i < MAXROLLING; i++)
+	{
+	if (rolling[i].left == 0)
+	    continue;
+	rolling[i].left -= 1;
+	rolling[i].x += rolling[i].xv;
+	rolling[i].z += rolling[i].zv;
+	x = rolling[i].x + globalxshift;
+	z = rolling[i].z + globalzshift;
+	stops = (rolling[i].left == 0);
+
+	for (t = treelist->next; t != NULL; t = t->next)
+	    if (((t->type == 1) && t->intact && (t->treeshape != 33) && !isBridge(t) &&
+		 (hypot(t->x - x, t->z - z) < ((t->treeshape == BASESHAPE) ? 1 : ROLLHIT))) ||
+		((t->type == 3) && (hypot(t->x - x, t->z - z) < 1)))
+		stops = 1;
+	    else if ((t->type == 0) && t->intact && (hypot(t->x - x, t->z - z) < 0.4))
+		hitTree(t, &Googelon, 2);
+
+	/* the light vehicles are crushed, a boss stops it */
+	for (tank = tanklist->next; tank != NULL; tank = tank->next)
+	    if ((tank->damage > 0) && (tank->y < PLANEY + 0.8) && (hypot(tank->x - x, tank->z - z) < ROLLHIT))
+		{
+		if (tank->strength > 0)
+		    stops = 1;
+		hitTank(tank, 5, &Googelon);
+		}
+	if (stops)
+	    {
+	    rolling[i].left = 0;
+	    bigBlast(x, z);
+	    }
+	}
+}
+
 void forgetThrow(void)
 {
     held = thrown.what = NOTHING;
+    club = 0;
+    memset(rolling, 0, sizeof(rolling));
     eatTime = cowMeals = 0;
 }
 
@@ -222,6 +348,19 @@ static void grab(void)
 	    }
 	}
 
+    /* a pylon or a tank of gas, unless something else is nearer */
+    for (tree = treelist; (tree->next != NULL) && !climbing(); tree = tree->next)
+	{
+	d = hypot(tree->next->x, tree->next->z);
+	if ((d < best) && (tree->next->type == 1) && tree->next->intact && !isShielded(tree->next) &&
+	    ((tree->next->treeshape == PYLONSHAPE) || (tree->next->treeshape == GASTANK)))
+	    {
+	    best = d;
+	    bestTree = tree;
+	    bestTank = NULL;
+	    }
+	}
+
     if (!climbing() && ((d = nearestCow(&cow)) < best))
 	{
 	held = HELDCOW;
@@ -231,7 +370,24 @@ static void grab(void)
     else if (bestTree != NULL)
 	{
 	tree = bestTree->next;
-	held = HELDTREE;
+	if (tree->type == 0)
+	    held = HELDTREE;
+	else
+	    {
+	    /* the city has one building less */
+	    buildingsToDestroy -= 1;
+	    rememberDestroyed(tree->number);
+	    addScore(BUILDING, &Googelon);
+	    claimLand(tree, &Googelon);
+	    if (tree->treeshape == GASTANK)
+		push(tree->x, tree->z);
+	    else
+		{
+		held = HELDPYLON;
+		club = CLUBHITS;
+		announce(T(clubtaken));
+		}
+	    }
 	heldShape = tree->treeshape;
 	bestTree->next = tree->next;
 	free(tree);
@@ -278,7 +434,7 @@ void grabOrThrow(void)
 
     thrown.what = held;
     thrown.shape = heldShape;
-    held = NOTHING;
+    dropClub();
     thrown.x = 0.4 * sin(angle) - globalxshift;
     thrown.y = PLANEY + 1.3 * monsterSize(&Googelon) + footOf(&Googelon);
     thrown.z = 0.4 * cos(angle) - globalzshift;
@@ -401,6 +557,7 @@ static void crash(float x, float y, float z)
 
 void updateThrow(void)
 {
+    updateRolling();
     updateMeal();
     if (thrown.what == NOTHING)
 	return;
@@ -430,6 +587,7 @@ static void drawThing(int what, int shape)
     else
 	{
 	tree.y = PLANEY;
+	tree.type = (what == HELDPYLON);
 	tree.treeshape = shape;
 	tree.intact = 1;
 	drawtrees(&tree, 1, mainCounter, (lod > 0) ? 0 : lod, itsChristmas, MAPVIEW);
@@ -440,13 +598,35 @@ static void drawThing(int what, int shape)
 
 void drawThrow(float still)
 {
-    float back = 1 - still, left = 1;
+    float back = 1 - still, left = 1, x, z;
+    int i;
+
+    for (i = 0; i < MAXROLLING; i++)
+	if (rolling[i].left > 0)
+	    {
+	    x = rolling[i].x - rolling[i].xv * back + globalxshift + scrollX;
+	    z = rolling[i].z - rolling[i].zv * back + globalzshift + scrollZ;
+	    glPushMatrix();
+	    glTranslatef(x, PLANEY + 0.33, z);
+	    glRotatef(atan2(rolling[i].xv, rolling[i].zv) * 180 / PI, 0, 1, 0);
+	    glRotatef((ROLLTIME - rolling[i].left + still) * ROLLSPEED / 0.33 * 180 / PI, 1, 0, 0);
+	    glTranslatef(0, -0.48, 0);
+	    drawBuilding35(lod);
+	    glPopMatrix();
+	    }
 
     if ((held != NOTHING) && (view != MONSTERVIEW))
 	{
 	glPushMatrix();
-	glRotatef(0.1 * Googelon.headHorzRotate, 0, 1, 0);
-	glTranslatef(0, PLANEY + 1.75 + climbHeight(still), (held == HELDTREE) ? -0.5 : 0);
+	glRotatef(0.1 * Googelon.headHorzRotate + strikeAngle(0, still), 0, 1, 0);
+	/* the pylon becomes horizontal to strike */
+	if ((held == HELDPYLON) && (strikeAngle(0, still) > 0))
+	    {
+	    glTranslatef(0, PLANEY + 0.6, 0.4);
+	    glRotatef(90, 1, 0, 0);
+	    }
+	else
+	    glTranslatef(0, PLANEY + ((held == HELDPYLON) ? 1.2 : 1.75) + climbHeight(still), (held == HELDTREE) ? -0.5 : (held == HELDPYLON) ? 0.35 : 0);
 	if (held == HELDTREE)
 	    glRotatef(90, 1, 0, 0);
 

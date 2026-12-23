@@ -344,6 +344,7 @@
     TEXT(nightfalls, "De noche el ej\351rcito ve menos lejos", "La nuit : l'arm\351e voit moins loin", "Night: the army sees less far") \
     TEXT(dawn, "Amanece", "Le jour se l\350ve", "The sun rises") \
     TEXT(jointattack, "Ataque conjunto!", "Attaque combin\351e !", "Joint attack!") \
+    TEXT(clubtaken, "Un poste en la mano! Golpea", "Un pyl\364ne en main : frappez", "A pylon in its hands: strike") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
     TEXT(mission, "Misi\363n !", "Mission !", "Mission!") \

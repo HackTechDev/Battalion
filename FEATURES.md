@@ -30,6 +30,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **L'œuf et le petit** : l'armée cherche l'œuf ; s'il éclôt, le petit se bat aux côtés du monstre, d'une ville à l'autre (93).
 - **Esquive** : un bond de côté qui évite un obus, touche `H`, toutes les 3 secondes (115).
 - **Attaques combinées** : deux attaques spéciales lancées ensemble par une équipe se renforcent (114).
+- **Se servir du décor** : un pylône pour massue, un réservoir à faire rouler (117).
 
 ## Modes de jeu
 
