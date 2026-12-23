@@ -41,9 +41,9 @@ Compilation avec le script fourni :
 | `--clean` | Supprime les fichiers compilés, sans compiler |
 | `--help` | Affiche l'aide |
 
-Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-sound --run`. Le script recompile tout à chaque fois et signale les bibliothèques manquantes.
+Les options de compilation se combinent, par exemple `./buildBattalion.sh --no-sound --run`. Le script ne recompile que ce qui a changé et signale les bibliothèques manquantes.
 
-Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans le son). Dans ce cas, lancez `make clean` avant de changer d'options.
+Vous pouvez aussi utiliser `make` directement (`make AUDIOLIB= AUDIODEF=` sans le son).
 
 `tests/run.sh` vérifie le jeu en jouant des scénarios : voir [tests/README.md](tests/README.md).
 

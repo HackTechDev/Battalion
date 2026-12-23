@@ -24,7 +24,7 @@ make clean                    # removes the .o files, not the binary
 ```
 
 - The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
-- The Makefile has no header dependencies: run `make clean` after editing a `.h` or changing flags.
+- The Makefile follows the headers (`.d` files) and the flags (`.flags`): no need for `make clean`.
 - Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
 - Compile options: `-DSOUND`, `-DSPANISHLANG` or `-DFRENCHLANG` (via `LANGUAGEDEF`: first language, instead of the one of the system), `-DWIN32`. `NETPLAY` is dead code (there is no `net.c`).
 - `Makefile.win` and the `.dev` files are for Dev-C++ on Windows.

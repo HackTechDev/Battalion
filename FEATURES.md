@@ -98,3 +98,4 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Générateur de villes** : `tools/makeCity.py` (31).
 - **Code découpé** : `main.c`, qui dépassait 6 000 lignes, est réparti en plusieurs fichiers (50).
 - **Prototypes** : toutes les fonctions sont déclarées, et le code se compile sans `-std=gnu89` (12).
+- **Compilation qui suit les changements** : un en-tête ou une option modifiés font recompiler ce qui en dépend, sans `make clean` (86).

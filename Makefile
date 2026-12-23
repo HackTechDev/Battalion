@@ -77,8 +77,20 @@ all:	$(TARGET)
 $(TARGET): $(OBJ) $(EXTRAOBJ)
 	$(CC) -o $(TARGET) $(OBJ) $(EXTRAOBJ) $(LIBFLAGS) $(GLIB) $(LIBS) $(AUDIODEF) $(AUDIOLIB)
 
+# each object is compiled again when one of its headers or the options change
+#-------------------------------------------------------------------
+
+CFLAGS += -MMD -MP
+
+.flags: FORCE
+	@echo '$(CC) $(CFLAGS)' | cmp -s - $@ || echo '$(CC) $(CFLAGS)' > $@
+
+$(OBJ) $(EXTRAOBJ): .flags
+
+-include $(OBJ:.o=.d)
+
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(OBJ:.o=.d) .flags
 
 # the version for the browser: see INSTALL_WEB.md
 #-------------------------------------------------------------------
@@ -90,9 +102,14 @@ WEBFLAGS = -O2 -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declaration
 
 web:	web/index.html
 
-web/%.o: %.c battalion.h game.h language.h tools/web/AL/alut.h
+web/.flags: FORCE
 	@mkdir -p web
-	$(EMCC) $(WEBFLAGS) -c $< -o $@
+	@echo '$(EMCC) $(WEBFLAGS)' | cmp -s - $@ || echo '$(EMCC) $(WEBFLAGS)' > $@
+
+web/%.o: %.c web/.flags
+	$(EMCC) $(WEBFLAGS) -MMD -MP -c $< -o $@
+
+-include $(WEBOBJ:.o=.d)
 
 web/index.html: $(WEBOBJ) tools/web.html tools/web.js $(shell find battalion.data -type f)
 	$(EMCC) -O2 $(WEBOBJ) $(GL4ES)/lib/libGL.a -sFULL_ES2=1 -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1MB -lglut -lopenal \
@@ -103,6 +120,7 @@ web/index.html: $(WEBOBJ) tools/web.html tools/web.js $(shell find battalion.dat
 webclean:
 	rm -rf web
 
-.PHONY: all clean web webclean
+.PHONY: all clean web webclean FORCE
+FORCE:
 
 

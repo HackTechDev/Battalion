@@ -45,11 +45,9 @@ for tool in make cc; do
     fi
 done
 
-# Toujours repartir de zéro : le Makefile ne suit ni les .h ni les options
-make clean
-rm -f battalion
-
 if [ "$clean_only" -eq 1 ]; then
+    make clean
+    rm -f battalion
     exit 0
 fi
 

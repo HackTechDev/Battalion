@@ -1,4 +1,6 @@
 *.o
+*.d
+.flags
 /battalion
 *.exe
 /battalion_hiscore
