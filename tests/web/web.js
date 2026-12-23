@@ -59,6 +59,19 @@ class Player {
             };
         }), file);
     }
+    // how colored, or how bright, the bottom of the image is, where there is no text
+    async saturation(light = false) {
+        const png = await this.page.screenshot();
+        return this.page.evaluate(async ([b64, light]) => {
+            const image = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+            const c = new OffscreenCanvas(160, 100).getContext('2d');
+            c.drawImage(image, 0, 0, 160, 100);
+            const d = c.getImageData(0, 70, 30, 30).data;
+            let sum = 0;
+            for (let i = 0; i < d.length; i += 4) sum += Math.max(d[i], d[i + 1], d[i + 2]) - (light ? 0 : Math.min(d[i], d[i + 1], d[i + 2]));
+            return Math.round(sum / 900);
+        }, [png.toString('base64'), light]);
+    }
     // number of different colors in the image
     async colors() {
         const png = await this.page.screenshot();
@@ -101,7 +114,7 @@ const tests = {
         await p.open();
         await p.key(SPACE);
         await p.key('o');
-        await p.page.mouse.click(585, 337);
+        await p.page.mouse.click(585, 328);
         await p.wait(300);
         await p.key('Escape');
         await p.key('6');
@@ -110,6 +123,26 @@ const tests = {
         const before = await p.get('heading');
         for (let i = 0; i < 12; i++) { await p.page.mouse.move(480 + 20 * i, 300); await p.wait(40); }
         p.check(await p.get('heading') !== before, 'la souris ne tourne pas le monstre');
+    },
+
+    // the three visual styles, which read the image and draw it again
+    async style(p) {
+        await p.open();
+        await p.key(SPACE);
+        await p.key('o');
+        await p.key('ArrowUp');
+        await p.key('ArrowUp');
+        const colored = await p.saturation();
+        for (const name of ['comic', 'film', 'neon']) {
+            await p.key('ArrowRight');
+            await p.key('Escape');
+            await p.wait(300);
+            if (process.env.STYLE_PICTURE) await p.page.screenshot({ path: process.env.STYLE_PICTURE + name + '.png' });
+            const now = await p.saturation(), light = await p.saturation(true);
+            p.check(light > (name === 'neon' ? 20 : 45), `${name} : l’image est noire (${light})`);
+            if (name === 'film') p.check(now < colored / 2, `le vieux film est en couleurs (${now}, ${colored})`);
+            await p.key('o');
+        }
     },
 
     async saves(p) {

@@ -29,9 +29,10 @@ static int powerOfTwo(int n)
     return(p);
 }
 
-/* a texture as large as this, without any content */
+/* a texture as large as this, without any content; the image of a browser */
+/* has no transparency, and can only be copied into a GL_RGB one            */
 
-static void prepare(GLuint * texture, int * width, int * height, int w, int h)
+static void prepare(GLuint * texture, int * width, int * height, int w, int h, int format)
 {
     w = powerOfTwo(w);
     h = powerOfTwo(h);
@@ -42,7 +43,7 @@ static void prepare(GLuint * texture, int * width, int * height, int w, int h)
 	return;
     *width = w;
     *height = h;
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glTexImage2D(GL_TEXTURE_2D, 0, format, w, h, 0, format, GL_UNSIGNED_BYTE, NULL);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
@@ -223,7 +224,7 @@ void applyStyle(void)
     glLoadIdentity();
     glColor4f(1, 1, 1, 1);
 
-    prepare(&whole, &wholeWidth, &wholeHeight, size[2], size[3]);
+    prepare(&whole, &wholeWidth, &wholeHeight, size[2], size[3], GL_RGB);
     glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, size[0], size[1], size[2], size[3]);
     s = (float) size[2] / wholeWidth;
     t = (float) size[3] / wholeHeight;
@@ -260,7 +261,7 @@ void applyStyle(void)
 	    }
 	}
 
-    prepare(&small, &smallWidth, &smallHeight, w, h);
+    prepare(&small, &smallWidth, &smallHeight, w, h, GL_RGBA);
     glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, result);
     /* not the border, where the texture has nothing beside it */
     u = (w - 0.5) / smallWidth;

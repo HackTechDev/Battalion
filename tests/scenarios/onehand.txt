@@ -6,6 +6,8 @@
 5 release up
 6 press up
 6 release up
+7 press up
+7 release up
 7 press right
 8 check onehand = 1
 9 press up

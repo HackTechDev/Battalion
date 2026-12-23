@@ -117,4 +117,4 @@ tests/web/run.sh             # tous les essais
 tests/web/run.sh saves pad   # quelques-uns
 ```
 
-`web/web.js` joue la page dans Chromium, sans l'afficher, et vérifie l'image, le clavier, la souris, les sauvegardes, leur export, le lien d'une ville, le son, la musique décompressée, la manette et les doigts (simulés), le plein écran et le jeu sans connexion. Il lit l'état du jeu avec `webState()` (`web.c`), dont l'ordre doit rester celui de la liste `state`. Il faut Node.js.
+`web/web.js` joue la page dans Chromium, sans l'afficher, et vérifie l'image, les styles visuels, le clavier, la souris, les sauvegardes, leur export, le lien d'une ville, le son, la musique décompressée, la manette et les doigts (simulés), le plein écran et le jeu sans connexion. Il lit l'état du jeu avec `webState()` (`web.c`), dont l'ordre doit rester celui de la liste `state`. Il faut Node.js.
