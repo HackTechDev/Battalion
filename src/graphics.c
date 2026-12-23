@@ -3473,6 +3473,14 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 				    drawBoat(ttank);
 				    break;
 				    }
+				if (ttank->kind > ROBOT)
+				    {
+				    glTranslatef(ttank->x, ttank->y - 0.004 * c, ttank->z);
+				    glRotatef(angle2, 0, 1, 0);
+				    glRotatef(c, 0, 0, 1);
+				    drawSpecialModel(ttank, counter, c);
+				    break;
+				    }
 				glTranslatef(ttank->x, ttank->y-0.015, ttank->z);
 				glScalef(1+0.015*c,  1-0.015*c,  1+0.015*c);
 				glRotatef(angle2, 0, 1, 0);
@@ -3493,7 +3501,10 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 				if (ttank->kind)
 				    {
 				    glRotatef(180, 0, 1, 0);
-				    drawAirship(ttank, counter);
+				    if (ttank->kind == SPOTTER)
+					drawSpecialModel(ttank, counter, c);
+				    else
+					drawAirship(ttank, counter);
 				    break;
 				    }
 				drawHelo((counter*9) % 360, 1);
@@ -3727,8 +3738,18 @@ void drawVehicleModel(int which, int counter)
 			drawTrainPart(1, 0);
 			break;
 	case VEHICLEMODELS + ROBOT:
-			t.kind = ROBOT;
+	case VEHICLEMODELS + COMMANDER:
+			t.kind = which - VEHICLEMODELS;
 			t.damage = 99;
+			drawSpecialModel(&t, counter, 0);
+			break;
+	case VEHICLEMODELS + GUARD:
+	case VEHICLEMODELS + MECHANIC:
+	case VEHICLEMODELS + SPOTTER:
+			t.kind = which - VEHICLEMODELS;
+			t.maserCount = 4;
+			glTranslatef(0, PLANEY + ((t.kind == SPOTTER) ? 0.7 : 0.3), 0);
+			glScalef(2.5, 2.5, 2.5);
 			drawSpecialModel(&t, counter, 0);
 			break;
 	default:	/* the submarine */
@@ -3834,6 +3855,11 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 		{
 		case TANK:	glTranslatef(cTank.x, cTank.y, cTank.z);
   				glRotatef(angle2, 0, 1, 0);
+				if (cTank.kind)
+				    {
+				    drawSpecialModel(&cTank, counter, 0);
+				    break;
+				    }
 				glCallList(plaintank);
 				break;
 
@@ -3846,7 +3872,10 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
   				glRotatef(angle2, 0, 1, 0);
 				if (cTank.kind)
 				    {
-				    drawDecoy(&cTank);
+				    if (cTank.kind == DECOY)
+					drawDecoy(&cTank);
+				    else
+					drawSpecialModel(&cTank, counter, 0);
 				    break;
 				    }
 				glCallList(launchertank);
@@ -3863,7 +3892,10 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 				if (cTank.kind)
 				    {
 				    glRotatef(180, 0, 1, 0);
-				    drawAirship(&cTank, counter);
+				    if (cTank.kind == SPOTTER)
+					drawSpecialModel(&cTank, counter, 0);
+				    else
+					drawAirship(&cTank, counter);
 				    break;
 				    }
 				drawHelo((counter*9) % 360,  0);

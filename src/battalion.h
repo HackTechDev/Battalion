@@ -505,6 +505,7 @@ struct tank
 	float path;		    /* distance covered by a boss, or heading of a boat */
 	int boat;		    /* a patrol boat, see swim.c */
 	int kind;		    /* a special vehicle, see convoy.c */
+	int busy;		    /* steps, see squad.c */
 	int perched;		    /* posted on a hill, see perch.c */
 	float goalx, goalz;	    /* where it goes, relative to the ground */
 	int dazed;		    /* steps before it forgets the cry, see roar.c */
@@ -1886,7 +1887,8 @@ void  drawBossModel(int kind, int counter);
 void  statsChanged(void);
 
 /* the special vehicles, see convoy.c */
-enum special { AIRSHIP = 1, DECOY, SUBMARINE, ROBOT };
+enum special { AIRSHIP = 1, DECOY, SUBMARINE, ROBOT, GUARD, MECHANIC, SPOTTER, COMMANDER };
+int   noneOf(int kind);
 int   typeOfSpecial(int kind);
 void  drawSpecialModel(struct tank * t, int counter, int c);
 void  resetConvoy(void);
@@ -1906,6 +1908,28 @@ void  drawPlainTank(void);
 void  breakCombo(void);
 int   armouredTrain(void);
 void  sendTrain(void);
+
+/* the general in person, see chief.c */
+void  forgetChief(int away);
+void  resetChief(void);
+int   chiefAway(void);
+void  callChief(void);
+void  updateChief(void);
+void  startChief(struct tank * t);
+void  chiefFires(struct tank * t, struct monsterInfo * m);
+void  chiefLost(void);
+void  drawChief(struct tank * t, int counter, int c);
+
+/* the vehicles which work together, see squad.c */
+void  resetSquad(void);
+void  startSquad(struct tank * t);
+int   squadKind(int type);
+int   guardSaves(struct tank * t);
+void  updateSquad(void);
+int   inTheLight(void);
+float lightAccuracy(void);
+void  drawSquad(struct tank * t, int counter, int wreck);
+void  drawSquads(void);
 
 /* mines, nets and pits, see traps.c */
 void  placeTraps(int city);

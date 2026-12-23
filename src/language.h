@@ -256,6 +256,10 @@
     TEXT(general_easy, "General Bigote", "G\351n\351ral Moustache", "General Whiskers") \
     TEXT(general_normal, "General Volkov", "G\351n\351ral Volkov", "General Volkov") \
     TEXT(general_hard, "Coronela Acero", "Colonelle Acier", "Colonel Steel") \
+    TEXT(deputy, "Sargento Pluma", "Adjudant Plume", "Sergeant Feather") \
+    TEXT(chiefcomes, "Ya basta. Voy yo mismo.", "Assez. J'y vais moi-m\352me.", "Enough. I am coming myself.") \
+    TEXT(chiefdown, "Retirada! Mi gorra! D\363nde est\341 mi gorra?", "Retraite ! Ma casquette ! O\371 est ma casquette ?", "Retreat! My cap! Where is my cap?") \
+    TEXT(chiefaway, "El jefe est\341 en el hospital. Que cada uno haga lo que pueda.", "Le chef est \340 l'h\364pital. Chacun fait ce qu'il peut.", "The chief is in hospital. Everybody do what you can.") \
     TEXT(tactic_armour, "Los blindados delante. Que ruede el acero.", "Les blind\351s devant. Que l'acier roule.", "Armour in front. Let the steel roll.") \
     TEXT(tactic_air, "Olviden el suelo. Hoy atacamos desde el cielo.", "Oubliez le sol. Aujourd'hui, on frappe du ciel.", "Forget the ground. Today we strike from the sky.") \
     TEXT(tactic_snipers, "Los m\341seres, de lejos. Que no se acerque.", "Les masers, de loin. Qu'il n'approche pas.", "Masers, from afar. Keep it at a distance.") \
@@ -267,6 +271,7 @@
     TEXT(general_losses2, "Me tomo esto como algo personal.", "J'en fais une affaire personnelle.", "This is personal now.") \
     TEXT(general_kill, "Est\341 herido. Ac\341benlo!", "Il est bless\351. Achevez-le !", "It is wounded. Finish it!") \
     TEXT(net, "Atrapado! Gira a los lados", "Pris au filet ! Tournez \340 gauche et \340 droite", "Netted! Turn left and right") \
+    TEXT(spotted, "Te ilumina un helic\363ptero!", "Un h\351licopt\350re vous \351claire !", "A helicopter lights you up!") \
     TEXT(mine, "Una mina!", "Une mine !", "A mine!") \
     TEXT(pit, "En un foso! Gira a los lados", "Dans une fosse ! Tournez \340 gauche et \340 droite", "In a pit! Turn left and right") \
     TEXT(trapgone, "Trampa destruida", "Pi\350ge d\351truit", "Trap destroyed") \
@@ -291,6 +296,10 @@
     TEXT(glossname_armoured, "Tren blindado", "Train blind\351", "Armoured train") \
     TEXT(glossname_submarine, "Submarino", "Sous-marin", "Submarine") \
     TEXT(glossname_robot, "Robot pilotado", "Robot pilot\351", "Piloted robot") \
+    TEXT(glossname_guard, "Tanque escudo", "Char bouclier", "Shield tank") \
+    TEXT(glossname_mechanic, "Cami\363n taller", "Camion atelier", "Repair truck") \
+    TEXT(glossname_spotter, "Helic\363ptero foco", "H\351licopt\350re projecteur", "Searchlight helicopter") \
+    TEXT(glossname_chief, "El general en persona", "Le g\351n\351ral en personne", "The general in person") \
     TEXT(glossattack_0, "Obuses en arco", "Obus en cloche", "Shells in an arc") \
     TEXT(glossattack_1, "Rayo continuo de cerca", "Rayon continu, de pr\350s", "Steady beam, from near") \
     TEXT(glossattack_2, "Cohetes apuntados", "Roquettes vis\351es", "Aimed rockets") \
@@ -314,6 +323,10 @@
     TEXT(glossattack_20, "Abanico de disparos y saltos", "Tir en \351ventail et sauts", "Fan of shots and leaps") \
     TEXT(glossattack_21, "Misiles cuando emerge", "Missiles, quand il fait surface", "Missiles, when it surfaces") \
     TEXT(glossattack_22, "Pu\361etazos y dos cohetes", "Coups de poing et deux roquettes", "Punches and two rockets") \
+    TEXT(glossattack_23, "Ninguno: recibe los golpes por los dem\341s", "Aucune : il encaisse pour les autres", "None: it takes the blows for the others") \
+    TEXT(glossattack_24, "Ninguno: repara a los dem\341s", "Aucune : il r\351pare les autres", "None: it repairs the others") \
+    TEXT(glossattack_25, "Un foco: todos apuntan mejor", "Un projecteur : tous visent mieux", "A light: all the others aim better") \
+    TEXT(glossattack_26, "Obuses pesados y refuerzos", "Obus lourds et renforts", "Heavy shells and reinforcements") \
     TEXT(glosstip_0, "No dejes de andar: caen detr\341s de ti", "Ne vous arr\352tez pas : ils tombent derri\350re vous", "Keep walking: they fall behind you") \
     TEXT(glosstip_1, "Destr\372yelo antes de que se acerque", "D\351truisez-le avant qu'il n'approche", "Destroy it before it comes near") \
     TEXT(glosstip_2, "Inclina la cabeza para alcanzarlo", "Levez la t\352te pour l'atteindre", "Tilt your head to reach it") \
@@ -337,6 +350,10 @@
     TEXT(glosstip_20, "Da la vuelta cuando desaparece", "Retournez-vous quand il dispara\356t", "Turn round when it vanishes") \
     TEXT(glosstip_21, "Golp\351alo cuando emerge", "Frappez quand il est en surface", "Strike while it is on the surface") \
     TEXT(glosstip_22, "Arrasa su taller antes de que salga", "Rasez son chantier avant qu'il ne sorte", "Raze its yard before it comes out") \
+    TEXT(glosstip_23, "Destr\372yelo a \351l primero", "Visez-le en premier : rien ne le prot\350ge", "Aim at it first: nothing protects it") \
+    TEXT(glosstip_24, "No lo dejes detr\341s de un jefe", "Ne le laissez pas derri\350re un boss", "Do not leave it behind a boss") \
+    TEXT(glosstip_25, "Derr\355balo, o sal de la luz", "Abattez-le, ou sortez de la lumi\350re", "Shoot it down, or leave the light") \
+    TEXT(glosstip_26, "Sin \351l, la ciudad siguiente no tiene t\341ctica", "Sans lui, la ville suivante n'a pas de tactique", "Without him, the next city has no tactic") \
     TEXT(sandstorm, "Tormenta de arena", "Temp\352te de sable", "Sandstorm") \
     TEXT(tv_1, "%s, borrada del mapa", "%s ray\351e de la carte", "%s wiped off the map") \
     TEXT(tv_1b, "El alcalde habla de una simple corriente", "Le maire parle d'un simple courant d'air", "The mayor blames a slight draught") \

@@ -14,7 +14,7 @@ char saveFullPath[MAXPATH];
 
 struct save
     {
-    int city, monster, difficulty, score, energy, choices, hard, baby, age;
+    int city, monster, difficulty, score, energy, choices, hard, baby, age, away;
     int upgrades[NUMUPGRADES];
     };
 
@@ -29,7 +29,7 @@ static int current = NOSAVE;	    /* the one which is played */
 int showSaves;			    /* the list is on the screen */
 static int line, sure;		    /* sure: once more, and it is erased */
 
-#define SAVEVERSION 4	    /* the first one had no road, the second one no little monster, the third one no age */
+#define SAVEVERSION 5	    /* the first one had no road, the second one no little monster, the third one no age, the fourth one no absent general */
 
 static void savePath(char * path, int size, int which)
 {
@@ -56,13 +56,15 @@ static int readSave(int which)
 		   &saved.difficulty, &saved.score, &saved.energy, &saved.choices);
     for (i = 0; i < NUMUPGRADES; i++)
 	count += fscanf(f, "%d", &saved.upgrades[i]);
-    saved.hard = saved.baby = saved.age = 0;
+    saved.hard = saved.baby = saved.age = saved.away = 0;
     if (version >= 2)
 	count += fscanf(f, "%d", &saved.hard) - 1;
     if (version >= 3)
 	count += fscanf(f, "%d", &saved.baby) - 1;
     if (version >= 4)
 	count += fscanf(f, "%d", &saved.age) - 1;
+    if (version >= 5)
+	count += fscanf(f, "%d", &saved.away) - 1;
     fclose(f);
 
     if ((count != 7 + NUMUPGRADES) || (version < 1) || (version > SAVEVERSION) ||
@@ -71,7 +73,8 @@ static int readSave(int which)
 	(saved.difficulty < 0) || (saved.difficulty > MAXDIFFICULTY) ||
 	(saved.score < 0) || (saved.energy < 1) || (saved.energy > 1000) ||
 	(saved.choices < 0) || (saved.choices > 100) ||
-	(saved.baby < 0) || (saved.baby > 1000) || (saved.age < 0) || (saved.age > 1000000000))
+	(saved.baby < 0) || (saved.baby > 1000) || (saved.age < 0) || (saved.age > 1000000000) ||
+	(saved.away < 0) || (saved.away > 1))
 	return(0);
     for (i = 0; i < NUMUPGRADES; i++)
 	if ((saved.upgrades[i] < 0) || (saved.upgrades[i] > MAXUPGRADE))
@@ -137,6 +140,7 @@ void saveGame(void)
     saved.choices = choicesLeft;
     saved.hard = hardRoad;
     saved.baby = babyEnergy();
+    saved.away = chiefAway();
     memcpy(saved.upgrades, upgrades, sizeof(saved.upgrades));
     saved.age = (newest() == NOSAVE) ? 1 : saves[newest()].age + 1;
     if (current == NOSAVE)
@@ -152,7 +156,7 @@ void saveGame(void)
 	    saved.difficulty, saved.score, saved.energy, saved.choices);
     for (i = 0; i < NUMUPGRADES; i++)
 	fprintf(f, "%d ", saved.upgrades[i]);
-    fprintf(f, "%d %d %d\n", saved.hard, saved.baby, saved.age);
+    fprintf(f, "%d %d %d %d\n", saved.hard, saved.baby, saved.age, saved.away);
     fclose(f);
 }
 
@@ -279,6 +283,7 @@ void takeSaved(int film)
     Googelon.monsterScore = saved.score;
     startCampaign(saved.hard);
     giveBaby(saved.baby);
+    forgetChief(saved.away);
     memcpy(upgrades, saved.upgrades, sizeof(saved.upgrades));
     choicesLeft = saved.choices;
     Googelon.energyRemaining = saved.energy;

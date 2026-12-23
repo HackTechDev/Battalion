@@ -10,8 +10,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Armée
 
-- **187. Unités qui coopèrent** : un char protège, un autre répare, un hélicoptère éclaire la cible.
-- **188. Général en personne** : il vient sur le terrain ; le vaincre change la tactique de la ville suivante.
 
 ## Modes de jeu
 

@@ -456,6 +456,8 @@ En campagne et en survie, l'armée a un chef, selon la difficulté : le généra
 
 Il annonce sa tactique au début de la ville. L'armée continue en plus de s'adapter à votre façon de jouer.
 
+À partir de la deuxième ville, **il vient en personne** dès que trois étoiles sont allumées, une fois par ville, debout sur son char de commandement au drapeau rouge et or. Le char tient 12 coups, tire des obus lourds et appelle des renforts. Si vous le détruisez, vous gagnez 400 points, et **l'armée n'a plus de tactique dans la ville suivante** : son adjoint commande, et les renforts sont plus rares. Le chef revient à celle d'après.
+
 ## La radio
 
 En bas à gauche, un journaliste raconte la partie à sa façon : le premier immeuble, la tour qui tombe, le train qui n'arrivera pas, le boss qui entre en ville. Il ne parle pas dans les défis, l'arène et la défense.
@@ -1033,11 +1035,17 @@ De nouveaux véhicules arrivent toutes les 2,5 secondes environ, puis un peu plu
 | Hunter | Roquettes et rayon | 20 | 1 min 20 | 3 par coup |
 | Héros (*Hero*) | Rayon ou rafale de projectiles | 100 | 2 min | 5 par coup |
 
-Trois véhicules spéciaux s'y mêlent quand l'armée s'inquiète :
+Des véhicules spéciaux s'y mêlent quand l'armée s'inquiète :
 
 - Le **dirigeable** (résistance 3, 60 points de plus) avance lentement et lance un filet là où vous êtes : bougez pour l'éviter. Sous le filet, vous ne pouvez plus marcher pendant 3 secondes ; tournez à gauche et à droite pour en sortir plus vite, ou frappez pour le déchirer.
 - Le **camion leurre** (résistance 2) ne tire pas : il gonfle de faux chars autour de lui. Ils apparaissent sur la mini-carte comme les vrais, ne rapportent rien, et en crever un **casse votre combo**. Ils se dégonflent si le camion est détruit.
 - Le **train blindé** remplace un train sur deux à partir de deux étoiles d'alerte, dans les villes qui ont une voie ferrée. Il roule lentement, ses wagons tirent des obus, et il faut le toucher 6 fois. Il vaut **300 points**.
+
+Trois autres travaillent en équipe, sans arme :
+
+- le **char bouclier** : tant que son dôme bleu est chargé, il encaisse à la place des véhicules voisins, 4 fois. Rien ne le protège, lui : visez-le d'abord.
+- le **camion atelier**, orange : il répare les véhicules, les boss, les tourelles et le dôme du char bouclier, un point toutes les deux secondes.
+- l'**hélicoptère projecteur** : tant que sa lumière est sur vous, toute l'armée vise presque deux fois mieux, même la nuit.
 
 - Chaque obus, roquette, missile ou bombe qui vous touche coûte **3 points d'énergie**. Les rayons vous drainent tant qu'ils durent.
 - Toucher un véhicule l'écrase, mais coûte 0,75 point d'énergie.

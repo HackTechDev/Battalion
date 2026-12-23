@@ -1125,7 +1125,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
 	/* tank is dead                   */
 	/**********************************/
 	    
-	if (ttank->damage <= 0)
+	if ((ttank->damage <= 0) && !guardSaves(ttank))
     {
  #ifdef SOUND
         /* if it was firing his beam it is needed turn it off*/

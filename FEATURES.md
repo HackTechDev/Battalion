@@ -124,6 +124,8 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Armée des hauteurs** : des chars et des masers postés sur les collines, qui voient plus loin et qu'il faut déloger (162).
 - **Robot piloté** : à partir de la troisième ville, l'armée assemble son propre géant dans un chantier ; le raser, ou couper son électricité, l'en empêche ou le retarde (185).
 - **Pièges** : dès la deuxième ville, des mines qui clignotent, des filets sous des feuilles et des fosses sous des branches ; on les évite, ou on les détruit de loin (186).
+- **Unités qui coopèrent** : un char bouclier encaisse les coups pour ses voisins, un camion atelier les répare, et un hélicoptère projecteur aide les autres à viser (187).
+- **Général en personne** : à trois étoiles, il arrive dans son char de commandement ; battu, il laisse l'armée sans tactique dans la ville suivante (188).
 
 ## Score et progression
 

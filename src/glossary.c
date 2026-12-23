@@ -10,7 +10,7 @@
 /* the types of vehicles, the special ones, then the bosses */
 /* (new vehicles at the end: one bit each is kept in a file) */
 enum { FIRSTSPECIALONE = FIGHTER + 1, BOATONE = FIRSTSPECIALONE, AIRSHIPONE, DECOYONE, TRAINONE, FIRSTBOSS,
-       SUBONE = FIRSTBOSS + NUMBOSSES, ROBOTONE, NUMENTRIES };
+       SUBONE = FIRSTBOSS + NUMBOSSES, ROBOTONE, GUARDONE, MECHANICONE, SPOTTERONE, COMMANDERONE, NUMENTRIES };
 
 #define MEETRANGE   9	    /* near enough to be seen */
 
@@ -23,7 +23,8 @@ static const struct { int name, points, strength; } vehicles[NUMENTRIES] = {
     {TEXT_tank, 5, 1}, {TEXT_maser, 15, 1}, {TEXT_helo, 8, 1}, {TEXT_mechag, 4, 1}, {TEXT_hunter, 3, 1},
     {TEXT_hero, 5, 1}, {TEXT_bomber, 25, 1}, {TEXT_launcher, 10, 1}, {TEXT_fighter, 20, 1},
     {TEXT_glossname_boat, 10, 1}, {TEXT_glossname_airship, 68, 3}, {TEXT_glossname_decoy, 10, 2},
-    {TEXT_glossname_armoured, 300, 6}, [SUBONE] = {TEXT_glossname_submarine, 20, 2}, {TEXT_glossname_robot, 4, 16}};
+    {TEXT_glossname_armoured, 300, 6}, [SUBONE] = {TEXT_glossname_submarine, 20, 2}, {TEXT_glossname_robot, 4, 16}, {TEXT_glossname_guard, 5, 2},
+    {TEXT_glossname_mechanic, 10, 2}, {TEXT_glossname_spotter, 8, 1}, {TEXT_glossname_chief, 4, 12}};
 
 void meetOne(int which)
 {

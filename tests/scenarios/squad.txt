@@ -1,0 +1,34 @@
+# Le char bouclier encaisse pour son voisin, le camion répare, l'hélicoptère éclaire
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 city 2
+6 army 0
+60 set minimap 0
+65 notanks
+70 special 5 1.5 0.6
+71 still
+72 tank 0 1.6 1.2
+73 still
+75 picture guard
+76 special 6 -1.4 0.9
+77 still
+90 special 7 -1 2
+92 check kinds = 224
+93 tank 1 1.9 0.4
+96 wound 2
+98 check lastdamage > 0
+100 show kinds
+120 show kinds
+120 check light = 1
+122 picture light
+123 set energy 100
+130 wound 2
+150 wound 2
+170 wound 2
+172 check lastdamage > 0
+174 picture domes
+190 wound 2
+195 wound 2
+200 check lastdamage < 1
+220 end

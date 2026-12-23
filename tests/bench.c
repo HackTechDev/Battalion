@@ -837,6 +837,17 @@ static double kindsNow(void)	/* bits of the special vehicles */
 	    bits |= 1 << t->kind;
     return(bits);
 }
+static double awayNow(void) { return(chiefAway()); }
+static double lightNow(void) { return(inTheLight()); }
+/* what is left to the last ordinary vehicle */
+static double lastLeft(void)
+{
+    struct tank * t;
+
+    for (t = tanklist->next; (t != NULL) && (t->kind || (hypot(t->x, t->z) > 3)); t = t->next)
+	;
+    return((t != NULL) ? t->damage : 0);
+}
 static double trapsNow(void) { return(trapsLeft()); }
 static double pitNow(void) { return(inPit()); }
 static double robotNow(void) { return(robotWork()); }
@@ -1137,6 +1148,40 @@ static void run(char * line)
 	watchedTank = tanklist->next ? tanklist->next->number : -1;
     else if (!strcmp(cmd, "trap"))	/* trap <1 mine | 2 net | 3 pit> <x> <z> */
 	putTrap(atoi(a), atof(b), atof(c));
+    else if (!strcmp(cmd, "notanks"))	/* notanks: the vehicles go away */
+	{
+	struct tank * v;
+
+	while ((v = tanklist->next) != NULL)
+	    {
+	    tanklist->next = v->next;
+	    free(v);
+	    }
+	quickTanks();
+	}
+    else if (!strcmp(cmd, "wound"))	/* wound <n>: the ordinary vehicles which are near */
+	{
+	struct tank * v;
+
+	for (v = tanklist->next; v != NULL; v = v->next)
+	    if (!v->kind && (hypot(v->x, v->z) < 3))
+		v->damage -= atoi(a);
+	}
+    else if (!strcmp(cmd, "still"))	/* still: the last vehicle does not move */
+	{
+	if (tanklist->next != NULL)
+	    tanklist->next->speed = 0;
+	}
+    else if (!strcmp(cmd, "chief"))	/* chief: the general comes */
+	callChief();
+    else if (!strcmp(cmd, "strikekind"))	/* strikekind <kind> <n>: hurts these special vehicles */
+	{
+	struct tank * v;
+
+	for (v = tanklist->next; v != NULL; v = v->next)
+	    if (v->kind == atoi(a))
+		hitTank(v, atoi(b), &Googelon);
+	}
     else if (!strcmp(cmd, "work"))	/* work <percent>: more of the robot of the army */
 	addWork(atoi(a));
     else if (!strcmp(cmd, "bringsite"))	/* bringsite <x> <z>: its yard */

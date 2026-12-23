@@ -152,7 +152,7 @@ float sightRange(struct tank * t, struct monsterInfo * m)
     if ((stormForce() > 0) && (t->strength == 0))
 	return(t->range * (1 - STORMRANGE * stormForce()));
     if ((t->strength > 0) || (currentSky() != SKYNIGHT) ||
-	((m == &Googelon) ? (seen > 0) : m->beamOn))
+	((m == &Googelon) ? (seen > 0) || inTheLight() : m->beamOn))
 	return(t->range);
     return(t->range * NIGHTRANGE);
 }

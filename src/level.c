@@ -361,6 +361,8 @@ void loadLevel(int level)
     resetRadio();
     resetGeneral();
     resetConvoy();
+    resetSquad();
+    resetChief();
     resetFunfair();
     resetSlides();
     loadSky(level);
@@ -528,6 +530,7 @@ void setPlayConditions()
     resetMedusar();
     forgetGranitor();
     resetArmy();
+    forgetChief(0);
     resetCamera();
     resetUpgrades(((mode == PLAYMODE) && !challengeGame && !defendGame && !arenaGame && !trekking()) ? currentLevel : 0);
     prepareDefend();

@@ -220,6 +220,10 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Traps (`traps.c`)**: placed by `placeTraps()` from the city, without `rand()`; `inPit()` stops the monster as `underNet()` does, and `pitDepth()` lowers its drawing.
 
+**Squad (`squad.c`)**: the vehicles which help the others (`GUARD`, `MECHANIC`, `SPOTTER`, without any weapon). `guardSaves()` is asked in `updateTanks()` just before a vehicle dies; `lightAccuracy()` multiplies the accuracy of the shots.
+
+**General in person (`chief.c`)**: the vehicle `COMMANDER`; `chiefAway()` is what stays from the previous city (kept in the save), and `tacticNow()` is then -1.
+
 **Climbing (`climb.c`)**: `tallHeight()` gives the towers, `roofHeight()` the roofs on which Kongar can also climb (a new building shape needs its height there). `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
 **Hills (`hills.c`)**: `updateHills()` raises the monsters of `climbsHills()` with their fields `hill`, `height` and `bottom`; its slopes must stay those of `drawHills()`. `climbHeight()` and `footOf()` include `hillHeight()`. `updateRunUp()` gives the player a run-up downhill (`slopeSpeed()`), whose hits go through `sweep()`.

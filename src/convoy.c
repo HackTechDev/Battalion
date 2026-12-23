@@ -43,7 +43,7 @@ void resetConvoy(void)
     lastHead = Googelon.headHorzRotate;
 }
 
-static int noneOf(int kind)
+int noneOf(int kind)
 {
     struct tank * t;
 
@@ -57,7 +57,7 @@ static int noneOf(int kind)
 
 int typeOfSpecial(int kind)
 {
-    return((kind == AIRSHIP) ? HELO : (kind == ROBOT) ? MECHAG : LAUNCHER);
+    return(((kind == AIRSHIP) || (kind == SPOTTER)) ? HELO : ((kind == ROBOT) || (kind == COMMANDER)) ? MECHAG : (kind == GUARD) ? TANK : LAUNCHER);
 }
 
 void makeSpecial(struct tank * t, int kind)
@@ -65,6 +65,10 @@ void makeSpecial(struct tank * t, int kind)
     t->kind = kind;
     if (kind == ROBOT)
 	startRobot(t);
+    else if (kind == COMMANDER)
+	startChief(t);
+    else if (kind > ROBOT)
+	startSquad(t);
     else if (kind == AIRSHIP)
 	{
 	t->damage = 3;
@@ -91,12 +95,16 @@ void makeSpecial(struct tank * t, int kind)
 
 void specialVehicle(struct tank * t)
 {
+    int kind;
+
     if ((mode != PLAYMODE) || defendGame || arenaGame || t->boat)
 	return;
     if ((t->type == HELO) && (armyAge() >= AIRSHIPAGE) && noneOf(AIRSHIP) && (rand() % AIRSHIPSHARE == 0))
 	makeSpecial(t, AIRSHIP);
     else if ((t->type == LAUNCHER) && (armyAge() >= TRUCKAGE) && noneOf(DECOY) && (rand() % TRUCKSHARE == 0))
 	makeSpecial(t, DECOY);
+    else if ((kind = squadKind(t->type)) != 0)
+	makeSpecial(t, kind);
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -115,6 +123,14 @@ void specialFires(struct tank * t, struct monsterInfo * m)
 	robotFires(t, m);
 	return;
 	}
+    if (t->kind == COMMANDER)
+	{
+	chiefFires(t, m);
+	return;
+	}
+    /* they have no weapon */
+    if (t->kind > ROBOT)
+	return;
     if (t->kind == SUBMARINE)
 	{
 	submarineFires(t, m);
@@ -156,6 +172,8 @@ void specialLost(struct tank * t)
 
     if (t->kind == ROBOT)
 	robotLost();
+    if (t->kind == COMMANDER)
+	chiefLost();
 
     if (t->kind == AIRSHIP)
 	{
@@ -387,6 +405,10 @@ void drawSpecialModel(struct tank * t, int counter, int c)
     switch (t->kind)
 	{
 	case ROBOT: drawRobot(t, c);
+		    break;
+	case COMMANDER: drawChief(t, counter, c);
+		    break;
+	default:    drawSquad(t, counter, c > 0);
 		    break;
 	}
 }

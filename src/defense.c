@@ -281,7 +281,7 @@ static void fireTurret(struct tree * t)
     r = 0.4 / d;
     y = PLANEY + 0.6;
     addProjectile(t->x + (x - t->x) * r, y, t->z + (z - t->z) * r, PROJROCKET, (x - t->x) / 15,
-		  ((m->height + m->bottom) * 0.5 - y) / 15, (z - t->z) / 15, accuracy, NULL);
+		  ((m->height + m->bottom) * 0.5 - y) / 15, (z - t->z) / 15, accuracy * lightAccuracy(), NULL);
     /* heavy shells: the resistance of the monsters does not help much */
     projectFlight->next->strong = 1;
 #ifdef SOUND

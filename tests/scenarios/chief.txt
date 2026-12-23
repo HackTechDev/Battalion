@@ -1,0 +1,27 @@
+# Le général vient à trois étoiles ; battu, il manque à la ville suivante, puis il revient
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 city 2
+6 army 0
+50 set minimap 0
+60 notanks
+62 special 8 1.3 0.8
+63 still
+70 picture chief
+75 check kinds = 256
+76 check away = 0
+80 strikekind 8 5
+82 check kinds = 256
+84 strikekind 8 9
+88 check kinds = 0
+90 picture down
+95 city 3
+100 check away = 1
+200 show radio
+201 check tactic = -1
+205 picture absent
+210 city 4
+215 check away = 0
+216 check tactic > -1
+230 end

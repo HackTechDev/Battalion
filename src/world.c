@@ -962,7 +962,7 @@ void doUpdate()
 
      if (tanklist->next != NULL)
 	updateTanks(tanklist, Googelon.width, Googelon.height, Googelon.bottom,
-	    Googelon.monsterIsDead, Googelon.monster, slaglist, accuracy,
+	    Googelon.monsterIsDead, Googelon.monster, slaglist, accuracy * lightAccuracy(),
 	    firingDelay, mainCounter, &Googelon, targets);
     updateGlue();
 

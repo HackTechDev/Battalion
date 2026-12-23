@@ -1167,6 +1167,8 @@ void stepGame(void)
 	             updateGeneral();
 	             updateConvoy();
 	             updateRobot();
+	             updateSquad();
+	             updateChief();
 	             updateTraps();
 	             updateFunfair();
 	             updateSlides();

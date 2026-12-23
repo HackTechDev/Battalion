@@ -17,6 +17,7 @@ enum tactic { ARMOUR, AIRFORCE, SNIPERS, PACKS, TRAP, NUMTACTICS };
 #define TRAPTIME    900	    /* steps of silence at the beginning of the city */
 #define MANYLOSSES  15
 #define FIRSTWORDS  90	    /* steps before he speaks */
+#define AWAYARRIVAL 1.35	    /* nobody commands: fewer vehicles */
 #define LONGREST    900	    /* between two remarks */
 
 /* the share of each type, TANK to FIGHTER, multiplied for each tactic */
@@ -39,7 +40,7 @@ int generalHere(void)
 
 int tacticNow(void)
 {
-    return(generalHere() ? (currentLevel + (difficulty == MAXDIFFICULTY) + survivalGame * wave / 3) % NUMTACTICS : -1);
+    return((generalHere() && !chiefAway()) ? (currentLevel + (difficulty == MAXDIFFICULTY) + survivalGame * wave / 3) % NUMTACTICS : -1);
 }
 
 float tacticShare(int type)
@@ -51,6 +52,8 @@ float tacticShare(int type)
 
 float tacticArrival(void)
 {
+    if (generalHere() && chiefAway())
+	return(AWAYARRIVAL);
     switch (tacticNow())
 	{
 	case PACKS: return(1.8);
@@ -63,7 +66,7 @@ void generalSays(int text)
 {
     static char line[120];
 
-    snprintf(line, sizeof(line), "%s: %s", texts[TEXT_general_easy + difficulty][language], texts[text][language]);
+    snprintf(line, sizeof(line), "%s: %s", texts[chiefAway() ? TEXT_deputy : TEXT_general_easy + difficulty][language], texts[text][language]);
     sayRadio(line, 1);
     lastRemark = steps;
 }
@@ -101,7 +104,7 @@ void updateGeneral(void)
 	boss |= (t->strength > 0);
 
     if (steps == FIRSTWORDS)
-	generalSays(TEXT_tactic_armour + tacticNow());
+	generalSays(chiefAway() ? TEXT_chiefaway : TEXT_tactic_armour + tacticNow());
     else if ((tacticNow() == TRAP) && (steps == TRAPTIME))
 	generalSays(TEXT_general_trap);
     else if (boss && !seenBoss)

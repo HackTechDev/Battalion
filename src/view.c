@@ -984,6 +984,7 @@ static void drawWorld(int eyeball, float still)
     drawJoint(still);
     drawFusion(still);
     drawConvoy(still);
+    drawSquads();
     drawFunfair(still);
     drawSlides(still);
     drawFlood(still);
