@@ -9,7 +9,7 @@ Pour compiler et lancer le jeu, voir [README.md](README.md).
 1. Le jeu démarre en mode démonstration : l'ordinateur joue tout seul.
 2. Appuyez sur `Espace` pour afficher le choix du monstre.
 3. Réglez si vous le voulez la difficulté avec `E` : facile, normale ou difficile. Elle change la fréquence d'arrivée des ennemis, leur cadence de tir et leur précision.
-4. Choisissez la ville de départ avec `V`, parmi celles que vous avez déjà atteintes.
+4. Choisissez la ville de départ avec `V` : les quinze villes sont au choix dès la première partie. `Maj+V` revient à la précédente.
 5. Choisissez avec `B` la campagne, le mode survie, la ville du jour, les défis, la défense, votre propre ville ou l'arène.
 6. Pour reprendre la campagne en cours, appuyez sur `C` : elle est sauvegardée au début de chaque ville, avec le score, l'énergie et les améliorations. Elle est effacée quand votre monstre meurt ou gagne. Vous pouvez en mener **trois en parallèle** : `C` montre alors la liste, avec le monstre, la ville, la difficulté et le score de chacune. `Entrée` la reprend, `Retour arrière`, deux fois, l'efface. Une nouvelle campagne prend une place libre, ou celle de la plus ancienne.
 7. Ou choisissez votre monstre avec `3`, `4`, `5`, `6`, `7`, `8`, `9`, `0`, `K` ou `H`, avec les flèches puis `Entrée`, ou d'un clic. La partie commence aussitôt. Le monstre désigné par les flèches ou la souris s'affiche à droite de la liste, avec ses forces, son attaque et un conseil ; au doigt, un premier appui le montre et un second le choisit.

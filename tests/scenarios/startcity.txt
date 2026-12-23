@@ -1,23 +1,29 @@
-# On ne choisit que les villes déjà atteintes
+# Toutes les villes sont au choix dès la première partie, dans les deux sens
 3 check reached = 0
 4 press space
 5 press v
-6 check startcity = 0
-10 press 6
-12 raze
-16 killboss
-100 check level = 1
-100 check reached = 1
-100 press 2
-101 set energy 0
-300 press space
-301 press v
-302 check startcity = 1
-303 picture menu
-305 press 7
-308 check level = 1
-308 check buildings = 95
-308 check choices = 1
-308 press 2
-308 check choices = 0
-309 end
+6 check startcity = 1
+7 press V
+7 press V
+8 check startcity = 14
+9 picture last
+10 press v
+11 check startcity = 0
+12 press V
+20 press 6
+23 check mode = 1
+23 check level = 14
+23 check buildings = 166
+24 set choices 0
+40 set energy 0
+260 press space
+261 press v
+261 press v
+262 check startcity = 1
+265 press 7
+268 check level = 1
+268 check buildings = 95
+268 check choices = 1
+268 press 2
+268 check choices = 0
+269 end

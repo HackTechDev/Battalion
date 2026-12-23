@@ -479,8 +479,8 @@ void setPlayConditions()
     /*********************************/
     if (reachedCity >= maxLevels)
 	reachedCity = maxLevels - 1;
-    if (startCity > reachedCity)
-	startCity = reachedCity;
+    if (startCity >= maxLevels)
+	startCity = 0;
 
     startChallenge();
     startDefend();

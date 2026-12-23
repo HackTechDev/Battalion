@@ -39,7 +39,15 @@ void demoKeys(int key)
 			    else if (gameMode == GAMESTORY)
 				storyStart = (storyStart + 1) % (storyReached + 1);
 			    else
-				startCity = (startCity + 1) % (reachedCity + 1);
+				startCity = (startCity + 1) % maxLevels;
+			    saveSettings();
+			    }
+			break;
+
+	/* the city before */
+	case 'V':	if (showOptions && !isOwn(gameMode) && (gameMode != GAMECHALLENGE) && (gameMode != GAMETREK) && (gameMode != GAMESTORY))
+			    {
+			    startCity = (startCity + maxLevels - 1) % maxLevels;
 			    saveSettings();
 			    }
 			break;
@@ -571,7 +579,7 @@ void processNormalKey(unsigned char key, int x, int y)
 	return;
 	}
 
-    if ((mode == DEMOMODE) && showOptions && ((key == 'B') || (key == 'W')))
+    if ((mode == DEMOMODE) && showOptions && ((key == 'B') || (key == 'V') || (key == 'W')))
 	{
 	demoKeys(key);
 	return;

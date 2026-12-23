@@ -47,7 +47,7 @@ int buildingsToDestroy;   /* number of targets to destroy for accessing next lev
 int currentLevel; /* current level number */
 int maxLevels;    /* number of existing levels */
 int startCity;    /* where the next game starts, chosen by the player */
-int reachedCity;  /* the last city which can be chosen */
+int reachedCity;  /* the last city of the campaign which was reached */
 int victory;      /* frames since the last city was destroyed, 0 = not won */
 
 int gameMode;	  /* mode chosen in the menu, see enum gamemode */

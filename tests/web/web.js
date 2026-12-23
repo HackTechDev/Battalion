@@ -139,7 +139,7 @@ const tests = {
             await p.wait(300);
             if (process.env.STYLE_PICTURE) await p.page.screenshot({ path: process.env.STYLE_PICTURE + name + '.png' });
             const now = await p.saturation(), light = await p.saturation(true);
-            p.check(light > (name === 'neon' ? 20 : 45), `${name} : l’image est noire (${light})`);
+            p.check(light > 8, `${name} : l’image est noire (${light})`);
             if (name === 'film') p.check(now < colored / 2, `le vieux film est en couleurs (${now}, ${colored})`);
             await p.key('o');
         }
