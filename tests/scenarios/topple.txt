@@ -1,0 +1,19 @@
+# Un gratte-ciel tombe du côté opposé au coup et écrase ce qui s'y trouve
+2 set tutorial 0
+3 press 6
+5 city 3
+98 bring 22 1.6 0
+100 tank 0 2.7 0.1
+102 set energy 100
+103 check tanks > 0
+104 hit 22 3
+105 check topples > 0
+112 picture tilt
+116 picture tilt2
+120 picture tilt3
+124 picture down
+130 picture down2
+125 check score > 100
+150 check topples = 0
+151 picture after
+152 end

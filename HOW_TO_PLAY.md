@@ -570,6 +570,10 @@ Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plu
 
 Les défis n'ont pas de défenses fixes.
 
+### Les grands immeubles basculent
+
+Un gratte-ciel, une tour ou un grand immeuble ne disparaît pas d'un coup : il tombe **du côté opposé au monstre** qui l'a détruit, et écrase ce qui s'y trouve. Les véhicules y restent, les petits bâtiments aussi, et un monstre y perd de l'énergie. Placez-vous pour qu'il tombe où il faut.
+
 ### L'armée s'adapte
 
 Elle retient ce qui lui réussit : les véhicules que vous détruisez facilement viennent moins souvent, et d'autres les remplacent. Elle tient aussi compte de votre façon de jouer :

@@ -167,6 +167,7 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 
     t->intact = 0;
     rememberRuin(t);
+    topple(t, m);
     if (explodes(t))
 	addBlast(t->x, t->z, m == &Googelon);
 }

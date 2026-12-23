@@ -313,6 +313,7 @@ void loadLevel(int level)
     placeBase();
     placeDefenses(level);
     placeHerds(level);
+    resetTopples();
     resetTitans();
     resetCranes();
     findVolcano(level);

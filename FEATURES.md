@@ -91,6 +91,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Sons propres à chaque monstre** : cris, pas, attaques spéciales, bonus et boss (45).
 - **Capture d'écran** avec `F2`, sans bibliothèque (67).
 - **Musique qui suit l'action** : calme caché, tendue avec l'alerte et les boss (84).
+- **Immeubles qui basculent** du côté opposé au coup, et écrasent ce qui s'y trouve (85).
 
 ## Confort
 

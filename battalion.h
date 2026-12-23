@@ -1202,6 +1202,14 @@ void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
 
+/* topple.c */
+float tallHeight(int shape);	/* climb.c */
+void  resetTopples(void);
+int   toppleCount(void);
+void  topple(struct tree * t, struct monsterInfo * m);
+void  updateTopples(void);
+void  drawTopples(float still);
+
 /* hand.c */
 extern int failedCity, defeats, offering, helping;
 void  noteFailure(void);

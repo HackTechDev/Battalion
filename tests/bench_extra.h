@@ -117,6 +117,7 @@
 {"failedcity", &failedCity},
 {"offering", &offering},
 {"helping", &helping},
+{"topples", NULL, NULL, topplesNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

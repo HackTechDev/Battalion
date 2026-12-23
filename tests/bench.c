@@ -447,6 +447,11 @@ static double tenseNow(void)
     return(wantedMood(1));
 }
 
+static double topplesNow(void)
+{
+    return(toppleCount());
+}
+
 static double cranesNow(void)
 {
     return(craneCount());

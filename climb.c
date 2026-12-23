@@ -30,11 +30,9 @@ static int released;	    /* the key which walks is no longer held */
 
 /* height of what can be climbed, or 0 */
 
-static float towerHeight(struct tree * t)
+float tallHeight(int shape)
 {
-    if ((t->type != 1) || !t->intact)
-	return(0);
-    switch (t->treeshape)
+    switch (shape)
 	{
 	case 1:
 	case 14:
@@ -45,6 +43,11 @@ static float towerHeight(struct tree * t)
 	case 37:    return(1.5);
 	}
     return(0);
+}
+
+static float towerHeight(struct tree * t)
+{
+    return(((t->type == 1) && t->intact) ? tallHeight(t->treeshape) : 0);
 }
 
 static struct tree * towerAt(float x, float z, float range)

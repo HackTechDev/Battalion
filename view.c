@@ -837,6 +837,7 @@ void doDrawing (int eyeball)
     drawGhost(still);
     drawVolcanoFire(still);
     drawTitanMarks();
+    drawTopples(still);
 
     /**********************************/   
     /* draw monsterBeam               */
