@@ -2,9 +2,6 @@
 
 Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATURES.md](FEATURES.md) : un point terminé y est déplacé, et les numéros ne resservent pas. Le prochain est le 175.
 
-## Relief
-
-
 ## Villes et armée
 
 - **142. Métro** : des rames sous les rues, que l'on éventre en marchant dessus, et par où arrivent des renforts.
