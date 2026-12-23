@@ -19,7 +19,7 @@ static struct
     {
     float x, z, angle;	    /* relative to the ground */
     float tilt, before, speed, length;
-    int shape, number, rest, mine;
+    int shape, floors, number, rest, mine;
     int used;
     } topples[TOPPLES];
 
@@ -48,7 +48,7 @@ void topple(struct tree * t, struct monsterInfo * m)
     float x = 0, z = 0;
     int i;
 
-    if ((t->type != 1) || (tallHeight(t->treeshape) == 0))
+    if ((t->type != 1) || (tallHeight(t) == 0))
 	return;
     for (i = 0; (i < TOPPLES) && topples[i].used; i++)
 	;
@@ -58,11 +58,12 @@ void topple(struct tree * t, struct monsterInfo * m)
     topples[i].used = 1;
     topples[i].shape = t->treeshape;
     topples[i].number = t->number;
+    topples[i].floors = t->floors;
     topples[i].x = t->x - globalxshift;
     topples[i].z = t->z - globalzshift;
     topples[i].tilt = topples[i].before = 0;
     topples[i].speed = FIRSTTILT;
-    topples[i].length = tallHeight(t->treeshape) + 0.2;
+    topples[i].length = tallHeight(t) + 0.2;
     topples[i].rest = RESTTIME;
     topples[i].mine = (m == &Googelon);
     for (target = targets->next; target != NULL; target = target->next)
@@ -165,6 +166,7 @@ void drawTopples(float still)
 	tree.type = 1;
 	tree.treeshape = topples[i].shape;
 	tree.number = topples[i].number;
+	tree.floors = topples[i].floors;
 	tree.intact = 1;
 	tree.y = PLANEY + 0.2;
 	tilt = topples[i].before + (topples[i].tilt - topples[i].before) * still;

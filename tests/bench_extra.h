@@ -146,6 +146,7 @@
 {"puppets", NULL, NULL, puppetsNow},
 {"stones", NULL, NULL, stonesNow},
 {"rubble", NULL, NULL, rubbleNow},
+{"floors", NULL, NULL, floorsNow},
 {"wall", NULL, NULL, wallNow},
 {"blocked", NULL, NULL, blockedNow},
 {"finished", NULL, NULL, finishedNow},

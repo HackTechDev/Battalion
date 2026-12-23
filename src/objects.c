@@ -1593,52 +1593,35 @@ GLuint makeGenericWindows()
 /* draw high-rise building                                       */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-GLuint makebuilding1(int detail)
+GLuint makebuilding1(int detail, int floors)
     {
+    float top = .3 * floors + .2, y;
     GLuint O;
+    int i, j;
     
     O = glGenLists(1);
     glNewList(O, GL_COMPILE);
     
-    makercubenobtmnotop(  0,  .7, 0,  .3, .7, .3, colorwhite);
-    makercubenobtm(  0,  1.5, 0,  .3, .1, .3, colorgrey1);
+    makercubenobtmnotop(  0,  .5 * top, 0,  .3, .5 * top, .3, colorwhite);
+    makercubenobtm(  0,  top + .1, 0,  .3, .1, .3, colorgrey1);
 
     if (detail > 0)    
 	{
 	glColor3fv(colorblack);
-	wzminus(-0.15, 1.2,  -0.303,  0.05,  0.1);
-	wzminus( 0.0,  1.2,  -0.303,  0.05,  0.1);
-	wzminus( 0.15, 1.2,  -0.303,  0.05,  0.1);
-	wzminus(-0.15, 0.9,  -0.303,  0.05,  0.1);
-	wzminus( 0.0,  0.9,  -0.303,  0.05,  0.1);
-	wzminus( 0.15, 0.9,  -0.303,  0.05,  0.1);
-	wzminus(-0.15, 0.6,  -0.303,  0.05,  0.1);
-	wzminus( 0.0,  0.6,  -0.303,  0.05,  0.1);
-	wzminus( 0.15, 0.6,  -0.303,  0.05,  0.1);
-	wzminus(-0.15, 0.3,  -0.303,  0.05,  0.1);
-	wzminus( 0.0,  0.3,  -0.303,  0.05,  0.1);
-	wzminus( 0.15, 0.3,  -0.303,  0.05,  0.1);
-
-	wzplus(-0.15, 1.2,  0.303,  0.05,  0.1);
-	wzplus( 0.0,  1.2,  0.303,  0.05,  0.1);
-	wzplus( 0.15, 1.2,  0.303,  0.05,  0.1);
-	wzplus(-.15,  0.9,  0.303,  0.05,  0.1);
-	wzplus( 0.0,  0.9,  0.303,  0.05,  0.1);
-	wzplus( 0.15, 0.9,  0.303,  0.05,  0.1);
-	wzplus(-0.15, 0.6,  0.303,  0.05,  0.1);
-	wzplus( 0.0,  0.6,  0.303,  0.05,  0.1);
-	wzplus( 0.15, 0.6,  0.303,  0.05,  0.1);
-	wzplus(-0.15, 0.3,  0.303,  0.05,  0.1);
-	wzplus( 0.0,  0.3,  0.303,  0.05,  0.1);
-	wzplus( 0.15, 0.3,  0.303,  0.05,  0.1);
-
-	wxplus(0.303,  0.6,  -0.15,  0.1,  0.05);
-	wxplus(0.303,  0.3,  -0.15,  0.1,  0.05);
-
-	wxminus(-0.303,  0.6,  -0.15, 0.1,  0.05);
-	wxminus(-0.303,  0.6,   0.0,  0.1,  0.05);
-	wxminus(-0.303,  0.3,  -0.15, 0.1,  0.05);
-	wxminus(-0.303,  0.3,   0.0,  0.1,  0.05);
+	for (i = 1; i <= floors; i++)
+	    {
+	    y = .3 * i;
+	    for (j = -1; j <= 1; j++)
+		{
+		wzminus(.15 * j, y,  -0.303,  0.05,  0.1);
+		wzplus(.15 * j, y,  0.303,  0.05,  0.1);
+		}
+	    if ((i > 2) && (floors < 5))
+		continue;
+	    wxplus(0.303,  y,  -0.15,  0.1,  0.05);
+	    wxminus(-0.303,  y,  -0.15, 0.1,  0.05);
+	    wxminus(-0.303,  y,   0.0,  0.1,  0.05);
+	    }
 	}    
     glEndList();
     return(O);

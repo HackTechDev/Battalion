@@ -567,6 +567,16 @@ static double tideNow(void) { return(100 * tideLevel()); }
 static double puppetsNow(void) { return(puppetCount()); }
 static double stonesNow(void) { return(stoneCount()); }
 static double rubbleNow(void) { return(rubbleCount()); }
+static double floorsNow(void)
+{
+    struct tree * t;
+    int most = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	if (t->floors > most)
+	    most = t->floors;
+    return most;
+}
 static double wallNow(void) { return(wallLeft()); }
 static double blockedNow(void) { return(wallBlocks()); }
 static double finishedNow(void) { return(bossesFinished()); }

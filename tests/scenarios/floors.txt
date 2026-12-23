@@ -1,0 +1,14 @@
+# Les immeubles n'ont pas tous la même hauteur ; on grimpe au sommet des plus hauts
+2 set tutorial 0
+3 press 6
+5 city 4
+60 set minimap 0
+61 check floors > 3
+62 picture neutral
+100 bring 22 0 1.2
+101 picture near
+110 city 7
+120 picture neon
+130 city 0
+140 picture first
+150 end

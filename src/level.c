@@ -49,6 +49,11 @@ void addScenery(float x, float z, int type, int shape)
     temptree->intact	    = 1;
     temptree->height	    = buildingHeight(temptree->type, temptree->treeshape);
     temptree->number	    = treeID++;
+    if (type == 1)
+	{
+	temptree->floors = chooseFloors(shape, x, z);
+	temptree->height += floorsHeight(temptree);
+	}
 
     if ((type == 1) && (shape == 31))
 	addNewTank(targets, x, z, 1, tanklist, treelist, mainCounter, firingDelay, &Googelon);

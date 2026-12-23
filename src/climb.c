@@ -34,17 +34,20 @@ static int crossings;	    /* for the scenarios */
 
 /* height of what can be climbed, or 0 */
 
-float tallHeight(int shape)
+float tallHeight(struct tree * t)
 {
-    switch (shape)
+    switch (t->treeshape)
 	{
 	case 1:
 	case 14:
-	case NEONSHAPE:	return(1.6);
+	case NEONSHAPE:	return(1.6 + floorsHeight(t));
 	case 22:
 	case 23:
 	case 24:
-	case 37:    return(1.5);
+	case 37:    return(1.5 + floorsHeight(t));
+	/* the small ones only when they are high enough */
+	case 34:
+	case 36:    return((floorsHeight(t) > 0.5) ? 1 + floorsHeight(t) : 0);
 	case SKYSHAPE:	return(SKYHEIGHT);
 	}
     return(0);
@@ -73,7 +76,7 @@ static float towerHeight(struct tree * t)
 {
     if ((t->type != 1) || !t->intact)
 	return(0);
-    return((Googelon.monster == KONGAR) ? roofHeight(t->treeshape) : tallHeight(t->treeshape));
+    return((Googelon.monster == KONGAR) ? roofHeight(t->treeshape) + floorsHeight(t) : tallHeight(t));
 }
 
 static struct tree * towerAt(float x, float z, float range)

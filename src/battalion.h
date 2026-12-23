@@ -476,6 +476,7 @@ struct tree
 	char intact;		    /* is structure intact? */
 	char wounds;		    /* hits received by a building */
 	char opened;		    /* the wall which has a hole, see inside.c */
+	signed char floors;	    /* more than the usual ones, see floors.c */
 	int  lastHit;		    /* step of the last one, see city.c */
 	};
 
@@ -1154,7 +1155,7 @@ void  showMapName(float x, float y, char * name);
 #define MOUNTAINSHAPE	22	/* and its rocks, see mountain.c */
 #define CRAGSHAPE	23
 #define PALMSHAPE	2	/* for a tree */
-void  drawLandmark(int shape, int counter);
+void  drawLandmark(int shape, int counter, int floors);
 void  lightLandmark(struct tree * t, float x, float z);
 void  drawPalm(float x, float y, float z);
 void  drawVolcano(void);
@@ -1480,7 +1481,10 @@ float slowZoom(float still);
 void  centerSlow(float still);
 
 /* topple.c */
-float tallHeight(int shape);	/* climb.c */
+float tallHeight(struct tree * t);	/* climb.c */
+int   chooseFloors(int shape, float x, float z);	/* floors.c */
+float floorsHeight(struct tree * t);
+int   floorsStrength(struct tree * t);
 void  resetTopples(void);
 int   toppleCount(void);
 void  topple(struct tree * t, struct monsterInfo * m);
@@ -1570,7 +1574,7 @@ void  drawFusion(float still);
 /* inside.c */
 void  openWall(struct tree * t, struct monsterInfo * m);
 void  drawInside(struct tree * t, float x, float y, float z);
-int   buildingWalls(int shape, float * x, float * z, int * rows, float * first, float * step);	/* lights.c */
+int   buildingWalls(struct tree * t, float * x, float * z, int * rows, float * first, float * step);	/* lights.c */
 
 /* airport.c */
 void  placeAirport(int city);
@@ -2475,7 +2479,7 @@ GLuint makeSpiderLeg(void);
 
 GLuint makePowerTower(void);
 GLuint makeGenericWindows(void);
-GLuint makebuilding1(int);
+GLuint makebuilding1(int, int);
 GLuint makebuilding2(int);
 GLuint makebuilding5(int);
 GLuint makebuilding7(void);
@@ -2572,15 +2576,13 @@ void drawBuilding6(int, float *,  float *, int);
 void drawBuilding8(float *,float *, int);
 void drawBuilding11(int);
 void drawBuilding15(float *,  float *, int);
-void drawBuilding22(float *);
+void drawOffices(float *, int);
 void drawBuilding25(void);
 void drawBuilding26(int, int);
 void drawBuilding29(int,int);
 void drawBuilding33(int, int);
-void drawBuilding34(float *);
 void drawBuilding35(int);
-void drawBuilding36(float *);
-void drawBuilding37(float *, int);
+void drawBuilding37(float *, int, int);
 
 
 void drawTower(int, int);

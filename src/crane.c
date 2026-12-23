@@ -70,6 +70,7 @@ void rebuildCity(int city)
 	    sites[SITES + 1 + i].shape = t->treeshape;
 	    sites[SITES + 1 + i].work = WORKTIME / 2 - LATER * i;
 	    t->treeshape = CRANESHAPE;
+	    t->floors = 0;
 	    t->height = buildingHeight(1, CRANESHAPE);
 	    buildingsToDestroy -= 1;
 	    i += 1;
@@ -192,7 +193,8 @@ void updateCranes(void)
 	    continue;
 	/* the crane goes away */
 	t->treeshape = sites[i].shape;
-	t->height = buildingHeight(1, t->treeshape);
+	t->floors = chooseFloors(t->treeshape, t->x - globalxshift, t->z - globalzshift);
+	t->height = buildingHeight(1, t->treeshape) + floorsHeight(t);
 	t->wounds = 0;
 	buildingsToDestroy += 1;
 	sites[i].tree = NULL;

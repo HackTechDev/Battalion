@@ -157,7 +157,7 @@ void drawInside(struct tree * t, float x, float y, float z)
     float wallX, wallZ, storeyFrom, storeyStep, low, high, a, r, middle, tall;
     int storeys, i, lit;
 
-    if ((lod < 1) || (t->opened == 0) || glIsEnabled(GL_STENCIL_TEST) || !buildingWalls(t->treeshape, &wallX, &wallZ, &storeys, &storeyFrom, &storeyStep))
+    if ((lod < 1) || (t->opened == 0) || glIsEnabled(GL_STENCIL_TEST) || !buildingWalls(t, &wallX, &wallZ, &storeys, &storeyFrom, &storeyStep))
 	return;
     if (bits < 0)
 	glGetIntegerv(GL_STENCIL_BITS, &bits);

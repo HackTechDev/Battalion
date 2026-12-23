@@ -41,18 +41,18 @@ static const struct
 
 /* the walls and the storeys of a building, 0 if it has no windows */
 
-int buildingWalls(int shape, float * x, float * z, int * rows, float * first, float * step)
+int buildingWalls(struct tree * t, float * x, float * z, int * rows, float * first, float * step)
 {
     int i;
 
-    for (i = 0; windows[i].shape != shape; i++)
+    for (i = 0; windows[i].shape != t->treeshape; i++)
 	if (windows[i].shape == -1)
 	    return(0);
-    if (shape == BASESHAPE)
+    if (t->treeshape == BASESHAPE)
 	return(0);
     *x = windows[i].wallX;
     *z = windows[i].wallZ;
-    *rows = windows[i].rows;
+    *rows = windows[i].rows + t->floors;
     *first = windows[i].first;
     *step = windows[i].step;
     return(1);
@@ -91,7 +91,7 @@ static void lightWindows(struct tree * t, float scrollX, float scrollZ)
 
     glBegin(GL_QUADS);
     for (wall = 0; wall < 4; wall++)
-	for (row = 0; row < windows[i].rows; row++)
+	for (row = 0; row < windows[i].rows + t->floors; row++)
 	    for (column = 0; column < windows[i].columns; column++)
 		{
 		n += 1;

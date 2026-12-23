@@ -141,11 +141,11 @@ extern float blend;
 	powerTower,
 	genericWindows, 
  
-	building1Obj, building2Obj, building7Obj, building9Obj,  building9ObjOO,  
+	building2Obj, building7Obj, building9Obj,  building9ObjOO,  
 	building10Obj, building12Obj, building14Obj, building19Obj,  
 	building20Obj, building21Obj, building31Obj, building32Obj,  
 	building5Obj,
-	building1ObjD0, building2ObjD0, building5ObjD0, building12ObjD0,
+	building1Objs[10], building1ObjsD0[10], building2ObjD0, building5ObjD0, building12ObjD0,
 	building19ObjD0, building20ObjD0, building21ObjD0;
 
     /***************************/
@@ -361,8 +361,11 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
     strip2ObjD0		= makeStrip2(0);
     strip3ObjD0		= makeStrip3(0);
 
-    building1Obj	= makebuilding1(1); 
-    building1ObjD0	= makebuilding1(0); 
+    for (int i = 0; i < 10; i++)
+	{
+	building1Objs[i] = makebuilding1(1, i);
+	building1ObjsD0[i] = makebuilding1(0, i);
+	}
     building2Obj	= makebuilding2(1);
     building2ObjD0	= makebuilding2(0);
     building5Obj	= makebuilding5(1);
@@ -2028,12 +2031,14 @@ void drawBuilding15(float * buildingColour,  float * awningColour, int detail)
 /* draw office building                                          */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-void drawBuilding22(float * color)
+void drawOffices(float * color, int floors)
     {
-    makercubenobtm(0,  .75, 0,  .3, .75, .3, color);    
-    makercubenobtmnotop(0,  .4, 0,  .307, .1, .307, colorblack);
-    makercubenobtmnotop(0,  .8, 0,  .307, .1, .307, colorblack);
-    makercubenobtmnotop(0,  1.2, 0,  .307, .1, .307, colorblack);
+    float half = (floors == 3) ? .75 : .1 + .2 * floors;
+    int i;
+
+    makercubenobtm(0,  half, 0,  .3, half, .3, color);    
+    for (i = 1; i <= floors; i++)
+	makercubenobtmnotop(0,  .4 * i, 0,  .307, .1, .307, colorblack);
     }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -2041,23 +2046,12 @@ void drawBuilding22(float * color)
 /* draw smaller office building                                   */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-void drawBuilding34(float * color)
-    {
-    makercubenobtm(0,  .3, 0,  .3, .3, .3, color);    
-    makercubenobtmnotop(0,  .4, 0,  .307, .1, .307, colorblack);
-    }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* draw small office building                                    */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
-void drawBuilding36(float * color)
-    {
-    makercubenobtm(0,  .5, 0,  .3, .5, .3, color);    
-    makercubenobtmnotop(0,  .4, 0,  .307, .1, .307, colorblack);
-    makercubenobtmnotop(0,  .8, 0,  .307, .1, .307, colorblack);
-    }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
@@ -2084,7 +2078,7 @@ void drawBuilding35(int detail)
     makercube(0, 0.82, 0, 0.05, 0.04, 0.05, colorred);
     }
 
-void drawBuilding37(float * color, int detail)
+void drawBuilding37(float * color, int detail, int floors)
     {
     static float tv1[2] = {0,1};
     static float tv2[2] = {1,1};
@@ -2096,10 +2090,7 @@ void drawBuilding37(float * color, int detail)
     static float vec3[3]={1,0,0};
     static float vec4[3]={0,0,0};
 
-    makercubenobtm(0,  .75, 0,  .3, .75, .3, color);    
-    makercubenobtmnotop(0,  .4, 0,  .307, .1, .307, colorblack);
-    makercubenobtmnotop(0,  .8, 0,  .307, .1, .307, colorblack);
-    makercubenobtmnotop(0, 1.2, -0.01,  .307, .1, .307, colorblack);
+    drawOffices(color, 3 + floors);
     
     glPushMatrix();
     glColor4fv(colorwhite);
@@ -2111,7 +2102,7 @@ void drawBuilding37(float * color, int detail)
 	glEnable(GL_TEXTURE_2D);
 	}	
 	
-    glTranslatef(0.25, 1.1, 0.31);
+    glTranslatef(0.25, 1.1 + 0.4 * floors, 0.31);
     glScalef(0.5, 0.3,  0.01);
 
     glRotatef(180, 0, 1, 0);
@@ -3178,9 +3169,9 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 			    case 0:	drawBuilding0(colorwhite, detail);
 					break;
 			    case 1:	if (detail == 0)
-					    glCallList(building1ObjD0);
+					    glCallList(building1ObjsD0[4 + allTreesOnPlane[treeCounter].floors]);
 					else
-					    glCallList(building1Obj);
+					    glCallList(building1Objs[4 + allTreesOnPlane[treeCounter].floors]);
 					break;
 			    case 2:	if (detail == 0)
 					    glCallList(building2ObjD0);
@@ -3288,11 +3279,11 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					else
 					    glCallList(building21Obj);
 					break;
-			    case 22:    drawBuilding22(colorgrey1);
+			    case 22:    drawOffices(colorgrey1, 3 + allTreesOnPlane[treeCounter].floors);
 					break;
-			    case 23:    drawBuilding22(colorgrey2);
+			    case 23:    drawOffices(colorgrey2, 3 + allTreesOnPlane[treeCounter].floors);
 					break;
-			    case 24:    drawBuilding22(colorwhite);
+			    case 24:    drawOffices(colorwhite, 3 + allTreesOnPlane[treeCounter].floors);
 					break;
 			    case 25:    drawBuilding25();
 					break;
@@ -3313,13 +3304,13 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case 33:    drawBuilding33(allTreesOnPlane[treeCounter].deathCount, detail); /* hero entrance */
 					break;
-			    case 34:    drawBuilding34(colorblue2); /* smallest office building */
+			    case 34:    drawOffices(colorblue2, 1 + allTreesOnPlane[treeCounter].floors); /* smallest office building */
 					break;
 			    case GASTANK: drawBuilding35(detail);
 					break;
-			    case 36:    drawBuilding36(colorblue2); /* small office building */
+			    case 36:    drawOffices(colorblue2, 2 + allTreesOnPlane[treeCounter].floors); /* small office building */
 					break;
-			    case 37:    drawBuilding37(colorblue2, detail);
+			    case 37:    drawBuilding37(colorblue2, detail, allTreesOnPlane[treeCounter].floors);
 					break;
 			    case BRIDGESHAPE: drawBridge();
 					break;
@@ -3363,7 +3354,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 			    case TENTSHAPE:
 			    case CAROUSELSHAPE:
 			    case BIODOMESHAPE: drawLandmark(allTreesOnPlane[treeCounter].treeshape,
-					hasPower(allTreesOnPlane[treeCounter].x, allTreesOnPlane[treeCounter].z) ? counter : -1);
+					hasPower(allTreesOnPlane[treeCounter].x, allTreesOnPlane[treeCounter].z) ? counter : -1, allTreesOnPlane[treeCounter].floors);
 					break;
 			    default:    showError("Bogus Building in Tree List! (drawtrees)");
 					break;

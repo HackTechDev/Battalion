@@ -185,7 +185,7 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	t->wounds += (isStranded(t) ? 2 : 1) * force + rageForce(m);
 	t->lastHit = cityStep;
 
-	if (t->wounds < buildingStrength(t->treeshape))
+	if (t->wounds < buildingStrength(t->treeshape) + floorsStrength(t))
 	    {
 	    smokeTank(t->x, PLANEY + 0.5, t->z, 0);
 #ifdef SOUND

@@ -211,21 +211,22 @@ static void station(int counter)
 
 /* a glass tower with bright edges */
 
-static void neonTower(int counter)
+static void neonTower(int counter, int floors)
 {
     static float glass[4] = {0.12, 0.2, 0.38, 1}, dark[4] = {0.07, 0.1, 0.2, 1};
     static float neonOn[4] = {0.1, 0.95, 1, 1}, pinkOn[4] = {1, 0.2, 0.75, 1}, off[4] = {0.25, 0.27, 0.3, 1};
     float * neon = (counter < 0) ? off : neonOn, * pink = (counter < 0) ? off : pinkOn;
+    float half = 0.6 + 0.2 * floors;
     int i, j;
 
-    makercube(0, 0.6, 0, 0.3, 0.6, 0.3, glass);
-    makercube(0, 1.35, 0, 0.2, 0.15, 0.2, dark);
+    makercube(0, half, 0, 0.3, half, 0.3, glass);
+    makercube(0, 2 * half + 0.15, 0, 0.2, 0.15, 0.2, dark);
     for (i = -1; i < 2; i += 2)
 	for (j = -1; j < 2; j += 2)
-	    makercube(0.3 * i, 0.6, 0.3 * j, 0.018, 0.61, 0.018, neon);
-    for (i = 0; i < 3; i++)
-	makercube(0, 0.3 + 0.4 * i, 0, 0.306, 0.015, 0.306, (i == counter / 10 % 3) ? neon : pink);
-    makercube(0, 1.65, 0, 0.012, 0.15, 0.012, neon);
+	    makercube(0.3 * i, half, 0.3 * j, 0.018, half + 0.01, 0.018, neon);
+    for (i = 0; i < 3 + floors; i++)
+	makercube(0, 0.3 + 0.4 * i, 0, 0.306, 0.015, 0.306, (i == counter / 10 % (3 + floors)) ? neon : pink);
+    makercube(0, 2 * half + 0.45, 0, 0.012, 0.15, 0.012, neon);
 }
 
 /* a needle, with a ring which turns around it */
@@ -488,7 +489,7 @@ static void carousel(int counter)
 
 /* counter is -1 without electricity */
 
-void drawLandmark(int shape, int counter)
+void drawLandmark(int shape, int counter, int floors)
 {
     switch (shape)
 	{
@@ -500,7 +501,7 @@ void drawLandmark(int shape, int counter)
 			    break;
 	case STATIONSHAPE:  station(counter);
 			    break;
-	case NEONSHAPE:	    neonTower(counter);
+	case NEONSHAPE:	    neonTower(counter, floors);
 			    break;
 	case SPIRESHAPE:    spire(counter);
 			    break;
@@ -530,7 +531,7 @@ void lightLandmark(struct tree * t, float x, float z)
     if (t->treeshape == NEONSHAPE)
 	{
 	groundLight(x, z, 1, 0.05, 0.3, 0.35);
-	halo(x, PLANEY + 1.75, z, 0.3, 0.1, 0.7, 0.8);
+	halo(x, PLANEY + 1.75 + floorsHeight(t), z, 0.3, 0.1, 0.7, 0.8);
 	}
     else if (t->treeshape == SPIRESHAPE)
 	{

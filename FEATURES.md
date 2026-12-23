@@ -106,6 +106,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Grand-Large** : un port à conteneurs, avec ses cargos, ses grues et un sous-marin (180).
 - **Haute-Ville** : des gratte-ciel reliés par des passerelles, où l'on passe d'un toit à l'autre (181).
 - **Marées** : la mer se retire et ouvre un chemin, puis recouvre les quais et noie ce qui s'y trouve (182).
+- **Immeubles de plusieurs hauteurs** : les bureaux, les immeubles d'habitation et les tours au néon ont de un à neuf étages, toujours les mêmes à la même place ; les plus hauts résistent mieux, et on peut grimper jusqu'au toit (199).
 
 ## Armée et boss
 
