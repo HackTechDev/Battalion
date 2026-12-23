@@ -157,6 +157,7 @@ struct monsterInfo resetMonsterParameters(struct monsterInfo Googelon)
     Googelon.hitByPlayer	= 0;
     Googelon.angry		= 0;
     Googelon.hill = Googelon.oldHill = 0;
+    Googelon.temper		= 0;
 
     Googelon.energyRemaining	= MAXLIFE;
 

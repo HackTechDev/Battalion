@@ -45,6 +45,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `boss x z`, `killboss` | Déplace le boss, ou le détruit |
 | `rival monstre x z` | Ajoute un monstre rival immobile |
 | `shell x z` | Tire un obus de ce point vers le joueur |
+| `temper n` | Caractère du dernier rival : hardi (1), craintif (2), allié (3) |
 | `weaken énergie` | Change l'énergie du dernier rival |
 | `window largeur hauteur` | Change la taille de la fenêtre |
 | `picture nom` | Enregistre l'image dans `nom.ppm` |

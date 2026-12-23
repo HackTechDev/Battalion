@@ -138,6 +138,9 @@ int twoHumans(void)
 
 int friends(struct monsterInfo * a, struct monsterInfo * b)
 {
+    /* an allied rival and the player, who has no character */
+    if ((a != NULL) && (b != NULL) && ((isAllied(a) && !b->temper) || (isAllied(b) && !a->temper)))
+	return(1);
     return(((duoGame == COOPERATION) || (duoGame == ALLY)) && (a != NULL) && (b != NULL) && a->human && b->human);
 }
 
@@ -502,10 +505,21 @@ static void drawMark(float x, float z, float height, float r, float g, float b)
 
 void drawMarks(void)
 {
-    struct targetInfo * t = secondPlayer();
+    struct targetInfo * t = secondPlayer(), * rival;
+    float color[3];
 
-    if ((duoGame == ONEPLAYER) || (mode != PLAYMODE))
+    if (mode != PLAYMODE)
 	return;
+    if (duoGame == ONEPLAYER)
+	{
+	glPushAttrib(GL_ENABLE_BIT);
+	glDisable(GL_CULL_FACE);
+	for (rival = targets->next; rival != NULL; rival = rival->next)
+	    if (temperColor(&rival->monster, color))
+		drawMark(rival->x, rival->z, rival->monster.height, color[0], color[1], color[2]);
+	glPopAttrib();
+	return;
+	}
 
     glPushAttrib(GL_ENABLE_BIT);
     glDisable(GL_CULL_FACE);

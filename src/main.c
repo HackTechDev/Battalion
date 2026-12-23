@@ -1061,6 +1061,7 @@ void stepGame(void)
                  else
                      {
                      temptarget->monster = autopilot(temptarget->x, temptarget->z, temptarget->monster);
+                     followTemper(temptarget);
                      retaliate(temptarget);
                      }
                  if (isGripped(&temptarget->monster))

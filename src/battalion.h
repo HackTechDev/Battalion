@@ -553,6 +553,7 @@ struct monsterInfo
 	int angry;		    /* steps during which a rival answers, see clash.c */
 	int human;		    /* 1 or 2 for the players of duo.c, else 0 */
 	float hill, oldHill;	    /* height of the hill under it, see hills.c */
+	int temper;		    /* of a rival, see temper.c */
 #ifdef SOUND
     ALuint source;
 #endif
@@ -1407,6 +1408,13 @@ void  generalLoses(void);
 void  updateGeneral(void);
 
 void  startDive(int who);		    /* hydrax.c */
+
+/* the character of the rivals, see temper.c */
+enum temper { BOLD = 1, SHY, ALLIED };
+void  giveTemper(struct monsterInfo * m);
+int   isAllied(struct monsterInfo * m);
+void  followTemper(struct targetInfo * t);
+int   temperColor(struct monsterInfo * m, float * color);
 
 /* three keys in the right order, see signature.c */
 enum move { MOVESTRIKE, MOVEGRAB, MOVEFIRE };

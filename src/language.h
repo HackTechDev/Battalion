@@ -481,6 +481,9 @@
     TEXT(blow8, "Savia viva!", "S\350ve vive !", "Living sap!") \
     TEXT(blow9, "Abrazo!", "\311treinte !", "Embrace!") \
     TEXT(blow10, "Tridente!", "Trident !", "Trident!") \
+    TEXT(temper1, "Un rival te desafia!", "Un rival vous d\351fie !", "A rival challenges you!") \
+    TEXT(temper2, "Este rival te tiene miedo", "Ce rival a peur de vous", "This rival is afraid of you") \
+    TEXT(temper3, "Un rival se une a ti!", "Un rival se joint \340 vous !", "A rival joins you!") \
     TEXT(quitask, "Salir del juego?", "Quitter le jeu ?", "Quit the game?") \
     TEXT(quitgame, "Dejar la partida?", "Quitter la partie ?", "Leave this game?") \
     TEXT(quitlose, "La partida en curso se para aqu\355", "La partie en cours s'arr\352tera l\340", "The current game will stop here") \

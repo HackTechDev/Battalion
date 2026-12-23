@@ -561,6 +561,7 @@ void addRandomTarget()
 	newMonster = resetMonsterParameters(newMonster);
 	
 	newMonster.energyRemaining = MAXLIFE / 2;	
+	giveTemper(&newMonster);
     
 	nother = (struct targetInfo *) malloc(sizeof(struct targetInfo));
 	

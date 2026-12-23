@@ -862,6 +862,8 @@ Visez avec `A` et `Z`.
 
 Au bout de 5 minutes environ, puis toutes les 6 minutes, un monstre contrôlé par l'ordinateur peut apparaître. Il y en a trois au maximum à la fois. Leur barre d'énergie s'affiche sous la vôtre et ils commencent à 50. Chaque point d'énergie que vous leur retirez rapporte 1 point, et leur mort 200 points si vous les avez touchés. Le feu de The Vapour les brûle aussi tant qu'ils restent dedans, sauf Flutter, qui vole trop haut.
 
+Chacun a son caractère, que montre la couleur de sa marque : **rouge**, il vous défie et vous attaque dès qu'il vous voit ; **jaune**, il a peur et s'enfuit ; **vert**, il s'allie à vous contre l'armée, et vos armes ne se blessent plus.
+
 ## Score
 
 Un bâtiment détruit rapporte **50 points**, bien plus qu'un véhicule.

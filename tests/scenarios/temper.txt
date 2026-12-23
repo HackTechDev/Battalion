@@ -1,0 +1,25 @@
+# Trois caractères de rivaux
+2 set tutorial 0
+3 press 6
+9 set arrival 100000
+# craintif : il s'éloigne
+64 rival 2 0 3
+65 temper 2
+67 picture shy
+110 check rivaldistance > 4
+# hardi : il attaque
+120 rival 0 0 4
+121 set energy 100
+121 temper 1
+170 check energy < 99
+171 weaken 0
+# allié : il ne craint pas le rayon du joueur
+180 set energy 100
+181 rival 5 0 1.5
+182 temper 3
+183 weaken 30
+184 press x
+186 picture ally
+200 release x
+200 check rivalenergy > 28
+201 end

@@ -93,6 +93,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Boss des nouvelles villes** : golem de lave, brise-glace et robot de néon (98).
 - **Général adverse** : un nom, des remarques à la radio et une tactique par ville (123).
 - **Nouveaux véhicules** : un train blindé, un dirigeable lance-filets et un camion qui gonfle de faux chars (122).
+- **Caractère des rivaux** : l'un défie, l'autre fuit, un troisième s'allie au joueur (166).
 
 ## Score et progression
 
