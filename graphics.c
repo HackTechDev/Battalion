@@ -409,6 +409,9 @@ oddly enough in the mac PPC version - it may be because it is the first OpenGL c
 void drawShadow (float x, float z, float wx, float wz)
     {
     float v[3];
+
+    if (castShadows())
+	return;		/* the real one is drawn, see shade.c */
     v[1] = SHADOWS;
 
     glBegin(GL_QUADS);
@@ -2630,6 +2633,8 @@ void drawBattlefield(struct road * roads,  float xshift,  float zshift,
 /* draw square lake segment                                      */
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+static float waterPart = 1;	/* its opacity, see drawLakes() */
+
 void drawLake0(int itsChristmas)
     {   
 static    float lake[4][3] =	{-0.3,  0.0, -0.3, 
@@ -2638,9 +2643,9 @@ static    float lake[4][3] =	{-0.3,  0.0, -0.3,
 				 -0.3,  0.0,  0.3};
 
     if (itsChristmas)
-	glColor3fv(colorblue);
+	glColor4f(colorblue[0], colorblue[1], colorblue[2], waterPart);
     else
-        glColor3fv(colorwater);
+        glColor4f(colorwater[0], colorwater[1], colorwater[2], waterPart);
         
     glBegin(GL_QUADS);
 	glVertex3fv(lake[3]);
@@ -2662,9 +2667,9 @@ void drawLake1(int itsChristmas)
 				 -0.3,  0.0,  0.3};
 
     if (itsChristmas)
-	glColor3fv(colorblue);
+	glColor4f(colorblue[0], colorblue[1], colorblue[2], waterPart);
     else
-        glColor3fv(colorwater);
+        glColor4f(colorwater[0], colorwater[1], colorwater[2], waterPart);
     
     glBegin(GL_TRIANGLES);
 	glVertex3fv(lake2[2]);
@@ -3116,7 +3121,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 		    spheredat[3] = 0.3;
 		    andysphdraw(spheredat, sph);
 
-		    if (detail > 0)	
+		    if ((detail > 0) && !castShadows())
 			{
 			glPushMatrix();
 			    glColor3fv(colorblack);
@@ -3328,7 +3333,7 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 	    /* water                          */
 	    /**********************************/
 		
-	    if (allTreesOnPlane[treeCounter].type == 2)
+	    if ((allTreesOnPlane[treeCounter].type == 2) && !shadeOn())
 		{
 		glPushMatrix();
 		    glTranslatef(x,  ROADS,  z);
@@ -3354,6 +3359,25 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 	glShadeModel(shadeNow);
     }
 
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the water alone, more or less transparent (when it is blended)     */
+
+void drawLakes(struct tree * trees, int n, float part, float dx, float dz, int white)
+    {
+    int i;
+
+    waterPart = part;
+    for (i = 0; i < n; i++)
+	if ((trees[i].type == 2) && (fabs(trees[i].x) <= PLANESIZE) && (fabs(trees[i].z) <= PLANESIZE))
+	    {
+	    glPushMatrix();
+	    glTranslatef(trees[i].x + dx, ROADS, trees[i].z + dz);
+	    drawWater(trees[i].treeshape, white);
+	    glPopMatrix();
+	    }
+    waterPart = 1;
+    }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 /* the boss is a giant, which stands on the ground                    */

@@ -406,6 +406,7 @@
     TEXT(languagename, "espa\361ol", "fran\347ais", "English") \
     TEXT(option_difficulty, "Dificultad", "Difficult\351", "Difficulty") \
     TEXT(option_detail, "Detalle", "D\351tail", "Detail") \
+    TEXT(option_shade, "Sombras y reflejos", "Ombres, reflets", "Shadows") \
     TEXT(option_minimap, "Minimapa", "Mini-carte", "Mini-map") \
     TEXT(option_sound, "Sonidos", "Sons", "Sounds") \
     TEXT(option_music, "M\372sica", "Musique", "Music") \

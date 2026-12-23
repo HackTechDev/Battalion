@@ -86,6 +86,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Slow motion (`slow.c`)**: `slowness()` makes the steps last longer in `id()`, nothing else changes; the test bench turns the setting `slowMotion` off.
 
+**Shadows and reflections (`shade.c`)**: `drawShade()` draws again what is near, in the stencil buffer, just after the ground. Something new which stands on the ground goes in `drawSolids()`. The water is drawn there, by `drawLakes()`, when `shadeOn()`. The test bench turns `shadows` off, except where a scenario sets it.
+
 **Bosses (`bosses.c`)**: a boss is a `MECHAG` with a strength, and its field `boss` tells which one it really is (`bossOfCity()`): `moveBoss()`, `bossFires()`, `bossHit()` and `drawBoss()` replace the code of the vehicles. The three of the last cities are in `titans.c`, called when `isTitan()`.
 
 **Two players (`duo.c`)**: the second player is an entry of `targets` whose `monster.human` is set; `driveSecond()` replaces its autopilot. Get it with `secondPlayer()`, which may be NULL. Every weapon must check `friends()` before it hurts a monster. `duoKey()` shares the keyboard; `players` is the choice of the menu, `duoGame` the mode of the current game. In the mode `ALLY` it is driven by the computer (`driveAlly()`): use `twoHumans()` for what depends on a second person.

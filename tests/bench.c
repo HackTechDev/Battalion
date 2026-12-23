@@ -457,6 +457,11 @@ static double slowNow(void)
     return(slowLeft());
 }
 
+static double shadeNow(void)
+{
+    return(shadeOn() + castShadows());
+}
+
 static double cranesNow(void)
 {
     return(craneCount());
@@ -907,7 +912,7 @@ static void benchIdle(void)
 
     /* a scenario counts the steps: they must all last the same time */
     if (!begun)
-	slowMotion = 0;
+	slowMotion = shadows = 0;	/* and the image is not what most of them check */
     begun = 1;
 
     /* before the commands of this step, as if the next city came by itself */

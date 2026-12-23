@@ -118,6 +118,8 @@
 {"offering", &offering},
 {"helping", &helping},
 {"topples", NULL, NULL, topplesNow},
+{"shadows", &shadows},
+{"shade", NULL, NULL, shadeNow},
 {"slowmotion", &slowMotion},
 {"slow", NULL, NULL, slowNow},
 {"cranes", NULL, NULL, cranesNow},

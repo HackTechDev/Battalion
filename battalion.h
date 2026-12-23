@@ -828,10 +828,10 @@ void controlsMove(int change);
 void saveSettings(void);
 
 /* lines of the screen of the options, see settings.c and text.c */
-enum option { OPTDIFFICULTY, OPTDETAIL, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTSLOW, OPTLANGUAGE, NUMOPTIONS };
+enum option { OPTDIFFICULTY, OPTDETAIL, OPTSHADE, OPTMINIMAP, OPTSOUND, OPTMUSIC, OPTTUTORIAL, OPTMOUSE, OPTCOLORS, OPTTEXT, OPTSHAKE, OPTSLOW, OPTLANGUAGE, NUMOPTIONS };
 
 #define OPTIONTOP   1.6	    /* first line of the screen, and distance between two */
-#define OPTIONSTEP  0.44
+#define OPTIONSTEP  0.41
 #define MAXSHAKING  2
 
 extern int safeColors, bigText, shaking;
@@ -1201,6 +1201,14 @@ void  sheetArrow(int key);
 void  sheetKey(int key);
 void  clickSheet(float x, float y);
 void  showSheetScreen(void);
+
+/* shade.c */
+extern int shadows;
+int   shadeOn(void);
+int   castShadows(void);
+void  drawShade(float still);
+void  drawLakes(struct tree * trees, int n, float part, float dx, float dz, int white);
+void  drawAMonster(float x, struct monsterInfo monster, float z, int isTarget, int view);
 
 /* slow.c */
 extern int slowMotion;

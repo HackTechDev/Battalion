@@ -57,6 +57,7 @@ static const struct
 	{"minimap",	&miniMap,	0, 1},
 	{"safe_colors",	&safeColors,	0, 1},
 	{"big_text",	&bigText,	0, 1},
+	{"shadows",	&shadows,	0, 1},
 	{"slow_motion",	&slowMotion,	0, 1},
 	{"shaking",	&shaking,	0, MAXSHAKING},
 	{"failed_city",	&failedCity,	0, 98},
@@ -343,6 +344,7 @@ static const struct
     } options[NUMOPTIONS] = {
 	{&difficulty,	0, MAXDIFFICULTY},
 	{&lod,		-1, 2},
+	{&shadows,	0, 1},
 	{&miniMap,	0, 1},
 	{&soundVolume,	0, MAXVOLUME},
 	{&musicVolume,	0, MAXVOLUME},

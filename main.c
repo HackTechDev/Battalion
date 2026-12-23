@@ -1267,7 +1267,7 @@ int main(int argc, char **argv)
     
 	glutInit(&argc, argv);
 
-	glutInitDisplayMode (GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
+	glutInitDisplayMode (GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH | GLUT_STENCIL);
 
 
 	if(argc == 3)

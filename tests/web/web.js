@@ -84,7 +84,7 @@ const tests = {
         await p.open();
         await p.key(SPACE);
         await p.key('o');
-        await p.page.mouse.click(585, 350);
+        await p.page.mouse.click(585, 363);
         await p.wait(300);
         await p.key('Escape');
         await p.key('6');
