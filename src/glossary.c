@@ -8,8 +8,9 @@
 #include "language.h"
 
 /* the types of vehicles, the special ones, then the bosses */
+/* (new vehicles at the end: one bit each is kept in a file) */
 enum { FIRSTSPECIALONE = FIGHTER + 1, BOATONE = FIRSTSPECIALONE, AIRSHIPONE, DECOYONE, TRAINONE, FIRSTBOSS,
-       SUBONE = FIRSTBOSS + NUMBOSSES, NUMENTRIES };
+       SUBONE = FIRSTBOSS + NUMBOSSES, ROBOTONE, NUMENTRIES };
 
 #define MEETRANGE   9	    /* near enough to be seen */
 
@@ -22,7 +23,7 @@ static const struct { int name, points, strength; } vehicles[NUMENTRIES] = {
     {TEXT_tank, 5, 1}, {TEXT_maser, 15, 1}, {TEXT_helo, 8, 1}, {TEXT_mechag, 4, 1}, {TEXT_hunter, 3, 1},
     {TEXT_hero, 5, 1}, {TEXT_bomber, 25, 1}, {TEXT_launcher, 10, 1}, {TEXT_fighter, 20, 1},
     {TEXT_glossname_boat, 10, 1}, {TEXT_glossname_airship, 68, 3}, {TEXT_glossname_decoy, 10, 2},
-    {TEXT_glossname_armoured, 300, 6}, [SUBONE] = {TEXT_glossname_submarine, 20, 2}};
+    {TEXT_glossname_armoured, 300, 6}, [SUBONE] = {TEXT_glossname_submarine, 20, 2}, {TEXT_glossname_robot, 4, 16}};
 
 void meetOne(int which)
 {
@@ -60,6 +61,8 @@ void updateGlossary(void)
 	    }
 	else if (t->boat)
 	    meetOne(BOATONE);
+	else if (t->kind >= ROBOT)
+	    meetOne(ROBOTONE + t->kind - ROBOT);
 	else if (t->kind)
 	    meetOne((t->kind == AIRSHIP) ? AIRSHIPONE : DECOYONE);
 	else
@@ -90,7 +93,7 @@ static void line(float y, int name, const char * text)
 void showGlossaryScreen(void)
 {
     char text[100];
-    int met = (metOnes >> entry) & 1, boss = (entry == SUBONE) ? -1 : entry - FIRSTBOSS, strength, i;
+    int met = (metOnes >> entry) & 1, boss = (entry >= SUBONE) ? -1 : entry - FIRSTBOSS, strength, i;
 
     glPushAttrib(GL_DEPTH_BUFFER_BIT | GL_ENABLE_BIT);
     glDisable(GL_DEPTH_TEST);
@@ -112,10 +115,10 @@ void showGlossaryScreen(void)
     for (i = 0; i < NUMENTRIES; i++)
 	{
 	if ((metOnes >> i) & 1)
-	    glColor3f(1, ((i >= FIRSTBOSS) && (i != SUBONE)) ? 0.35 : 0.85, 0.2);
+	    glColor3f(1, ((i >= FIRSTBOSS) && (i < SUBONE)) ? 0.35 : 0.85, 0.2);
 	else
 	    glColor3f(0.35, 0.35, 0.4);
-	glRectf(1.3 + 0.16 * i, (i == entry) ? 1.02 : 1.08, 1.41 + 0.16 * i, (i == entry) ? 1.25 : 1.19);
+	glRectf(1.3 + 0.13 * i, (i == entry) ? 1.02 : 1.08, 1.39 + 0.13 * i, (i == entry) ? 1.25 : 1.19);
 	}
 
     if (!met)
@@ -159,7 +162,7 @@ void showGlossaryScreen(void)
 	    drawBossModel(boss, mainCounter);
 	    }
 	else
-	    drawVehicleModel(entry, mainCounter);
+	    drawVehicleModel((entry >= ROBOTONE) ? VEHICLEMODELS + ROBOT + entry - ROBOTONE : entry, mainCounter);
 	glPopMatrix();
 	}
     glColor3f(1, 1, 1);

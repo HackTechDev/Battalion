@@ -878,6 +878,14 @@ Les étoiles, en haut au milieu, montrent à quel point l'armée vous prend au s
 
 Sans aucune destruction pendant 4 secondes, l'alerte redescend : une étoile toutes les 10 secondes, et deux fois plus vite si aucun véhicule n'est à moins de 8 pas. Elle repart de zéro dans chaque ville.
 
+### Le robot de l'armée
+
+À partir de la troisième ville, l'armée construit son propre géant dans un **chantier** : un portique jaune, marqué comme les défenses sur la mini-carte. Le robot y prend forme pièce par pièce, d'autant plus vite que l'alerte est haute, et sort au bout d'une minute et demie à deux minutes.
+
+- **Rasez le chantier** (5 coups) avant la fin : 200 points, et il n'y aura pas de robot.
+- Détruire la **centrale** voisine ou la **base** ralentit le travail.
+- S'il sort, il tient 16 coups, tire deux roquettes puissantes et frappe des poings de près. Le détruire rapporte 250 points de plus.
+
 ### Missile
 
 Après 3 secondes à cinq étoiles, l'armée installe un **radar** et lance un compte à rebours de 25 secondes. Le radar est le gros point rouge qui clignote sur la mini-carte : détruisez-le pour annuler la frappe et gagner **500 points**.

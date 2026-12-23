@@ -827,6 +827,18 @@ static double splitNow(void)
     return(splitScreen());
 }
 
+static double kindsNow(void)	/* bits of the special vehicles */
+{
+    struct tank * t;
+    int bits = 0;
+
+    for (t = tanklist->next; t != NULL; t = t->next)
+	if (t->kind)
+	    bits |= 1 << t->kind;
+    return(bits);
+}
+static double robotNow(void) { return(robotWork()); }
+
 static double cranesNow(void)
 {
     return(craneCount());
@@ -1121,6 +1133,15 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "watch"))	/* watch: the last vehicle, for watcheddistance */
 	watchedTank = tanklist->next ? tanklist->next->number : -1;
+    else if (!strcmp(cmd, "work"))	/* work <percent>: more of the robot of the army */
+	addWork(atoi(a));
+    else if (!strcmp(cmd, "bringsite"))	/* bringsite <x> <z>: its yard */
+	{
+	float x, z;
+
+	if (sitePlace(&x, &z))
+	    scrollWorld(x - atof(a), z - atof(b));
+	}
     else if (!strcmp(cmd, "bringmonument"))	/* bringmonument <x> <z> */
 	{
 	for (t = treelist->next; t != NULL; t = t->next)
@@ -1161,9 +1182,9 @@ static void run(char * line)
 	    tanklist->next->range = 0;
 	    }
 	}
-    else if (!strcmp(cmd, "special"))	/* special <1 airship | 2 truck> <x> <z> */
+    else if (!strcmp(cmd, "special"))	/* special <kind> <x> <z>: see enum special */
 	{
-	addNewTank(targets, atof(b), atof(c), (atoi(a) == AIRSHIP) ? HELO : LAUNCHER, tanklist, treelist, mainCounter, firingDelay, &Googelon);
+	addNewTank(targets, atof(b), atof(c), typeOfSpecial(atoi(a)), tanklist, treelist, mainCounter, firingDelay, &Googelon);
 	if (tanklist->next != NULL)
 	    makeSpecial(tanklist->next, atoi(a));
 	}

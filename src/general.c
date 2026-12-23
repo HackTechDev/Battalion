@@ -59,7 +59,7 @@ float tacticArrival(void)
     return(1);
 }
 
-static void speak(int text)
+void generalSays(int text)
 {
     static char line[120];
 
@@ -101,24 +101,24 @@ void updateGeneral(void)
 	boss |= (t->strength > 0);
 
     if (steps == FIRSTWORDS)
-	speak(TEXT_tactic_armour + tacticNow());
+	generalSays(TEXT_tactic_armour + tacticNow());
     else if ((tacticNow() == TRAP) && (steps == TRAPTIME))
-	speak(TEXT_general_trap);
+	generalSays(TEXT_general_trap);
     else if (boss && !seenBoss)
 	seenBoss = 1;	/* the reporter announces it */
     else if (seenBoss && !boss && (mourned < 1))
 	{
 	mourned = 1;
-	speak(TEXT_general_bossdown);
+	generalSays(TEXT_general_bossdown);
 	}
     else if ((steps - lastRemark > LONGREST) && (losses >= MANYLOSSES))
 	{
 	losses = 0;
-	speak(TEXT_general_losses + (steps / 100) % 2);
+	generalSays(TEXT_general_losses + (steps / 100) % 2);
 	}
     else if (!warned && (Googelon.energyRemaining < 30) && (steps - lastRemark > LONGREST / 3))
 	{
 	warned = 1;
-	speak(TEXT_general_kill);
+	generalSays(TEXT_general_kill);
 	}
 }

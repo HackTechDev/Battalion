@@ -43,6 +43,7 @@ int buildingStrength(int shape)
 	case STADIUMSHAPE:
 	case OPERASHAPE:
 	case GENERATORSHAPE:	return(3);
+	case SITESHAPE:
 	case SKYSHAPE:	return(5);
 	case CARGOSHAPE:
 	case POWERSHAPE:	return(4);

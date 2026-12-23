@@ -1166,6 +1166,7 @@ void stepGame(void)
 	             updateRadio();
 	             updateGeneral();
 	             updateConvoy();
+	             updateRobot();
 	             updateFunfair();
 	             updateSlides();
 	             updateGlossary();

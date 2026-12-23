@@ -1148,6 +1148,7 @@ void  showMapName(float x, float y, char * name);
 #define GANTRYSHAPE	64
 #define STACKSHAPE	65
 #define SKYSHAPE	66	/* see sky.c */
+#define SITESHAPE	67	/* see robot.c */
 #define DRYLAKE		4	/* a type of scenery: water which the tide has left */
 #define TIDECITY	11	/* the only one which has a tide */
 #define VOLCANOSHAPE	20
@@ -1879,12 +1880,15 @@ void  meetOne(int which);
 void  glossaryArrow(int change);
 int   glossaryShown(void);
 void  showGlossaryScreen(void);
+#define VEHICLEMODELS 100   /* then the special vehicles, from the robot */
 void  drawVehicleModel(int which, int counter);
 void  drawBossModel(int kind, int counter);
 void  statsChanged(void);
 
 /* the special vehicles, see convoy.c */
-enum special { AIRSHIP = 1, DECOY, SUBMARINE };
+enum special { AIRSHIP = 1, DECOY, SUBMARINE, ROBOT };
+int   typeOfSpecial(int kind);
+void  drawSpecialModel(struct tank * t, int counter, int c);
 void  resetConvoy(void);
 void  makeSpecial(struct tank * t, int kind);
 void  specialVehicle(struct tank * t);
@@ -1902,6 +1906,20 @@ void  drawPlainTank(void);
 void  breakCombo(void);
 int   armouredTrain(void);
 void  sendTrain(void);
+
+/* the giant of the army, see robot.c */
+void  placeRobot(int city);
+void  siteFalls(struct tree * t);
+float robotWork(void);
+int   sitePlace(float * x, float * z);
+void  addWork(int percent);
+void  updateRobot(void);
+void  startRobot(struct tank * t);
+void  robotFires(struct tank * t, struct monsterInfo * m);
+void  robotLost(void);
+void  drawRobot(struct tank * t, int c);
+void  drawSite(int counter);
+void  generalSays(int text);
 
 /* the commentator, see radio.c */
 void  sayRadio(const char * text, int who);

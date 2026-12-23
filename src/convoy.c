@@ -53,10 +53,19 @@ static int noneOf(int kind)
     return(1);
 }
 
+/* the weapons of the monsters only know this one */
+
+int typeOfSpecial(int kind)
+{
+    return((kind == AIRSHIP) ? HELO : (kind == ROBOT) ? MECHAG : LAUNCHER);
+}
+
 void makeSpecial(struct tank * t, int kind)
 {
     t->kind = kind;
-    if (kind == AIRSHIP)
+    if (kind == ROBOT)
+	startRobot(t);
+    else if (kind == AIRSHIP)
 	{
 	t->damage = 3;
 	t->speed *= 0.4;
@@ -101,6 +110,11 @@ void specialFires(struct tank * t, struct monsterInfo * m)
     if (t->count > 0)
 	return;
 
+    if (t->kind == ROBOT)
+	{
+	robotFires(t, m);
+	return;
+	}
     if (t->kind == SUBMARINE)
 	{
 	submarineFires(t, m);
@@ -139,6 +153,9 @@ void specialFires(struct tank * t, struct monsterInfo * m)
 void specialLost(struct tank * t)
 {
     int i;
+
+    if (t->kind == ROBOT)
+	robotLost();
 
     if (t->kind == AIRSHIP)
 	{
@@ -356,4 +373,15 @@ void drawDecoy(struct tank * t)
     makercube(0, 0.18, -0.07, 0.1, 0.09, 0.17, sheet);
     makercube(0, 0.28, -0.07, 0.07, 0.02, 0.17, sheet);
     makercube(0, 0.14, -0.26, 0.05, 0.05, 0.02, hose);
+}
+
+/* those after the submarine; c: age of the wreck, 0 = none */
+
+void drawSpecialModel(struct tank * t, int counter, int c)
+{
+    switch (t->kind)
+	{
+	case ROBOT: drawRobot(t, c);
+		    break;
+	}
 }

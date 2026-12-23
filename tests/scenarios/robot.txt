@@ -1,0 +1,35 @@
+# L'armée construit son robot : il sort et se bat ; dans la ville suivante, son chantier est rasé
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 city 3
+6 army 0
+8 check robot = 0
+20 check robot > 0
+30 work 50
+32 bringsite 1.7 0.4
+34 picture site
+40 work 50
+45 check kinds = 16
+46 set minimap 0
+48 set energy 100
+60 set energy 100
+62 picture robot
+80 set energy 100
+100 set energy 100
+105 picture fight
+120 set energy 100
+130 show energy
+131 check energy < 100
+140 press ,
+180 set energy 100
+190 release ,
+145 set energy 100
+160 set energy 100
+195 picture struck
+200 city 4
+210 check robot > 0
+212 bringsite 0 1.6
+214 hit 67 9
+230 check robot = -1
+240 end

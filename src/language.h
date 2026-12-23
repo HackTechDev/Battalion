@@ -267,6 +267,11 @@
     TEXT(general_losses2, "Me tomo esto como algo personal.", "J'en fais une affaire personnelle.", "This is personal now.") \
     TEXT(general_kill, "Est\341 herido. Ac\341benlo!", "Il est bless\351. Achevez-le !", "It is wounded. Finish it!") \
     TEXT(net, "Atrapado! Gira a los lados", "Pris au filet ! Tournez \340 gauche et \340 droite", "Netted! Turn left and right") \
+    TEXT(sitedown, "Taller destruido!", "Chantier d\351truit !", "Yard destroyed!") \
+    TEXT(robotsoon, "El robot est\341 casi listo", "Le robot est presque pr\352t", "The robot is almost ready") \
+    TEXT(robotdown, "Robot destruido!", "Robot d\351truit !", "Robot destroyed!") \
+    TEXT(robotstart, "Construimos nuestro propio gigante. Defiendan el taller.", "Nous construisons notre g\351ant. Prot\351gez le chantier.", "We are building our own giant. Protect the yard.") \
+    TEXT(robotready, "El robot sale. A cada cual su monstruo.", "Le robot sort. A chacun son monstre.", "The robot is leaving. To each his own monster.") \
     TEXT(fake, "Un tanque inflable...", "Un char gonflable...", "An inflatable tank...") \
     TEXT(armoured, "Tren blindado en camino", "Un train blind\351 arrive", "An armoured train is coming") \
     TEXT(glossary, "Glosario", "Glossaire", "Glossary") \
@@ -282,6 +287,7 @@
     TEXT(glossname_decoy, "Cami\363n se\361uelo", "Camion leurre", "Decoy truck") \
     TEXT(glossname_armoured, "Tren blindado", "Train blind\351", "Armoured train") \
     TEXT(glossname_submarine, "Submarino", "Sous-marin", "Submarine") \
+    TEXT(glossname_robot, "Robot pilotado", "Robot pilot\351", "Piloted robot") \
     TEXT(glossattack_0, "Obuses en arco", "Obus en cloche", "Shells in an arc") \
     TEXT(glossattack_1, "Rayo continuo de cerca", "Rayon continu, de pr\350s", "Steady beam, from near") \
     TEXT(glossattack_2, "Cohetes apuntados", "Roquettes vis\351es", "Aimed rockets") \
@@ -304,6 +310,7 @@
     TEXT(glossattack_19, "Embiste a trav\351s del hielo", "Charge \340 travers la glace", "Charges through the ice") \
     TEXT(glossattack_20, "Abanico de disparos y saltos", "Tir en \351ventail et sauts", "Fan of shots and leaps") \
     TEXT(glossattack_21, "Misiles cuando emerge", "Missiles, quand il fait surface", "Missiles, when it surfaces") \
+    TEXT(glossattack_22, "Pu\361etazos y dos cohetes", "Coups de poing et deux roquettes", "Punches and two rockets") \
     TEXT(glosstip_0, "No dejes de andar: caen detr\341s de ti", "Ne vous arr\352tez pas : ils tombent derri\350re vous", "Keep walking: they fall behind you") \
     TEXT(glosstip_1, "Destr\372yelo antes de que se acerque", "D\351truisez-le avant qu'il n'approche", "Destroy it before it comes near") \
     TEXT(glosstip_2, "Inclina la cabeza para alcanzarlo", "Levez la t\352te pour l'atteindre", "Tilt your head to reach it") \
@@ -326,6 +333,7 @@
     TEXT(glosstip_19, "Ap\341rtate y golpea por detr\341s", "Ecartez-vous et touchez-le par derri\350re", "Step aside and hit it from behind") \
     TEXT(glosstip_20, "Da la vuelta cuando desaparece", "Retournez-vous quand il dispara\356t", "Turn round when it vanishes") \
     TEXT(glosstip_21, "Golp\351alo cuando emerge", "Frappez quand il est en surface", "Strike while it is on the surface") \
+    TEXT(glosstip_22, "Arrasa su taller antes de que salga", "Rasez son chantier avant qu'il ne sorte", "Raze its yard before it comes out") \
     TEXT(sandstorm, "Tormenta de arena", "Temp\352te de sable", "Sandstorm") \
     TEXT(tv_1, "%s, borrada del mapa", "%s ray\351e de la carte", "%s wiped off the map") \
     TEXT(tv_1b, "El alcalde habla de una simple corriente", "Le maire parle d'un simple courant d'air", "The mayor blames a slight draught") \

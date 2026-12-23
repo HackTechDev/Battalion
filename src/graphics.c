@@ -3339,6 +3339,8 @@ void drawtrees(struct tree * allTreesOnPlane, int numTreesOnPlane, int counter,
 					break;
 			    case TOWERSHAPE: drawControlTower(hasPower(allTreesOnPlane[treeCounter].x, allTreesOnPlane[treeCounter].z) ? counter : -1);
 					break;
+			    case SITESHAPE: drawSite(counter);
+					break;
 			    case RADARSHAPE: drawRadar(counter);
 					break;
 			    case HUTSHAPE:
@@ -3508,6 +3510,11 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 				    break;
 				glTranslatef(ttank->x, 0, ttank->z);
 				glRotatef(angle2, 0, 1, 0);
+				if (ttank->kind)
+				    {
+				    drawSpecialModel(ttank, counter, c);
+				    break;
+				    }
 				if (ttank->strength > 0)
 				    scaleBoss();
 				if ((ttank->strength > 0) && (ttank->boss == BOSSHERO))
@@ -3719,6 +3726,11 @@ void drawVehicleModel(int which, int counter)
 			glScalef(1.4, 1.4, 1.4);
 			drawTrainPart(1, 0);
 			break;
+	case VEHICLEMODELS + ROBOT:
+			t.kind = ROBOT;
+			t.damage = 99;
+			drawSpecialModel(&t, counter, 0);
+			break;
 	default:	/* the submarine */
 			glTranslatef(0, PLANEY + 0.3, 0);
 			glScalef(1.7, 1.7, 1.7);
@@ -3878,6 +3890,11 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 				    break;
 				glTranslatef(cTank.x, 0, cTank.z);
   				glRotatef(angle2, 0, 1, 0);
+				if (cTank.kind)
+				    {
+				    drawSpecialModel(&cTank, counter, 0);
+				    break;
+				    }
 				if (cTank.strength > 0)
 				    {
 				    scaleBoss();

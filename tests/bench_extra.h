@@ -178,6 +178,8 @@
 {"canreplay", NULL, NULL, canReplayNow},
 {"replaystep", NULL, NULL, replayStepNow},
 {"split", NULL, NULL, splitNow},
+{"kinds", NULL, NULL, kindsNow},
+{"robot", NULL, NULL, robotNow},
 {"cranes", NULL, NULL, cranesNow},
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},

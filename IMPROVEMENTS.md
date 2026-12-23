@@ -10,7 +10,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 ## Armée
 
-- **185. Robot piloté** : l'armée construit son propre géant pendant la ville ; détruire le chantier l'en empêche.
 - **186. Pièges** : mines, filets et fosses, visibles si l'on regarde bien.
 - **187. Unités qui coopèrent** : un char protège, un autre répare, un hélicoptère éclaire la cible.
 - **188. Général en personne** : il vient sur le terrain ; le vaincre change la tactique de la ville suivante.
