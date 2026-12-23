@@ -417,6 +417,8 @@ if ((!netUp) || (newtype == MASERTANK))
 	    temptank->range	= vehicleTuning(temptank->type)->range;
 	    temptank->minrange	= vehicleTuning(temptank->type)->nearest;
 	    temptank->damage	= vehicleTuning(temptank->type)->strength;
+	    if (vehicleSize(temptank) > 1)
+		temptank->damage *= 2;
 	    temptank->speed	= vehicleTuning(temptank->type)->speed * TANKV;
 
 	    switch (temptank->type)

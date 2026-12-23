@@ -250,6 +250,14 @@
     TEXT(crane, "Una gr\372a reconstruye la ciudad!", "Une grue rel\350ve la ville !", "A crane rebuilds the city!") \
     TEXT(rebuilt, "Edificio reconstruido", "Immeuble reconstruit", "Building rebuilt") \
     TEXT(cranedown, "Gr\372a destruida", "Grue d\351truite", "Crane destroyed") \
+    TEXT(mod_gravity, "Gravedad baja", "Gravit\351 faible", "Low gravity") \
+    TEXT(modrule_gravity, "Los obuses flotan y los objetos vuelan lejos", "Les obus flottent, ce qu'on jette va loin", "Shells float, what is thrown goes far") \
+    TEXT(mod_giants, "Ej\351rcito gigante", "Arm\351e g\351ante", "Giant army") \
+    TEXT(modrule_giants, "Veh\355culos enormes y el doble de fuertes", "V\351hicules \351normes et deux fois plus solides", "Huge vehicles, twice as strong") \
+    TEXT(mod_tiny, "Monstruo min\372sculo", "Monstre minuscule", "Tiny monster") \
+    TEXT(modrule_tiny, "R\341pido y dif\355cil de tocar, pero fr\341gil", "Vif et difficile \340 toucher, mais fragile", "Quick and hard to hit, but weak") \
+    TEXT(modspage, "Modificadores", "Modificateurs", "Modifiers") \
+    TEXT(modsnorank, "Sin clasificaci\363n, medallas ni logros", "Sans classement, m\351dailles ni succ\350s", "No ranking, medals nor achievements") \
     TEXT(item_road, "Carretera", "Route", "Road") \
     TEXT(item_water, "Agua", "Eau", "Water") \
     TEXT(item_tree, "\301rbol", "Arbre", "Tree") \

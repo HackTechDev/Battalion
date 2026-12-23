@@ -428,6 +428,7 @@ void setPlayConditions()
     countGame();
     currentLevel = (mode != PLAYMODE) ? 0 : challengeGame ? challengeCity() : startCity;
     startDuo();
+    startMods();
     dailyGame = (gameMode == GAMEDAILY) && (mode == PLAYMODE);
     if (dailyGame)
 	{
@@ -461,6 +462,7 @@ void setPlayConditions()
 	    buildingBoomSoFarCounter = 0;
 
     Googelon = resetMonsterParameters(Googelon);
+    shrinkMonster();
     Googelon.human = (duoGame != ONEPLAYER);
     startCampaign(0);
     resetPowers();

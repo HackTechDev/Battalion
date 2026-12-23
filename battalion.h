@@ -195,7 +195,7 @@
 #define STARTFIRINGDELAY    40
 #define MAXDIFFICULTY	    2
 
-#define GRAVITY		    0.01
+#define GRAVITY		    (0.01 * gravity())
 #define BEAMKILL	    0.31
 
 #define BLASTR		    0.5
@@ -894,7 +894,24 @@ enum statistic { STATGAMES, STATTIME, STATBUILDINGS, STATVEHICLES, STATTRAINS, S
 enum achievement { ACH100BUILDINGS, ACH1000BUILDINGS, ACHVEHICLES, ACHTRAIN, ACHBOSSES, ACHWEAK,
 		   ACHRIVALS, ACHDUEL, ACHCOMBO, ACHRAGE, ACHCLIMB, ACHGOLD, ACHROAD, ACHWAVES,
 		   ACHDEFENSE, ACHSCORE, ACHMONSTERS, ACHBABY, NUMACHIEVEMENTS };
-enum trophypage { PAGESTATS, PAGEACHIEVEMENTS, PAGECOLORS, NUMPAGES };
+enum trophypage { PAGESTATS, PAGEACHIEVEMENTS, PAGEMODS, PAGECOLORS, NUMPAGES };
+
+/* mods.c: same order as the texts mod_; new ones at the end */
+enum modifier { LOWGRAVITY, GIANTARMY, TINYMONSTER, NUMMODS };
+extern int modifiers, modGame;
+int   countMods(void);
+void  startMods(void);
+float gravity(void);
+float monsterSize(struct monsterInfo * m);
+float modSpeed(void);
+float modWound(struct monsterInfo * m);
+void  shrinkMonster(void);
+float vehicleSize(struct tank * t);
+void  scaleVehicle(struct tank * t);
+void  moveMod(int change);
+void  takeMod(void);
+void  clickMod(float y);
+void  showMods(void);
 extern char statsFullPath[MAXPATH];
 extern int showTrophies, achievements;
 void  loadStats(void);

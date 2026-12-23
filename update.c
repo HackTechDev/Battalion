@@ -123,7 +123,7 @@ float woundOf(struct monsterInfo * m, float energy)
     energy *= plantWound(m);
     if (defendGame && (m == &Googelon))
 	return(energy * defendWound(m) * rageWound(m));
-    return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m));
+    return(energy * monsterTuning(m->monster)->wound * rageWound(m) * allyWound(m) * modWound(m));
 }
 
 /* a shot of a boss: the resistance does not help */
@@ -253,7 +253,7 @@ void updateGun(float xhead, float zhead, int horz, int vert, int counter, struct
 	    z *= upgradeRange();
 	    }
 
-	addProjectile(xhead, PLANEY+1.2+footOf(m), zhead, PROJTECHS, x, y, z, 1000, m);
+	addProjectile(xhead, PLANEY+1.2*monsterSize(m)+footOf(m), zhead, PROJTECHS, x, y, z, 1000, m);
 	}
     }
 
@@ -276,7 +276,7 @@ void updateMissiles(float x, float z, int horz, int vert, int counter, struct mo
     /* the hands are lower than the eyes: the missiles go down slower than */
     /* the beam, to reach the same place                                   */
 
-    addProjectile(x + xdir * 0.3 + zdir * side,  PLANEY + 0.7 + footOf(m),  z + zdir * 0.3 - xdir * side,
+    addProjectile(x + xdir * 0.3 + zdir * side,  PLANEY + 0.7 * monsterSize(m) + footOf(m),  z + zdir * 0.3 - xdir * side,
 		  PROJTECHS, 0.2 * xdir,  -0.12 * sin(vert * BIG_DEG_TO_RAD),  0.2 * zdir, 1000, m);
     }
 
@@ -356,14 +356,14 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
     loc3[2] = z + R * sin((900 + horz) * BIG_DEG_TO_RAD);
 
     if (vert < 0)
-	loc3[1] = PLANEY+1.2 + R * sin(fabs(vert* BIG_DEG_TO_RAD));
+	loc3[1] = PLANEY+1.2*monsterSize(m) + R * sin(fabs(vert* BIG_DEG_TO_RAD));
     else
-	loc3[1] = PLANEY+1.2 - R * sin(fabs(vert* BIG_DEG_TO_RAD));
+	loc3[1] = PLANEY+1.2*monsterSize(m) - R * sin(fabs(vert* BIG_DEG_TO_RAD));
     loc3[1] += footOf(m);
 
 
     loc1[0] = x;
-    loc1[1] = PLANEY + 1.2 + footOf(m);
+    loc1[1] = PLANEY + 1.2 * monsterSize(m) + footOf(m);
     loc1[2] = z;
 
 
@@ -463,9 +463,9 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 	switch(ttank->type){
 	    case TANK:
 	    case LAUNCHER:
-	    case MASERTANK: if ((fabs(ttank->z - loc3[2]) <= BEAMKILL) &&
-				(fabs(ttank->y - loc3[1]) <= 0.3) &&
-				(fabs(ttank->x - loc3[0]) <= BEAMKILL))
+	    case MASERTANK: if ((fabs(ttank->z - loc3[2]) <= BEAMKILL * vehicleSize(ttank)) &&
+				(fabs(ttank->y - loc3[1]) <= 0.3 * vehicleSize(ttank)) &&
+				(fabs(ttank->x - loc3[0]) <= BEAMKILL * vehicleSize(ttank)))
 				itsDead = 1;
 			    break;
 			    
@@ -791,6 +791,9 @@ int tankHit(struct tank * ttank, float xloc, float yloc, float zloc)
 			    break;
 	}
 		
+    blastx *= vehicleSize(ttank);
+    blasty *= vehicleSize(ttank);
+    blastz *= vehicleSize(ttank);
     if ((fabs(ttank->x - xloc) < blastx) &&
 	(fabs(ttank->z - zloc) < blastz) &&
 	(fabs(ttank->y - yloc) < blasty))

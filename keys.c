@@ -340,6 +340,8 @@ void processNormalKey(unsigned char key, int x, int y)
 	{
 	if ((trophiesPage() == PAGECOLORS) && ((key == 13) || (key == ' ')))
 	    takeColor();
+	else if ((trophiesPage() == PAGEMODS) && ((key == 13) || (key == ' ')))
+	    takeMod();
 	else if ((key == 27) || (key == 13) || (key == 'a'))
 	    showTrophies = 0;
 	return;

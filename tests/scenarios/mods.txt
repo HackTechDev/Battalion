@@ -1,0 +1,38 @@
+# Les modificateurs de partie : gagnés avec les succès, sans classement
+2 set tutorial 0
+3 press space
+5 press a
+6 press right
+6 release right
+7 press right
+7 release right
+8 picture locked
+9 press enter
+10 check modifiers = 0
+11 set achievements 1023
+12 press enter
+13 press down
+13 release down
+14 press enter
+15 press down
+15 release down
+16 press enter
+17 check modifiers = 7
+18 picture won
+19 press escape
+21 picture menu
+22 press 6
+24 check modgame = 7
+30 tank 0 -1 2.5
+30 tank 3 1.2 -2
+40 picture play
+41 press x
+50 picture beam
+52 check energy > 0
+60 release x
+70 raze
+71 set energy 100
+100 killboss
+160 check medal = 0
+161 set energy 0
+300 end

@@ -104,6 +104,18 @@ La ville est sans fin : elle est reconstruite chaque fois que vous la rasez, ave
 
 La ville se défend aussi en se reconstruisant : au bout d'une quinzaine de secondes, une **grue** peut s'installer sur une ruine, s'il n'y a pas de monstre tout près. Elle met une vingtaine de secondes à relever l'immeuble. Elles sont deux au plus, trois à partir de la vague 6, et sont en bleu sur la mini-carte. Un coup suffit pour en détruire une ; elle rapporte autant qu'un bâtiment.
 
+### Modificateurs de partie
+
+Vos succès débloquent trois changements des règles, à cocher sur la troisième page des trophées (`A` dans le menu, puis deux fois `Droite`) :
+
+| Modificateur | Succès nécessaires | Effet |
+|---|---|---|
+| Gravité faible | 3 | Les obus flottent, plus lents et plus hauts, et ce que vous lancez va loin |
+| Armée géante | 6 | Les véhicules sont presque deux fois plus grands, et deux fois plus solides |
+| Monstre minuscule | 10 | Moitié moins grand, plus rapide et difficile à toucher, mais chaque coup blesse une fois et demie plus |
+
+On peut les combiner, en campagne, en survie et dans sa propre ville ; le menu indique leur nombre après le mode. Ces parties ne donnent ni classement, ni médaille, ni succès, et ne sont pas enregistrées.
+
 ### Ville du jour
 
 Une ville tirée au sort d'après la date : elle est la même pour tous les joueurs, avec la même météo et le même boss, et change chaque jour. La partie s'arrête quand elle est détruite. Le classement est celui du jour : il est effacé le lendemain.

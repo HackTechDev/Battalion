@@ -3385,6 +3385,7 @@ void drawSlagTanks(struct tank * allSlags, int counter, int detail)
 	    c = ttank->count;
 		    
 	    glPushMatrix();
+	    scaleVehicle(ttank);
 	
 	    switch(ttank->type){
 		case TANK:	glTranslatef(ttank->x, ttank->y-0.015, ttank->z);
@@ -3653,6 +3654,7 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 	    /**********************************/
 		    
 	    glPushMatrix();
+	    scaleVehicle(&cTank);
 
 	    switch (cTank.type)
 		{

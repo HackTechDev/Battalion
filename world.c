@@ -919,8 +919,8 @@ void doUpdate()
 	
 	if (!blocked)
 	    {
-	    zv = cos(mAngle) * Googelon.speed * speedFactor() * swimSpeed();
-	    xv = sin(mAngle) * Googelon.speed * speedFactor() * swimSpeed();
+	    zv = cos(mAngle) * Googelon.speed * speedFactor() * swimSpeed() * modSpeed();
+	    xv = sin(mAngle) * Googelon.speed * speedFactor() * swimSpeed() * modSpeed();
 
 	    scrollWorld(xv, zv);
 	    }

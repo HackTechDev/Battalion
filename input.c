@@ -154,6 +154,8 @@ static void clickScreen(int px, int py)
 	    showTrophies = 0;
 	else if ((trophiesPage() == PAGECOLORS) && (y < 2) && (y > -3.6))
 	    clickColor(y);
+	else if ((trophiesPage() == PAGEMODS) && (y < 2) && (y > -2.6))
+	    clickMod(y);
 	else
 	    trophiesKey((x < 0) ? GLUT_KEY_LEFT : GLUT_KEY_RIGHT);
 	}

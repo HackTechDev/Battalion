@@ -82,7 +82,7 @@ void saveStats(void)
 
 static int counted(void)
 {
-    return((mode == PLAYMODE) && !defendGame && !ownGame && !arenaGame && !editing);
+    return((mode == PLAYMODE) && !defendGame && !ownGame && !arenaGame && !editing && !modGame);
 }
 
 void countStat(int stat, int amount)
@@ -238,6 +238,8 @@ void trophiesKey(int key)
 	page = (page + ((key == GLUT_KEY_LEFT) ? NUMPAGES - 1 : 1)) % NUMPAGES;
 	openColors();
 	}
+    else if ((page == PAGEMODS) && ((key == GLUT_KEY_UP) || (key == GLUT_KEY_DOWN)))
+	moveMod((key == GLUT_KEY_UP) ? -1 : 1);
     else if ((page == PAGECOLORS) && (key == GLUT_KEY_UP))
 	moveColor(-1);
     else if ((page == PAGECOLORS) && (key == GLUT_KEY_DOWN))
@@ -325,16 +327,18 @@ void showTrophiesScreen(void)
     if (page == PAGEACHIEVEMENTS)
 	snprintf(line, sizeof(line), "%s: %d/%d", T(achievementspage), won, NUMACHIEVEMENTS);
     else
-	snprintf(line, sizeof(line), "%s", (page == PAGECOLORS) ? T(colorspage) : T(statspage));
+	snprintf(line, sizeof(line), "%s", (page == PAGECOLORS) ? T(colorspage) : (page == PAGEMODS) ? T(modspage) : T(statspage));
     glColor3f(1, 1, 1);
     showTitle(2.3, line);
     if (page == PAGEACHIEVEMENTS)
 	showAchievements();
     else if (page == PAGECOLORS)
 	showColors();
+    else if (page == PAGEMODS)
+	showMods();
     else
 	showStats();
     glColor3f(1, 1, 1);
-    showTitle(-4.35, (page == PAGECOLORS) ? T(colorshelp) : T(trophieshelp));
+    showTitle(-4.35, ((page == PAGECOLORS) || (page == PAGEMODS)) ? T(colorshelp) : T(trophieshelp));
     glPopAttrib();
 }

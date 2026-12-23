@@ -278,7 +278,7 @@ void grabOrThrow(void)
     thrown.shape = heldShape;
     held = NOTHING;
     thrown.x = 0.4 * sin(angle) - globalxshift;
-    thrown.y = PLANEY + 1.3 + footOf(&Googelon);
+    thrown.y = PLANEY + 1.3 * monsterSize(&Googelon) + footOf(&Googelon);
     thrown.z = 0.4 * cos(angle) - globalzshift;
     thrown.xv = THROWSPEED * upgradeRange() * sin(angle);
     thrown.zv = THROWSPEED * upgradeRange() * cos(angle);

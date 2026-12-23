@@ -40,6 +40,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Monstre allié** : un compagnon dirigé par l'ordinateur (77).
 - **Arène** : un combat de deux monstres sans armée, en trois manches, contre l'ordinateur ou un ami (91).
 - **Ville qui se reconstruit** : en survie, des grues relèvent les immeubles si on les laisse travailler (108).
+- **Modificateurs de partie** : gravité faible, armée géante et monstre minuscule, gagnés avec les succès (110).
 
 ## Villes
 

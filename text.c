@@ -1793,7 +1793,10 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	drawMedal(medals[startCity], -4.1 + strlen(textline) * CHARWIDTH, -3.9);
     if ((gameMode == GAMECHALLENGE) && (challengesDone & (1 << challenge)))
 	drawMedal(GOLD, -4.1 + strlen(textline) * CHARWIDTH, -3.9);
-    snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), texts[TEXT_campaign + gameMode][language]);
+    if (countMods() && ((gameMode == GAMECAMPAIGN) || (gameMode == GAMESURVIVAL) || (gameMode == GAMEOWN)))
+	snprintf(textline, sizeof(textline), "b-%s: %s +%d", T(mode), texts[TEXT_campaign + gameMode][language], countMods());
+    else
+	snprintf(textline, sizeof(textline), "b-%s: %s", T(mode), texts[TEXT_campaign + gameMode][language]);
     drawTextAt(-4.4, -4.35, textline);
 
     if (gameMode == GAMEOWN)
