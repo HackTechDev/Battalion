@@ -35,6 +35,7 @@ int buildingStrength(int shape)
 	case TURRETSHAPE:
 	case RADARSHAPE:
 	case GENERATORSHAPE:	return(3);
+	case POWERSHAPE:	return(4);
 
 	case 0:
 	case 2:
@@ -76,7 +77,7 @@ static struct
 static int explodes(struct tree * t)
 {
     return((t->type == 1) && ((t->treeshape == 4) || (t->treeshape == 11) ||
-			      (t->treeshape == 12) || (t->treeshape == GASTANK) || (t->treeshape == GENERATORSHAPE) || (t->treeshape == BASESHAPE)));
+			      (t->treeshape == 12) || (t->treeshape == GASTANK) || (t->treeshape == GENERATORSHAPE) || isPowerPlant(t) || (t->treeshape == BASESHAPE)));
 }
 
 /* from 0 to 3, whatever its strength is */

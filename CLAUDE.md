@@ -154,6 +154,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Turrets and shields (`defense.c`)**: `defenses[]` gives their number for each city. They are buildings (`TURRETSHAPE`, `GENERATORSHAPE`) not counted in `buildingsToDestroy`; `isDefense()` tells them apart. `hitTree()` asks `shieldStops()`, and what looks for a building to attack must skip those which are `isShielded()`.
 
+**Electricity (`power.c`)**: a building of shape `POWERSHAPE`, one of those of `isDefense()`; when it falls, `hasPower()` is false around it: ask it for what is lit or armed.
+
 **Climbing (`climb.c`)**: `updateClimb()` moves the world so that the monster follows the tower, and raises `Googelon.height` and `bottom`. What starts from a monster (beam, shells) must add `footOf()`; what is drawn, `climbHeight()`.
 
 **Missile (`missile.c`)**: at five stars, a radar (a building of shape `RADARSHAPE`, one of those of `isDefense()`) must be destroyed before `strikeGround()`.

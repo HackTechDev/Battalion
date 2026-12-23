@@ -1119,7 +1119,7 @@ int   isShielded(struct tree * t);
 int   shieldStops(struct tree * t, struct monsterInfo * m);
 void  defenseFalls(struct tree * t);
 void  updateDefenses(void);
-void  drawTurret(float x, float z);
+void  drawTurret(float x, float z, int down);
 void  drawGenerator(int counter);
 void  drawShields(float now);
 int   freePlace(float x, float z, float room);
@@ -1372,6 +1372,15 @@ void  drawGhost(float still);
 
 /* crane.c */
 #define CRANESHAPE	    50
+
+/* the electricity, see power.c */
+#define POWERSHAPE	    51
+int   isPowerPlant(struct tree * t);
+int   hasPower(float x, float z);
+void  placePlants(int city);
+void  plantFalls(struct tree * t);
+int   darkDistricts(void);
+void  drawPlant(int counter);
 void  resetCranes(void);
 int   craneCount(void);
 void  rememberRuin(struct tree * t);

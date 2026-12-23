@@ -84,7 +84,8 @@ static const struct { char letter; int name, type, shape, radius, parts; } items
     {'u', TEXT_item_biodome,	1, BIODOMESHAPE, 0, 1},
     {'B', TEXT_item_bridge,	1, BRIDGESHAPE,	 0, 10},    /* three cells, see deep() */
     {'T', TEXT_item_turret,	1, TURRETSHAPE,	 0, 1},
-    {'G', TEXT_item_generator,	1, GENERATORSHAPE, 0, 1}};
+    {'G', TEXT_item_generator,	1, GENERATORSHAPE, 0, 1},
+    {'H', TEXT_item_power,	1, POWERSHAPE,	 1, 1}};
 
 #define NUMITEMS ((int) (sizeof(items) / sizeof(items[0])))
 #define MAXSHIELDS  2	    /* generators */
@@ -187,7 +188,8 @@ static int countItems(int shape)
 static int isExtra(int item)
 {
     return((items[item].type == 1) &&
-	   ((items[item].shape == BRIDGESHAPE) || (items[item].shape == TURRETSHAPE) || (items[item].shape == GENERATORSHAPE)));
+	   ((items[item].shape == BRIDGESHAPE) || (items[item].shape == TURRETSHAPE) || (items[item].shape == GENERATORSHAPE) ||
+	    (items[item].shape == POWERSHAPE)));
 }
 
 /* before a change */
@@ -614,7 +616,8 @@ int placeOwnDefenses(void)
     for (j = -HALFGRID; j <= HALFGRID; j++)
 	for (i = -HALFGRID; i <= HALFGRID; i++)
 	    if ((cellAt(i, j) != EMPTY) && (items[cellAt(i, j)].type == 1) &&
-		((items[cellAt(i, j)].shape == TURRETSHAPE) || (items[cellAt(i, j)].shape == GENERATORSHAPE)))
+		((items[cellAt(i, j)].shape == TURRETSHAPE) || (items[cellAt(i, j)].shape == GENERATORSHAPE) ||
+		 (items[cellAt(i, j)].shape == POWERSHAPE)))
 		{
 		buildDefense(i, j, items[cellAt(i, j)].shape);
 		n += 1;

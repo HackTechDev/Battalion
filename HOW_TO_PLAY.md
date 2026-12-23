@@ -184,7 +184,7 @@ Dans le menu, choisissez avec `B` le mode « ma ville ». `V` ouvre l'éditeur ;
 | `N`, deux fois | Tout effacer |
 | `Échap` | Garder la ville et revenir au menu |
 
-Il y a 27 éléments : routes, eau, arbres, collines, volcan, 18 bâtiments, dont ceux des nouvelles villes, et trois qu'il n'est pas nécessaire de détruire : le pont, long de trois cases du nord au sud, la tourelle et le générateur de bouclier (deux au plus), qui protège ce qui est à moins de 3,5 pas de lui. Le carré orange, au milieu, est réservé à l'arrivée du monstre : seule une route peut y passer. « Place » indique la part de la ville déjà remplie.
+Il y a 28 éléments : routes, eau, arbres, collines, volcan, 18 bâtiments, dont ceux des nouvelles villes, et quatre qu'il n'est pas nécessaire de détruire : le pont, long de trois cases du nord au sud, la tourelle, la centrale électrique, qui l'alimente, et le générateur de bouclier (deux au plus), qui protège ce qui est à moins de 3,5 pas de lui. Le carré orange, au milieu, est réservé à l'arrivée du monstre : seule une route peut y passer. « Place » indique la part de la ville déjà remplie.
 
 **Partager une ville** : `E` écrit un petit fichier `.city` dans le dossier `~/.local/share/battalion/cities/`. Envoyez-le ; votre ami le met dans le même dossier chez lui, puis choisit `I` dans l'éditeur, sur un emplacement libre.
 
@@ -604,6 +604,10 @@ Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plu
 
 - aucun renfort n'arrive pendant 30 secondes ;
 - jusqu'à la fin de la ville, ils mettent moitié plus de temps à venir.
+
+### Centrale électrique
+
+À partir de la deuxième ville, une centrale (un point jaune clair sur la mini-carte), et deux à partir de la cinquième, alimentent les quartiers. Reconnaissable à ses deux tours de refroidissement, elle tient quatre coups et explose en tombant. Tout son quartier, à huit pas autour d'elle, est alors dans le noir : les **tourelles baissent leurs canons**, les fenêtres et les néons s'éteignent. Les boucliers ont leur propre bobine et tiennent toujours.
 
 ### Tourelles et boucliers
 

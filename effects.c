@@ -120,6 +120,8 @@ void showMiniMap(void)
 	    {
 	    if (tree->treeshape == TURRETSHAPE)
 		glColor3f(1, 0.5, 0.1);
+	    else if (isPowerPlant(tree))
+		glColor3f(1, 1, 0.3);
 	    else
 		signColor(SIGNSHIELD);
 	    mapPoint(tree->x, tree->z, 0.045);

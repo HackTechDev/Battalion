@@ -314,6 +314,7 @@ void loadLevel(int level)
     startTraffic(level);
     placeBase();
     placeDefenses(level);
+    placePlants(level);
     placeHerds(level);
     resetSlow();
     resetTopples();

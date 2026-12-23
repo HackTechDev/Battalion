@@ -49,6 +49,7 @@ float buildingHeight(int type,  int shape)
 			case 22:
 			case 23:
 			case 24:
+			case POWERSHAPE:
 			case NEONSHAPE:
 			case SPIRESHAPE:
 			case 37:    height = 0.8;

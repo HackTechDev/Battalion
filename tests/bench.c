@@ -462,6 +462,21 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double darkNow(void)
+{
+    return(darkDistricts());
+}
+
+static double plantsNow(void)
+{
+    struct tree * t;
+    int n = 0;
+
+    for (t = treelist->next; t != NULL; t = t->next)
+	n += isPowerPlant(t);
+    return(n);
+}
+
 static double land1Now(void)
 {
     return(territory(0));

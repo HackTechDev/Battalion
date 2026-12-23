@@ -41,7 +41,7 @@ static int is(struct tree * t, int shape)
 
 int isDefense(struct tree * t)
 {
-    return(is(t, TURRETSHAPE) || is(t, GENERATORSHAPE) || is(t, RADARSHAPE) || is(t, CRANESHAPE));
+    return(is(t, TURRETSHAPE) || is(t, GENERATORSHAPE) || is(t, RADARSHAPE) || is(t, CRANESHAPE) || isPowerPlant(t));
 }
 
 static int counts(struct tree * t)
@@ -242,6 +242,7 @@ void defenseFalls(struct tree * t)
 
     radarFalls(t);
     craneFalls(t);
+    plantFalls(t);
     for (i = 0; i < MAXGENERATORS; i++)
 	if (generators[i].tree == t)
 	    {
@@ -298,7 +299,7 @@ void updateDefenses(void)
     if (mode != PLAYMODE)
 	return;
     for (t = treelist->next, i = 0; t != NULL; t = t->next)
-	if (is(t, TURRETSHAPE) && t->intact && ((mainCounter + 17 * i++) % TURRETTIME == 0))
+	if (is(t, TURRETSHAPE) && t->intact && hasPower(t->x, t->z) && ((mainCounter + 17 * i++) % TURRETTIME == 0))
 	    fireTurret(t);
 }
 
@@ -308,16 +309,18 @@ void updateDefenses(void)
 static float concrete[4] = {0.58, 0.58, 0.55, 1}, steel[4] = {0.3, 0.34, 0.38, 1};
 static float dark[4] = {0.12, 0.12, 0.14, 1};
 
-/* two guns which follow the player; x, z: its place */
+/* two guns which follow the player; x, z: its place; down: without power */
 
-void drawTurret(float x, float z)
+void drawTurret(float x, float z, int down)
 {
     makercube(0, 0.06, 0, 0.34, 0.06, 0.34, concrete);
     makercube(0, 0.27, 0, 0.2, 0.16, 0.2, concrete);
 
     glPushMatrix();
     glTranslatef(0, 0.55, 0);
-    glRotatef(atan2(-x, -z) * 180 / PI, 0, 1, 0);
+    glRotatef(down ? 30 : atan2(-x, -z) * 180 / PI, 0, 1, 0);
+    if (down)
+	glRotatef(25, 1, 0, 0);
     makercube(0, 0, 0, 0.24, 0.12, 0.22, steel);
     makercube(0, 0.02, 0.23, 0.12, 0.03, 0.01, dark);
     makercube(-0.13, 0.02, 0.4, 0.035, 0.035, 0.2, dark);

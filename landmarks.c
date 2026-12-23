@@ -213,7 +213,8 @@ static void station(int counter)
 static void neonTower(int counter)
 {
     static float glass[4] = {0.12, 0.2, 0.38, 1}, dark[4] = {0.07, 0.1, 0.2, 1};
-    static float neon[4] = {0.1, 0.95, 1, 1}, pink[4] = {1, 0.2, 0.75, 1};
+    static float neonOn[4] = {0.1, 0.95, 1, 1}, pinkOn[4] = {1, 0.2, 0.75, 1}, off[4] = {0.25, 0.27, 0.3, 1};
+    float * neon = (counter < 0) ? off : neonOn, * pink = (counter < 0) ? off : pinkOn;
     int i, j;
 
     makercube(0, 0.6, 0, 0.3, 0.6, 0.3, glass);
@@ -246,7 +247,7 @@ static void spire(int counter)
 	static float light[4] = {1, 0.85, 0.2, 1}, metal[4] = {0.55, 0.6, 0.7, 1};
 
 	a = i * TWOPI / 10 + counter * 0.03;
-	makercube(0.42 * sin(a), 0.85, 0.42 * cos(a), 0.05, 0.025, 0.05, (i % 2) ? light : metal);
+	makercube(0.42 * sin(a), 0.85, 0.42 * cos(a), 0.05, 0.025, 0.05, ((i % 2) && (counter >= 0)) ? light : metal);
 	}
 }
 
@@ -284,6 +285,8 @@ static void biodome(void)
     glPopAttrib();
 }
 
+/* counter is -1 without electricity */
+
 void drawLandmark(int shape, int counter)
 {
     switch (shape)
@@ -309,7 +312,7 @@ void drawLandmark(int shape, int counter)
 
 void lightLandmark(struct tree * t, float x, float z)
 {
-    if (t->type == 3)
+    if ((t->type == 3) || !hasPower(t->x, t->z))
 	return;
     if (t->treeshape == NEONSHAPE)
 	{

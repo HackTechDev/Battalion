@@ -55,6 +55,9 @@ static void lightWindows(struct tree * t, float scrollX, float scrollZ)
 	if (windows[i].shape == -1)
 	    return;
 
+    if (!hasPower(t->x, t->z))
+	return;
+
     w = windows[i].width;
     h = windows[i].height;
     wallX = windows[i].wallX;

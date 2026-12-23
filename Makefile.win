@@ -5,8 +5,8 @@ CPP  = g++.exe
 CC   = gcc.exe
 WINDRES = windres.exe
 RES  = 
-OBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o font.o tgaload.o $(RES)
-LINKOBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o font.o tgaload.o $(RES)
+OBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o font.o tgaload.o $(RES)
+LINKOBJ  = main.o audio.o gprim.o graphics.o objects.o text.o update.o settings.o powers.o effects.o view.o level.o scores.o tanks.o world.o monsters.o keys.o city.o lights.o evolution.o bosses.o objectives.o melee.o traffic.o daily.o savegame.o tutorial.o duo.o growth.o alert.o climate.o army.o base.o swim.o terrain.o second.o worm.o challenge.o input.o clash.o rage.o climb.o defense.o campaign.o weak.o defend.o stats.o tv.o landmarks.o colors.o plant.o editor.o tuning.o roar.o herd.o volcano.o disaster.o arena.o missions.o egg.o missile.o titans.o crane.o mods.o ghost.o capture.o sheet.o mood.o hand.o topple.o slow.o shade.o replay.o split.o dodge.o hurt.o modes.o power.o font.o tgaload.o $(RES)
 LIBS =  -L"D:/DEV-CPP/lib" -lglut32 -lopengl32 -lglu32 -lwinmm -ldsound -lalut -lopenal32 
 INCS =  -I"D:/DEV-CPP/include" 
 CXXINCS =  -I"D:/DEV-CPP/include/c++"  -I"D:/DEV-CPP/include/c++/mingw32"  -I"D:/DEV-CPP/include/c++/backward"  -I"D:/DEV-CPP/include" 
@@ -261,3 +261,6 @@ hurt.o: hurt.c
 
 modes.o: modes.c
 	$(CC) -c modes.c -o modes.o $(CFLAGS)
+
+power.o: power.c
+	$(CC) -c power.c -o power.o $(CFLAGS)

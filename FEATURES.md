@@ -65,6 +65,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Cinq villes dessinées**, chacune avec son nom (95).
 - **Partager une ville** : l'éditeur l'écrit dans un fichier, et importe celui d'une autre personne (96).
 - **Éditeur complet** : annuler, ponts, tourelles, boucliers et choix du boss (97).
+- **Réseau électrique** : la chute d'une centrale éteint son quartier, ses tourelles et ses néons (120).
 
 ## Armée et boss
 
