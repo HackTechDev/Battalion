@@ -12,7 +12,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 
 - **118. Trois nouvelles villes** : une ville sur pilotis, une cité dans le désert avec tempêtes de sable, un parc d'attractions avec grande roue.
 - **119. Jour qui avance** : la partie commence l'après-midi et finit de nuit, avec les effets du climat déjà en place.
-- **121. Incendies qui se propagent** : le feu passe d'un arbre ou d'un immeuble à l'autre selon le vent, et des pompiers l'éteignent.
 - **122. Nouveaux véhicules** : un train blindé, un dirigeable lance-filets, un camion leurre.
 - **123. Un général adverse** : il a un nom, commente la partie à la radio et change de tactique d'une ville à l'autre.
 

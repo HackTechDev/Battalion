@@ -174,6 +174,7 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	}
 
     t->intact = 0;
+    catchFire(t, m);
     rememberRuin(t);
     topple(t, m);
     if (explodes(t))

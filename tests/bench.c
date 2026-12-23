@@ -462,6 +462,16 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double blazesNow(void)
+{
+    return(blazeCount());
+}
+
+static double firemenNow(void)
+{
+    return(firemenHere());
+}
+
 static double darkNow(void)
 {
     return(darkDistricts());
@@ -897,6 +907,8 @@ static void run(char * line)
 	startDisaster(atoi(a));
     else if (!strcmp(cmd, "mission"))
 	giveMission(atoi(a));
+    else if (!strcmp(cmd, "blaze"))	/* blaze <x> <z>: a fire of the player */
+	startBlaze(atof(a), atof(b), 1);
     else if (!strcmp(cmd, "egg"))
 	giveEgg();
     else if (!strcmp(cmd, "hatch"))	/* hatch <steps>: the egg is older */

@@ -132,6 +132,8 @@
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},
 {"special", &specialGame},
+{"blazes", NULL, NULL, blazesNow},
+{"firemen", NULL, NULL, firemenNow},
 {"dark", NULL, NULL, darkNow},
 {"plants", NULL, NULL, plantsNow},
 {"land1", NULL, NULL, land1Now},

@@ -132,7 +132,7 @@ static void chooseWay(int i)
 
 /* is this place crushed, burnt or hit? */
 
-static int destroyedAt(float x, float z, float size)
+int hurtAt(float x, float z, float size)
 {
     struct projectile * p;
     struct boom * b;
@@ -192,7 +192,7 @@ static void updateCars(void)
 	cars[i].z += cars[i].dirz * speed;
 	cars[i].left -= speed;
 
-	if (destroyedAt(cars[i].x, cars[i].z, 0.05))
+	if (hurtAt(cars[i].x, cars[i].z, 0.05))
 	    {
 	    addBoom(cars[i].x + globalxshift, PLANEY + 0.1, cars[i].z + globalzshift, NULL);
 	    smokeTank(cars[i].x + globalxshift, PLANEY + 0.1, cars[i].z + globalzshift, 0);
@@ -371,7 +371,7 @@ static void updateTrain(void)
 	}
 
     for (i = 0; i < TRAINCARS; i++)
-	if (destroyedAt(trainX - i * CARLENGTH, railZ, 0.25))
+	if (hurtAt(trainX - i * CARLENGTH, railZ, 0.25))
 	    break;
     if (i == TRAINCARS)
 	return;

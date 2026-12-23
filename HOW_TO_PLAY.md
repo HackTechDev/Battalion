@@ -605,6 +605,12 @@ Chaque ville a une base, marquée par un carré orange sur la mini-carte. La plu
 - aucun renfort n'arrive pendant 30 secondes ;
 - jusqu'à la fin de la ville, ils mettent moitié plus de temps à venir.
 
+### Incendies
+
+Un arbre ou un bâtiment détruit prend feu une fois sur trois. Le **vent**, montré par une flèche au bord de la mini-carte, pousse alors les flammes vers ce qui est à portée : les immeubles perdent un coup à chaque passage, et les points sont pour vous si le feu est le vôtre. Un incendie saute trois fois au plus. La pluie l'empêche de prendre, et la neige le freine.
+
+Les **pompiers** arrivent par la route et l'éteignent en quelques secondes ; leur camion vaut 50 points. Une route coupée les arrête.
+
 ### Centrale électrique
 
 À partir de la deuxième ville, une centrale (un point jaune clair sur la mini-carte), et deux à partir de la cinquième, alimentent les quartiers. Reconnaissable à ses deux tours de refroidissement, elle tient quatre coups et explose en tombant. Tout son quartier, à huit pas autour d'elle, est alors dans le noir : les **tourelles baissent leurs canons**, les fenêtres et les néons s'éteignent. Les boucliers ont leur propre bobine et tiennent toujours.

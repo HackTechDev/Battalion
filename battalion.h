@@ -1373,6 +1373,20 @@ void  drawGhost(float still);
 /* crane.c */
 #define CRANESHAPE	    50
 
+/* the fires which spread, see blaze.c */
+#define MAXBLAZES   10
+void  planBlazes(int city);
+int   blazeCount(void);
+int   firemenHere(void);
+void  startBlaze(float x, float z, int mine);
+void  catchFire(struct tree * t, struct monsterInfo * m);
+void  updateBlazes(void);
+void  drawBlazes(float now);
+void  lightBlazes(void);
+int   blazePlace(int i, float * x, float * z);
+int   windNow(float * x, float * z);
+int   hurtAt(float x, float z, float size);	/* traffic.c */
+
 /* the electricity, see power.c */
 #define POWERSHAPE	    51
 int   isPowerPlant(struct tree * t);

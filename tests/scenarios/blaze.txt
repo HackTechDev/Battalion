@@ -1,0 +1,25 @@
+# Un incendie gagne ses voisins avec le vent, et les pompiers arrivent
+2 set tutorial 0
+3 press 6
+4 set arrival 100000
+5 army 0
+6 check blazes = 0
+8 bring 4 0 -3
+9 show buildings
+10 build 2 0.7 -3
+11 build 2 -0.7 -3
+12 build 2 0 -3.8
+13 build 2 0 -2.2
+15 blaze 0 -3
+16 check blazes = 1
+100 set energy 100
+160 check blazes > 1
+161 picture fire
+200 set energy 100
+201 show firemen
+300 show firemen
+340 show firemen
+360 show blazes
+361 picture trucks
+500 show blazes
+502 end

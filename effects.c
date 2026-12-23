@@ -140,6 +140,11 @@ void showMiniMap(void)
 	mapPoint(x, z, 0.07);
 	}
 
+    glColor3f(1, 0.45 + 0.03 * (mainCounter % 10), 0);
+    for (i = 0; i < MAXBLAZES; i++)
+	if (blazePlace(i, &x, &z))
+	    mapPoint(x, z, 0.05);
+
     if (radarPlace(&x, &z) && (mainCounter % 20 < 12))
 	{
 	glColor3f(1, 0.1, 0.1);
@@ -181,6 +186,20 @@ void showMiniMap(void)
 	}
 
     glEnd();
+
+    /* the wind, as long as something burns */
+    if (windNow(&x, &z))
+	{
+	angle = x * mapCos + z * mapSin;
+	z = x * mapSin - z * mapCos;
+	x = angle;
+	glColor3f(0.7, 0.9, 1);
+	glBegin(GL_TRIANGLES);
+	    glVertex2f(MAPX + x * (MAPSIZE + 0.05), MAPY + z * (MAPSIZE + 0.05));
+	    glVertex2f(MAPX + x * (MAPSIZE - 0.2) - z * 0.08, MAPY + z * (MAPSIZE - 0.2) + x * 0.08);
+	    glVertex2f(MAPX + x * (MAPSIZE - 0.2) + z * 0.08, MAPY + z * (MAPSIZE - 0.2) - x * 0.08);
+	glEnd();
+	}
 
     /* the player's monster, pointed at where it looks */
 

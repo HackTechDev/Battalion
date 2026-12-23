@@ -315,6 +315,7 @@ void loadLevel(int level)
     placeBase();
     placeDefenses(level);
     placePlants(level);
+    planBlazes(level);
     placeHerds(level);
     resetSlow();
     resetTopples();

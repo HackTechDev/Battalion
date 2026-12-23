@@ -219,6 +219,7 @@ void drawLights(float scrollX, float scrollZ)
 	    halo(boom->x, boom->y, boom->z, 0.6, 0.3, 0.22, 0.08);
 
     lightVolcano();
+    lightBlazes();
     lightTitans();
     lightTraffic(paused ? 1 : blend);
 
