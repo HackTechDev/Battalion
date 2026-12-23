@@ -462,6 +462,16 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double land1Now(void)
+{
+    return(territory(0));
+}
+
+static double land2Now(void)
+{
+    return(territory(1));
+}
+
 static double beatenNow(void)
 {
     return(bossesBeaten());

@@ -881,7 +881,7 @@ void aimBoss(struct tank * t, float x, float z, float dirX, float dirZ, float * 
 int  drawBoss(struct tank * t, int counter, float back, int wreck);
 
 enum gamemode { GAMECAMPAIGN, GAMESURVIVAL, GAMEDAILY, GAMECHALLENGE, GAMEDEFEND, GAMEOWN, GAMEARENA,
-    GAMECALM, GAMECHRONO, GAMEBOSSES, NUMGAMEMODES };
+    GAMECALM, GAMECHRONO, GAMEBOSSES, GAMELAND, NUMGAMEMODES };
 #define FIRSTSPECIAL	GAMECALM	/* those of modes.c */
 
 /* short missions, see challenge.c */
@@ -1231,6 +1231,10 @@ char * modeBest(void);
 int   bossesBeaten(void);
 void  modeCityDone(void);
 void  modeLost(void);
+int   facesFoe(int which);
+int   territory(int who);
+void  claimLand(struct tree * t, struct monsterInfo * m);
+void  drawLand(void);
 char * modeResult(void);
 void  planModes(void);
 void  updateModes(void);

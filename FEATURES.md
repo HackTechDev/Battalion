@@ -47,6 +47,7 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Mode tranquille** : les villes sans armée ni boss, avec une énergie toujours pleine (129).
 - **Chrono** : raser une ville le plus vite possible, contre le fantôme de son record (124).
 - **Suite de boss** : les huit boss à la file, avec une seule barre d'énergie (126).
+- **Territoire** : chaque bâtiment détruit prend la couleur de son monstre, contre l'ordinateur ou un ami (125).
 
 ## Villes
 

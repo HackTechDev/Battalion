@@ -168,6 +168,8 @@ void hitTree(struct tree * t, struct monsterInfo * m, int force)
 	    return;
 	    }
 	addScore(BUILDING, m);
+	if (!isDefense(t))
+	    claimLand(t, m);
 	}
 
     t->intact = 0;

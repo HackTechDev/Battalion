@@ -15,6 +15,13 @@ static int spent;	    /* steps since the beginning */
 static int record;	    /* the player has never done better */
 static int beaten, fighting, bossWait;	/* bosses */
 
+#define MAXFLAGS    300
+#define LANDTIME    (180 * 1000 / STEPTIME)
+#define LANDREST    100	    /* steps before a dead monster comes back */
+
+static struct { float x, z; int who; } flags[MAXFLAGS];	/* relative to the ground */
+static int flagCount, lands[2];
+
 /* a new game, before the first city is loaded */
 
 void startModes(void)
@@ -22,13 +29,21 @@ void startModes(void)
     specialGame = ((mode == PLAYMODE) && (gameMode >= FIRSTSPECIAL)) ? gameMode : 0;
     spent = record = beaten = fighting = 0;
     bossWait = BEFOREBOSS;
+    flagCount = lands[0] = lands[1] = 0;
 }
 
 /* nothing comes to attack the player */
 
 int withoutArmy(void)
 {
-    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES)));
+    return((mode == PLAYMODE) && (defendGame || arenaGame || (specialGame == GAMECALM) || (specialGame == GAMEBOSSES) || (specialGame == GAMELAND)));
+}
+
+/* those where the monster has an opponent, a friend or the computer */
+
+int facesFoe(int which)
+{
+    return((which == GAMEARENA) || (which == GAMELAND));
 }
 
 /* those which cannot be played by two */
@@ -112,7 +127,8 @@ char * showTime(int steps)
 
 int modeClock(void)
 {
-    return(((specialGame == GAMECHRONO) || (specialGame == GAMEBOSSES)) ? spent : -1);
+    return(((specialGame == GAMECHRONO) || (specialGame == GAMEBOSSES)) ? spent :
+	   (specialGame == GAMELAND) ? LANDTIME - spent : -1);
 }
 
 int modeRecord(void)
@@ -142,6 +158,10 @@ char * modeResult(void)
 
     if (specialGame == GAMEBOSSES)
 	snprintf(line, sizeof(line), T(bossesdone), beaten, showTime(spent));
+    else if ((specialGame == GAMELAND) && victory && (winner == 0))
+	snprintf(line, sizeof(line), T(tie), lands[0], lands[1]);
+    else if ((specialGame == GAMELAND) && victory)
+	snprintf(line, sizeof(line), T(arenawon), winner, lands[winner - 1], lands[2 - winner]);
     else if ((specialGame == GAMECHRONO) && victory)
 	snprintf(line, sizeof(line), T(citytime), levelNames[currentLevel], showTime(spent));
     else
@@ -247,13 +267,103 @@ static void updateBosses(void)
 }
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
+/* the territory: each building belongs to the monster which has    */
+/* destroyed it, and the greatest number wins                       */
+
+int territory(int who)
+{
+    return(lands[who]);
+}
+
+void claimLand(struct tree * t, struct monsterInfo * m)
+{
+    int who = (m == &Googelon) ? 0 : 1;
+
+    if ((specialGame != GAMELAND) || (m == NULL) || !m->human || (flagCount >= MAXFLAGS))
+	return;
+    flags[flagCount].x = t->x - globalxshift;
+    flags[flagCount].z = t->z - globalzshift;
+    flags[flagCount++].who = who;
+    lands[who] += 1;
+}
+
+static void wakeUp(struct monsterInfo * m)
+{
+    int score = m->monsterScore, human = m->human;
+
+    if (!m->monsterIsDead || (m->timeDead < LANDREST))
+	return;
+    *m = resetMonsterParameters(*m);
+    m->monsterScore = score;
+    m->human = human;
+    m->energyRemaining = MAXLIFE / 2;
+}
+
+static void updateLand(void)
+{
+    struct targetInfo * t = secondPlayer();
+
+    wakeUp(&Googelon);
+    if (t != NULL)
+	wakeUp(&t->monster);
+    else
+	placeSecond();
+    if ((spent < LANDTIME) && (buildingsToDestroy > 0))
+	return;
+    winner = (lands[0] > lands[1]) ? 1 : (lands[0] < lands[1]) ? 2 : 0;
+    winMode();
+}
+
+/* a disc and a flag for each building, with the colors of drawMarks() */
+
+void drawLand(void)
+{
+    static const float colors[2][3] = {{1, 0.85, 0.1}, {0.2, 0.6, 1}};
+    float x, z, a, wave = 0.03 * sin(mainCounter * 0.3);
+    int i, j;
+
+    if (specialGame != GAMELAND)
+	return;
+    glPushAttrib(GL_ENABLE_BIT);
+    glDisable(GL_CULL_FACE);
+    for (i = 0; i < flagCount; i++)
+	{
+	x = flags[i].x + globalxshift + scrollX;
+	z = flags[i].z + globalzshift + scrollZ;
+	if ((fabs(x - eyeX) > PLANESIZE) || (fabs(z - eyeZ) > PLANESIZE))
+	    continue;
+	glColor3fv(colors[flags[i].who]);
+	glBegin(GL_TRIANGLE_FAN);
+	for (j = 0; j < 12; j++)
+	    {
+	    a = j * TWOPI / 12;
+	    glVertex3f(x + 0.45 * sin(a), PLANEY + 0.02, z + 0.45 * cos(a));
+	    }
+	glEnd();
+	glBegin(GL_TRIANGLES);
+	    glVertex3f(x, PLANEY + 1.1, z);
+	    glVertex3f(x, PLANEY + 0.75, z);
+	    glVertex3f(x + 0.45, PLANEY + 0.92 + wave, z + wave);
+	glEnd();
+	glColor3f(0.85, 0.85, 0.85);
+	glBegin(GL_QUADS);
+	    glVertex3f(x - 0.02, PLANEY, z);
+	    glVertex3f(x + 0.02, PLANEY, z);
+	    glVertex3f(x + 0.02, PLANEY + 1.1, z);
+	    glVertex3f(x - 0.02, PLANEY + 1.1, z);
+	glEnd();
+	}
+    glPopAttrib();
+}
+
+/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 /* the only rule which is shown when a city begins, or NULL */
 
 char * modeRule(void)
 {
     return((specialGame == GAMECALM) ? T(calmrule) : (specialGame == GAMECHRONO) ? T(chronorule) :
-	   (specialGame == GAMEBOSSES) ? T(bossesrule) : NULL);
+	   (specialGame == GAMEBOSSES) ? T(bossesrule) : (specialGame == GAMELAND) ? T(landrule) : NULL);
 }
 
 /* a city is loaded: its first vehicles go away */
@@ -292,4 +402,6 @@ void updateModes(void)
 	}
     if (specialGame == GAMEBOSSES)
 	updateBosses();
+    else if (specialGame == GAMELAND)
+	updateLand();
 }

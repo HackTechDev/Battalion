@@ -1,0 +1,22 @@
+# Territoire : l'ordinateur prend des bâtiments, un mort revient, et le plus grand nombre gagne
+2 set tutorial 0
+3 press space
+4 set gamemode 10
+5 press 6
+6 press 0
+7 set arrival 100000
+10 check duo > 0
+10 check tanks = 0
+10 press x
+60 release x
+61 build 1 0 1.5
+62 speed 5
+700 picture flags
+700 check land2 > 1
+701 set energy 0
+1000 check mode = 1
+1000 check dead = 0
+1001 raze
+1010 check victory > 0
+1020 picture end
+1030 end

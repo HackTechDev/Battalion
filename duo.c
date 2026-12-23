@@ -63,7 +63,7 @@ void forgetKeys(void)
 
 void changePlayers(void)
 {
-    if (gameMode == GAMEARENA)
+    if (facesFoe(gameMode))
 	players = (arenaDuo() == DUEL) ? ONEPLAYER : DUEL;
     else
 	players = (players + 1) % NUMDUOS;
@@ -75,7 +75,7 @@ void changePlayers(void)
 
 int secondChooses(void)
 {
-    return(((players != ONEPLAYER) || (gameMode == GAMEARENA)) && (firstMonster >= 0));
+    return(((players != ONEPLAYER) || (facesFoe(gameMode))) && (firstMonster >= 0));
 }
 
 void forgetChoice(void)
@@ -92,14 +92,14 @@ void chooseMonster(int monster)
 	return;
 	}
 
-    if (((players != ONEPLAYER) || (gameMode == GAMEARENA)) && (firstMonster < 0) && !soloMode(gameMode))
+    if (((players != ONEPLAYER) || (facesFoe(gameMode))) && (firstMonster < 0) && !soloMode(gameMode))
 	{
 	firstMonster = monster;
 	showOptions = 1;
 	return;
 	}
 
-    if (((players != ONEPLAYER) || (gameMode == GAMEARENA)) && !soloMode(gameMode))
+    if (((players != ONEPLAYER) || (facesFoe(gameMode))) && !soloMode(gameMode))
 	{
 	second.monster = monster;
 	monster = firstMonster;
@@ -145,7 +145,7 @@ int friends(struct monsterInfo * a, struct monsterInfo * b)
 void startDuo(void)
 {
     duoGame = ((mode == PLAYMODE) && !challengeGame && !defendGame && !soloMode(specialGame)) ? players : ONEPLAYER;
-    if (arenaGame)
+    if (facesFoe(gameMode) && (mode == PLAYMODE))
 	duoGame = arenaDuo();
     winner = 0;
     keys = pad = 0;
@@ -323,7 +323,7 @@ static void endDuel(int who)
 void updateDuo(void)
 {
     struct targetInfo * t = secondPlayer();
-    float d, leash = twoHumans() ? LONGLEASH : LEASH;
+    float d, leash = (twoHumans() || (specialGame == GAMELAND)) ? LONGLEASH : LEASH;
 
     if ((duoGame == ONEPLAYER) || victory)
 	return;
@@ -364,7 +364,7 @@ void updateDuo(void)
 	second = t->monster;
 	}
 
-    if ((duoGame == DUEL) && !arenaGame && (winner == 0))
+    if ((duoGame == DUEL) && !arenaGame && (specialGame != GAMELAND) && (winner == 0))
 	{
 	if (Googelon.monsterIsDead)
 	    endDuel(2);

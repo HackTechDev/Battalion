@@ -1000,6 +1000,16 @@ void showEffects(void)
 	}
     if (modeClock() >= 0)
 	drawTextAt(-0.7, 4.4, showTime(modeClock()));
+    if (specialGame == GAMELAND)
+	{
+	glColor3f(1, 0.85, 0.1);
+	snprintf(line, sizeof(line), "%d", territory(0));
+	drawTextAt(-0.2 - strlen(line) * CHARWIDTH, 3.85, line);
+	glColor3f(0.3, 0.7, 1);
+	snprintf(line, sizeof(line), "%d", territory(1));
+	drawTextAt(0.4, 3.85, line);
+	glColor3fv(colorwhite);
+	}
     if (stillUnhurt())
 	{
 	glColor3fv(coloryellow);
@@ -1810,7 +1820,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 
     glPushMatrix();
 	glTranslatef(-4.4,  1.75,  0);	
-	DrawStr(strokeBase, (gameMode == GAMEDEFEND) ? T(choosefoe) : (secondChooses() && (gameMode == GAMEARENA) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
+	DrawStr(strokeBase, (gameMode == GAMEDEFEND) ? T(choosefoe) : (secondChooses() && (facesFoe(gameMode)) && (arenaDuo() == VERSUS)) ? T(choosefoe) : secondChooses() ? ((players == ALLY) ? T(chooseally) : T(choosesecond)) : T(choosemonster));
     glPopMatrix();
 
     showSmall(3.15, 1.8, T(sheetsmenu));
@@ -1877,7 +1887,7 @@ void doOptions(struct monsterInfo monster, long xWin, int counter,
 	glColor3fv(colorwhite);
 	}
 
-    snprintf(textline, sizeof(textline), "t-%s", texts[TEXT_oneplayer + ((gameMode != GAMEARENA) ? players : (arenaDuo() == DUEL) ? DUEL : ONEPLAYER)][language]);
+    snprintf(textline, sizeof(textline), "t-%s", texts[TEXT_oneplayer + (!facesFoe(gameMode) ? players : (arenaDuo() == DUEL) ? DUEL : ONEPLAYER)][language]);
     drawTextAt(2.0, -4.35, textline);
     snprintf(textline, sizeof(textline), "r-%s", T(keys));
     drawTextAt(2.0, -3.45, textline);

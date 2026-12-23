@@ -196,6 +196,10 @@ Le mode **chrono** ne demande qu'une chose : raser la ville choisie avec `V` le 
 
 Tous les boss à la file, chacun dans sa ville, du MechaG géant au robot de néon. Il n'y a ni armée, ni tourelle, mais **l'énergie n'est pas rendue** entre deux combats : vous choisissez seulement une amélioration. Les immeubles servent à se cacher, et leurs bonus à tenir. Le menu garde votre record : le plus de boss vaincus, puis le meilleur temps.
 
+### Territoire
+
+Deux monstres dans la même ville, contre l'ordinateur ou contre un ami (`T` dans le menu). Chaque bâtiment détruit plante un drapeau à la couleur de son monstre, jaune ou bleu. Au bout de trois minutes, ou quand plus rien n'est debout, le plus grand nombre de drapeaux gagne. Les coups font mal : un monstre à terre perd quatre secondes, puis revient avec la moitié de son énergie. L'armée reste chez elle.
+
 ### Mode tranquille
 
 Pas d'armée, pas de boss, pas de compte à rebours, et une énergie toujours pleine : de quoi apprendre les attaques, laisser jouer un enfant ou se promener. Ces parties ne comptent ni pour les scores, ni pour les succès. À deux aussi, avec `T`.

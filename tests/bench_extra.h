@@ -131,6 +131,8 @@
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},
 {"special", &specialGame},
+{"land1", NULL, NULL, land1Now},
+{"land2", NULL, NULL, land2Now},
 {"beaten", NULL, NULL, beatenNow},
 {"clock", NULL, NULL, clockNow},
 {"besttime", NULL, NULL, bestTimeNow},
