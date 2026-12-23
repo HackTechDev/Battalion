@@ -70,6 +70,13 @@ float powerGauge(void)
     return(power);
 }
 
+/* the gauge of the second monster fills up in the same way */
+
+void feedPower(struct monsterInfo * m, int building)
+{
+    feedSecond(m, (building ? BUILDINGPOWER : VEHICLEPOWER) * upgradeGauge());
+}
+
 void fillPower(int building)
 {
     /* what a special attack destroys does not give another one, and its */
@@ -203,6 +210,7 @@ int spendPower(void)
 	return(0);
     power = 0;
     emptyTime = EMPTYTIME;
+    noteSpecial();
 #ifdef SOUND
     doSoundAt(getFreeSource(), POWERSOUND, AL_FALSE, 0, 0, 0);
     doSoundAt(getFreeSource(), CRY + Googelon.monster, AL_FALSE, 0, 0, 0);

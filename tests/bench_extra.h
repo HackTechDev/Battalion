@@ -132,6 +132,8 @@
 {"missile", NULL, NULL, missileNow},
 {"ownslot", &ownSlot},
 {"special", &specialGame},
+{"joints", NULL, NULL, jointsNow},
+{"power2", NULL, NULL, power2Now},
 {"daytime", &dayTime},
 {"blazes", NULL, NULL, blazesNow},
 {"firemen", NULL, NULL, firemenNow},

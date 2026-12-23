@@ -238,10 +238,11 @@ Dans le menu, `T` choisit entre **1 joueur**, **équipe**, **duel** et **allié*
 | Viser plus haut, plus bas | `I` `K` | `E` `D` |
 | Esquiver | `,` | `V` |
 | Attraper et lancer | `J` | |
-| Attaque spéciale | `O` | |
+| Attaque spéciale | `O` | `B` |
 | Seconde attaque spéciale | `U` | |
 
 - **Équipe** : les monstres ne se blessent pas et le score est commun. Quand l'un n'a plus d'énergie, l'autre lui donne la moitié de la sienne, s'il lui en reste au moins 20. Si le second meurt, il revient dans la ville suivante ; la mort du premier termine la partie.
+- **Attaque combinée** : en équipe comme avec un allié, le second monstre a sa propre jauge, sous la vôtre, et une onde de choc comme attaque spéciale. Si les deux attaques spéciales partent **à moins d'une seconde l'une de l'autre**, à six pas au plus, une onde bien plus grande naît entre les deux monstres et rase tout jusqu'à neuf pas. L'allié répond de lui-même quand sa jauge est pleine.
 - **Duel** : tous les coups sont permis. Le dernier debout gagne ; après la dernière ville, c'est le meilleur score.
 
 Les améliorations choisies entre deux villes profitent aux deux pour l'énergie et la vitesse. Il n'y a ni médaille, ni classement, ni sauvegarde à deux.

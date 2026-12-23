@@ -1,0 +1,30 @@
+# Deux monstres : deux attaques spéciales en même temps en font une plus grande
+2 set tutorial 0
+4 press space
+5 press t
+6 press 6
+8 press 0
+10 check duo = 1
+10 check power2 = 0
+11 set arrival 100000
+12 army 0
+# seule, celle du second est petite
+13 fill2
+14 press b
+15 check power2 = 0
+60 check joints = 0
+61 show buildings
+62 fillpower
+63 fill2
+64 press o
+74 press b
+76 check joints = 1
+84 picture ring
+130 show buildings
+# trop tard
+200 fillpower
+201 fill2
+202 press o
+240 press b
+245 check joints = 1
+250 end

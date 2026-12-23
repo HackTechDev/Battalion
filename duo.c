@@ -435,6 +435,12 @@ int duoKey(int key, int down)
 	    startDodge(1, turningNow(keys | pad));
 	return(1);
 	}
+    if (key == 'b')
+	{
+	if (down && !paused)
+	    startSecondSpecial();
+	return(1);
+	}
     if (key == 'c')
 	{
 	if (down && !paused)

@@ -5,7 +5,6 @@ Idées d'amélioration de Battalion 2004. Ce qui est déjà fait est dans [FEATU
 ## Monstres et combat
 
 - **113. Le Kraken** : un neuvième monstre, à l'aise dans l'eau, qui lance ses tentacules depuis les lacs et noie les navires, mais lent sur la terre.
-- **114. Attaques combinées à deux** : en équipe, deux attaques spéciales lancées en même temps se renforcent.
 - **117. Se servir du décor** : arracher un pylône pour frapper, ou faire rouler un réservoir vers une base.
 
 ## Villes et armée

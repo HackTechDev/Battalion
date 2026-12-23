@@ -262,7 +262,7 @@ static void addPuff(float x, float y, float z, float spread, float rise, float s
 static float shake;		/* from 0 to 1 */
 static int shakeAge;
 
-static void addShake(float x, float z, float strength)
+void addShake(float x, float z, float strength)
 {
     strength *= 1 - sqrt(x * x + z * z) / 10;
 

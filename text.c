@@ -382,6 +382,14 @@ static float energyBar[4][3] = {
 	glEnd();
 	}
 
+    /* the one of the second monster of the team, thinner */
+    if (secondGauge() >= 0)
+	{
+	glColor3fv((secondGauge() >= FULLPOWER) ? coloryellow : colorblue);
+	glRectf(-4, 4.07, -4 + 3 * secondGauge() / FULLPOWER, 4.13);
+	glColor3fv(colorwhite);
+	}
+
     glPopAttrib(); /* polygon drawing */
 
     if ((mode == PLAYMODE) && full)

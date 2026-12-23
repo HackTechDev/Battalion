@@ -385,7 +385,11 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 		nextUnit();
 	    }
 	else if (twoHumans())
+	    {
 	    duoPad(bits);
+	    if (pressed & (1 << PADY))
+		startSecondSpecial();
+	    }
 	else
 	    {
 	    before = padStick | ((padButtons & (1 << PADA)) ? KEY_FIRE : 0) |

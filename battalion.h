@@ -1278,7 +1278,20 @@ int   watching(void);		/* replay.c */
 /* replay.c */
 enum call { CALLKEYS, CALLSECOND, CALLPAUSE, CALLDETAIL, CALLMOUSE, CALLCHECK, CALLCLASH, CALLGRAB, CALLPOWER, CALLSECONDPOWER,
 	    CALLEAT, CALLCLIMB, CALLROAR, CALLSTRIKE, CALLUNIT, CALLNEXTUNIT, CALLPLACE, CALLCURSOR, CALLNEWS, CALLHAND,
-	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE };
+	    CALLROAD, CALLUPGRADE, CALLCONTINUE, CALLVIEW, CALLDODGE, CALLJOINT };
+
+/* the attacks of two monsters together, see joint.c */
+void  resetJoint(void);
+int   jointsMade(void);
+float secondGauge(void);
+void  fillSecond(void);
+void  feedSecond(struct monsterInfo * m, float value);
+void  noteSpecial(void);
+void  startSecondSpecial(void);
+void  updateJoint(void);
+void  drawJoint(float still);
+void  addShake(float x, float z, float strength);	/* effects.c */
+void  feedPower(struct monsterInfo * m, int building);	/* powers.c */
 int   replaying(void);
 int   canReplay(void);
 int   replayStep(void);

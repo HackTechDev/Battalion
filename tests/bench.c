@@ -462,6 +462,16 @@ static double shadeNow(void)
     return(shadeOn() + castShadows());
 }
 
+static double jointsNow(void)
+{
+    return(jointsMade());
+}
+
+static double power2Now(void)
+{
+    return(secondGauge());
+}
+
 static double blazesNow(void)
 {
     return(blazeCount());
@@ -907,6 +917,8 @@ static void run(char * line)
 	startDisaster(atoi(a));
     else if (!strcmp(cmd, "mission"))
 	giveMission(atoi(a));
+    else if (!strcmp(cmd, "fill2"))	/* the gauge of the second monster */
+	fillSecond();
     else if (!strcmp(cmd, "blaze"))	/* blaze <x> <z>: a fire of the player */
 	startBlaze(atof(a), atof(b), 1);
     else if (!strcmp(cmd, "egg"))

@@ -96,6 +96,8 @@ Adding a monster touches its constant and `NUMMONSTERS` in `battalion.h`, the ta
 
 **Two players (`duo.c`)**: the second player is an entry of `targets` whose `monster.human` is set; `driveSecond()` replaces its autopilot. Get it with `secondPlayer()`, which may be NULL. Every weapon must check `friends()` before it hurts a monster. `duoKey()` shares the keyboard; `players` is the choice of the menu, `duoGame` the mode of the current game. In the mode `ALLY` it is driven by the computer (`driveAlly()`): use `twoHumans()` for what depends on a second person.
 
+**Joint attacks (`joint.c`)**: the second monster of a team has its own gauge (`feedPower()`) and special attack; `noteSpecial()` and `startSecondSpecial()` launched within a second start the big ring.
+
 **Tutorial (`tutorial.c`)**: `enum hint` gives the order of the advice, which are the `hint_` texts (`%s` is the key, `|` a new line); `followed()` tells when the player has done what it says.
 
 **Saved campaign (`savegame.c`)**: `saveGame()` is called at the beginning of each new city, `forgetSave()` when the game ends, `continueGame()` from the menu. What must survive from one city to the next goes in the structure `saved`; change `SAVEVERSION` when its format changes.

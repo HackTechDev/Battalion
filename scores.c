@@ -264,6 +264,9 @@ void addScore(int tank, struct monsterInfo * m)
     if ((m == &Googelon) && (tank == DEADMONSTER))
 	countStat(STATRIVALS, 1);
 
+    if ((m != NULL) && (m != &Googelon) && m->human && ((tank == BUILDING) || (tank < MONSTER)))
+	feedPower(m, tank == BUILDING);
+
     /* wounds are not enough for a combo */
     if ((m == &Googelon) && ((tank == BUILDING) || (tank < MONSTER)))
 	{

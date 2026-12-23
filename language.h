@@ -95,7 +95,7 @@
     TEXT(duelwon, "El jugador %d gana! %d - %d", "Le joueur %d gagne ! %d - %d", "Player %d wins! %d - %d") \
     TEXT(duohelp1, "1: flechas, enter: ataque", "1 : fl\350ches, entr\351e : tir", "1: arrows, enter: fire") \
     TEXT(duohelp2, "l golpe  , esquivar", "l coup  , esquive", "l strike  , dodge") \
-    TEXT(duohelp3, "2: tfgh, x ataque, c golpe, v", "2 : tfgh, x tir, c coup, v", "2: tfgh, x fire, c strike, v") \
+    TEXT(duohelp3, "2: tfgh, x ataque, c, v, b", "2 : tfgh, x tir, c, v, b", "2: tfgh, x fire, c, v, b") \
     TEXT(hint_move, "Avanza: %s", "Avancez : %s", "Walk: %s") \
     TEXT(hint_turn, "Gira: %s", "Tournez : %s", "Turn: %s") \
     TEXT(hint_fire, "Ataca con %s", "Attaquez avec %s", "Attack with %s") \
@@ -343,6 +343,7 @@
     TEXT(dusk, "Atardece", "Le soir tombe", "The sun goes down") \
     TEXT(nightfalls, "De noche el ej\351rcito ve menos lejos", "La nuit : l'arm\351e voit moins loin", "Night: the army sees less far") \
     TEXT(dawn, "Amanece", "Le jour se l\350ve", "The sun rises") \
+    TEXT(jointattack, "Ataque conjunto!", "Attaque combin\351e !", "Joint attack!") \
     TEXT(shielddown, "Escudo destruido", "Bouclier d\351truit", "Shield destroyed") \
     TEXT(notower, "Ninguna torre cerca", "Aucune tour \340 port\351e", "No tower nearby") \
     TEXT(mission, "Misi\363n !", "Mission !", "Mission!") \

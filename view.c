@@ -866,6 +866,7 @@ static void drawWorld(int eyeball, float still)
 
     drawSecond(blend);
     drawPlants(still);
+    drawJoint(still);
     if (getWave(still, &waveX, &waveZ, &waveRadius, &waveDirection, &waveAngle))
 	drawWave(waveX + scrollX, waveZ + scrollZ, waveRadius, waveDirection, waveAngle, lod);
 

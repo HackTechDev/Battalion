@@ -1091,6 +1091,7 @@ void stepGame(void)
 	             doUpdate();
 	             updatePowers();
 	             updateDuo();
+	             updateJoint();
 	             updateArena();
 	             updateModes();
 	             updateAlert();
