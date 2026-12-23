@@ -909,11 +909,11 @@ static void run(char * line)
 	}
     else if (!strcmp(cmd, "sendtrain"))	/* sendtrain: an armoured one */
 	sendTrain();
-    else if (!strcmp(cmd, "bomb"))	/* bomb <0 car | 1 passer-by | 2 train> */
+    else if (!strcmp(cmd, "bomb"))	/* bomb <0 car | 1 passer-by | 2 train | 3 cow | 4 false tank> */
 	{
 	float x = 99, z = 99;
 
-	if (atoi(a) == 3)	/* 3 = a false tank */
+	if (atoi(a) == 4)	/* a false tank */
 	    fakePlace(0, &x, &z);
 	else
 	    trafficCount(atoi(a), &x, &z);

@@ -8,6 +8,8 @@
 5 release up
 6 press up
 6 release up
+6 press up
+6 release up
 7 press left
 7 release left
 8 check shaking = 1

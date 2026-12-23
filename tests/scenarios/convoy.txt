@@ -17,7 +17,7 @@
 400 check fakes > 1
 402 picture truck
 403 show fakes
-404 bomb 3
+404 bomb 4
 408 picture popped
 410 sendtrain
 420 check armour = 6
