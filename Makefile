@@ -132,9 +132,15 @@ web/music/%.mp3: battalion.data/music/%.wav
 	ffmpeg -v error -y -i $< -map_metadata -1 -id3v2_version 0 -b:a 64k $@
 
 webclean:
-	rm -rf web
+	rm -rf web website/jeu
 
-.PHONY: all clean web webclean FORCE
+# the presentation of the game, with the game in it
+site: web
+	mkdir -p website/jeu/music
+	cp web/index.html web/index.js web/index.wasm web/index.data web/sw.js $(WEBPAGE) website/jeu/
+	cp web/music/*.mp3 website/jeu/music/
+
+.PHONY: all clean web site webclean FORCE
 FORCE:
 
 

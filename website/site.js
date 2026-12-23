@@ -26,3 +26,17 @@
         });
     });
 }
+
+// Le jeu est dans jeu/, fabriqué par « make site ». S'il n'y est pas, ou si la page
+// est ouverte sans serveur, ses liens mènent à l'explication.
+{
+    const missing = () => {
+        for (const link of document.querySelectorAll('a.webgame'))
+            link.href = '#jouer';
+        document.querySelector('.absent').hidden = false;
+    };
+    if (location.protocol === 'file:')
+        missing();
+    else
+        fetch('jeu/index.html', { method: 'HEAD' }).then(answer => { if (!answer.ok) missing(); }, missing);
+}

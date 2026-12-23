@@ -11,11 +11,11 @@
 <body>
 <header class="hero">
 <img src="images/hero.webp" width="1280" height="800" alt="Kongar, un gorille géant à gant mécanique, debout sur une tour de Lacustria et entouré d'hélicoptères" fetchpriority="high">
-<nav aria-label="Sections"><a href="#monstres">Monstres</a><a href="#jeu">En jeu</a><a href="#villes">Villes</a><a href="#modes">Modes</a><a href="#jouer">Jouer</a></nav>
+<nav aria-label="Sections"><a href="#monstres">Monstres</a><a href="#jeu">En jeu</a><a href="#villes">Villes</a><a href="#modes">Modes</a><a class="webgame" href="jeu/index.html">Jouer</a><a href="#jouer">Installer</a></nav>
 <div class="title">
 <h1 aria-label="Battalion 2004"><svg viewBox="-1 0 85 15" style="--w:85" aria-hidden="true"><path d="M0 10L3 10L4 9L4 8L3 7L0 7M3 7L4 6L4 5L3 4L0 4L0 10M7 6L9 6L10 7L10 10L7 10L6 9L7 8L10 8M12 6L16 6M14 4L14 9L15 10L16 10M18 6L22 6M20 4L20 9L21 10L22 10M25 6L27 6L28 7L28 10L25 10L24 9L25 8L28 8M31 10L31 4M38 10L38 7M38 6L38 5M42 9L42 7L43 6L45 6L46 7L46 9L45 10L43 10L42 9M48 10L48 6L49 7L50 6L51 6L52 7L52 10M60 5L61 4L63 4L64 5L64 6L60 10L64 10M66 9L70 5L69 4L67 4L66 5L66 9L67 10L69 10L70 9L70 5M72 9L76 5L75 4L73 4L72 5L72 9L73 10L75 10L76 9L76 5M81 10L81 4L78 7L78 8L82 8"/></svg></h1>
 <p>Vous êtes le monstre. La ville est à vous, et l’armée n’est pas d’accord.</p>
-<a class="go" href="#jouer">Installer le jeu</a>
+<a class="go webgame" href="jeu/index.html">Jouer dans le navigateur</a>
 </div>
 </header>
 <main>
@@ -98,9 +98,12 @@
     freeglut3-dev libopenal-dev libalut-dev
 ./buildBattalion.sh --run</code></pre>
 <h3>Dans le navigateur</h3>
-<p>Le même jeu se compile en page web. Il marche alors sans connexion, à la manette comme sur l’écran d’un téléphone. Installez d’abord les outils décrits dans <code>INSTALL_WEB.md</code>.</p>
-<pre><code>./buildBattalion.sh --web --run</code></pre>
-<p>Ouvrez ensuite <code>http://127.0.0.1:8000/</code>.</p>
+<p><a class="webgame" href="jeu/index.html">Lancer la version web</a> : rien à installer, le premier chargement prend un moment.</p>
+<p class="absent" hidden>La version web n’est pas encore avec cette page. Fabriquez-la avec les commandes ci-dessous.</p>
+<p>Pour la compiler vous-même : le jeu marche alors sans connexion, à la manette comme sur l’écran d’un téléphone. Installez d’abord les outils décrits dans <code>INSTALL_WEB.md</code>.</p>
+<pre><code>make site
+python3 -m http.server -d website</code></pre>
+<p>Ouvrez ensuite <code>http://127.0.0.1:8000/</code> : le site et le jeu y sont ensemble.</p>
 <p><a class="go" href="https://github.com/HackTechDev/Battalion">Code source sur GitHub</a></p>
 </div>
 <div>
