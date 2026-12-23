@@ -16,7 +16,7 @@ Les commandes ont été essayées le 22 décembre 2026 sous Linux, avec Emscript
 Il faut environ 2 Go de libre et une connexion à Internet.
 
 ```sh
-sudo apt install git cmake make python3
+sudo apt install git cmake make python3 ffmpeg
 ```
 
 Tout le reste va dans un dossier à part, hors du dépôt du jeu :
@@ -181,6 +181,7 @@ Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour l
 
 | Ce qui se passe | Que faire |
 |---|---|
+| `ffmpeg: not found` | `sudo apt install ffmpeg`, puis recommencez `make web` |
 | `emcc: command not found` | Relancez `source ~/battalion-web/emsdk/emsdk_env.sh` dans ce terminal |
 | `undefined symbol: initialize_gl4es` | Vérifiez le chemin de `libGL.a` dans la commande `emcc` |
 | La page reste vide quand on ouvre le fichier directement | Passez par le serveur et l'adresse `http://127.0.0.1:8000/` |
@@ -192,6 +193,7 @@ Ouvrez <http://127.0.0.1:8000/> : la démo démarre. Appuyez sur `Espace` pour l
 | Sujet | Ce qu'il faut savoir |
 |---|---|
 | Son | Il ne commence qu'à la première touche ou au premier clic, comme l'exigent les navigateurs, et s'arrête quand la page est cachée |
+| Poids | Environ 3,6 Mo, dont 0,9 Mo de musique : `make web` la compresse en MP3 avec `ffmpeg`, et la page la décompresse au démarrage |
 | Sauvegardes | Elles sont dans le stockage du navigateur (IndexedDB), pour l'adresse de la page : un autre navigateur, un autre port ou une fenêtre privée ont les leurs. Effacer les données du site les supprime |
 | Changer de navigateur | Le bouton en forme de disquette, hors d'une partie, exporte les scores, les réglages, la campagne et les villes dans un fichier, et les importe. L'import remplace tout ce que le navigateur avait gardé. Voir ci-dessous pour l'ordinateur |
 | Partie en cours | Son score n'est pas enregistré si vous fermez la page avant la fin ; la campagne, elle, se reprend au début de la ville |

@@ -111,14 +111,20 @@ web/%.o: %.c web/.flags
 
 -include $(WEBOBJ:.o=.d)
 
+WEBMUSIC = $(patsubst battalion.data/%.wav,web/%.mp3,$(wildcard battalion.data/music/*.wav))
 WEBPAGE	= tools/web/manifest.webmanifest tools/web/icon-192.png tools/web/icon-512.png
-web/index.html: $(WEBOBJ) tools/web.html tools/web.js tools/web/sw.js $(WEBPAGE) $(shell find battalion.data -type f)
+web/index.html: $(WEBOBJ) tools/web.html tools/web.js tools/web/sw.js $(WEBPAGE) $(WEBMUSIC) $(shell find battalion.data -type f)
 	$(EMCC) -O2 $(WEBOBJ) $(GL4ES)/lib/libGL.a -sFULL_ES2=1 -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1MB -lglut -lopenal \
 		-lidbfs.js --pre-js tools/web.js \
-		--preload-file battalion.data \
+		--preload-file battalion.data --exclude-file '*/music/*' \
 		--shell-file tools/web.html -o $@
 	cp $(WEBPAGE) web/
-	sed "s/VERSION/$$(cat web/index.* $(WEBPAGE) | cksum | cut -d' ' -f1)/" tools/web/sw.js > web/sw.js
+	sed "s/VERSION/$$(cat web/index.* $(WEBPAGE) $(WEBMUSIC) | cksum | cut -d' ' -f1)/" tools/web/sw.js > web/sw.js
+
+# the page turns them into WAV files again, see tools/web.js
+web/music/%.mp3: battalion.data/music/%.wav
+	@mkdir -p web/music
+	ffmpeg -v error -y -i $< -map_metadata -1 -id3v2_version 0 -b:a 64k $@
 
 webclean:
 	rm -rf web

@@ -69,7 +69,7 @@ Le jeu se compile aussi pour le navigateur, avec [Emscripten](https://emscripten
 Une seule fois, dans un dossier à part (environ 2 Go) :
 
 ```sh
-sudo apt install git cmake make python3
+sudo apt install git cmake make python3 ffmpeg
 mkdir -p ~/battalion-web && cd ~/battalion-web
 
 git clone --depth 1 https://github.com/emscripten-core/emsdk.git

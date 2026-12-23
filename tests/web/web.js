@@ -6,7 +6,8 @@ const http = require('http'), fs = require('fs'), path = require('path');
 
 const root = process.argv[2], wanted = process.argv.slice(3);
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm',
-                '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+                '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png',
+                '.mp3': 'audio/mpeg' };
 const state = ['mode', 'monster', 'moved', 'difficulty', 'gamemode', 'own', 'keys', 'menu', 'editing', 'heading',
                'counter', 'width', 'height', 'drive'];
 const SPACE = ' ';
@@ -41,6 +42,22 @@ class Player {
         const end = Date.now() + ms;
         while (Date.now() < end) { if (await test()) return true; await this.wait(100); }
         return this.check(false, `délai dépassé : ${what}`);
+    }
+    // the browser has written this file as the game sees it
+    kept(file) {
+        return this.page.evaluate(file => new Promise(done => {
+            if (!FS.analyzePath(file).exists) return done(false);
+            const open = indexedDB.open('/home/web_user');
+            open.onerror = () => done(false);
+            open.onsuccess = () => {
+                const get = open.result.transaction('FILE_DATA').objectStore('FILE_DATA').get(file);
+                get.onerror = () => done(false);
+                get.onsuccess = () => {
+                    open.result.close();
+                    done(!!get.result && String(get.result.contents) === String(FS.readFile(file)));
+                };
+            };
+        }), file);
     }
     // number of different colors in the image
     async colors() {
@@ -108,9 +125,9 @@ const tests = {
         await p.page.mouse.down();
         await p.page.mouse.move(420, 440, { steps: 8 });
         await p.page.mouse.up();
-        await p.wait(200);
+        await p.until(async () => (await p.get('own')) > buildings, 'la souris dessine');
         await p.key('Escape');
-        await p.wait(800);
+        await p.until(() => p.kept('/home/web_user/.local/share/battalion/battalion_city'), 'le navigateur garde la ville');
         const page = await p.page.context().newPage(), old = p.page;
         p.page = page;
         await old.close();
@@ -254,6 +271,32 @@ const tests = {
         await p.until(() => run(() => Sound.context.state === 'running'), 'le son revient');
     },
 
+    // the music which the page has decoded is the one of the game
+    async music(p) {
+        await p.open();
+        const dir = path.join(__dirname, '../../battalion.data/music');
+        // the place of the samples in a WAV file, whose header may be longer
+        const samples = b => {
+            const i = b.indexOf('data', 12) + 8;
+            return new Int16Array(new Uint8Array(b.subarray(i, i + b.readUInt32LE(i - 4))).buffer);
+        };
+        for (const name of fs.readdirSync(dir).filter(f => f.endsWith('.wav'))) {
+            const got = Buffer.from(await p.page.evaluate(f => {
+                const d = FS.analyzePath(f).exists ? FS.readFile(f) : [];
+                let s = '';
+                for (let i = 0; i < d.length; i += 32768) s += String.fromCharCode(...d.subarray(i, i + 32768));
+                return btoa(s);
+            }, '/battalion.data/music/' + name), 'base64');
+            if (!p.check(got.length > 44, 'pas de musique : ' + name)) continue;
+            const old = fs.readFileSync(path.join(dir, name)), a = samples(old), b = samples(got);
+            let power = 0, error = 0;
+            for (let i = 0; i < a.length; i++) { power += a[i] ** 2; error += (a[i] - (b[i] || 0)) ** 2; }
+            p.check(old.readUInt32LE(24) === got.readUInt32LE(24) && old[22] === got[22], 'format de ' + name);
+            p.check(a.length === b.length, `durée de ${name} : ${b.length} au lieu de ${a.length}`);
+            p.check(10 * Math.log10(power / error) > 12, `${name} est abîmé (${(10 * Math.log10(power / error)).toFixed(1)} dB)`);
+        }
+    },
+
     async pad(p) {
         await p.page.addInitScript(() => {
             window.Pad = null;
@@ -305,11 +348,10 @@ const tests = {
         await p.is('keys', 512 | 16);
         await p.page.screenshot({ path: process.env.TOUCH_PICTURE || path.join(require('os').tmpdir(), 'battalion-touch.png') });
         await touch('touchEnd');
-        await p.wait(300);
-        await p.is('keys', 0);
+        await p.until(async () => (await p.get('keys')) === 0, 'plus rien n’est tenu');
         await p.page.getByText('Pause').tap();
         await p.until(async () => (await p.get('drive')) === 2, 'la pause');
-        p.check(!await visible('#stick'), 'le stick reste pendant la pause');
+        await p.until(async () => !await visible('#stick'), 'le stick disparaît pendant la pause');
         await p.page.getByText('Pause').tap();
         await p.until(async () => (await p.get('drive')) === 1, 'la fin de la pause');
     },

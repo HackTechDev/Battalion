@@ -12,6 +12,52 @@ Module.preRun = [].concat(Module.preRun || [], function () {
     });
 });
 
+// The music is five times smaller in MP3 files, which the browser itself can read:
+// the game finds the WAV files which it knows. Without them, there is no music.
+var musicFiles = ['mbatt1', 'mbatt2', 'mbatt3', 'mbatt4', 'calm', 'tense'], musicDir = '/battalion.data/music/';
+
+// a file without any tag begins with the header of its first frame
+function mp3Rate(data) {
+    return [44100, 48000, 32000][data[2] >> 2 & 3] / [4, 1, 2, 1][data[1] >> 3 & 3];
+}
+
+function wavOf(sound) {
+    var channels = sound.numberOfChannels, size = 2 * channels * sound.length, wav = new DataView(new ArrayBuffer(44 + size)), c, i, from;
+    [[0, 'RIFF'], [8, 'WAVEfmt '], [36, 'data']].forEach(function (word) {
+        for (var i = 0; i < word[1].length; i++) wav.setUint8(word[0] + i, word[1].charCodeAt(i));
+    });
+    wav.setUint32(4, 36 + size, true);
+    wav.setUint32(16, 16, true);
+    wav.setUint16(20, 1, true);
+    wav.setUint16(22, channels, true);
+    wav.setUint32(24, sound.sampleRate, true);
+    wav.setUint32(28, 2 * channels * sound.sampleRate, true);
+    wav.setUint16(32, 2 * channels, true);
+    wav.setUint16(34, 16, true);
+    wav.setUint32(40, size, true);
+    for (c = 0; c < channels; c++)
+        for (from = sound.getChannelData(c), i = 0; i < from.length; i++)
+            wav.setInt16(44 + 2 * (i * channels + c), Math.max(-32768, Math.min(32767, Math.round(from[i] * 32768))), true);
+    return new Uint8Array(wav.buffer);
+}
+
+Module.preRun.push(function () {
+    FS.mkdirTree(musicDir);
+    musicFiles.forEach(function (name) {
+        addRunDependency('music ' + name);
+        fetch('music/' + name + '.mp3').then(function (answer) {
+            if (!answer.ok) throw new Error(answer.status);
+            return answer.arrayBuffer();
+        }).then(function (data) {
+            return new OfflineAudioContext(1, 1, mp3Rate(new Uint8Array(data, 0, 4))).decodeAudioData(data);
+        }).then(function (sound) {
+            FS.writeFile(musicDir + name + '.wav', wavOf(sound));
+        }).catch(function (error) {
+            console.warn('No music ' + name + ': ' + error);
+        }).then(function () { removeRunDependency('music ' + name); });
+    });
+});
+
 // Called by the game, see giveFile() in web.c: the browser downloads the file.
 function giveFile(path, name) {
     giveBytes(FS.readFile(path), name);
