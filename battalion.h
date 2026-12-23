@@ -802,7 +802,7 @@ enum action
 	ACTFIRE, ACTSPECIAL, ACTSECOND, ACTMELEE, ACTGRAB, ACTLOOKUP, ACTLOOKDOWN,
 	ACTVIEWUP, ACTVIEWDOWN, ACTVIEWLEFT, ACTVIEWRIGHT,
 	ACTZOOMIN, ACTZOOMOUT,
-	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR,
+	ACTPAUSE, ACTDETAIL, ACTSOUND, ACTMUSIC, ACTMINIMAP, ACTCLIMB, ACTROAR, ACTEAT,
 	NUMACTIONS
 	};
 
@@ -1079,6 +1079,17 @@ int   climbing(void);
 int   onTop(void);
 float climbHeight(float now);
 float footOf(struct monsterInfo * m);
+
+/* the cows, see herd.c */
+void  placeHerds(int city);
+void  updateHerds(void);
+int   countCows(void);
+float nearestCow(int * which);
+void  takeCow(int which);
+void  drawCow(int spots);
+void  drawHerds(float still);
+void  eatHeld(void);
+int   eating(void);
 
 /* the cry of the player's monster, see roar.c */
 void  resetRoar(void);

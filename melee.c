@@ -162,10 +162,15 @@ void drawStrike(int who, float x, float z, int heading, float still)
 #define THROWBLAST  1.3
 #define THROWPOWER  20	    /* energy taken from what it hits */
 
-enum { NOTHING, HELDTREE, HELDVEHICLE };
+#define EATTIME	    18	    /* steps of a meal */
+#define COWFOOD	    20	    /* energy which it gives */
+#define VEHICLEFOOD 12
+
+enum { NOTHING, HELDTREE, HELDVEHICLE, HELDCOW };
 
 static int held;	    /* what is in its hands */
 static int heldShape;	    /* shape of the tree, or type of the vehicle */
+static int eatTime;	    /* steps left to the meal */
 
 static struct
     {
@@ -178,6 +183,7 @@ static struct
 void forgetThrow(void)
 {
     held = thrown.what = NOTHING;
+    eatTime = 0;
 }
 
 int holding(void)
@@ -190,6 +196,7 @@ static void grab(void)
     struct tree * tree, * bestTree = NULL;
     struct tank * tank, * bestTank = NULL;
     float d, best = climbing() ? TOPRANGE : GRABRANGE;
+    int cow = -1;
 
     /* the pointers are those which precede what is grabbed */
     for (tank = tanklist; tank->next != NULL; tank = tank->next)
@@ -213,7 +220,13 @@ static void grab(void)
 	    }
 	}
 
-    if (bestTree != NULL)
+    if (!climbing() && ((d = nearestCow(&cow)) < best))
+	{
+	held = HELDCOW;
+	heldShape = cow % 3;
+	takeCow(cow);
+	}
+    else if (bestTree != NULL)
 	{
 	tree = bestTree->next;
 	held = HELDTREE;
@@ -248,7 +261,7 @@ void grabOrThrow(void)
 {
     float angle = Googelon.headHorzRotate * BIG_DEG_TO_RAD;
 
-    if (Googelon.monsterIsDead)
+    if (Googelon.monsterIsDead || (eatTime > 0))
 	return;
 
     if (held == NOTHING)
@@ -274,6 +287,44 @@ void grabOrThrow(void)
 #ifdef SOUND
     doSoundAt(getFreeSource(), SWIPE, AL_FALSE, 0, 0, 0);
 #endif
+}
+
+/* a cow or a vehicle, not a tree: this gives energy at the end */
+
+void eatHeld(void)
+{
+    if (((held != HELDCOW) && (held != HELDVEHICLE)) || (eatTime > 0) || Googelon.monsterIsDead)
+	return;
+    eatTime = EATTIME;
+#ifdef SOUND
+    doSoundAt(getFreeSource(), (held == HELDCOW) ? SWIPE : CRASH, AL_FALSE, 0, 0, 0);
+#endif
+}
+
+int eating(void)
+{
+    return(eatTime);
+}
+
+static void updateMeal(void)
+{
+    if (eatTime == 0)
+	return;
+    if (Googelon.monsterIsDead)
+	{
+	eatTime = 0;
+	return;
+	}
+    eatTime -= 1;
+    if (eatTime > 0)
+	return;
+
+    Googelon.energyRemaining += (held == HELDCOW) ? COWFOOD : VEHICLEFOOD;
+    if (Googelon.energyRemaining > maxEnergy())
+	Googelon.energyRemaining = maxEnergy();
+    if (held == HELDVEHICLE)
+	addScore(heldShape, &Googelon);
+    held = NOTHING;
 }
 
 static int hitsSomething(float x, float y, float z)
@@ -339,6 +390,7 @@ static void crash(float x, float y, float z)
 
 void updateThrow(void)
 {
+    updateMeal();
     if (thrown.what == NOTHING)
 	return;
 
@@ -362,6 +414,8 @@ static void drawThing(int what, int shape)
     glTranslatef(0, -PLANEY, 0);
     if (what == HELDVEHICLE)
 	drawVehicle(shape);
+    else if (what == HELDCOW)
+	drawCow(shape);
     else
 	{
 	tree.y = PLANEY;
@@ -375,7 +429,7 @@ static void drawThing(int what, int shape)
 
 void drawThrow(float still)
 {
-    float back = 1 - still;
+    float back = 1 - still, left = 1;
 
     if ((held != NOTHING) && (view != MONSTERVIEW))
 	{
@@ -384,6 +438,17 @@ void drawThrow(float still)
 	glTranslatef(0, PLANEY + 1.75 + climbHeight(still), (held == HELDTREE) ? -0.5 : 0);
 	if (held == HELDTREE)
 	    glRotatef(90, 1, 0, 0);
+
+	/* it goes down in front of the mouth, by mouthfuls */
+	if (eatTime > 0)
+	    {
+	    left = (eatTime - still) / EATTIME;
+	    glTranslatef(0, -0.55 * (1 - left), 0.45);
+	    left = 0.25 + 0.75 * ceil(left * 4) / 4;
+	    glScalef(left, left, left);
+	    }
+	if (held == HELDCOW)
+	    glTranslatef(0, PLANEY, 0);
 	drawThing(held, heldShape);
 	glPopMatrix();
 	}

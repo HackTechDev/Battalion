@@ -1,0 +1,29 @@
+# Une vache attrapée se mange, un véhicule aussi, mais pas un arbre
+3 press 6
+4 press 2
+5 set arrival 100000
+6 check cows > 4
+8 bringcow 0.6 0.5
+9 picture herd
+9 set energy 40
+10 press g
+11 check holding = 1
+11 picture held
+12 press b
+20 picture eaten
+31 check holding = 0
+32 check energy > 58
+33 tank 0 0.9 0.4
+36 press g
+37 check holding = 1
+38 set energy 40
+38 press b
+58 check energy > 52
+58 check score > 0
+58 check holding = 0
+60 tree 0.8 0
+64 press g
+65 check holding = 1
+65 press b
+100 check holding = 1
+101 end

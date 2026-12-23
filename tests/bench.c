@@ -368,6 +368,11 @@ static double dazedNow(void)
     return n;
 }
 
+static double cowsNow(void)
+{
+    return countCows();
+}
+
 static double rageNow(void)
 {
     return rageTime();
@@ -689,6 +694,14 @@ static void run(char * line)
 		scrollWorld(tank->x - atof(a), tank->z - atof(b));
 		break;
 		}
+	}
+    else if (!strcmp(cmd, "bringcow"))	/* bringcow <x> <z>: the world moves so that the nearest cow is there */
+	{
+	extern int cowPlace(float *, float *);
+	float x, z;
+
+	if (cowPlace(&x, &z))
+	    scrollWorld(x - atof(a), z - atof(b));
 	}
     else if (!strcmp(cmd, "killboss"))
 	{

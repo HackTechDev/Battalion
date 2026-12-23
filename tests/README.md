@@ -35,6 +35,7 @@ Une commande par ligne, précédée du pas de simulation (40 ms) où elle s'exé
 | `bot 1` | Confie le monstre à un joueur simulé, qui va d'un immeuble à l'autre et se défend ; rien n'est alors dessiné |
 | `fillpower` | Remplit la jauge de l'attaque spéciale |
 | `points type` | Compte des points, comme si le joueur venait de détruire une cible |
+| `bringcow x z` | Déplace le monde pour amener en x, z la vache la plus proche |
 | `boss x z`, `killboss` | Déplace le boss, ou le détruit |
 | `rival monstre x z` | Ajoute un monstre rival immobile |
 | `window largeur hauteur` | Change la taille de la fenêtre |

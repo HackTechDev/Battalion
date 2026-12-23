@@ -165,7 +165,8 @@ Les améliorations choisies entre deux villes profitent aux deux pour l'énergie
 | `C` | Attaque spéciale, quand sa jauge est pleine |
 | `V` | Seconde attaque spéciale, après deux améliorations |
 | `F` | Coup de queue, de griffes ou de poing, tout autour du monstre |
-| `G` | Attraper un arbre ou un véhicule proche, puis le lancer |
+| `G` | Attraper un arbre, une vache ou un véhicule proche, puis le lancer |
+| `B` | Dévorer la vache ou le véhicule attrapé |
 | `E` | Escalader la tour la plus proche, ou en descendre |
 | `R` | Crier : immobilise les véhicules proches et fait fuir la ville |
 | `A` / `Z` | Lever / baisser la tête, pour viser |
@@ -221,7 +222,8 @@ Branchez-la avant de lancer le jeu, puis appuyez sur un de ses boutons : tant qu
 | 5, 6 (gâchettes hautes) | Viser plus haut, plus bas | |
 | 7 | Seconde attaque spéciale | |
 | 8 | Pause | Options |
-| 9 (appui sur le manche) | Escalader | |
+| 9 (appui sur le manche) | Escalader, ou dévorer ce qui est attrapé | |
+| 10 (appui sur l'autre manche) | Crier | |
 
 À deux joueurs, la manette dirige le second monstre.
 
@@ -357,6 +359,10 @@ Avec `F`, le monstre tourne sur lui-même et frappe tout ce qui est à moins d'u
 ### Attraper et lancer
 
 `G` attrape l'arbre ou le véhicule au sol le plus proche. Appuyez encore pour le lancer droit devant : il va plus loin que les rayons, détruit les véhicules et abîme deux fois les bâtiments là où il tombe. Il enlève 20 d'énergie à un rival ou à un boss.
+
+### Repas
+
+Des vaches paissent dans les prés autour de la ville et s'enfuient à votre approche. Attrapez-en une avec `G`, puis dévorez-la avec `B` : elle rend 20 d'énergie. Un véhicule attrapé se mange aussi, et rend 12 d'énergie en plus de ses points. Le repas dure moins d'une seconde.
 
 ### Rage
 

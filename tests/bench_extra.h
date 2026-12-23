@@ -92,3 +92,4 @@
 {"settings", &showSettings},
 {"roar", NULL, NULL, roarNow},
 {"dazed", NULL, NULL, dazedNow},
+{"cows", NULL, NULL, cowsNow},

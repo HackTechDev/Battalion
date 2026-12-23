@@ -371,6 +371,7 @@
     TEXT(action_minimap, "Minimapa", "Mini-carte", "Mini-map") \
     TEXT(action_climb, "Trepar", "Escalader", "Climb") \
     TEXT(action_roar, "Rugir", "Crier", "Roar") \
+    TEXT(action_eat, "Devorar", "D\351vorer", "Eat") \
 
 enum language { LANGSPANISH, LANGFRENCH, LANGENGLISH, NUMLANGUAGES };
 

@@ -818,7 +818,10 @@ void doDrawing (int eyeball)
 
 
     if (!editing)
+	{
 	drawTraffic(still);
+	drawHerds(still);
+	}
     drawWeb(still);
 
     /**********************************/   

@@ -367,7 +367,9 @@ void padMoved(unsigned int buttons, int x, int y, int z)
 		startPower();
 	    if (pressed & (1 << PADBACK))
 		startSecond();
-	    if (pressed & (1 << PADSTICK))
+	    if ((pressed & (1 << PADSTICK)) && holding())
+		eatHeld();
+	    else if (pressed & (1 << PADSTICK))
 		climbKey();
 	    if (pressed & (1 << PADCRY))
 		startRoar();
