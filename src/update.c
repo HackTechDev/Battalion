@@ -36,7 +36,7 @@ void showError(char * theString)
 
 float buildingHeight(int type,  int shape)
     {
-    float height;
+    float height = 0;
     
     switch(type){
 	case 0:	    height = 0.5;
@@ -824,7 +824,7 @@ void updateBeam(struct monsterInfo * g,  struct targetInfo * t, float x, float z
 
 int tankHit(struct tank * ttank, float xloc, float yloc, float zloc)
     {
-    float blastx, blasty, blastz;
+    float blastx = 0, blasty = 0, blastz = 0;
 
     if (ttank->strength > 0)
 	return(bossHit(ttank, xloc, yloc, zloc));

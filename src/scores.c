@@ -92,7 +92,7 @@ static int readScores(char * path)
 {
     FILE * f;
     char garbage;
-    int i, c;
+    int i, c, good = 1;
 
     for (i = 0; scoreTables[i] != NULL; i++)
 	for (c = 0; c < 3; c++)
@@ -105,9 +105,10 @@ static int readScores(char * path)
     if (f == NULL)
 	return(0);
 
-    for (i = 0; scoreTables[i] != NULL; i++)
-	for (c = 0; c < 3; c++)
-	    fscanf(f, "%d%c%255s", &(scoreTables[i][c].number), &garbage, scoreTables[i][c].name);
+    /* an older file is shorter */
+    for (i = 0; good && (scoreTables[i] != NULL); i++)
+	for (c = 0; good && (c < 3); c++)
+	    good = (fscanf(f, "%d%c%255s", &(scoreTables[i][c].number), &garbage, scoreTables[i][c].name) == 3);
 
     fclose(f);
     return(1);
@@ -284,7 +285,7 @@ void updateScores(char * scorefullPath, int monster, int monsterScore, int mode,
 {
     char thaName[MAXSTRING];
     FILE * hiScoreFile;
-    struct score * currentOne;
+    struct score * currentOne = G;
     int i, c;
     int position = -1;    /* -1 = not a high score */
     int current;

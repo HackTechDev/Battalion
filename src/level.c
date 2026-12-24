@@ -134,7 +134,11 @@ static void readCity(int level)
 		i = 0;
 		do
 	    {
-	         fscanf(datafile,  "%f %f %d", &garb1,  &garb2, &garb3);
+	         if (fscanf(datafile,  "%f %f %d", &garb1,  &garb2, &garb3) != 3)
+	         {
+	             showError("road.data: the row of zeros at its end is missing\n");
+	             garb1 = garb2 = garb3 = 0;
+	         }
 	         i += 1;
 	    }
 	    while (garb1 || garb2 || garb3);
@@ -153,7 +157,8 @@ static void readCity(int level)
 		    
             for(; i >= 0; i--)
             {
-                fscanf(datafile,  "%f %f %d", &garb1,  &garb2, &garb3);
+                if (fscanf(datafile,  "%f %f %d", &garb1,  &garb2, &garb3) != 3)
+                    break;
                 roadSystem[i].x = garb1;
                 roadSystem[i].y = garb2;
                 roadSystem[i].type = (char) garb3;
@@ -180,8 +185,11 @@ static void readCity(int level)
 	{
 	    do
 	    {
-	        x = z = type = shape = 0;
-	        fscanf(datafile,  "%f %f %d %d ", &x, &z, &type, &shape);
+	        if (fscanf(datafile,  "%f %f %d %d ", &x, &z, &type, &shape) != 4)
+	        {
+	            showError("tree.data: the row of zeros at its end is missing\n");
+	            x = z = type = shape = 0;
+	        }
 	        if (x || z || type || shape)
 	            addScenery(x, z, type, shape);
 	    }
@@ -219,7 +227,11 @@ static void readCity(int level)
 	    {
 	        do
             {
-                fscanf(datafile,  "%f %f %d", &x, &z, &type);
+                if (fscanf(datafile,  "%f %f %d", &x, &z, &type) != 3)
+                {
+                    showError("tank.data: the row of zeros at its end is missing\n");
+                    x = z = type = 0;
+                }
                 if (x || z || type)
                     addNewTank(targets, x, z, type, tanklist, treelist, mainCounter, firingDelay, &Googelon);
             }

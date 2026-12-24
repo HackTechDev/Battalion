@@ -366,7 +366,7 @@ static int isNew;
 void loadOwnCity(void)
 {
     FILE * f;
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 16];
 
     if (loaded)
 	return;
@@ -406,7 +406,7 @@ static void writeCityFile(FILE * f)
 
 static void saveOwnCity(void)
 {
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 16];
     FILE * f;
 
     if (isNew && !ownName[0] && !story[0] && !hasScenario() && (ownSkyNumber == SKYDAY) && (bossChoice == 0) &&
@@ -442,7 +442,7 @@ char * ownCityName(void)
 
 static int hasReceived(void)
 {
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 16];
     FILE * f;
 
     slotPath(path, sizeof(path), OWNCITIES);
@@ -512,7 +512,7 @@ void cityLinked(void)
 int nextOfTour(int from)
 {
     int kept = tourSlot, i, found = -1;
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 16];
     FILE * f;
 
     for (i = from + 1; (i < OWNCITIES) && (found < 0); i++)

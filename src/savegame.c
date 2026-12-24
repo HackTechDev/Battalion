@@ -43,7 +43,7 @@ static void savePath(char * path, int size, int which)
 
 static int readSave(int which)
 {
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 16];
     FILE * f;
     int i, version = 0, count;
 
@@ -125,7 +125,7 @@ static int freeSlot(void)
 
 void saveGame(void)
 {
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 16];
     FILE * f;
     int i;
 
@@ -178,7 +178,7 @@ void leaveSave(void)
 
 static void removeSave(int which)
 {
-    char path[MAXPATH + 8];
+    char path[MAXPATH + 16];
 
     savePath(path, sizeof(path), which);
     remove(path);

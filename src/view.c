@@ -358,7 +358,7 @@ void goToArmyView(int eyeball)
     float xproj, zproj, sinANG, cosANG;
 #endif
 
-    float x1,y1,z1,x2,y2,z2;
+    float x1 = 0, y1 = 0, z1 = 0, x2 = 0, y2 = 0, z2 = 0;
     
     /*look throgh 0,0 to opposite side and assign the opposite to the
     OTHER one making 2 parallel lines! */

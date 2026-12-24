@@ -60,6 +60,17 @@ void tgaSetTexParams  ( unsigned int min_filter, unsigned int mag_filter, unsign
 }
 
 
+/* what is missing in a file which was cut is read as zeros */
+
+static void tgaRead ( void *to, size_t size, FILE *file )
+{
+   size_t got = fread ( to, 1, size, file );
+
+   if ( got < size )
+      memset ( (unsigned char *) to + got, 0, size - got );
+}
+
+
 unsigned char *tgaAllocMem ( tgaHeader_t info )
 {
    unsigned char  *block;
@@ -101,12 +112,12 @@ void tgaGetAPacket ( int *current_byte, image_t *p, FILE *file )
    int            run_length, i;
    unsigned char  temp_colour[4] = { 0x00, 0x00, 0x00, 0x00 };
 
-   fread        ( &packet_header, ( sizeof ( unsigned char )), 1, file );
+   tgaRead ( &packet_header, sizeof (unsigned char), file );
    run_length = ( packet_header&0x7F ) + 1;
 
    if ( packet_header&0x80 )  // RLE packet
    {
-      fread ( temp_colour, ( sizeof ( unsigned char )* p->info.components ), 1, file );
+      tgaRead ( temp_colour, p->info.components, file );
 
       if ( p->info.components == 1 )  // Special optimised case :)
       {
@@ -121,7 +132,7 @@ void tgaGetAPacket ( int *current_byte, image_t *p, FILE *file )
    {
       for ( i = 0; i < run_length; i++ )
       {
-         fread ( temp_colour, ( sizeof ( unsigned char )* p->info.components ), 1, file );
+         tgaRead ( temp_colour, p->info.components, file );
 
          if ( p->info.components == 1 )
          {
@@ -154,7 +165,7 @@ void tgaGetImageData ( image_t *p, FILE *file )
    /* Easy unRLE image */
    if ( p->info.image_type == 1 || p->info.image_type == 2 || p->info.image_type == 3 )
    {   
-      fread ( p->data, sizeof (unsigned char), p->info.bytes, file );
+      tgaRead ( p->data, p->info.bytes, file );
 
       /* Image is stored as BGR(A), make it RGB(A)     */
       for ( i = 0; i < p->info.bytes; i += p->info.components )
@@ -282,21 +293,21 @@ void tgaGetImageHeader ( FILE *file, tgaHeader_t *info )
         1 as it should be.  Grrr.  Gotta love optimising compilers - theres a pragma
         for Borland, but I dunno the number for MSVC or GCC :(
     */
-   fread ( &info->id_length,       ( sizeof (unsigned char )), 1, file );
-   fread ( &info->colour_map_type, ( sizeof (unsigned char )), 1, file );
-   fread ( &info->image_type,      ( sizeof (unsigned char )), 1, file );
+   tgaRead ( &info->id_length, sizeof (unsigned char), file );
+   tgaRead ( &info->colour_map_type, sizeof (unsigned char), file );
+   tgaRead ( &info->image_type, sizeof (unsigned char), file );
 
-   fread ( &info->colour_map_first_entry, ( sizeof (short int )), 1, file );
-   fread ( &info->colour_map_length     , ( sizeof (short int )), 1, file );
-   fread ( &info->colour_map_entry_size , ( sizeof (unsigned char )), 1, file );
+   tgaRead ( &info->colour_map_first_entry, sizeof (short int), file );
+   tgaRead ( &info->colour_map_length     , sizeof (short int), file );
+   tgaRead ( &info->colour_map_entry_size , sizeof (unsigned char), file );
 
-   fread ( &info->x_origin , ( sizeof (short int )), 1, file );
-   fread ( &info->y_origin , ( sizeof (short int )), 1, file );
-   fread ( &info->width,     ( sizeof (short int )), 1, file );
-   fread ( &info->height,    ( sizeof (short int )), 1, file );
+   tgaRead ( &info->x_origin , sizeof (short int), file );
+   tgaRead ( &info->y_origin , sizeof (short int), file );
+   tgaRead ( &info->width, sizeof (short int), file );
+   tgaRead ( &info->height, sizeof (short int), file );
 
-   fread ( &info->pixel_depth,     ( sizeof (unsigned char )), 1, file );
-   fread ( &info->image_descriptor,( sizeof (unsigned char )), 1, file );
+   tgaRead ( &info->pixel_depth, sizeof (unsigned char), file );
+   tgaRead ( &info->image_descriptor, sizeof (unsigned char), file );
 
    // Set some stats
    info->components = info->pixel_depth / 8;

@@ -578,8 +578,11 @@ struct monsterInfo autopilot(float centerX, float centerZ, struct monsterInfo th
 
     t = -1;
 
-    et.r = el.r = em.r = eh.r = ec.r = eg.r =
-    ehe.r = ep.r = eb.r = ef.r = eall.r = BIGNUM;
+    /* what it aims at when there is neither a building nor a vehicle */
+    et.r = BIGNUM;
+    et.y = PLANEY;
+    et.ang = 0;
+    el = em = eh = ec = eg = ehe = ep = eb = ef = et;
 
     /*************************************/
     /* find nearest building to destroy  */

@@ -618,7 +618,13 @@ void initialization()
 #else
 
     dataPtr = getenv("BATTALIONDATADIR");
-    if (dataPtr != NULL)
+    /* the names of the files are added to it */
+    if ((dataPtr != NULL) && (strlen(dataPtr) >= sizeof(dataPath) - 64))
+	{
+        showError("BATTALIONDATADIR is too long: ignored\n");
+        dataPtr = NULL;
+	}
+    if ((dataPtr != NULL) && (*dataPtr != '\0'))
 	{
         strcpy(dataPath, dataPtr);
         
@@ -674,7 +680,8 @@ void initialization()
     else
 	{
 	    /* first line must have the number of levels available*/ 
-	    fscanf(levelsFile,  "%u", &maxLevels);
+	    if (fscanf(levelsFile,  "%u", &maxLevels) != 1)
+	        maxLevels = 0;
 	    
 	    if(maxLevels<1 || maxLevels > 99)
 	    {
@@ -688,7 +695,8 @@ void initialization()
             for(i = 0; i<maxLevels; i++)
             {
                 levelNames[i] = (char*)malloc(40);
-                fscanf(levelsFile,  "%s", levelNames[i]);
+                if (fscanf(levelsFile,  "%39s", levelNames[i]) != 1)
+                    snprintf(levelNames[i], 40, "City-%d", i + 1);
 #ifdef DEBUG
 
                 printf("%s\n", levelNames[i]);            

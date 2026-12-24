@@ -219,3 +219,5 @@ Ce qui a été ajouté ou corrigé dans Battalion 2004 depuis la version de 2004
 - **Prototypes** : toutes les fonctions sont déclarées, et le code se compile sans `-std=gnu89` (12).
 - **Compilation qui suit les changements** : un en-tête ou une option modifiés font recompiler ce qui en dépend, sans `make clean` (86).
 - **Monstres et véhicules réglables** : vitesse, résistance et portée se changent dans deux fichiers texte, sans recompiler (87).
+- **Version Linux optimisée** : compilée avec `-O2`, comme la version web, toujours sans avertissement.
+- **Données vérifiées** : un fichier de ville incomplet est signalé au lieu de bloquer le jeu, et un `BATTALIONDATADIR` vide ou trop long est ignoré.

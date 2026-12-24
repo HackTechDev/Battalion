@@ -49,7 +49,7 @@ AUDIODEF = -I/usr/include/AL -DSOUND
 
 # STEP 6: CHOOSE ANY OPTIMIZATIONS OR ADD ANY SPECIAL INCLUSIONS
 # ------------------------------------------------------------
-CFLAGS     = -g -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -I/usr/local/X11/include  -I$(SRC) $(AUDIODEF) $(LANGUAGEDEF)
+CFLAGS     = -g -O2 -Wall -Wno-missing-braces -Wno-unused -Wno-deprecated-declarations -Wno-pointer-sign -Wno-dangling-else -Wno-misleading-indentation -I/usr/local/X11/include  -I$(SRC) $(AUDIODEF) $(LANGUAGEDEF)
 
 
 # STEP 7: ADD ANY SPECIAL LIBRARY PATHS

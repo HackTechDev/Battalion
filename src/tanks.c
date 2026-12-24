@@ -166,12 +166,12 @@ void addNewTank(struct targetInfo * targets, float startx, float startz, int sta
     float minX, minZ, maxX, maxZ;
     float ttankx, ttankz;
     struct targetInfo * temptarget;
-    char newtype;
+    char newtype = TANK;
 
     struct targetInfo * nearestTarget;
     float radToNearestTarget;
-    struct monsterInfo * nearestMonster;
-    float centerX, centerZ;
+    struct monsterInfo * nearestMonster = G;
+    float centerX = 0, centerZ = 0;
     float rad;
     
     struct tank * temptank,  *ttank;
@@ -550,6 +550,7 @@ void updateTanks(struct tank * allTanks, float width, float height,
     
     centerX	= 0;
     centerZ	= 0;
+    nearestMonster = m;
     
     maserOn	= 0;
     energyLoss	= 0;

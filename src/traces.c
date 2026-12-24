@@ -272,7 +272,7 @@ void drawTraces(void)
 
 void drawSoot(void)
 {
-    struct tree * t;
+    struct tree * t = NULL;
     float wallX, wallZ, first, step, wide, deep, high, x;
     int i, j, k, rows;
 

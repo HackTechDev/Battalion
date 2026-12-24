@@ -3807,6 +3807,7 @@ void drawTanks(struct tank * allTanks,  int counter, struct monsterInfo G,
 	
 	radToNearestTarget = 10000;
 	nearestTarget = NULL;
+	nearestMonster = NULL;
     	for(temptarget = targs->next;temptarget != NULL;temptarget = temptarget->next)
 	    {
 	    rad = sqrt((cTank.x-temptarget->x) * (cTank.x-temptarget->x) + (cTank.z-temptarget->z) * (cTank.z-temptarget->z));
@@ -4440,7 +4441,7 @@ void drawBeam(float x, float z, int horz, int vert, int monsterName,
     float loc1[3],  loc2[3],  loc3[3];
     float c[4] = {0, 0, 0, 0};
     float * col;
-    register int i, nlines;
+    register int i, nlines = 4;
     GLfloat lineWidthNow;
 
     GLint shadeNow;

@@ -23,7 +23,7 @@ make AUDIOLIB= AUDIODEF=      # without sound
 make clean                    # removes the .o files, not the binary
 ```
 
-- The code builds with the default C standard of GCC 15 (C23) and `-Wall` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
+- The code builds with the default C standard of GCC 15 (C23) and `-Wall` `-O2` without warnings: keep it that way, and declare new shared functions in `battalion.h`.
 - The sources and headers are all in `src/`: the names of files below are relative to it. A new source goes in `NAMES` of the `Makefile`.
 - The Makefile follows the headers (`.d` files) and the flags (`.flags`): no need for `make clean`.
 - Both variants must keep building: guard every audio call outside `audio.c` with `#ifdef SOUND`.
