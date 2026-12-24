@@ -31,6 +31,8 @@ make clean                    # removes the .o files, not the binary
 
 `./buildBattalion.sh` builds the Linux and the browser versions at the same time (`--linux` or `--web` for one of them).
 
+`./build_website.sh` builds the site of `website/` with the game in it (`make site`), and checks that no file is missing.
+
 `make web` builds the version for the browser in `web/`, with Emscripten and gl4es (see `INSTALL_WEB.md`). `tests/web/run.sh` then checks it in Chromium: run it after any change of `web.c` or of the page.
 
 Run from the repository root:

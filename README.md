@@ -18,7 +18,7 @@ La version 2004 apporte trois villes à détruire (Kasperville, Andyville et Gar
 
 Le jeu existe en deux versions : pour ordinateur, ci-dessous, et [pour le navigateur](#version-web).
 
-Le dossier `website/` contient un site de présentation, avec d'autres captures : ouvrez `website/index.html` dans un navigateur. Pour y jouer aussi, `make site` y met la version web (voir [INSTALL_WEB.md](INSTALL_WEB.md)), puis `python3 -m http.server -d website` donne le tout à http://127.0.0.1:8000/. La licence demande l'accord de l'auteur avant de mettre une version modifiée en ligne.
+Le dossier `website/` contient un site de présentation, avec d'autres captures : ouvrez `website/index.html` dans un navigateur. Pour y jouer aussi, `./build_website.sh --run` compile la version web (voir [INSTALL_WEB.md](INSTALL_WEB.md)), la met dans le site avec `make site`, vérifie qu'il est complet et le sert à http://127.0.0.1:8000/. La licence demande l'accord de l'auteur avant de mettre une version modifiée en ligne.
 
 ## Installation
 
